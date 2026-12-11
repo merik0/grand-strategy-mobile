@@ -50,3 +50,10 @@
 - Compared native Godot Control/Theme with GoHUD and Themey; documented engine-version and per-asset license constraints.
 - Checked official Godot renderer and Android editor documentation for Compatibility/RenderingDevice and GDExtension Android requirements.
 - No code, scene, project settings, plugins, or assets changed.
+
+
+## 2026-12-11 — research closeout
+- Completed available GoHUD third-party font/icon notice checks and Themey bundled-font license checks.
+- Added final candidate matrix and explicit unresolved source-access limitations to RESEARCH_SOURCES.md section 18.
+- Research/preparation is complete to the extent possible with accessible sources. No game code, scenes, project settings, plugins, assets, or gameplay design changed.
+- Next action: present findings and wait for explicit user authorization before implementation or dependency evaluation.
