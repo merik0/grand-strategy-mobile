@@ -1,7 +1,7 @@
 # Roadmap
 
-## Current phase gate — RESEARCH ONLY
-The roadmap below records approved future implementation milestones; it is **not** permission to start them now. The active phase is research/preparation only under MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md. Continue the exact research task in PROGRESS.md and RESEARCH_SOURCES.md. No code, scene, project setting, plugin, asset, gameplay, or architecture changes until the user explicitly authorizes implementation.
+## Current phase — IMPLEMENTATION AUTHORIZED
+The user authorized continuation of the existing approved roadmap on 2026-12-11. This does not permit unapproved scope expansion, major architecture changes, paid assets, or unverified dependencies. GitHub freshness protocol is mandatory; see MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md.
 
 ## Milestone 0 — Project foundation
 - [x] Create repository and initial project scaffold files.
@@ -48,7 +48,3 @@ The roadmap below records approved future implementation milestones; it is **not
 - [ ] Android release/export preparation.
 
 Do not mark tasks complete until implementation and evidence exist.
-
-
-## AUTHORITATIVE CURRENT PHASE — IMPLEMENTATION AUTHORIZED (2026-12-11)
-The user authorized continuation of the existing approved roadmap. This supersedes the earlier research-only gate at the top of this file. Continue Milestone 0/1 only as appropriate; no unapproved scope expansion, major architecture change, paid asset, or unverified dependency. GitHub freshness protocol is mandatory; see MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md.
