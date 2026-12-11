@@ -91,3 +91,10 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Keep the existing 177-country map for far zoom; evaluate Admin-1 as a closer-zoom layer after stable IDs and parent-country linkage are defined.
 - Province Map Builder 0.3.1 is an MIT/Godot 4.6 Asset Library candidate marked unstable. Exact source and Android compatibility were not verified; do not integrate it yet.
 - No new data/plugin has been imported. Exact next task: define stable IDs and country-parent schema, then validate an official Admin-1 data download before import.
+
+## Engineering helper research — 2026-12-11
+- Supplemental research is recorded in RESEARCH_SOURCES.md section 20. Do not repeat unless versions/source branches change.
+- Best near-term tools: Mapshaper for offline boundary cleaning/simplification; adapt deterministic smoke-test patterns from Godot Mobile Template; profile with Profily later only after CI is aligned to Godot 4.6+.
+- OpenStreetMap Racer is a streaming architecture reference only; Azgaar Map Generator is procedural-world algorithm reference only; Tippecanoe is a possible offline vector-tile pipeline, not a current runtime dependency.
+- No external code or addon was copied. Current CI Godot 4.4.1 vs user editor 4.8 is a compatibility blocker for newer addons.
+- Continue with official Natural Earth Admin-1 source validation and map-specific data tests. Do not add plugins or change map architecture without a measured reason.
