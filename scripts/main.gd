@@ -132,6 +132,20 @@ func _draw() -> void:
         if points.size() >= 3:
             var fill := MAP_SELECTED if country_name == selected_country else MAP_FILL
             draw_colored_polygon(points, fill)
+
+            # GeoJSON interior rings are water cutouts. Draw the cutout first;
+            # any country feature contained inside it is drawn later in dataset order.
+            var holes: Array = shape.get("holes", [])
+            for hole in holes:
+                var hole_points := PackedVector2Array()
+                for coordinate in hole:
+                    hole_points.append(_world_to_screen(coordinate.x, coordinate.y))
+                if hole_points.size() >= 3:
+                    draw_colored_polygon(hole_points, MAP_BACKGROUND)
+                    var hole_outline := hole_points.duplicate()
+                    hole_outline.append(hole_points[0])
+                    draw_polyline(hole_outline, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
+
             var outline := points.duplicate()
             outline.append(points[0])
             draw_polyline(outline, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
