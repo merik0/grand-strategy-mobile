@@ -379,3 +379,32 @@ A new AI session must:
 3. Verify the latest repo commit and source status. Only search again when a specific implementation question requires deeper file inspection, a listed source has changed, or a demonstrably better candidate is needed.
 4. Continue from the explicit next step in CONTINUE_HERE.md.
 5. Keep the research-only lock in place until the user explicitly authorizes implementation.
+
+
+## 15. Source-level deep dive — 2026-12-11 (research only)
+
+This pass inspected actual source files at pinned upstream commits. No source code, assets, scenes, project settings, or dependencies were copied into Grand Strategy Mobile.
+
+### 15.1 OpenGS — province IDs, lookup map, rendering pipeline
+- Repository: https://github.com/Thomas-Holtvedt/opengs
+- Inspected upstream commit: 8cf999c27912b22ca629811b6811e714ec7f1f99 (2026-11-26); exact LICENSE inspected: MIT, copyright Thomas-Holtvedt 2025.
+- Actual files inspected: core/database/province_importer.gd, core/game objects/province.gd, map/map.gd, map/map_texture_generator.gd, map/map_texture_cache.gd.
+- Confirmed patterns: province definitions populate stable ID-to-province and color-to-province dictionaries; province metadata is held in a Resource class (ID, type, color, center, terrain, owner/controller); map pixel colors are converted into a compact lookup texture; province/territory/country border masks and SDF textures are generated; source-map bytes are hashed for disk-cache identity; map selection samples the province image and resolves its color through the lookup mapping.
+- Platform risk: the renderer uses a 3D map scene, shader materials, GPU Jump Flooding SDF generation, and texture operations. It is not a drop-in match for this project's 2D GDScript + Compatibility baseline. Do not inherit this rendering stack without a separately approved and measured Android case.
+- Conclusion: stable IDs and the lookup-table/data separation are useful references. The full texture/SDF pipeline remains reference-only. No code reuse approved.
+
+### 15.2 Crusade — data schema, validation, migration, persistence, tests
+- Repository: https://github.com/saman-mb/crusade-rts
+- Inspected upstream commit: e4929c8a5c48748b2d7905089b908393a2820966; repository LICENSE exists and was recorded as MIT in the earlier license review.
+- Actual files inspected: src/core/map_schema.gd, map_validator.gd, map_migrator.gd, map_file_io.gd, map_loader.gd, map_serializer.gd, and src/core/tests/test_map_roundtrip.gd.
+- Confirmed patterns: central versioned JSON schema; stable field constants; deep-copy migration that preserves future schema versions for rejection; guarded validation that drops malformed cells with diagnostics before mutating live map nodes; validation of referenced tile/source IDs and coordinate bounds; temp-file + backup + rename save pattern; and round-trip tests that compare loaded map data to source data.
+- Scope/platform caveat: this code is centered on isometric TileMapLayer/TileSet data, not a geographic country/province polygon map. Tile-specific schema/editor code should not be copied. General patterns (schema versioning, defensive validation, migrations, diagnostics, atomic-write strategy, deterministic tests) are concepts only; Android filesystem semantics need device validation.
+- The test file and infrastructure were inspected, but no Crusade test suite was executed during this research pass.
+
+### 15.3 Updated research-only next step
+1. Reconcile stale implementation-oriented handoff text in CONTINUE_HERE.md and PROGRESS.md with the research-only phase lock.
+2. Complete targeted source/license review of remaining gaps: Province Map Builder source package, GoHUD/Themey exact source/assets, and GS Map Editor native extension requirements.
+3. Prepare an evidence-based comparison of cached polygons vs ID-map lookup and native Control vs one minimal UI sample, separating Android risks from verified facts.
+4. Report unresolved choices to the user. Do not modify game code, scenes, project settings, imported assets, or approved gameplay/architecture documents until explicit implementation authorization.
+
+Status: source-level research expanded; no implementation authorization inferred.
