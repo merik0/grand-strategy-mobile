@@ -42,3 +42,10 @@ configuration and Godot 4.8.stable user observation.
 - CI uses Godot 4.4.1; the user's editor screenshot showed Godot 4.8.stable. Do not assume these versions behave identically.
 - CI success validates only the exact automated checks in the workflow.
 - Do not claim Android export, runtime performance, landscape appearance, or touch gestures have passed unless directly tested and recorded.
+
+## AUTHORITATIVE HANDOFF — 2026-12-11
+- User authorized implementation to resume within existing approved GAME_FEATURES.md and ROADMAP.md scope. This supersedes earlier wait-for-authorization wording in this historical summary.
+- Research baseline is RESEARCH_SOURCES.md sections 14–18; do not repeat broad research.
+- Current milestone is project/mobile map foundation. Existing implementation and test limitations are in PROGRESS.md.
+- GitHub is canonical project memory. Update progress, continuation, session summary, changelog and relevant technical/source docs after every meaningful change; verify live saved files and Actions before ending.
+- Exact next task: continue the smallest verified Milestone 0/1 map-foundation improvement; no unapproved gameplay or architecture changes.
