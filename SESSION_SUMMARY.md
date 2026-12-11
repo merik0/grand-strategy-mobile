@@ -335,3 +335,11 @@ This is the compact continuity note for the recent development conversation. The
 - Diagnostic Shapely `make_valid` result is valid, same area within floating-point noise and has no positive-area overlap with DF. This was not adopted as a repair; source data remains unchanged.
 - Next: produce a non-destructive neighboring-boundary/topology report for Goiás and DF; no geometry import until visual and topology gates are reviewed.
 - No game code, gameplay, runtime data, architecture, dependencies or assets changed. No CI run needed.
+
+
+## 2026-12-11 — Current map renderer / Brazil data review
+- Inspected current `scripts/main.gd` (blob SHA `793862cab2aae2e98f511f7996ee58dfc060129d`). `_build_country_shapes()` reads GeoJSON Polygon/MultiPolygon, stores interior rings as `holes`, and `_draw()` paints hole interiors with `MAP_BACKGROUND`; `_select_country_at()` also excludes points inside holes. Thus the renderer has generic hole handling in place.
+- Inspected current `data/world_countries.geojson` (blob SHA `5b29760a5b410b151814b41bacc0affaec3807c8`): source is Natural Earth 1:110m Admin-0 countries. Brazil is a single Polygon with only one coordinate ring and no interior ring; Distrito Federal / Goiás Admin-1 features are not present in this runtime dataset. Therefore the Goiás/DF enclave cannot currently be visually verified in the game map, and the current Admin-0 map does not display province/state boundaries at all.
+- No renderer code change is justified by this check: generic hole fill/selection paths already exist, while the target feature is absent from the active dataset. Do not introduce Admin-1 geometry or change map scope without the existing validation/approval gate.
+- Current verified state: map renderer supports holes in principle; active world map is country-level only; Admin-1 work remains research/review only. Device-specific full-screen/touch verification still requires an Android run and is not proven by source inspection or headless CI.
+- Next exact task: continue validating the country-level map foundation and phone layout using current scene/project settings; separately prepare the approved Milestone 2 UI design-system specification (palette, typography, panels, touch targets) in docs before implementation. Do not claim the finished UI exists yet.
