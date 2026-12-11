@@ -5,13 +5,20 @@ const MAP_FILL := Color("#526d78")
 const MAP_SELECTED := Color("#c39b58")
 const MAP_BORDER := Color("#17252c")
 const MAP_BACKGROUND := Color("#101a21")
+const PANEL := Color("#192832")
+const TEXT_MAIN := Color("#f0e6d2")
+const TEXT_ACCENT := Color("#e4c27a")
 
 var countries: Array = []
 var camera_offset := Vector2.ZERO
 var zoom_level := 1.0
-var dragging := false
-var press_position := Vector2.ZERO
 var selected_country := ""
+var active_touches: Dictionary = {}
+var touch_start_positions: Dictionary = {}
+var previous_pinch_distance := 0.0
+var touch_moved := false
+var mouse_dragging := false
+var mouse_press_position := Vector2.ZERO
 
 func _ready() -> void:
     _load_world_data()
@@ -75,52 +82,137 @@ func _draw() -> void:
                     draw_colored_polygon(points, fill)
                     var outline := points.duplicate()
                     outline.append(points[0])
-                    draw_polyline(outline, MAP_BORDER, 1.0, true)
+                    draw_polyline(outline, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
 
-    draw_rect(Rect2(Vector2(12, 12), Vector2(viewport.x - 24, 54)), Color("#192832"), true)
-    draw_string(ThemeDB.fallback_font, Vector2(28, 46),
-        "GRAND STRATEGY MOBILE  •  WORLD MAP PROTOTYPE",
-        HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("#f0e6d2"))
+    _draw_mobile_hud(viewport)
 
-    var status := "Tap a country to select it"
+func _ui_scale() -> float:
+    return clampf(get_viewport_rect().size.x / 900.0, 0.85, 1.35)
+
+func _draw_mobile_hud(viewport: Vector2) -> void:
+    var s := _ui_scale()
+    var margin := 12.0 * s
+    var top_height := 52.0 * s
+    var bottom_height := 72.0 * s
+    draw_rect(Rect2(margin, margin, viewport.x - margin * 2.0, top_height), PANEL)
+    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, margin + 33.0 * s),
+        "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT, -1, int(18.0 * s), TEXT_MAIN)
+    draw_string(ThemeDB.fallback_font, Vector2(viewport.x - 190.0 * s, margin + 32.0 * s),
+        "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_LEFT, -1, int(14.0 * s), TEXT_ACCENT)
+
+    var bottom_y := viewport.y - bottom_height - margin
+    draw_rect(Rect2(margin, bottom_y, viewport.x - margin * 2.0, bottom_height), PANEL)
+    var country_label := "Bir ülke seç"
     if not selected_country.is_empty():
-        status = "Selected country: " + selected_country
-    draw_rect(Rect2(Vector2(12, viewport.y - 58), Vector2(viewport.x - 24, 44)), Color("#192832"), true)
-    draw_string(ThemeDB.fallback_font, Vector2(28, viewport.y - 30),
-        status + "   •   Drag to move   •   Wheel to zoom",
-        HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#e4c27a"))
+        country_label = selected_country
+    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 28.0 * s),
+        country_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * s), TEXT_MAIN)
+    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 51.0 * s),
+        "İki parmakla yakınlaştır • Sürükleyerek haritayı taşı",
+        HORIZONTAL_ALIGNMENT_LEFT, -1, int(11.0 * s), TEXT_ACCENT)
+
+    var button_size := 44.0 * s
+    var button_x := viewport.x - margin - button_size - 12.0 * s
+    var button_y := bottom_y - button_size - 10.0 * s
+    draw_rect(Rect2(button_x, button_y, button_size, button_size), PANEL)
+    draw_string(ThemeDB.fallback_font, Vector2(button_x + 14.0 * s, button_y + 31.0 * s),
+        "+", HORIZONTAL_ALIGNMENT_LEFT, -1, int(27.0 * s), TEXT_MAIN)
+    draw_rect(Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size), PANEL)
+    draw_string(ThemeDB.fallback_font, Vector2(button_x + 16.0 * s, button_y - 13.0 * s),
+        "−", HORIZONTAL_ALIGNMENT_LEFT, -1, int(27.0 * s), TEXT_MAIN)
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
+        var touch_id := event.index
         if event.pressed:
-            dragging = true
-            press_position = event.position
+            active_touches[touch_id] = event.position
+            touch_start_positions[touch_id] = event.position
+            touch_moved = false
+            if active_touches.size() == 2:
+                previous_pinch_distance = _current_pinch_distance()
         else:
-            if dragging and press_position.distance_to(event.position) < 14.0:
-                _select_country_at(event.position)
-            dragging = false
+            var was_single_tap := active_touches.size() == 1 and not touch_moved
+            if was_single_tap and _is_map_area(event.position):
+                if _is_zoom_in_button(event.position):
+                    _set_zoom(zoom_level * 1.2)
+                elif _is_zoom_out_button(event.position):
+                    _set_zoom(zoom_level / 1.2)
+                else:
+                    _select_country_at(event.position)
+            active_touches.erase(touch_id)
+            touch_start_positions.erase(touch_id)
+            previous_pinch_distance = _current_pinch_distance() if active_touches.size() >= 2 else 0.0
 
-    elif event is InputEventScreenDrag and dragging:
-        camera_offset += event.relative
-        queue_redraw()
+    elif event is InputEventScreenDrag:
+        var touch_id := event.index
+        if active_touches.has(touch_id):
+            active_touches[touch_id] = event.position
+            if active_touches.size() >= 2:
+                var new_distance := _current_pinch_distance()
+                if previous_pinch_distance > 0.0 and new_distance > 0.0:
+                    _set_zoom(zoom_level * new_distance / previous_pinch_distance)
+                previous_pinch_distance = new_distance
+                touch_moved = true
+            else:
+                camera_offset += event.relative
+                touch_moved = true
+                queue_redraw()
 
     elif event is InputEventMouseButton:
         if event.button_index == MOUSE_BUTTON_LEFT:
             if event.pressed:
-                dragging = true
-                press_position = event.position
+                mouse_dragging = true
+                mouse_press_position = event.position
             else:
-                if dragging and press_position.distance_to(event.position) < 8.0:
-                    _select_country_at(event.position)
-                dragging = false
+                if mouse_dragging and mouse_press_position.distance_to(event.position) < 8.0:
+                    if _is_zoom_in_button(event.position):
+                        _set_zoom(zoom_level * 1.2)
+                    elif _is_zoom_out_button(event.position):
+                        _set_zoom(zoom_level / 1.2)
+                    elif _is_map_area(event.position):
+                        _select_country_at(event.position)
+                mouse_dragging = false
         elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
             _set_zoom(zoom_level * 1.12)
         elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
             _set_zoom(zoom_level / 1.12)
 
-    elif event is InputEventMouseMotion and dragging:
+    elif event is InputEventMouseMotion and mouse_dragging:
         camera_offset += event.relative
         queue_redraw()
+
+func _current_pinch_distance() -> float:
+    if active_touches.size() < 2:
+        return 0.0
+    var keys := active_touches.keys()
+    return Vector2(active_touches[keys[0]]).distance_to(Vector2(active_touches[keys[1]]))
+
+func _is_map_area(point: Vector2) -> bool:
+    var size := get_viewport_rect().size
+    var margin := 12.0 * _ui_scale()
+    var top_limit := margin + 52.0 * _ui_scale()
+    var bottom_limit := size.y - 84.0 * _ui_scale()
+    return point.y > top_limit and point.y < bottom_limit
+
+func _is_zoom_in_button(point: Vector2) -> bool:
+    var size := get_viewport_rect().size
+    var s := _ui_scale()
+    var margin := 12.0 * s
+    var button_size := 44.0 * s
+    var bottom_y := size.y - 72.0 * s - margin
+    var button_x := size.x - margin - button_size - 12.0 * s
+    var button_y := bottom_y - button_size - 10.0 * s
+    return Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size).has_point(point)
+
+func _is_zoom_out_button(point: Vector2) -> bool:
+    var size := get_viewport_rect().size
+    var s := _ui_scale()
+    var margin := 12.0 * s
+    var button_size := 44.0 * s
+    var bottom_y := size.y - 72.0 * s - margin
+    var button_x := size.x - margin - button_size - 12.0 * s
+    var button_y := bottom_y - button_size - 10.0 * s
+    return Rect2(button_x, button_y, button_size, button_size).has_point(point)
 
 func _select_country_at(screen_position: Vector2) -> void:
     var world := _screen_to_world(screen_position)
@@ -145,5 +237,5 @@ func _select_country_at(screen_position: Vector2) -> void:
     queue_redraw()
 
 func _set_zoom(value: float) -> void:
-    zoom_level = clampf(value, 0.65, 3.0)
+    zoom_level = clampf(value, 0.65, 4.0)
     queue_redraw()
