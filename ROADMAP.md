@@ -1,5 +1,8 @@
 # Roadmap
 
+## Current phase gate — RESEARCH ONLY
+The roadmap below records approved future implementation milestones; it is **not** permission to start them now. The active phase is research/preparation only under MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md. Continue the exact research task in PROGRESS.md and RESEARCH_SOURCES.md. No code, scene, project setting, plugin, asset, gameplay, or architecture changes until the user explicitly authorizes implementation.
+
 ## Milestone 0 — Project foundation
 - [x] Create repository and initial project scaffold files.
 - [x] Record the HOI4 reference direction and approved system scope.
