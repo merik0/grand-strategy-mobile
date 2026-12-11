@@ -101,3 +101,12 @@ This is the compact continuity note for the recent development conversation. The
 - Added `COUNTRY_PROVINCE_SCHEMA.md` (commit `2d0f09ff74ef75be99b905d02fda1b0c9acc9e4b`). Design baseline only; no Admin-1 data or game code imported.
 - Actions run 48803902120 passed for the preceding commit's Godot 4.4.1 headless import and existing country-data checks.
 - Next exact task: validate official Natural Earth Admin-1 v5.1.1 attributes, coverage, IDs, geometry, parent-country matches, and size before import. Phone landscape/touch validation remains outstanding.
+
+
+## 2026-12-11 — Admin-1 source validation checkpoint
+- Inspected a version-pinned Natural Earth-maintained v5.1.1 GeoJSON export (upstream commit `ca96624a56bd078437bca8184e78163e5039ad19`, blob `4a8438f98ac7dfec7dc1739b1eaf91398ad33f22`). Official ZIP could not be downloaded, so its checksum/equivalence is unverified.
+- 4,596 features, unique `adm1_code`, 3,945 Polygon / 651 MultiPolygon, 1.295M coordinate positions, 111 interior rings. Basic coordinate and ring-closure checks passed; topology/self-intersection checks remain.
+- 4,138 features match current 177 country codes; 458 features across 74 parent codes do not. No guessed mapping. Seven features are unnamed; 372 lack `type_en`.
+- GeoJSON export ~39.96 MB, roughly 312x current Admin-0 GeoJSON text. No runtime import approved.
+- Reviewed Natural Earth beta/coverage notes and GADM-dependent attribute licensing caveat. No code/data/dependency changes.
+- Next: verify official archive provenance/checksum, topology, unmatched-parent handling, and reduced mobile-data size/performance before any import.
