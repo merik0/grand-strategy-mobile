@@ -17,8 +17,9 @@ This is the compact continuity note for the recent development conversation. The
 - The user said the map/UI looked too small. A portrait-oriented size/zoom adjustment was committed as 740265e, but the user reported the result still did not meet expectations.
 - At the user's request, the project was changed to landscape: 1280×720 reference viewport, handheld landscape orientation, canvas_items stretch with expand, and landscape-aware UI scale/initial zoom. Related commits: aac0ac3, 9d4b656, 1e47b18.
 - GitHub Actions landscape validation runs completed successfully, including run 48779488506 and later run 48779577016. These are CI/configuration checks, not proof of Android visual quality or touch behavior.
-- The user requested that future work use relevant open-source GitHub projects and technical documentation, not only code written from scratch. RESEARCH_SOURCES.md is the research index; new references from this session include OpenGS, Open RTS, Sparta, and Sovereign (license/compatibility must be checked before reuse).
-- No code/assets from those external repositories were copied into this project in this session.
+- The user explicitly requested an open-source-first workflow: inspect other developers' GitHub projects and actual code, compare proven solutions, and reuse/adapt suitable code when its license and Android/Godot compatibility permit. Do not assume the assistant must build every system from zero.
+- Added this as a standing rule to MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md. New chats must follow it for substantial engineering work, while preserving the approved game scope and asking before major architecture/scope changes.
+- Expanded RESEARCH_SOURCES.md with Sparta, OneBogdan01/gs-map-editor, Ironbound, Medieval Economy RTS, and Sovereign. Important license distinctions: Sparta/gs-map-editor/Ironbound report MIT; Medieval Economy RTS reports AGPL-3.0; Sovereign has no detected repository license and is reference-only. No external code/assets have been copied yet.
 
 ## Current verified state
 - Main scene was observed launching by the user in Godot 4.8.stable before the landscape change.
@@ -27,12 +28,11 @@ This is the compact continuity note for the recent development conversation. The
 - This remains an early map prototype, not a playable grand-strategy game. See PROGRESS.md for exact implemented/unimplemented features and test limits.
 
 ## Exact next work
-1. Inspect the current latest commit, project files, and Actions run status.
-2. Use OpenGS as the primary map/province reference; inspect relevant actual source files (province data, rendering, map modes, borders) and compare a lightweight 2D Android-friendly approach. Also inspect relevant systems/UI/testing patterns from the other references only where useful.
-3. Do not copy blindly or add dependencies. Check exact source files, version, license, Android suitability, and required notices before any reuse.
-4. Review the current landscape map/HUD code and improve it in a coherent batch. Use automated checks and a headless Godot project import where the available CI supports it. Do not ask for repeated screenshots after each tweak.
-5. Request one phone screenshot only after a meaningful landscape-layout milestone, then continue with the next verified task in PROGRESS.md.
-6. Do not implement a country details panel or new gameplay systems until the current map/layout validation gate in PROGRESS.md is met.
+1. Refresh the outdated continuation details in CONTINUE_HERE.md and PROGRESS.md so they reflect the committed landscape configuration and Godot 4.8.stable user observation.
+2. Inspect actual source files (not just READMEs) from OpenGS and gs-map-editor for province geometry, map lookup textures, borders, selection, and editor/data workflow; compare against an Android-friendly 2D GDScript approach.
+3. Inspect Sparta, Ironbound, and Sovereign for simulation/data architecture and headless tests only where relevant. Do not reuse Sovereign code without a clear license; assess AGPL obligations separately before using Medieval Economy RTS code.
+4. Batch a coherent map/UI improvement, run the available Godot 4.4.1 CI and static checks, and avoid asking the user for repeated screenshots.
+5. Request one phone screenshot only after a meaningful landscape milestone. Do not implement a country details panel or new gameplay systems until the current map/layout validation gate is met.
 
 ## Test honesty
 - CI uses Godot 4.4.1; the user's editor screenshot showed Godot 4.8.stable. Do not assume these versions behave identically.
