@@ -127,3 +127,9 @@
 - No Admin-1 archive/data was added to the repository; no runtime code, plugin, dependency, architecture, or gameplay scope changed.
 - User-reported Android check: map touch response and zoom-in/zoom-out limits work. This is user-reported device evidence; no screenshot was supplied or required. Full visual/layout and edge-case checks remain separate.
 - Exact next task: obtain the official 5.1.1 archive in a suitable environment, compare its bytes with the third-party claimed digest (without treating that digest as publisher-authenticated), inspect its embedded version/fields, then run reproducible topology and parent-code diagnostics before any import.
+
+
+## 2026-12-11 — selected-country identity HUD
+- Added the selected country's ISO3 code to the map HUD using the existing GeoJSON property. Selection clear resets the displayed code.
+- Commit: `7971b777222f6e9ab5d752b394441320c31714b9`.
+- CI run `48830179937` pending at commit time; Android visual validation not yet performed.
