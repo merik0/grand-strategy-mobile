@@ -209,3 +209,56 @@ This section expands the research scope beyond strategy-map repositories. These 
 5. **Art and fonts:** evaluate exact files, not just source sites; record asset-level license and attribution separately.
 
 No project listed here is being copied wholesale. Any integration must be a minimal, isolated, tested selection and must not add unapproved game features or change the approved architecture.
+
+
+### 12. Additional code, save/load, settings, graphics and asset research — 2026-12-11
+
+#### Pixel UI Free — ready-made Godot theme and icons
+- Asset Library: https://godotengine.org/asset-library/asset/5494
+- Asset page checked 2026-12-11: Godot 4.3–4.7; tested with Forward+, Mobile, and Compatibility renderers; plain Theme resource, no scripts.
+- License: CC BY 4.0. Required credit: `Pixel UI Free by heyheythere - https://heyheythere.itch.io/pixel-ui-free - CC BY 4.0`.
+- Includes a pixel-style wood UI theme, buttons, tabs, sliders, fields, panels, popups, 20 icons and pixel font.
+- Status: **visual reference only; not integrated**. Its pixel-art appearance may not fit the intended grand-strategy visual direction without restyling.
+
+#### SaveMadeEasy — compact Godot save/load plugin
+- Repository: https://github.com/AdamKormos/SaveMadeEasy
+- GitHub metadata and LICENSE checked 2026-12-11: public GDScript, MIT, active.
+- README describes nested Dictionary values, Resources, arrays, automatic loading, and encrypted save files.
+- Caution: README notes dictionary-key/type-casting limitations; encryption tied to OS ID may make save portability/backups less convenient.
+- Status: **save-system reference only; not integrated**.
+
+#### CodingQuests Godot Save System — versioned slot saves
+- Repository: https://github.com/CodingQuests/godot-save-system
+- Checked 2026-12-11: public GDScript, MIT. README requires Godot 4.7+ and reports testing on Godot 4.7.2 Windows only; Compatibility renderer.
+- README describes slot metadata, atomic temporary-file writes, persistent-node state, removed-object tracking, migration hooks, and error reporting.
+- Status: **high-priority future save architecture reference; not integrated**. Adapt versioned/atomic serialization principles, not necessarily its node-persistence pattern; desktop-only test evidence is insufficient for Android claims.
+
+#### Settings Menu Lite — settings panel and persistence
+- Repository: https://github.com/godot-forge/settings-menu-lite-godot
+- Checked 2026-12-11: public GDScript, MIT LICENSE.txt.
+- README describes a settings screen with master volume, fullscreen, VSync, resolution, and ConfigFile persistence.
+- Status: **reference only; not integrated**. Fullscreen/resolution are desktop-centric and should not be copied as-is into Android UI.
+
+#### GTML — declarative UI plugin
+- Repository: https://github.com/Niekvdm/godot-plugins-gtml
+- Checked 2026-12-11: public GDScript, GitHub metadata reports MIT; exact LICENSE.md checked and is MIT.
+- README describes HTML/CSS-like UI authoring, reactive state bindings, flexbox, transitions, and live reload.
+- Status: **comparison reference only**. It adds a UI runtime/parser; compare against native Godot Control nodes and GoHUD before adoption.
+
+#### Free Game Dev Assets — curated asset catalogue
+- Repository: https://github.com/TMHSDigital/Free-Game-Dev-Assets
+- GitHub metadata checked 2026-12-11: public, CC0-1.0 catalog dataset, active. It links to external assets and records their licenses; it does not rehost those assets.
+- Status: **research/discovery index only; not game content**. The catalog's CC0 license applies to catalog data, not automatically to linked assets. Verify every original asset license and credit line independently.
+
+#### GoHUD and Themey follow-up compatibility notes
+- GoHUD: official GitHub/Asset Store descriptions specify Godot 4.7+; surfaced package is 1.3.0 / 2.52 MB and marked unstable in the Asset Store. It advertises touch/safe-area support, 14 presets and many widgets. Docs say physical Android/iOS devices were not part of the surfaced test run. Promising disposable compatibility-test candidate, **not a confirmed Android-ready dependency**.
+- Themey: code/non-image files MIT; most graphics CC0; `src/material` graphics Apache 2.0. Inspect font licenses individually.
+- User editor screenshot: Godot 4.8.stable; CI: Godot 4.4.1. GoHUD's 4.7+ floor aligns more closely with the user's editor, but CI compatibility must be decided before integration.
+
+### 13. Current research-based selection guidance
+- **Map:** OpenGS and Province Map Builder remain top province-map candidates; use Crusade for data schema, serialization, editor/undo, coordinate math and automated-test patterns. Avoid C++ GDExtension or GPU-compute dependency until Android Compatibility-renderer testing proves it worthwhile.
+- **UI:** compare native Godot Control nodes, GoHUD, and Themey. Prefer individual Themey theme resources or a small subset over a broad framework if that achieves the visual goal. Do not install GoHUD solely because it has many widgets; test exact controls, package size, version and touch behavior first.
+- **Graphics:** inspect CC0/CC BY asset packs for grand-strategy icons, map symbols, terrain, flags and UI ornamentation. Record per-asset credits and licenses. Pixel UI Free is a style reference, not necessarily the final art direction.
+- **Save/settings:** study CodingQuests Save System for versioned/atomic writes, SaveMadeEasy for nested-data convenience, and Settings Menu Lite for ConfigFile patterns. Build the game's save schema around country/province/simulation state rather than assuming every world entity is a scene node.
+- **No wholesale imports:** do not add whole sample games, sample scenes, demo assets, unrelated inventories or RTS gameplay. Integrate only a specific reviewed component after it proves value.
+- **Research boundary:** a public repository, MIT label, or asset-catalog listing does not prove every bundled font, icon, texture, or third-party file has the same license. Inspect exact files and preserve required notices.
