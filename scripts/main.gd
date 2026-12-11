@@ -10,6 +10,7 @@ const TEXT_MAIN := Color("#f0e6d2")
 const TEXT_ACCENT := Color("#e4c27a")
 
 var countries: Array = []
+var country_shapes: Array[Dictionary] = []
 var camera_offset := Vector2.ZERO
 var zoom_level := 0.95
 var selected_country := ""
@@ -35,8 +36,53 @@ func _load_world_data() -> void:
     var parsed = JSON.parse_string(file.get_as_text())
     if parsed is Dictionary and parsed.get("type", "") == "FeatureCollection":
         countries = parsed.get("features", [])
+        _build_country_shapes()
     else:
         push_error("World map GeoJSON has an invalid structure.")
+
+func _build_country_shapes() -> void:
+    country_shapes.clear()
+    for feature in countries:
+        if not feature is Dictionary:
+            continue
+        var geometry: Dictionary = feature.get("geometry", {})
+        var properties: Dictionary = feature.get("properties", {})
+        var country_name := str(properties.get("name", "Unknown"))
+        var polygons: Array = []
+        match geometry.get("type", ""):
+            "Polygon":
+                polygons = [geometry.get("coordinates", [])]
+            "MultiPolygon":
+                polygons = geometry.get("coordinates", [])
+
+        for polygon in polygons:
+            if not polygon is Array or polygon.is_empty():
+                continue
+            var coordinates: Array = polygon[0]
+            var ring := PackedVector2Array()
+            var min_lon := INF
+            var min_lat := INF
+            var max_lon := -INF
+            var max_lat := -INF
+            for coordinate in coordinates:
+                if not coordinate is Array or coordinate.size() < 2:
+                    continue
+                var lon := float(coordinate[0])
+                var lat := float(coordinate[1])
+                ring.append(Vector2(lon, lat))
+                min_lon = minf(min_lon, lon)
+                min_lat = minf(min_lat, lat)
+                max_lon = maxf(max_lon, lon)
+                max_lat = maxf(max_lat, lat)
+            if ring.size() >= 3:
+                country_shapes.append({
+                    "name": country_name,
+                    "ring": ring,
+                    "bounds": Rect2(
+                        Vector2(min_lon, min_lat),
+                        Vector2(max_lon - min_lon, max_lat - min_lat)
+                    )
+                })
 
 func _map_scale() -> float:
     var size := get_viewport_rect().size
@@ -64,25 +110,18 @@ func _draw() -> void:
     var viewport := get_viewport_rect().size
     draw_rect(Rect2(Vector2.ZERO, viewport), MAP_BACKGROUND, true)
 
-    for feature in countries:
-        var geometry: Dictionary = feature.get("geometry", {})
-        var properties: Dictionary = feature.get("properties", {})
-        var is_selected := str(properties.get("name", "")) == selected_country
-        var fill := MAP_SELECTED if is_selected else MAP_FILL
-        var polygons: Array = []
-        if geometry.get("type", "") == "Polygon":
-            polygons = [geometry.get("coordinates", [])]
-        elif geometry.get("type", "") == "MultiPolygon":
-            polygons = geometry.get("coordinates", [])
-
-        for polygon in polygons:
-            if polygon is Array and not polygon.is_empty():
-                var points := _polygon_points(polygon[0])
-                if points.size() >= 3:
-                    draw_colored_polygon(points, fill)
-                    var outline := points.duplicate()
-                    outline.append(points[0])
-                    draw_polyline(outline, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
+    for shape in country_shapes:
+        var country_name := str(shape["name"])
+        var ring: PackedVector2Array = shape["ring"]
+        var points := PackedVector2Array()
+        for coordinate in ring:
+            points.append(_world_to_screen(coordinate.x, coordinate.y))
+        if points.size() >= 3:
+            var fill := MAP_SELECTED if country_name == selected_country else MAP_FILL
+            draw_colored_polygon(points, fill)
+            var outline := points.duplicate()
+            outline.append(points[0])
+            draw_polyline(outline, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
 
     _draw_mobile_hud(viewport)
 
@@ -219,23 +258,15 @@ func _is_zoom_out_button(point: Vector2) -> bool:
 
 func _select_country_at(screen_position: Vector2) -> void:
     var world := _screen_to_world(screen_position)
-    for feature in countries:
-        var geometry: Dictionary = feature.get("geometry", {})
-        var polygons: Array = []
-        if geometry.get("type", "") == "Polygon":
-            polygons = [geometry.get("coordinates", [])]
-        elif geometry.get("type", "") == "MultiPolygon":
-            polygons = geometry.get("coordinates", [])
-
-        for polygon in polygons:
-            if polygon is Array and not polygon.is_empty():
-                var ring: PackedVector2Array = []
-                for coordinate in polygon[0]:
-                    ring.append(Vector2(float(coordinate[0]), float(coordinate[1])))
-                if ring.size() >= 3 and Geometry2D.is_point_in_polygon(world, ring):
-                    selected_country = str(feature.get("properties", {}).get("name", "Unknown"))
-                    queue_redraw()
-                    return
+    for shape in country_shapes:
+        var bounds: Rect2 = shape["bounds"]
+        if not bounds.has_point(world):
+            continue
+        var ring: PackedVector2Array = shape["ring"]
+        if ring.size() >= 3 and Geometry2D.is_point_in_polygon(world, ring):
+            selected_country = str(shape["name"])
+            queue_redraw()
+            return
     selected_country = ""
     queue_redraw()
 
