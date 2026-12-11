@@ -11,7 +11,7 @@ const TEXT_ACCENT := Color("#e4c27a")
 
 var countries: Array = []
 var camera_offset := Vector2.ZERO
-var zoom_level := 1.12
+var zoom_level := 0.95
 var selected_country := ""
 var active_touches: Dictionary = {}
 var touch_start_positions: Dictionary = {}
@@ -87,7 +87,10 @@ func _draw() -> void:
     _draw_mobile_hud(viewport)
 
 func _ui_scale() -> float:
-    return clampf(get_viewport_rect().size.x / 720.0, 1.0, 1.25)
+    var size := get_viewport_rect().size
+    var scale_x := size.x / 1280.0
+    var scale_y := size.y / 720.0
+    return clampf(minf(scale_x, scale_y), 0.85, 1.15)
 
 func _draw_mobile_hud(viewport: Vector2) -> void:
     var s := _ui_scale()
