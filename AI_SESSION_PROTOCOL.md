@@ -106,3 +106,14 @@ Before ending a work session, update the repository handoff with:
 - Any user decision still required.
 
 The next AI session must read this handoff and verify it against the repository before continuing.
+
+
+## Research-first phase lock (user-approved — 2026-12-11)
+- The current phase is **research and preparation only**. Do not write, modify, refactor, or add game implementation code; do not import plugins/assets; do not change scenes or project settings until the user explicitly says to begin implementation.
+- During this phase, research the whole project needs: grand-strategy systems, province/map pipelines and editors, simulation/data architecture, UI/HUD, graphic themes/icons/fonts, mobile touch UX, save/load, settings, localization, performance, automated testing, and free asset sources.
+- Search GitHub and official/primary documentation broadly. Inspect real source files and exact license terms; distinguish verified facts from README claims and unverified compatibility.
+- Build and maintain a ranked research catalog with source URL, checked date, relevant files/features, license and attribution, engine/version, Android suitability, maintenance status, risks, and status (reference-only / candidate / approved / integrated).
+- Look for better alternatives before settling on a candidate. Do not assume the current shortlist is exhaustive or that a popular/starred repository is automatically best.
+- Do not copy entire repositories into our game. If later implementation is authorized, select only the smallest useful, license-compatible components and document provenance/notices.
+- Suggestions that would alter gameplay scope or architecture must be presented to the user first. Do not add them to approved design docs until the user approves.
+- End the research phase with a concise report of what was researched, strongest candidates, unresolved gaps, and whether meaningful further research remains. Only resume game implementation after explicit user authorization.
