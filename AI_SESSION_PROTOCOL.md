@@ -45,6 +45,17 @@ Do not repeat completed work. Do not claim the game is complete or playable when
 - Never use paid assets/services, ripped HOI4 assets, proprietary game files, or copyrighted material without permission.
 - If the best source cannot be verified as free and legally reusable, do not integrate it; report the gap and ask the user if a decision is needed.
 
+
+## 5A. Mandatory open-source-first engineering research
+- For every substantial engineering task, actively search GitHub for relevant projects made by other developers, including Godot games, map/province tools, strategy simulations, reusable addons/libraries, UI patterns, data pipelines, and test tooling. Also consult official Godot documentation and primary technical sources.
+- Do not assume the assistant must invent or write every system from zero. First inspect whether a suitable, maintained, compatible, legally reusable implementation already exists.
+- Inspect actual source files, not just repository names, README claims, screenshots, or search snippets. Check repository activity, releases, issues, Godot version, language, dependencies, Android export support, performance implications, and exact license.
+- Compare at least the relevant viable approaches where practical; explain why a chosen approach is better for this project.
+- Reuse or adapt suitable open-source code when it is clearly licensed for our intended use and technically appropriate. Keep changes minimal, preserve required notices, document the exact upstream URL/commit/license/files/changes, and test the integration. If reuse is not suitable, use the source as a technical reference and implement an original compatible solution.
+- Never import an entire game or a large dependency without a clear technical case. External code must not introduce unapproved gameplay features or override GAME_FEATURES.md.
+- Do not ask the user for approval for ordinary research. Ask only when a decision changes approved game scope, architecture, cost, or carries a meaningful legal/technical tradeoff.
+- Batch related work and automate checks. Do not ask the phone-only user to test each small code edit; request device validation only at meaningful milestones or for issues CI cannot verify.
+
 ## 6. Implementation and quality rules
 - Engine: Godot 4.x; language: GDScript; target: Android phones. Do not change without explicit approval.
 - Design for touch screens first: readable text, large touch targets, responsive layouts, safe areas, and low-memory devices.
