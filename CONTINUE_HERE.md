@@ -334,3 +334,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Commit `9d0ab740e51a1e0e2b4a8dfaad689b304d3c860f` aligns both zoom button hit-test rectangles with the rendered button position using the actual 112px country-panel layout, correcting the stale 86px offset.
 - CI run `48834242056` queued; verify result. Android touch behavior not yet tested.
 - No gameplay or data scope change.
+
+
+## 2026-12-11 — responsive HUD text bounds
+- Commit `d959fe1e54bab1e533f7abf39d765131df970346` constrains map header and country info text to the available panel widths, with right alignment for the header section label. Intended to reduce text overlap/clipping on narrow viewports.
+- CI run `48834770249` queued; verify result. No Android visual test yet.
+- No gameplay/data scope change; province geometry remains unimported.
