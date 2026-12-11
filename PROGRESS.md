@@ -175,3 +175,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Natural Earth calls the theme beta and notes coverage gaps. Licensing clarification requires reviewing/excluding GADM-dependent Admin-1 attributes (English type and valid-from/valid-to) from derivative copies if avoiding that concern.
 - No dataset, code, addon, renderer, or gameplay feature was imported or changed.
 - Exact next task: complete official ZIP provenance/checksum verification when accessible, perform polygon topology/self-intersection and overlap checks, and produce an unresolved-parent report for the 458 unmatched features. Do not import until these gates and mobile-size testing are reviewed.
+
+
+## 2026-12-11 — latest CI verification and device-test handoff
+- Latest default-branch commit checked: `e5561c7eea7375562c13b0a76e5928458c223610` (documentation checkpoint).
+- GitHub Actions run `48813882848` completed with conclusion `success`. All steps passed: checkout, official Godot 4.4.1 installation, headless project import/script validation, landscape settings, `tools/validate_world_data.py`, and JSON/177-feature GeoJSON validation.
+- Re-fetched `scripts/main.gd` and confirmed the current touch gesture guard, pinch zoom path, tap suppression after multi-touch, and reset after all fingers release are present. This is source inspection, not Android runtime proof.
+- Official Natural Earth download landing page confirms Admin-1 v5.1.1 is a beta dataset with documented coverage gaps and frequently changing subdivisions. The official ZIP/CDN archive could not be retrieved in this environment, so no archive checksum or byte-level provenance is claimed.
+- No game code, map data, plugin, asset, or gameplay design changed in this checkpoint.
+- **Next exact task:** user verifies the current landscape build in the Godot Android editor: map layout, zoom buttons, one-finger pan/tap, two-finger pinch, and that releasing a multi-touch gesture does not select a country. Ask for one screenshot if layout/rendering needs visual review. After that, resume offline Admin-1 archive/topology and reduced-data checks; do not import Admin-1 yet.
