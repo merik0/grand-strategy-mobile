@@ -281,3 +281,9 @@ This is the compact continuity note for the recent development conversation. The
 - Expanded selected-country HUD into a labelled info card with country name, ISO3 and continent from existing GeoJSON fields; updated lower map interaction boundary. Commit `64b848f2d44d7e50aa34a2e23c5808c9e660db01`.
 - CI run `48831335517` queued; phone-side visual and touch test pending.
 - No fabricated country stats and no province import.
+
+
+## 2026-12-11 — editor preview screenshot
+- Reviewed user screenshot: it is Godot editor with embedded game preview; surrounding panels are editor chrome, not part of game screen. Existing landscape 1280x720 + expand settings left unchanged.
+- Fullscreen/maximize control is the four-corners icon on the embedded game toolbar. Actual standalone Android fullscreen remains to be checked.
+- No code/settings change.
