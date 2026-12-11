@@ -327,3 +327,11 @@ This is the compact continuity note for the recent development conversation. The
 - Live repository before this documentation update: default branch main, latest commit f67592f9f8e97c2332ef762bef2d20a53961e31d; Actions run 48855347727 succeeded (Godot 4.4.1 headless/project-data checks only).
 - Current milestone remains 0/1. Current exact technical next task remains non-destructive inspection of Goiás BRA-1294 ring path between repeated vertex indices 263 and 348; no repair/import.
 - Documentation-only change: no game code, data, assets, dependencies, architecture, or gameplay scope changed.
+
+
+## 2026-12-11 — Goiás source ring diagnosis
+- Inspected the uploaded Natural Earth Admin-1 archive directly after revalidating SHA-256 and ZIP integrity.
+- Found the cause of Goiás `BRA-1294` self-touch: coordinates 263 and 348 are the same point, and the intervening 86-coordinate closed loop is exactly the entire Distrito Federal `BRA-599` boundary (zero Hausdorff distance; identical perimeter). The DF enclave/cutout is encoded as a loop attached to Goiás's outer ring at one point.
+- Diagnostic Shapely `make_valid` result is valid, same area within floating-point noise and has no positive-area overlap with DF. This was not adopted as a repair; source data remains unchanged.
+- Next: produce a non-destructive neighboring-boundary/topology report for Goiás and DF; no geometry import until visual and topology gates are reviewed.
+- No game code, gameplay, runtime data, architecture, dependencies or assets changed. No CI run needed.
