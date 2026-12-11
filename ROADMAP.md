@@ -20,7 +20,7 @@ The user authorized continuation of the existing approved roadmap on 2026-12-11.
 - [x] Add code for one-finger pan, tap selection, and two-finger pinch zoom.
 - [ ] Verify landscape orientation, map layout, and all map controls in Godot on the Android device.
 - [ ] Improve map projection, edge cases, and small-screen layout based on tests.
-- [ ] Define stable country/province data schema.
+- [x] Define stable country/province data schema.
 - [ ] Add province/state-level geometry suitable for gameplay.
 - [ ] Profile memory and frame time on target Android hardware.
 
@@ -70,3 +70,10 @@ Do not mark tasks complete until implementation and evidence exist.
 - [ ] Resolve or explicitly exclude the 458 features whose 74 parent codes are not in the current project country file; never guess sovereign mappings.
 - [ ] Produce a reduced mobile data candidate and measure size/memory/performance before any runtime import.
 - [ ] Review the results before integrating any Admin-1 geometry. No import or architecture change is approved by the research checkpoint.
+
+
+## 2026-12-11 — status reconciliation
+- The stable country/province ID schema is completed as a documented baseline (`COUNTRY_PROVINCE_SCHEMA.md`); mark the earlier Milestone 1 checkbox as complete. This does not mean province geometry has been imported.
+- Implemented and CI-validated: country map foundation, landscape configuration, on-screen zoom controls, pan/tap/pinch input code, country/province schema, and existing 177-country data validation.
+- Still awaiting Android device visual/touch verification, full Admin-1 validation and mobile-size benchmark, then a playable strategic slice and later core systems/content/release.
+- Latest verified CI run: `48814592034`, completed successfully on the documentation checkpoint.
