@@ -56,3 +56,11 @@ No external art, portrait, font, or sound asset has been integrated yet.
 - The official ZIP could not be downloaded in the current analysis environment; no checksum or byte-for-byte archive verification is claimed. Existing pinned source-export inspection remains the available structural evidence (4,596 features; 4,138 parent matches; 458 unmatched). Full topology validation and reduced mobile artifact are still pending.
 - **Important schema-document conflict found:** `COUNTRY_PROVINCE_SCHEMA.md` defines canonical immutable IDs `cty:<ISO3>` and `prv:<country-project-id>:<four-digit-sequence>`; `docs/PROVINCE_DATA_SCHEMA.md` still contains an older competing `province_000001` / source-mapping proposal. The master rules/roadmap reference `COUNTRY_PROVINCE_SCHEMA.md`; treat that as canonical. The older doc is now explicitly marked superseded for ID decisions, not an alternative schema.
 - No province data imported, no gameplay/runtime code changed, and no architecture decision made.
+
+
+## Mapshaper — offline preparation candidate (2026-12-11)
+- Official docs: https://mapshaper.org/docs/ ; topology: https://mapshaper.org/docs/guides/topology.html ; simplification: https://mapshaper.org/docs/guides/simplification.html .
+- Upstream: https://github.com/mbloch/mapshaper . Its LICENSE was inspected and is Mozilla Public License 2.0 (MPL-2.0), not MIT.
+- Potential offline-only uses: topology inspection/cleanup, simplification candidate generation, preserving small shapes with keep-shapes, and exporting TopoJSON for a measured size comparison. Mapshaper docs say TopoJSON quantization/shared arcs can often make output 2–5x smaller than equivalent GeoJSON; this is a general tool claim, not a measurement on this project's data.
+- Important caveat: Mapshaper only detects shared arcs from exactly matching coordinates; near-matching boundaries may remain duplicated. -clean and simplification intersection rollback are aids, not proof that boundaries are correct. Keep untouched source and validate every derived artifact independently.
+- Not installed or integrated. No Godot runtime dependency selected.
