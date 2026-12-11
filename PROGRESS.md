@@ -341,3 +341,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - The original uploaded ZIP is not mounted/available in this session's active file workspace. Therefore this session did not recompute the 74-code feature counts or produce a CSV; do not invent or infer missing counts from summaries. The prior archive audit remains recorded, but a reproducible code-by-code table requires the source archive bytes or an exported attribute-only table.
 - No game code, runtime data, dependency, architecture, or gameplay scope changed. No new feature was added.
 - Exact next task: make the review-only 74-code crosswalk CSV from the original v5.1.1 archive's `adm0_a3`, `admin`, and feature counts against the current 177 country ISO3 set. Mark every uncertain parent `REVIEW_REQUIRED`; only classify a territory parent when the source fields/documentation explicitly support it. Do not import any geometry. To complete this task in a new environment, the archive must be attached/mounted there.
+
+
+## 2026-12-11 — selected-country identity HUD
+- Implemented a small map-foundation improvement in `scripts/main.gd`: each cached country shape now retains its existing `iso3` property; when a country is selected, the lower HUD displays its ISO3 code beneath the country name. Clearing the selection clears the code as well.
+- This is presentation of existing source data only; no gameplay system, country data, province data, architecture, asset, or dependency was added.
+- Commit: `7971b777222f6e9ab5d752b394441320c31714b9`.
+- GitHub Actions run `48830179937` was queued at handoff time; result pending. No runtime/Android device test has been performed for this change.
+- Current milestone remains Milestone 1 mobile map foundation. User-reported pan/touch and zoom-boundary checks remain the available device evidence; landscape visual layout and this new ISO3 HUD label still need phone confirmation.
+- Admin-1 remains a separate blocked data gate: Goiás source ring issue and 74 unmatched parent codes; do not import province geometry or change its source.
+- Next exact task: verify run `48830179937`; then continue Milestone 1 by checking map rendering/input edge cases and existing mobile layout without expanding scope.
