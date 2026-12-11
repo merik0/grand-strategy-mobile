@@ -522,3 +522,33 @@ Status: source-level research expanded; no implementation authorization inferred
 
 ### 18.5 Research phase status
 Research and preparation pass is complete to the extent possible with accessible source material. Unavailable upstream source packages are explicitly recorded as unresolved; no unsupported compatibility claims are made. Wait for explicit user authorization before any implementation or dependency evaluation that changes project files.
+
+
+## 19. Province/state-level map data — targeted source review (2026-12-11)
+
+### 19.1 Natural Earth 1:10m Admin-1 — recommended data candidate, not yet integrated
+- Official source: https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
+- Official dataset page describes more than 4,500 first-order administrative subdivisions and provides the 5.1.1 download (14.22 MB). It includes names, name variants, and some statistical codes (FIPS, ISO, HASC).
+- Official page explicitly labels this theme beta and notes that some tiny countries/principalities, Antarctica, and disputed areas lack Admin-1 coverage. It also warns that first-order subdivisions change frequently and codes may be incomplete.
+- Public-domain status is consistent with the project's existing Natural Earth data provenance; the dataset page says no permission or credit is required. Preserve provenance in ASSET_SOURCES.md if imported.
+- Independent versioned mirror for cross-checking only: https://github.com/yuiseki/ne-admin0-10m — lists 4,596 Admin-1 features at Natural Earth 5.1.1 and reports all features link to an Admin-0 country via adm0_a3. This is a mirror, not the primary source; prefer official Natural Earth release data for the actual game.
+- Suitability: promising global first-order subdivision layer for a strategy-map prototype, but not equivalent to game-designed strategic provinces. It may have gaps, disputed-territory choices, uneven granularity, and rapidly changing administrative boundaries. It should not be treated as a finished HOI4-like province set.
+- Recommendation: use it as the next data candidate after defining stable internal IDs and country-parent mapping. Keep the current 177-country overview as the far-zoom layer; load Admin-1 only at closer zoom. Before import, download the official 5.1.1 package, inspect exact attributes/geometries, compare adm0_a3 linkage against current country ISO3 IDs, validate geometry/topology and memory size, then simplify/partition for mobile.
+- Status: researched and recommended for controlled evaluation; not yet downloaded, transformed, committed, or tested in Godot/Android.
+
+### 19.2 Province Map Builder — do not integrate yet
+- Official Asset Library listing: https://godotengine.org/asset-library/asset/4973
+- Listing describes version 0.3.1, MIT, Godot 4.6, marked unstable; current user's editor is reported as Godot 4.8.stable while CI uses Godot 4.4.1.
+- Publisher documentation: https://oskarunn.gitlab.io/province-map-builder/ describes image-derived landmass, hierarchical layers, Voronoi subdivision, typed region schemas, runtime region queries, pathfinding, and region mutation.
+- The listing's license/version metadata and documentation are useful for evaluation, but exact source tree and Android runtime behavior were not verified in this session. Do not copy or integrate it yet.
+- Its procedural Voronoi workflow is not automatically a match for real-world administrative borders. It may be useful as an editor workflow reference, but Natural Earth Admin-1 is a better first candidate for real administrative geometry.
+
+### 19.3 Rendering reference
+- Official Godot Geometry2D docs: https://docs.godotengine.org/en/stable/classes/class_geometry2d.html — documents polygon triangulation and polygon boolean operations.
+- Official CanvasItem docs: https://docs.godotengine.org/en/stable/classes/class_canvasitem.html — recommend precomputing triangulation for frequently redrawn large polygons and using draw_mesh/draw_multimesh/triangle arrays.
+- This supports future profiling and precomputed mesh evaluation if province count makes per-frame polygon redraw expensive. It is not a reason to change the current renderer before representative data and Android profiling exist.
+
+### 19.4 Research conclusion and exact next task
+- The broad UI/plugin research remains closed; do not repeat it.
+- Next implementation dependency: define a stable country/province identity and parent-country schema, then perform a separate controlled import/validation of official Natural Earth 1:10m Admin-1 data. Do not add Province Map Builder as a runtime dependency.
+- Keep source data, normalized game data, and runtime rendering separate. Preserve current country map as the zoomed-out layer.
