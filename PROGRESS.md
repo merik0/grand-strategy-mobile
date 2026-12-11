@@ -252,3 +252,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - No game code, map data, dependencies, assets, gameplay scope, or architecture changed in this checkpoint.
 - **Still unverified:** Android runtime/touch behavior, post-landscape visual layout, exact user editor/runtime version alignment (reported Godot 4.8.stable vs CI 4.4.1), Admin-1 official ZIP checksum, full topology/self-intersection/overlap validation, 458 unmatched parent records, and mobile reduction/performance.
 - **Next exact task:** user runs the current project on the Android phone and checks landscape layout, zoom buttons, one-finger pan/tap, two-finger pinch, and release of both fingers without unintended country selection. Then continue offline Admin-1 provenance/topology/crosswalk validation; do not import Admin-1 until all gates pass.
+
+
+## 2026-12-11 — Android map touch/zoom user check
+- User reports that the map remains responsive and the zoom-in and zoom-out limits stop correctly on their Android device. This is user-reported device testing; no screenshot was required or supplied. Do not describe it as an independently observed test.
+- Phone-side check now covers basic touch response and both zoom boundaries. Landscape visual quality and edge-case map behavior are not independently confirmed.
+- Next task: continue the existing Admin-1 data gate only — verify official Natural Earth archive provenance/checksum, then run full topology and parent-code validation. Do not import province geometry until all gates and review are complete.
