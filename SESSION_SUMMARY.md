@@ -44,3 +44,11 @@ This is the compact continuity note for the recent development conversation. The
 - Current milestone: project/mobile map foundation. Landscape/touch behavior remains unverified on the user's Android device.
 - GitHub is canonical project memory; synchronize docs and verify latest commit/Actions after meaningful work.
 - Exact next task: continue the smallest verified Milestone 0/1 improvement; no unapproved gameplay or architecture changes.
+
+
+## 2026-12-11 latest session work
+- Fixed a touch-input edge case in scripts/main.gd: multi-touch gestures now suppress single-tap country selection until all fingers are lifted.
+- Commit: fa40577b26c4df8aba4cf03bf46a447c576e64be.
+- Source was fetched after commit and the new guard/reset logic was confirmed.
+- Latest Actions run 48791470497 was still in progress at the last check; Android device behavior remains untested.
+- Next: verify CI, then ask user to test pinch zoom and finger release on phone.
