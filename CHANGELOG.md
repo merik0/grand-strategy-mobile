@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased — map foundation prototype
-- Added reduced Natural Earth 1:110m Admin-0 country boundary GeoJSON (177 features).
-- Replaced the placeholder grid display with an initial polygon map renderer.
-- Added initial country tap/click selection and map pan/zoom input logic.
-- Godot editor and Android runtime tests remain pending.
+## Unreleased — mobile map prototype
+- Configured a portrait-first reference viewport with canvas scaling.
+- Added a touch-oriented map HUD and on-screen zoom buttons.
+- Added one-finger pan, tap selection, and two-finger pinch zoom logic.
+- Kept desktop mouse controls for editor testing.
+- Godot and Android runtime validation remains pending.
 
-## Earlier foundation
-- Added initial Godot project scaffold with a main scene, GDScript entry point, and placeholder country data.
-- Documented HOI4 as the primary design reference while requiring original code and assets.
-- Recorded approved feature scope, architecture direction, candidate asset sources, and roadmap.
+## Earlier map foundation
+- Added reduced Natural Earth country boundary GeoJSON (177 features).
+- Added initial country polygon rendering and selection code.
