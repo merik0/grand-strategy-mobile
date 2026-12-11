@@ -84,3 +84,10 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Still unverified: Godot 4.8 visual runtime, South Africa/Lesotho appearance, landscape phone layout, and Android performance.
 - Exact next task: verify CI, then request one screenshot from the user's landscape phone view to confirm map rendering and layout. Keep scope within Milestone 0/1.
 
+
+## Province data direction — researched 2026-12-11
+- Best next data candidate: official Natural Earth 1:10m Admin-1 States/Provinces v5.1.1 (over 4,500 first-order subdivisions; 14.22 MB; public domain). Source: https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
+- Limitations: publisher marks it beta; some tiny states/disputed areas are missing; subdivision boundaries and statistical codes change frequently. Treat as administrative source geometry, not final game-balanced strategic provinces.
+- Keep the existing 177-country map for far zoom; evaluate Admin-1 as a closer-zoom layer after stable IDs and parent-country linkage are defined.
+- Province Map Builder 0.3.1 is an MIT/Godot 4.6 Asset Library candidate marked unstable. Exact source and Android compatibility were not verified; do not integrate it yet.
+- No new data/plugin has been imported. Exact next task: define stable IDs and country-parent schema, then validate an official Admin-1 data download before import.
