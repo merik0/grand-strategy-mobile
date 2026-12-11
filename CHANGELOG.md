@@ -87,3 +87,5 @@
 - Preserved the existing cached-polygon architecture; no dependency or gameplay feature added.
 - Commit: `98e5d1b83e4460b7c265f7ce4c15be0c3bab86cb`. CI run `48795416824` was queued at the last check; runtime/Android visual validation remains pending.
 
+## 2026-12-11 — engineering helper research
+- Added supplemental source review and prioritized reuse shortlist to RESEARCH_SOURCES.md section 20. No game code, plugin, dependency, or data changed.
