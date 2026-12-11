@@ -77,3 +77,8 @@ This is the compact continuity note for the recent development conversation. The
 - Official Godot docs support future triangulation/precomputed-mesh profiling for large frequently redrawn polygons; no renderer architecture change made.
 - No code, plugin, or map dataset changed. Updated RESEARCH_SOURCES.md, ASSET_SOURCES.md, PROGRESS.md, and CONTINUE_HERE.md with findings and next task.
 - Next: define stable country/province IDs and parent-country mapping, then validate the official Admin-1 download before import.
+
+## 2026-12-11 — engineering helper research checkpoint
+- Inspected upstream README/source/license material for Profily, Godot Mobile Template save/smoke code, OpenStreetMap Racer parser/tile pipeline, Azgaar map generator, plus Mapshaper and Tippecanoe docs.
+- Main findings, links, licenses, compatibility and reuse decisions are in RESEARCH_SOURCES.md section 20.
+- No code or addon integrated. Highest-value next actions: offline Admin-1 geometry preparation, deterministic map smoke tests, device profiling before tile architecture, later evaluate Profily after CI engine version alignment.
