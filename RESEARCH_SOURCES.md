@@ -752,3 +752,32 @@ No helper was installed or approved by this research.
 - Official ZIP/checksum could not be verified in this environment. Do not claim archive checksum or full topology validation. Existing pinned source export facts remain 4,596 features, 4,138 parent matches and 458 unmatched; the latter remain excluded/unresolved.
 - Found and documented a conflicting older province ID proposal in docs/PROVINCE_DATA_SCHEMA.md. COUNTRY_PROVINCE_SCHEMA.md remains canonical per master rules and roadmap; the old proposal is marked superseded for ID decisions.
 - No geometry import, runtime/gameplay code change, dependency, or architecture change. Next: obtain/verify the official source archive in a suitable environment, then run topology validation and generate a measured mobile reduction candidate before import.
+
+
+## 25. Admin-1 topology validation and mobile reduction tool review (2026-12-11)
+
+### Mapshaper review (official docs + upstream repository)
+- Official docs: https://mapshaper.org/docs/guides/topology.html ; simplification: https://mapshaper.org/docs/guides/simplification.html ; formats: https://mapshaper.org/docs/examples/basics.html . Upstream: https://github.com/mbloch/mapshaper .
+- Upstream LICENSE inspected: Mozilla Public License 2.0 (MPL-2.0), not MIT. It is a standalone offline data-preparation tool, not a Godot runtime dependency or an addon to install into the game.
+- Mapshaper detects shared topology on import only where coordinates are exactly shared. Its docs warn that near-matching but non-identical edges can create duplicate arcs and cause simplification/dissolve/clip problems. Its -clean operation is the general topology cleanup entry point; snapping alone may not fix complex gaps/overlaps.
+- Its simplification workflow can roll back simplification where it detects self-intersections; keep-shapes is available to avoid deleting small polygon features. This still requires inspecting output and independently validating the result; no automated cleanup is accepted as proof of geographic correctness.
+- TopoJSON output with quantization and shared-arc encoding can be 2–5x smaller than equivalent GeoJSON according to Mapshaper docs. This is a candidate for an offline experiment only; not selected as the game's runtime format. The renderer currently consumes GeoJSON and the schema explicitly defers runtime format/renderer decisions.
+- The current repository contains only the 177-country GeoJSON and its structural validator; it does not contain the 4,596-feature Admin-1 source/export. Therefore no new topology or simplification test can honestly be run against the province layer in this environment. Existing validator checks country Admin-0 rings and coordinate bounds, not polygon self-intersections or cross-feature overlaps.
+
+### Proposed reproducible offline validation sequence (not executed)
+1. Obtain the official Natural Earth Admin-1 v5.1.1 archive or the already pinned upstream export; record exact source URL, date, version, byte size and SHA-256. Keep archive outside the Godot runtime assets until accepted.
+2. Preserve the untouched source. Run a read-only inspection first: required attributes/null rates, duplicate source identifiers, geometry type, ring closure, coordinate range, parent-country exact matches and unresolved parent codes.
+3. Run topology diagnostics on the untouched input before any repair. Save a machine-readable report of invalid/self-intersecting polygons, overlaps/gaps if detectable, and feature IDs. Never silently repair or drop source records.
+4. Make a separate derived copy. Use Mapshaper only as a candidate for shared-topology inspection/cleaning and multiple simplification levels. Keep-shapes, check islands and small territories, and compare boundaries to source. Do not overwrite original geometry.
+5. Re-run validation on each derived candidate; compare feature count, unique project IDs, parent references, geometry validity, feature area/shape deviations, coordinate count, output bytes and compressed bytes.
+6. Compare GeoJSON and TopoJSON as offline measurements only. Select no runtime representation until Android compatibility and renderer tests are measured.
+7. Keep all 458 currently unmatched parent-code records in an explicit unresolved report. No guessed parent mapping, no silent omission and no country-scope expansion.
+8. Only after source provenance, topology, deterministic IDs, output-size and device performance gates pass, present the candidate for review. Import remains closed until approved.
+
+### Current gate status
+- Source structural inspection: recorded in section 23.
+- Official ZIP/checksum: not verified in this environment.
+- Admin-1 topology validity: not run; source file is not in the project repository.
+- Mobile simplification/TopoJSON comparison: not run.
+- Android visual/touch check: still pending from the device.
+- No game data import, code change, new dependency, or architecture decision made by this review.
