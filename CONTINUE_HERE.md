@@ -207,3 +207,13 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Not yet tested in Godot runtime or on Android. CI result for this commit must be checked before calling it validated.
 - Existing scope remains unchanged. No new gameplay systems, data, assets, plugins, or dependencies added.
 - Next exact task: check Actions for the commit above; then continue Milestone 0/1 map QA and keep phone validation separate from CI evidence.
+
+
+## Latest handoff — pinch-release CI verified (2026-12-11)
+- Latest checked default-branch commit: `2707111e143b63c681ecbf5342c8576965261b22`.
+- GitHub Actions run `48821642924` completed successfully. Godot 4.4.1 headless import/scripts, landscape configuration, country map schema, and JSON validation all passed.
+- Live source reinspection confirms the multi-touch gesture remains classified as multi-touch until every finger is released; tap selection is suppressed during that gesture. This is source inspection plus CI, not Android runtime proof.
+- Rechecked current scene, project settings, map script, country data validator, and 177-feature GeoJSON. No confirmed new map-code defect was established in this pass.
+- No code, data, assets, dependencies, architecture, or gameplay scope changed.
+- **Still open:** Android landscape/touch test; Admin-1 official archive checksum/provenance; full topology/self-intersection/overlap validation; explicit handling of 458 unmatched parent-code features; reduced mobile dataset and measured Android memory/frame time.
+- **Next exact task:** ask the user for one phone run/screenshot at this visual milestone and confirm landscape layout, zoom buttons, pan, tap, pinch, and multi-touch release. Then resume offline Admin-1 validation without importing data prematurely.
