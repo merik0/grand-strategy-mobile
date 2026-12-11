@@ -194,3 +194,14 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - **Not yet verified/done:** Android visual/touch runtime check; exact production Godot version alignment (CI 4.4.1 vs user's reported editor version); official Natural Earth ZIP checksum; full polygon topology/self-intersection/overlap checks; handling of 458 unmatched parent features; offline reduction and Android memory/frame-time benchmark; playable strategic slice and later strategy systems/content/release.
 - No Admin-1 province data has been imported. No gameplay systems have been implemented yet.
 - Next exact task: verify the current build on the Android device (landscape, pan, tap, zoom buttons, pinch, multi-touch release). Then resume offline Admin-1 validation; do not import until all data gates are reviewed.
+
+## 2026-12-11 — AI helper research refresh
+- Researched additional phone/desktop AI development helpers and current OpenAI Codex availability; findings are recorded in RESEARCH_SOURCES.md section 24.
+- New phone-side research lead: MASTE2REZVE/gd-ai-assistant (MIT, Android-first claim, Godot 4.7.2 tested, API key required). Targeted source inspection found project path guard, local backups, post-write verification, and a 20-backup retention cap; not a full security or Android test. Not installed.
+- New native plugin lead: yurineko73/Godot-MCP-Native (MIT, 155 tools, no external Node/Python dependency, but Asset Store labels v1.0.8 unstable and HTTP auth is optional). Not installed.
+- Desktop bridge lead: hi-godot/godot-ai (MIT, Godot 4.7+ recommended, uv/Python + MCP client, authenticated local bridge; telemetry opt-out documented). Does not solve phone-only hosting. Not installed.
+- Codex Cloud is currently not included with Free/Go; no account upgrade or new service is required for the current connected-GitHub workflow.
+- Official Android editor docs still describe early-access/phone UX limitations. Keep current workflow GitHub + Actions; Android editor is for on-device run and visual/touch proof.
+- No plugin, API key, server, dependency, game code, or data was added. No project architecture or gameplay scope changed.
+- Latest CI before this research: run 48815931663 completed successfully (Godot 4.4.1 headless validation, landscape config, current country data checks).
+- Next: continue offline Admin-1 topology/provenance/reduction validation and prepare a deterministic map smoke test; request device screenshot only at the next meaningful visual checkpoint.
