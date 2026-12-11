@@ -9,10 +9,13 @@
 - [ ] Verify basic touch input on Android.
 
 ## Milestone 1 — Map foundation
-- [ ] Select a legally reusable geographic base dataset.
-- [ ] Define country and province data schema with stable IDs.
-- [ ] Render a small test region with borders, labels, and selection.
-- [ ] Implement touch pan and pinch zoom.
+- [x] Select a candidate public-domain country-boundary dataset (Natural Earth 1:110m Admin-0).
+- [x] Add reduced country-boundary GeoJSON data.
+- [x] Add an initial renderer for country polygons and basic country selection code.
+- [ ] Runtime-verify renderer, pan, zoom, and selection in Godot.
+- [ ] Verify touch pan and add pinch zoom.
+- [ ] Define stable country/province data schema for the strategic simulation.
+- [ ] Add province/state-level geometry suitable for gameplay.
 - [ ] Profile on target Android hardware.
 
 ## Milestone 2 — Playable strategic slice
