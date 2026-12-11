@@ -221,3 +221,10 @@ This is the compact continuity note for the recent development conversation. The
 - No source/game code, data, dependency, architecture, or gameplay scope changed. Keep the Admin-1 import gate closed.
 - Latest checked commit before this note: dfa7434a838fb1720f6e7b256029e96582fa80a9. GitHub Actions run 48827461679 completed successfully; this validates only the existing Godot 4.4.1 headless/project-data checks, not the Admin-1 archive or Android runtime.
 - Next exact task: resume archive-byte verification only when a suitable download-capable environment is available; then hash the untouched ZIP before extracting or transforming it. Do not repeat broad source research or claim the data gate is complete.
+
+
+## 2026-12-11 — NACIS CDN archive retrieval attempt
+- Found a second distribution URL for the same named Natural Earth 10m Admin-1 v5.1.1 archive: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip . A third-party provenance record identifies this as the download URL for the 14,909,524-byte archive and records a claimed SHA-256; that record is a reproducibility lead, not publisher-authenticated proof.
+- Attempted browser open, the available file-download path, and direct curl. The browser endpoint returned inaccessible; the container could not resolve naciscdn.org (DNS error). No archive bytes were obtained, so no checksum, ZIP, version, topology, or crosswalk validation was performed.
+- No game code/data/dependency/settings or gameplay scope changed. Keep Admin-1 import blocked until the exact archive bytes are obtained and independently hashed.
+- Next exact task: obtain the untouched archive in a network-enabled environment and verify byte count plus SHA-256 against the independent claim; then inspect ZIP integrity and embedded VERSION.txt before any geometry processing.
