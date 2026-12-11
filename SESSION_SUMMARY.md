@@ -139,3 +139,11 @@ This is the compact continuity note for the recent development conversation. The
 - Official Android editor docs identify early-access and phone-UX limitations; use it for actual device run/visual checks rather than assuming remote agent control.
 - No project code, data, dependencies, plugins, API keys, architecture or gameplay scope changed. Latest CI before this documentation refresh: run 48815931663 succeeded.
 - Next: continue offline Admin-1 validation and mobile-data reduction; no helper installation without explicit user approval.
+
+
+## 2026-12-11 — source and schema review
+- Rechecked official Natural Earth Admin-1 beta caveats and public-domain terms; details recorded in ASSET_SOURCES.md / RESEARCH_SOURCES.md.
+- Confirmed pinned-export parent match status remains 4,138 matched / 458 unmatched against current country layer; unmatched records are not auto-mapped.
+- Official archive checksum and full topology validation remain pending; no mobile province data generated or imported.
+- Canonical province ID contract: COUNTRY_PROVINCE_SCHEMA.md. The older docs/PROVINCE_DATA_SCHEMA.md proposal is superseded for ID decisions.
+- No gameplay/runtime code or architecture changed.
