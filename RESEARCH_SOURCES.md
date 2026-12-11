@@ -744,3 +744,11 @@ Research only. No plugin, server, API key, dependency, or project code was insta
 5. Never install two editor agents/MCP bridges together for the first test. Keep main branch clean, ask before enabling any tool with write/execute permissions, and review every diff.
 
 No helper was installed or approved by this research.
+
+
+## 2026-12-11 — Admin-1 official-source and schema consistency review
+- Rechecked the official Natural Earth 10m Admin-1 v5.1.1 page and terms of use. The dataset is beta; coverage gaps include Antarctica, disputed areas, tiny island states and principalities; codes are incomplete; some names are uncertain/blank; boundaries may have insufficient vertices for reprojection; administrative units/codes change frequently. Official data is public domain, but source provenance remains recorded.
+- Official source page: https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/ . Terms: https://www.naturalearthdata.com/about/terms-of-use/ .
+- Official ZIP/checksum could not be verified in this environment. Do not claim archive checksum or full topology validation. Existing pinned source export facts remain 4,596 features, 4,138 parent matches and 458 unmatched; the latter remain excluded/unresolved.
+- Found and documented a conflicting older province ID proposal in docs/PROVINCE_DATA_SCHEMA.md. COUNTRY_PROVINCE_SCHEMA.md remains canonical per master rules and roadmap; the old proposal is marked superseded for ID decisions.
+- No geometry import, runtime/gameplay code change, dependency, or architecture change. Next: obtain/verify the official source archive in a suitable environment, then run topology validation and generate a measured mobile reduction candidate before import.
