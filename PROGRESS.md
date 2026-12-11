@@ -26,7 +26,7 @@ Province/state-level map, strategic simulation clock, country management panels,
 
 ### Current limitations
 - Country boundaries are low-detail global overview data, not playable provinces.
-- Country hit testing currently uses polygon outer rings; holes are not handled.
+- Country hit testing now checks GeoJSON interior rings (holes) as well as outer rings; verify rendering/selection edge cases in Godot runtime.
 - Map projection is a simple equirectangular display approximation.
 - Pinch gesture handling and touch controls require Godot/Android runtime tests.
 - HUD currently provides only basic map status and zoom controls, not full strategy menus.
@@ -44,7 +44,7 @@ Province/state-level map, strategic simulation clock, country management panels,
 - Updated the technical stack and roadmap to make landscape-first presentation explicit.
 
 ### Current phase gate
-Research and preparation only. The implementation milestones in ROADMAP.md are future work, not current authorization. Keep all code/scenes/project settings/plugins/assets unchanged until the user explicitly authorizes implementation.
+Implementation is authorized within the existing GAME_FEATURES.md and ROADMAP.md scope. The earlier research-only restriction is historical and superseded. Do not expand gameplay scope or change major architecture without user approval.
 
 ### Current research findings (2026-12-11)
 - Inspected the live `scripts/main.gd`: current selection uses cached polygon rings and geographic bounding rectangles; it still loops through candidate shapes and uses point-in-polygon. GeoJSON interior holes are not represented. No province map or raster ID lookup exists.
@@ -103,3 +103,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - This is data-quality validation only. It does not validate polygon topology, visual rendering, touch input, or Android performance.
 - Current phase remains Milestone 0/1 mobile map foundation. Country map, touch pan/pinch, selection, zoom controls and landscape config are implemented; the user reports the touch behavior works. The post-landscape visual layout and Android performance remain unverified.
 - Exact next task: verify the new Actions run; inspect and fix any validator/engine errors. Then continue only with verified map-foundation work. Do not add gameplay features or change map architecture without approval.
+
+
+## 2026-12-11 — GeoJSON interior-ring selection fix
+- Commit: b6fc5d07892be8c68b9283d88b5a2789276d3940.
+- Updated scripts/main.gd to cache each polygon's interior rings and exclude points inside those holes from country hit-testing. The change preserves the cached-polygon architecture and does not add gameplay features.
+- Source review after commit confirmed the new outer-ring and hole checks are present.
+- GitHub Actions run 48793979518 was in progress at the last check; do not claim CI success until it completes.
+- Not yet tested: Godot 4.8 editor runtime, Android selection behavior, map drawing of holes, and performance impact. The renderer still fills only outer rings, so this fix addresses selection correctness only; visual hole rendering remains a limitation.
+- Current milestone: 0/1 mobile map foundation.
+- Exact next task: verify Actions run 48793979518; if successful, next review rendering/hit-testing edge cases without changing architecture, then schedule one meaningful landscape phone check.
