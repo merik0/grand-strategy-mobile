@@ -70,3 +70,12 @@ Research/preparation is complete to the extent possible with accessible source m
 
 ### Progress measurement
 Do not invent a completion percentage. Track verified milestones; the current work is still an early prototype.
+
+
+## AUTHORITATIVE CURRENT STATUS — 2026-12-11
+- User has explicitly authorized implementation to resume within the existing approved scope. This supersedes earlier research-only / wait-for-authorization wording above.
+- Research catalog sections 14–18 are the completed baseline; do not repeat broad discovery.
+- Current milestone: 0/1 foundation. Existing country map, cached polygon geometry, country selection, touch pan/pinch code, zoom buttons, and landscape project settings are implemented. Landscape/touch behavior is not yet verified on the user's Android device.
+- CI runs Godot 4.4.1; user's editor was reported as Godot 4.8.stable. Keep these test contexts separate.
+- Exact next task: inspect and improve the existing mobile map foundation only, using the smallest verified fix; then run CI and update this handoff. No new gameplay features or major architecture changes.
+- GitHub freshness rule: update this file, CONTINUE_HERE.md, SESSION_SUMMARY.md and CHANGELOG.md after meaningful work; verify latest commit, saved files and Actions before ending.
