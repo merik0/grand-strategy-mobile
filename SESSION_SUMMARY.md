@@ -254,3 +254,11 @@ This is the compact continuity note for the recent development conversation. The
 - Inspected the actual uploaded Natural Earth 5.1.1 `BRA-1294` feature. It is Goiás, Brazil (`adm0_a3=BRA`, `BR-GO`, `ne_id=1159309897`), a Polygon with 1,417 exterior-ring coordinate entries.
 - The reported self-intersection point (-47.3024818588507, -16.040054212432) is an identical repeated vertex at exterior-ring indices 263 and 348 (zero-based). This localizes the topology issue but does not by itself justify repairing or excluding it.
 - Source remains unchanged; no repair/import/game code or gameplay scope changes. Continue with the unmatched parent-code crosswalk review (74 codes/458 features) and mark ambiguity instead of guessing.
+
+
+## 2026-12-11 — new-session verification
+- Re-read mandatory project documents from live `main`; latest commit at start: `aeab4a6be5012723a397d7b5c7c2341a73e15f9e`.
+- Verified Actions run `48829443552` = success. Scope: Godot 4.4.1 headless/project-data checks only.
+- Reconfirmed the saved Goiás diagnosis and all previous archive-validation results. No new geometry processing was performed.
+- The previously uploaded ZIP is not mounted in this active runtime. The 74-code crosswalk cannot be reproduced from the summaries alone, so no speculative counts/table were created. Next environment needs the exact ZIP or a source-attribute export.
+- No code/data/dependency/architecture/gameplay changes. Exact next task: produce the review-only 74-parent-code CSV from source fields and counts, marking ambiguous rows `REVIEW_REQUIRED`; do not import Admin-1 data.
