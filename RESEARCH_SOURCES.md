@@ -408,3 +408,44 @@ This pass inspected actual source files at pinned upstream commits. No source co
 4. Report unresolved choices to the user. Do not modify game code, scenes, project settings, imported assets, or approved gameplay/architecture documents until explicit implementation authorization.
 
 Status: source-level research expanded; no implementation authorization inferred.
+
+
+## 16. Targeted add-on and editor-source verification — 2026-12-11
+
+### 16.1 Province Map Builder — exact package/source discovery
+- Official Godot Asset Store page: https://store.godotengine.org/asset/oskar-unn/province-map-builder/
+- Source repository: https://gitlab.com/OskarUnn/province-map-builder
+- Asset page identifies v0.3.1, MIT, 71.63 KB download, minimum Godot 4.6 and maximum 4.6.3; publisher marks it **unstable** and there are no reviews. The page describes editable land outline polygons, hierarchical layers, Voronoi/Lloyd subdivision, typed metadata, paint/inspect editor modes, runtime click signals and pathfinding.
+- The GitLab project landing page was opened, but its full source tree/package and Android runtime behavior were not verified in this pass. This remains a high-priority *evaluation candidate*, not an approved dependency. Important version caution: user's observed editor is 4.8.stable, while the listed package range ends at 4.6.3; do not assume compatibility.
+
+### 16.2 Additional province authoring candidate — Map Province Creator
+- Official Asset Library listing: https://godotengine.org/asset-library/asset/4733
+- Listing says v0.2.0, MIT, Godot 4.4, community support, updated 2026-07-14. A secondary listing describes it as a Godot add-on for designing provinces. Exact source code, maintenance, data export, and Android suitability have not yet been inspected.
+- Status: **new discovery; unverified candidate only**. Compare it against Province Map Builder before selecting a province-authoring workflow.
+
+### 16.3 GoHUD — refreshed source, license and test evidence
+- Repository: https://github.com/thruthesky/gohud
+- Inspected current repository tree at commit `bb04e49a0bf30303d23f2e884c6a34ce1d118b1c`; `LICENSE` inspected: MIT, copyright 2026 JaeHo Song. `plugin.cfg` identifies version 1.3.0 and Godot 4.7+ as the supported floor.
+- Current official docs/search surfaced 14 presets, pure GDScript, safe-area and virtual-keyboard handling, 48 dp touch targets, RTL/localization, and a substantial headless test suite. A recent project page reports 2,080 checks per viewport and other suite checks, but explicitly says physical Android/iOS devices were not tested; this is upstream-reported test evidence, not independently run by this project.
+- Compatibility implication: the user's Godot 4.8 editor meets the stated minimum, but CI remains on Godot 4.4.1 and therefore cannot parse/use GoHUD 1.3.0. Adopting it would require an engine/CI version decision or a separate isolated compatibility sample. No adoption recommended before that is resolved.
+- Status: **strong UI candidate for isolated evaluation only; not integrated**. Check exact bundled font/icon notices before redistribution even though the repository describes MIT coverage for code/artwork and OFL for bundled fonts.
+
+### 16.4 Themey — exact asset-license separation
+- Repository: https://github.com/wadlo/Themey
+- Inspected current tree at commit `678c5574b3a9274437c0c1e0ac15395056b5fc5f`; exact `LICENSE` inspected: MIT for code/non-image files. Exact `IMAGES_LICENSE` inspected: CC0 for image files except the MaterialIcons folder. MaterialIcons carries its own Apache 2.0 notice.
+- The package includes themed `.tres` resources and image files; a bundled font appears in the Clashy theme, so its own font license still needs inspection before use.
+- Status: **modular visual-theme candidate; not integrated**. The Spacey and Clashy styles need visual fit review; do not assume every file inherits MIT or CC0.
+
+### 16.5 GS Map Editor — verified native extension and compute dependency
+- Repository: https://github.com/OneBogdan01/gs-map-editor
+- Inspected current tree at commit `77fbbdd49af5d8a0e20bed5758049910d69e0ce4`; exact `LICENSE.md` inspected: MIT, copyright 2025 Bogdan Mocanu.
+- Actual `addons/map_editor/map_editor.gdextension` lists Android ARM64 and x86_64 shared-library targets as well as desktop targets. `src/include/compute_helper.hpp` uses Godot RenderingDevice compute APIs and GPU resources. Asset Store listing identifies the project as a 30.95 MB unstable Godot 4.5 GDExtension and describes compute-based map texture generation.
+- Updated assessment: Android binaries are declared in the extension manifest, so it is inaccurate to say it has no Android target. However, a manifest entry does not prove a working Android build or compatibility with this project's Compatibility renderer/devices. The explicit compute path remains a substantial risk and must be verified from release artifacts and device tests before any use.
+- Status: **reference-only / high-risk dependency; not integrated**.
+
+### 16.6 Updated research priorities
+1. Inspect Province Map Builder's downloadable source and Map Province Creator source/export format; compare them against the existing 177-country GeoJSON and the actual need for hand-authored strategic provinces.
+2. Resolve the engine-version/testing mismatch before any UI dependency decision: project CI is Godot 4.4.1, user editor is 4.8.stable, GoHUD 1.3.0 requires 4.7+.
+3. Compare a small native Godot Control/Theme sample with GoHUD and Themey without modifying the game project. Verify the individual assets and fonts.
+4. Keep GS Map Editor as a technical reference unless its Android compute/renderer path is proven on target devices.
+5. Keep all project implementation, asset imports, project setting changes, and dependency decisions blocked until the user explicitly authorizes implementation.
