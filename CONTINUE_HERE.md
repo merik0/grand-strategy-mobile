@@ -355,3 +355,16 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Viewport-culling CI `48854380818` = success (Godot 4.4.1 headless validation only; no Android profiling).
 - No province import or gameplay/code change.
 - Next exact task: inspect source Goiás `BRA-1294` repeated/consecutive/near-duplicate ring coordinates and reported self-intersection without editing geometry.
+
+
+## UI/design sequence — confirmed 2026-12-11
+Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = finish and verify map/HUD foundation; Milestone 2 = start the coherent mobile visual design system and apply it to the playable strategic slice/country overview; Milestone 3 = create approved system panels alongside each strategy system; Milestone 4 = responsive mobile polish, accessibility, Turkish/English localization, performance/stability and Android release preparation. This is not permission to add gameplay scope. The current country card is only a basic prototype; no final UI theme is claimed complete. Use ASSET_SOURCES.md and existing approved research sources; verify licenses and Android suitability before adopting assets/components.
+
+## Latest handoff — 2026-12-11 (UI plan synchronization)
+- User confirmed to follow the existing milestone plan and asked that the UI timing be recorded for future chats.
+- Live default branch main; latest code/docs commit before this handoff update: f67592f9f8e97c2332ef762bef2d20a53961e31d.
+- Latest GitHub Actions run 48855347727 succeeded. It is Godot 4.4.1 headless/project-data validation only, not Android visual/runtime testing.
+- Current milestone: 0/1 mobile map foundation. User previously reported map responsiveness and correct zoom limits; landscape visual layout and edge cases are not independently confirmed.
+- UI sequence is now documented in ROADMAP.md: major visual design starts in Milestone 2, system panels are built alongside Milestone 3 systems, final mobile polish is Milestone 4. No gameplay scope or architecture changed.
+- Exact next technical task remains the source-only diagnosis of the unchanged Goiás BRA-1294 ring path between repeated coordinate indices 263 and 348. Do not repair/import geometry or guess the 74 unmatched parent mappings.
+- No runtime code/data/dependency/assets changed in this documentation update.
