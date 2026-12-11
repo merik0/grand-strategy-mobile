@@ -46,6 +46,13 @@ Province/state-level map, strategic simulation clock, country management panels,
 ### Current phase gate
 Research and preparation only. The implementation milestones in ROADMAP.md are future work, not current authorization. Keep all code/scenes/project settings/plugins/assets unchanged until the user explicitly authorizes implementation.
 
+### Current research findings (2026-12-11)
+- Inspected the live `scripts/main.gd`: current selection uses cached polygon rings and geographic bounding rectangles; it still loops through candidate shapes and uses point-in-polygon. GeoJSON interior holes are not represented. No province map or raster ID lookup exists.
+- Compared cached polygons with an OpenGS-style province-ID lookup texture. Current recommendation is to retain cached polygons for the existing 177-country prototype and revisit only with a representative province dataset plus Android profiling. No architecture change approved.
+- Province Map Builder is the more documented province-authoring candidate, but exact GitLab source/license audit remains incomplete. Map Province Creator has an MIT/Godot 4.4 Asset Library listing, but Codeberg source could not be inspected; not enough evidence to select either.
+- Native Godot Control/Theme is the lowest-risk UI baseline. GoHUD 1.3.0 is MIT and declares Godot 4.7+, creating a mismatch with CI Godot 4.4.1. Themey has MIT code, CC0 images except Apache-2.0 MaterialIcons, and a bundled font license still to verify.
+- Official Godot docs confirm Compatibility is the broadest low-end/mobile renderer and does not expose RenderingDevice; GDExtension Android manifest entries require actual native binaries and device validation.
+
 ### Exact next task — RESEARCH ONLY
 1. Continue targeted source/license verification for the remaining gaps in RESEARCH_SOURCES.md: Province Map Builder package, GoHUD/Themey exact source/assets, and GS Map Editor extension requirements.
 2. Compare cached polygons with image-based province-ID lookup at a conceptual/source level; do not choose or implement a new architecture without approval.
