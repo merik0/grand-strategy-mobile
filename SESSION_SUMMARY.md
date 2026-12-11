@@ -93,3 +93,11 @@ This is the compact continuity note for the recent development conversation. The
 - User requested researched Godot/AI helper sources be recorded for future chats and asked not to use unrelated alternatives without discussion. Policy added to MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md; CONTINUE_HERE.md updated.
 - Claude connection is a future possibility only; user said not now. Wait for explicit readiness; no connection attempted.
 - No game code/dependencies/integrations changed.
+
+
+## 2026-12-11 — country/province schema and source-policy verification
+- Re-fetched the live rules, protocol, research index, progress, roadmap, asset sources, and current map/data files.
+- Confirmed approved helper/source policy and deferred Claude note are present in the repository. Claude remains unconnected until the user says ready.
+- Added `COUNTRY_PROVINCE_SCHEMA.md` (commit `2d0f09ff74ef75be99b905d02fda1b0c9acc9e4b`). Design baseline only; no Admin-1 data or game code imported.
+- Actions run 48803902120 passed for the preceding commit's Godot 4.4.1 headless import and existing country-data checks.
+- Next exact task: validate official Natural Earth Admin-1 v5.1.1 attributes, coverage, IDs, geometry, parent-country matches, and size before import. Phone landscape/touch validation remains outstanding.
