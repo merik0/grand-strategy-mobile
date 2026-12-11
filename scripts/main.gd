@@ -291,7 +291,7 @@ func _is_zoom_in_button(point: Vector2) -> bool:
     var s := _ui_scale()
     var margin := 16.0 * s
     var button_size := 52.0 * s
-    var bottom_y := size.y - 86.0 * s - margin
+    var bottom_y := size.y - 112.0 * s - margin
     var button_x := size.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
     return Rect2(button_x, button_y, button_size, button_size).has_point(point)
@@ -301,7 +301,7 @@ func _is_zoom_out_button(point: Vector2) -> bool:
     var s := _ui_scale()
     var margin := 16.0 * s
     var button_size := 52.0 * s
-    var bottom_y := size.y - 86.0 * s - margin
+    var bottom_y := size.y - 112.0 * s - margin
     var button_x := size.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
     return Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size).has_point(point)
