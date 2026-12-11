@@ -1,3 +1,5 @@
+> **Superseded proposal (2026-12-11):** This file is retained as historical design research only. For current project IDs and import decisions, use the canonical `/COUNTRY_PROVINCE_SCHEMA.md` referenced by `MASTER_PROJECT_RULES.md` and `ROADMAP.md`. In particular, do not use the older `province_000001` ID example as a competing identity scheme.
+
 # Geographic Province Data Schema
 
 Status: proposed internal data contract for evaluation; not yet applied to imported province geometry or runtime code.
