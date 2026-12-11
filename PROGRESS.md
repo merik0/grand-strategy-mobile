@@ -401,3 +401,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Commit: `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319`.
 - CI run `48854380818` queued at handoff time; verify final result. No Android FPS benchmark or visual device test performed; performance benefit is expected to be most noticeable while zoomed/panned into a region and must be measured on device.
 - No game design, gameplay feature, source map data, province data, dependency, asset, or architecture changes.
+
+
+## 2026-12-11 — Admin-1 unmatched parent review table
+- Reopened the user's Library archive `ne_10m_admin_1_states_provinces.zip` (14,909,524 bytes). SHA-256 verified as `efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05`; ZIP integrity test passed.
+- Compared source `adm0_a3` values against the current game's 177 country ISO3 values. Reproduced exactly 74 unmatched parent codes covering 458 Admin-1 features.
+- Added review-only CSV `data/review/admin1_unmatched_parent_crosswalk_review.csv` (74 rows). It preserves each unmatched `adm0_a3`, feature count, source `admin`, `geonunit`, `sov_a3`, and `gu_a3` values. All rows are `REVIEW_REQUIRED`; Natural Earth sovereign codes such as GB1/US1/FR1 are not game ISO3 codes, so no automatic mapping was asserted. No province data was imported.
+- CSV commit: `6047885d3704f409cd7a112bd00fb8630ea4526b`. Verified committed file contains 74 data rows.
+- Separately verified viewport-culling CI run `48854380818` completed successfully on code commit `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319`. This is headless Godot 4.4.1 validation, not Android FPS/device profiling.
+- No game runtime code, design, architecture, gameplay feature, dependency, or asset changed during this data-review task.
+- Exact next task: inspect the Goiás (`BRA-1294`) ring's repeated/consecutive/near-duplicate coordinates and self-intersection location against the unchanged source geometry; document diagnosis only, do not repair or import.
