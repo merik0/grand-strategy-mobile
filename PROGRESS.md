@@ -147,3 +147,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Android experiment source confirms localhost HTTP/WS servers, but no auth in current handlers, wildcard CORS, file-write and scene-mutation tools, README lists auth/allowlist as future work, and no root LICENSE was found. Do not install or expose it.
 - ChatGPT in this conversation cannot connect directly to arbitrary localhost MCP or see/control the phone's Godot viewport. Connected GitHub integration can continue repo edits and Actions checks.
 - Full decision and links recorded in RESEARCH_SOURCES.md section 22. No game code/addon/server/package changed.
+
+## 2026-12-11 — user-approved source and Claude policy
+- User asked future AI sessions to use the already researched sources/helpers rather than repeat broad searches or silently switch to unrelated repositories. Policy is now in MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md; handoff points to RESEARCH_SOURCES.md sections 20–22.
+- New candidates require user-facing rationale and approval before adoption; official docs/upstream updates remain allowed for compatibility/security checks.
+- User mentioned Claude may be connected later but explicitly said not now. No connection or credential request is authorized until the user says ready.
+- No game code, dependencies, or integrations changed.
