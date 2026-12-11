@@ -20,19 +20,20 @@ For every substantial implementation task, the AI must:
 
 ### 1. OpenGS — grand-strategy map in Godot
 - Repository: https://github.com/Thomas-Holtvedt/opengs
-- Project description: Godot grand-strategy map with selectable provinces, map modes, country labels, map editing, and dynamic borders.
-- Repository listing reports an MIT license.
+- GitHub API checked 2026-12-11: public, active (not archived), GDScript, MIT license; last push surfaced as 2026-12-10.
+- README describes selectable provinces, map modes, 3D map, dynamic borders, country labels, terrain, and an in-game province editor.
+- Its current project configuration advertises Godot 4.6 and Forward Plus; this differs from our Godot 4.4.1 CI target and requires compatibility/performance review before any reuse.
 - Potential research value: province selection/data representation, map modes, map rendering, border generation, labels, and editor workflow.
 - Status: **technical reference only; not integrated**.
-- Important: inspect the current LICENSE file and individual asset provenance before reusing any code or files. Its 3D map approach must be evaluated against this project's 2D Android-first design; do not switch rendering approach automatically.
+- Important: preserve MIT copyright/license notices for any reused code. Inspect exact files and separately licensed assets. Its 3D/Forward Plus approach must be evaluated against this project's 2D Android-first design; do not switch rendering or engine version automatically.
 
 ### 2. Open RTS — Godot 4 real-time strategy example
 - Repository: https://github.com/lampe-games/godot-open-rts
-- Project description: open-source RTS example with AI-vs-AI/player play, fog of war, minimap, unit movement, UI, and effects.
-- Repository listing reports an MIT license; its README describes Godot 4 compatibility (the surfaced README lists Godot 4.3).
+- GitHub API and repository LICENSE checked 2026-12-11: public, active, GDScript, MIT license; README describes Godot 4.3 compatibility.
+- README lists example systems such as AI/player matches, fog of war, minimap, movement, UI, and effects.
 - Potential research value: scene organization, input/UI patterns, simulation separation, minimap/fog concepts, and testing practices where relevant.
 - Status: **technical reference only; not integrated**.
-- Important: RTS mechanics are not a reason to change this project's approved grand-strategy design. Check current code and separately licensed assets before reuse.
+- Important: RTS mechanics are not a reason to change this project's approved grand-strategy design. Preserve MIT notices if code is reused; inspect separately licensed assets.
 
 ### 3. Conquest — Godot strategy-game example
 - Repository: https://github.com/argosopentech/Conquest
@@ -41,6 +42,23 @@ For every substantial implementation task, the AI must:
 - Potential research value: older example of turn-based strategy flow and multiplayer/server separation.
 - Status: **legacy reference only; not an implementation dependency**.
 - Important: Godot 3 code may not be compatible with the project's Godot 4.x stack. Verify the exact license and current repository state before any reuse.
+
+### 3. Godot Grand Strategy Map prototype (dementive/gsg)
+- Repository: https://github.com/dementive/gsg
+- GitHub API checked 2026-12-11: MIT license, but repository is **archived/read-only**; C++ implementation and Godot 4.5 prototype.
+- README describes province ID/lookup textures, generated borders, map labels, editor tools, selection, and pathfinding.
+- Status: **archived technical reference only; not integrated**.
+- Important: its C++23/engine-module approach is not our GDScript stack and is not a reason to introduce a native module.
+
+### 4. Godot Grand Strategy Map Editor (Godot Asset Library)
+- Listing: https://store.godotengine.org/asset/tycro-dev/grand-strategy-map-editor/
+- Listing describes a Godot 4.5 GDExtension, MIT license, and marks the surfaced version as unstable.
+- Status: **research lead only; not integrated**. Compatibility with our Godot version and Android export is unverified.
+
+### 5. Additional map implementation reference
+- Repository: https://github.com/Vercix/godot-grand-strategy-map
+- Search result describes a Godot map prototype using province ID textures, lookup textures, compute shaders, and shaders.
+- Status: **reference only**. Before any use, inspect the current repository license and compatibility; compute-shader support/performance on target Android devices is not established.
 
 ## Official technical and license references
 
@@ -55,7 +73,9 @@ For every substantial implementation task, the AI must:
 ## Research log
 
 ### 2026-12-11
-- Reviewed public repository listings and project descriptions for OpenGS, Open RTS, and Conquest.
-- Reviewed the official Godot license page.
+- Reviewed public GitHub repository metadata, README summaries, and exact LICENSE files for OpenGS and Open RTS. Confirmed MIT licensing for both.
+- Checked dementive/gsg metadata: MIT license, but archived; it is a C++/Godot 4.5 prototype and therefore reference-only.
+- Reviewed Godot Asset Library listing for the Grand Strategy Map Editor; listing identifies MIT but marks the surfaced version unstable.
+- Reviewed Vercix map prototype as a shader/lookup-texture research lead; its license and Android suitability remain unverified.
 - No code, addon, asset, or dependency from these repositories was copied or added in this research pass.
-- Next step: when the map/province implementation reaches its approved milestone, inspect OpenGS source files and tests relevant to province geometry, map modes, and borders; compare with a lightweight 2D approach before proposing any adoption.
+- Next step: when the map/province implementation reaches its approved milestone, inspect OpenGS source files relevant to province geometry, map modes, and borders; compare with a lightweight 2D approach before proposing any adoption.
