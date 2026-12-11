@@ -184,3 +184,9 @@ This is the compact continuity note for the recent development conversation. The
 - Read-only GeoJSON scan found one Antarctica world-seam longitude edge; no additional >180-degree longitude jumps. This is not a full topology test and no code change was justified.
 - No game code/data/dependency/asset/gameplay/architecture changes in this checkpoint.
 - Android visual/touch validation remains pending. Next: phone-side landscape, pan, tap, zoom-button, pinch and release test; then Admin-1 provenance/topology/crosswalk and mobile-reduction gates.
+
+
+## 2026-12-11 — Android map touch/zoom user check
+- User reports that the map remains responsive and the zoom-in and zoom-out limits stop correctly on their Android device. This is user-reported device testing; no screenshot was required or supplied. Do not describe it as an independently observed test.
+- Phone-side check now covers basic touch response and both zoom boundaries. Landscape visual quality and edge-case map behavior are not independently confirmed.
+- Next task: continue the existing Admin-1 data gate only — verify official Natural Earth archive provenance/checksum, then run full topology and parent-code validation. Do not import province geometry until all gates and review are complete.
