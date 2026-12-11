@@ -75,3 +75,12 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Renderer still draws only outer rings, so holes may still appear filled visually. No Android/Godot 4.8 runtime test has been performed for this change.
 - Implementation remains authorized within the existing approved scope. README and PROGRESS were corrected to remove stale research-only instructions.
 - Exact next task: verify CI, then inspect the next map edge case without changing the approved architecture or adding gameplay features.
+
+## Latest implementation — GeoJSON interior-ring rendering (2026-12-11)
+- Code commit: `98e5d1b83e4460b7c265f7ce4c15be0c3bab86cb`.
+- `scripts/main.gd` now paints GeoJSON interior rings with the current map background before drawing later country features. Dataset inspection found one hole, South Africa's; Lesotho is a separate later feature and is therefore drawn over the cutout.
+- This preserves the cached-polygon renderer and adds no dependency or gameplay scope.
+- GitHub Actions run `48795416824` was queued at the last check; verify its result before claiming CI success.
+- Still unverified: Godot 4.8 visual runtime, South Africa/Lesotho appearance, landscape phone layout, and Android performance.
+- Exact next task: verify CI, then request one screenshot from the user's landscape phone view to confirm map rendering and layout. Keep scope within Milestone 0/1.
+
