@@ -148,3 +148,14 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Official download page labels Admin-1 beta and notes tiny/disputed-country coverage gaps and frequent boundary changes. The official CDN archive could not be fetched in this environment; checksum verification remains open.
 - No new game code/data/dependencies/assets were added in this checkpoint.
 - **Next action:** ask the user to run the current project on the phone and verify landscape layout, zoom, pan, tap, pinch, and multi-touch release behavior. Then continue offline Admin-1 validation; do not import until the validation gates pass and results are reviewed.
+
+
+## Latest handoff — current status verified 2026-12-11
+- Latest documentation checkpoint commit: `3c90055b5e04f49f2bfe0e1846a7d5a2f776fa03`; latest CI run `48814592034` completed successfully.
+- CI passed: Godot 4.4.1 headless import/scripts, landscape display configuration, existing country-data schema validation, and JSON/177-feature GeoJSON checks.
+- Implemented foundation: 177-country world map data, country polygon renderer/selection, landscape 1280×720 reference setup, on-screen zoom controls, one-finger pan/tap and two-finger pinch gesture code, interior-ring handling, stable country/province schema.
+- Research/data inspection completed: open-source source shortlist, Godot/AI helper research and safety decisions, pinned Natural Earth Admin-1 export structural review. Do not repeat broad research already recorded in `RESEARCH_SOURCES.md`.
+- Still open: Android device visual/touch validation; reconcile editor/CI Godot versions; official Admin-1 ZIP checksum/provenance; full polygon topology/self-intersection/overlap checks; report/decision for 458 unmatched parent-code features; offline simplification/reduction and mobile performance benchmark.
+- Later game work not started: playable strategic slice (country overview, pause/time, province ownership, AI tick, save/load), core politics/diplomacy/economy/research/military/events, scenario/content/localization/polish, Android release.
+- No Admin-1 data import or gameplay code change in the latest documentation checkpoint.
+- **Next exact task:** user-side Android check of landscape map, zoom buttons, pan, tap, pinch, and multi-touch release. After that continue offline data validation. Keep every meaningful result in GitHub.
