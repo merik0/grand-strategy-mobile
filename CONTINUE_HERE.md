@@ -322,3 +322,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Latest user screenshot shows the game inside Godot's embedded preview; editor docks/toolbars around it are not game UI. No clear evidence of the standalone Android app being cropped.
 - Project is already configured landscape, 1280x720, stretch aspect expand. Do not alter these settings based only on embedded preview. Use the preview's four-corners maximize control; verify standalone Android separately.
 - No code/settings change made for this screenshot.
+
+
+## 2026-12-11 — selection highlight identity fix
+- Commit `63cf80e8f0dfecb25fc5808b6686d74840974c05` highlights selected map features by ISO3 identity (with safe name fallback only when a code is missing), rather than display name alone. This supports multiple features/fragments sharing one country identity.
+- CI run `48833717847` queued; verify result. Phone visual test pending.
+- No province import or gameplay scope change.
