@@ -184,3 +184,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Official Natural Earth download landing page confirms Admin-1 v5.1.1 is a beta dataset with documented coverage gaps and frequently changing subdivisions. The official ZIP/CDN archive could not be retrieved in this environment, so no archive checksum or byte-level provenance is claimed.
 - No game code, map data, plugin, asset, or gameplay design changed in this checkpoint.
 - **Next exact task:** user verifies the current landscape build in the Godot Android editor: map layout, zoom buttons, one-finger pan/tap, two-finger pinch, and that releasing a multi-touch gesture does not select a country. Ask for one screenshot if layout/rendering needs visual review. After that, resume offline Admin-1 archive/topology and reduced-data checks; do not import Admin-1 yet.
+
+
+## 2026-12-11 — session status and handoff refresh
+- Latest documentation-only checkpoint commit: `3c90055b5e04f49f2bfe0e1846a7d5a2f776fa03`.
+- GitHub Actions run `48814592034` completed successfully after the progress/handoff refresh. Godot 4.4.1 headless import/scripts, landscape settings, existing country data schema validator, and JSON/177-feature GeoJSON validation passed.
+- Current work focus: close the mobile map foundation verification gap, then continue offline Admin-1 source/topology and mobile-size validation. This session did not change game code or gameplay.
+- **Done:** project scaffold; 177-country GeoJSON; country polygon rendering/selection; landscape reference viewport and on-screen zoom controls; touch pan/tap/pinch code; stable country/province ID schema; pinned Admin-1 candidate structural review; source/license/helper research; CI validation.
+- **Not yet verified/done:** Android visual/touch runtime check; exact production Godot version alignment (CI 4.4.1 vs user's reported editor version); official Natural Earth ZIP checksum; full polygon topology/self-intersection/overlap checks; handling of 458 unmatched parent features; offline reduction and Android memory/frame-time benchmark; playable strategic slice and later strategy systems/content/release.
+- No Admin-1 province data has been imported. No gameplay systems have been implemented yet.
+- Next exact task: verify the current build on the Android device (landscape, pan, tap, zoom buttons, pinch, multi-touch release). Then resume offline Admin-1 validation; do not import until all data gates are reviewed.
