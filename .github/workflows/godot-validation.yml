@@ -1,0 +1,35 @@
+name: Godot project validation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Godot 4.4.1
+        uses: firebelley/setup-godot@v1
+        with:
+          version: 4.4.1
+          use-dotnet: false
+      - name: Validate project import and scripts
+        run: godot --headless --editor --path . --quit
+      - name: Validate JSON data
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path("data").glob("*.json")):
+              with path.open(encoding="utf-8") as f:
+                  json.load(f)
+              print(f"OK: {path}")
+          geo = json.loads(Path("data/world_countries.geojson").read_text(encoding="utf-8"))
+          assert geo.get("type") == "FeatureCollection"
+          assert len(geo.get("features", [])) > 0
+          print(f"OK: GeoJSON features={len(geo['features'])}")
+          PY
