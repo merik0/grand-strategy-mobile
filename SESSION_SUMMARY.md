@@ -119,3 +119,13 @@ This is the compact continuity note for the recent development conversation. The
 - Natural Earth Admin-1 official archive retrieval failed in this environment. Existing pinned-export statistics remain research evidence only; official ZIP checksum and full topology checks are still open. The 458 features whose parent codes do not match current project countries must not be guessed into another country.
 - No game code, map data, plugin, asset, or gameplay system changed.
 - Next: user-side phone validation of landscape map, zoom, pan, tap, pinch, and multi-touch release; then resume offline Admin-1 provenance/topology/reduction checks. No Admin-1 import is authorized by this checkpoint.
+
+
+## 2026-12-11 — verified current project status
+- Latest documentation checkpoint: `3c90055b5e04f49f2bfe0e1846a7d5a2f776fa03`; associated Actions run `48814592034` passed.
+- Foundation implemented: 177-country map data and renderer/selection, landscape reference setup, mobile zoom controls, pan/tap/pinch code, interior-ring handling, and stable country/province ID schema.
+- Research recorded: approved source/helper shortlist, Natural Earth Admin-1 structural candidate review and known caveats, and AI editor bridge safety/compatibility decisions. Claude remains deferred until user explicitly authorizes it.
+- Not yet verified: actual Android map appearance and gestures; exact editor/CI engine version alignment.
+- Admin-1 remaining data gates: official ZIP checksum/provenance, full topology/self-intersection/overlap checks, 458 unmatched parent-code review, offline reduction and mobile performance. No province data has been imported.
+- Game milestones still remaining: playable strategic slice; core strategy systems; scenario/content/localization/polish; Android release/export.
+- Next task: Android device validation of the existing map before moving into further province-data preparation. Record meaningful changes and test evidence in GitHub.
