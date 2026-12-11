@@ -45,26 +45,16 @@ For every substantial task:
 - Other projects such as Sovereign and AGPL-licensed references have explicit reuse restrictions recorded in the research index.
 - These are research candidates, **not dependencies already integrated**. No code or art from the new UI candidates has been copied.
 
-## Exact next task — RESEARCH ONLY
-1. Treat the comprehensive research snapshot and source-level deep dive in RESEARCH_SOURCES.md as completed baseline; do not repeat broad discovery.
-2. Continue only with targeted source/license verification for the named gaps: Province Map Builder package, GoHUD/Themey exact source/assets, and GS Map Editor extension requirements.
-3. Compare cached polygons versus a province ID lookup map, and native Godot Control versus one minimal UI candidate. Keep findings separate from approved design.
-4. Give the user a concise evidence-based research report and identify decisions requiring approval.
-5. Keep the research-only lock active. No code, scene, project setting, plugin, asset, gameplay, or architecture changes until explicit implementation authorization.
+## Exact next task — IMPLEMENTATION
+1. Continue Milestone 0/1: inspect and validate the current country-map foundation; address only a verified defect or next approved foundation task.
+2. Keep cached polygons as the baseline. Do not switch map architecture or import plugins without approval.
+3. CI Godot 4.4.1 and the user's Godot 4.8.stable are different test contexts. Landscape Android appearance and touch still need phone validation.
+4. Prefer inspected, license-compatible open-source components; write only missing glue/logic when needed.
+5. After meaningful work, update PROGRESS.md, CONTINUE_HERE.md, SESSION_SUMMARY.md, ROADMAP.md, and CHANGELOG.md as relevant, then verify saved files and Actions.
 
-## Authorization and phase gate
-The user's instruction to continue authorizes the current research/preparation task only. The active phase lock in MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md overrides any implementation-oriented wording in older notes. Do not edit game code, scenes, project settings, import plugins/assets, or change approved gameplay/architecture until the user explicitly authorizes implementation. Open-source-first research and documentation updates are allowed.
+## Authorization
+Implementation is authorized only within GAME_FEATURES.md and the existing roadmap. Ask before scope expansion, major architecture changes, paid resources, or unverified dependencies.
 
-
-## AUTHORITATIVE CURRENT PHASE — IMPLEMENTATION AUTHORIZED (2026-12-11)
-This section supersedes any earlier research-only instruction elsewhere in this file. The user explicitly authorized development to resume. Work only within GAME_FEATURES.md and the existing ROADMAP.md; do not add features or change major architecture without asking.
-
-## Exact continuation task
-1. Continue Milestone 0/1: inspect and validate the current country-map foundation, then address only a verified defect or the next approved foundation task.
-2. Keep the cached polygon approach as the current baseline; do not switch to an ID raster or import a plugin without approval.
-3. Keep design, implemented code, and tested status separate. CI Godot 4.4.1 and user's Godot 4.8.stable are different evidence; landscape Android appearance/touch still needs phone validation.
-4. After meaningful work, update PROGRESS.md, CONTINUE_HERE.md, SESSION_SUMMARY.md, ROADMAP.md, and CHANGELOG.md as appropriate; verify live contents and Actions.
-5. Before new implementation, inspect existing code and relevant sources. Prefer exact-license, compatible reusable open-source components; write only missing glue/logic where necessary.
 
 ## ALWAYS-CURRENT GITHUB RULE
-GitHub is the canonical project memory. Synchronize progress, handoff, decisions, tests, sources/licenses, latest verified commit, limitations, and one exact next task after every meaningful change. Reconcile all documents when rules/phases change. Verify saved files and CI before ending a session. Never leave stale instructions for a new chat.
+GitHub is the canonical project memory. Synchronize progress, handoff, decisions, tests, sources/licenses, latest verified commit, limitations, and one exact next task after every meaningful change. Reconcile documents when rules/phases change. Verify saved files and CI before ending a session. Never leave stale instructions for a new chat.
