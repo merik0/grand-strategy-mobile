@@ -43,6 +43,9 @@ Province/state-level map, strategic simulation clock, country management panels,
 - Added a CI assertion for landscape settings (`1e47b18`).
 - Updated the technical stack and roadmap to make landscape-first presentation explicit.
 
+### Current phase gate
+Research and preparation only. The implementation milestones in ROADMAP.md are future work, not current authorization. Keep all code/scenes/project settings/plugins/assets unchanged until the user explicitly authorizes implementation.
+
 ### Exact next task — RESEARCH ONLY
 1. Continue targeted source/license verification for the remaining gaps in RESEARCH_SOURCES.md: Province Map Builder package, GoHUD/Themey exact source/assets, and GS Map Editor extension requirements.
 2. Compare cached polygons with image-based province-ID lookup at a conceptual/source level; do not choose or implement a new architecture without approval.
