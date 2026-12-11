@@ -53,7 +53,15 @@ Research and preparation only. The implementation milestones in ROADMAP.md are f
 - Native Godot Control/Theme is the lowest-risk UI baseline. GoHUD 1.3.0 is MIT and declares Godot 4.7+, creating a mismatch with CI Godot 4.4.1. Themey has MIT code, CC0 images except Apache-2.0 MaterialIcons, and a bundled font license still to verify.
 - Official Godot docs confirm Compatibility is the broadest low-end/mobile renderer and does not expose RenderingDevice; GDExtension Android manifest entries require actual native binaries and device validation.
 
-### Exact next task — RESEARCH ONLY
+### Research closeout — 2026-12-11
+- Completed the targeted source/license checks available for GoHUD and Themey, including bundled fonts and icon notices.
+- Recorded the final candidate matrix and unresolved source-access limitations for Province Map Builder and Map Province Creator in RESEARCH_SOURCES.md section 18.
+- Research-only conclusion: native Godot Control/Theme is the lowest-risk UI baseline; cached polygons remain the map baseline until province-scale data and Android profiling justify a change. These are recommendations only, not approved architecture changes.
+- No third-party code, plugins, assets, fonts, or map data were integrated. No game code, scenes, project settings, or gameplay design were changed.
+
+### Exact next task — WAIT FOR USER AUTHORIZATION
+Research/preparation is complete to the extent possible with accessible source material. Present the final findings and wait. Do not start implementation, import dependencies, run an in-project plugin trial, change engine/CI versions, or alter architecture until the user explicitly authorizes the next phase.
+
 1. Continue targeted source/license verification for the remaining gaps in RESEARCH_SOURCES.md: Province Map Builder package, GoHUD/Themey exact source/assets, and GS Map Editor extension requirements.
 2. Compare cached polygons with image-based province-ID lookup at a conceptual/source level; do not choose or implement a new architecture without approval.
 3. Compare native Godot Control/Theme with one minimal UI framework sample, including version, license, package, and Android compatibility evidence.
