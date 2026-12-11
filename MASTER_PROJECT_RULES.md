@@ -34,5 +34,14 @@ A new chat must not assume permission to make changes. It should inspect and rep
 A feature is complete only when its implementation exists, relevant checks pass, and its status/test evidence is recorded. A placeholder, mockup, plan, or unverified script is not a completed feature.
 
 
+## Open-source-first development rule (user-approved)
+- Do not develop the game in isolation or assume that every system must be invented from scratch. For every substantial task, actively search GitHub and the web for relevant open-source Godot projects, reusable libraries/addons, technical examples, and official documentation.
+- Prefer studying mature, relevant repositories and their real source code before designing a new implementation. Compare multiple candidates when useful; inspect architecture, data formats, algorithms, UI/input patterns, tests, performance constraints, maintenance activity, Godot version, and Android suitability.
+- Reuse suitable existing code or libraries when this is legally permitted and technically safer/better than writing an equivalent system. Adapt only the smallest relevant parts; do not import an entire game or add a large dependency without a clear reason.
+- Before any code reuse, inspect the exact repository LICENSE and the license of the specific files/assets. Record the source URL, commit/tag/version, license, required notices/attribution, files reused, and modifications in RESEARCH_SOURCES.md (and asset records where applicable). If no clear compatible license exists, use it for ideas only; do not copy code/assets.
+- External projects are references, not authority over our approved game design. Never import their features just because they exist. Keep GAME_FEATURES.md and user-approved scope in control.
+- The user explicitly wants open-source research to materially help development and does not want the assistant to limit itself to writing everything alone. This is a standing project rule, not permission for unapproved gameplay features, architecture changes, paid services, or license violations.
+- Batch related work and use CI/headless tests where possible. Do not ask the user for screenshots or manual checks after every tiny change; request a concise phone check only at meaningful visual/runtime milestones or when only the user's device can verify the issue.
+
 ## Mandatory AI session protocol
 `AI_SESSION_PROTOCOL.md` is mandatory for every AI session. Read and follow it before any project work. It defines startup inspection, exact continuation, approved scope, source/license discipline, testing honesty, GitHub updates, and end-of-session handoff. If it conflicts with a casual assumption or an old chat summary, follow the live repository documents and ask the user when a real requirement conflict remains.
