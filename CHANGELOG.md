@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 — expanded engineering/UI/assets research and map optimization
+- Expanded RESEARCH_SOURCES.md to cover Godot UI frameworks, touch HUDs, visual themes, menu patterns, map/editor tooling, save/load systems, settings patterns, and free asset discovery indexes.
+- Evaluated GoHUD, Themey, GTML, Crusade, Pixel UI Free, SaveMadeEasy, Godot Save System, Settings Menu Lite, and a curated asset catalogue; recorded licenses, version constraints, risks, and reference-only/integration status.
+- Updated CONTINUE_HERE.md with the expanded research shortlist and next steps.
+- No third-party plugin, code, theme, or artwork was imported; this keeps the project stable until an isolated compatibility test justifies adoption.
+- Precomputed country polygon rings and geographic bounds once after GeoJSON load; renderer and country hit-testing now reuse the cache. This is intended to avoid repeated GeoJSON traversal/array allocation; Android performance gain is not yet measured.
+
 ## 2026-12-11 — open-source-first workflow
 - Added a standing open-source-first engineering rule to MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md: search GitHub and official docs, inspect real source files, compare alternatives, and reuse/adapt suitable licensed code where technically appropriate.
 - Expanded RESEARCH_SOURCES.md with Sparta, gs-map-editor, Ironbound, Medieval Economy RTS, and Sovereign; recorded license differences and reuse restrictions.
