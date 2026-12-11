@@ -63,3 +63,9 @@
 - User authorized implementation to resume within the existing approved roadmap and GAME_FEATURES.md scope; earlier research-only lock is superseded.
 - Added mandatory always-current GitHub source-of-truth rule to project instructions and handoff docs.
 - Research catalog remains the completed baseline; no broad research repetition required.
+
+
+## 2026-12-11 — implementation and repository continuity
+- User authorized implementation to resume within the existing approved roadmap and GAME_FEATURES.md scope.
+- Added the always-current GitHub source-of-truth rule; removed stale research-only handoff instructions.
+- Research catalog remains the completed baseline; no broad research repetition is needed.
