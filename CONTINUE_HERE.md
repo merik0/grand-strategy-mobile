@@ -104,3 +104,10 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Current Android phone + Godot Android editor + ChatGPT mobile workflow does not provide the local desktop MCP host/client these tools generally require. Do not install them in the game yet. Continue using connected GitHub tools for repo changes and CI; keep edits small/reviewable.
 - Correct engine fact: official archive lists Godot 4.8-rc3, not stable; latest stable is 4.7.2. CI currently uses EOL 4.4.1. Do not claim 4.8 stable. Next version task: verify user's exact About version, then validate 4.7.2 as stable CI baseline and optionally run a separate 4.8-rc3 compatibility check.
 - No MCP addon, server, package, or game code was installed/changed during this research.
+
+## Live Godot editor / Android MCP research — 2026-12-11
+- Read RESEARCH_SOURCES.md section 22; do not repeat this research unless upstream releases materially change.
+- Best future desktop/cloud bridge: hybridindie/godot-mcp stable (MIT; stable Godot 4.4–4.7; 4.8 beta2 channel separately). Match addon/server versions exactly. Godot MCP Toolkit and Beckett Lite are alternatives.
+- Android-specific lead: GeorgeMee/godot-mcp-android is experimental, no verified root license, no auth/allowlist in inspected HTTP/WS code, wildcard CORS, and powerful file/scene mutation tools. Research only; never install/expose it in current state.
+- Current ChatGPT session cannot attach to arbitrary localhost MCP or directly view/control user's phone Godot editor. Continue GitHub connector for repository/code/Actions work; actual phone viewport/touch tests require user-run Godot build/screenshots.
+- No addon/server/package or game code installed/copied/modified. Any future bridge requires verified license, exact engine compatibility, secure localhost-only auth, allowlist/approval gates, audit log, and a proven compatible MCP host/client.
