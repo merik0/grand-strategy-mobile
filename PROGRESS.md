@@ -242,3 +242,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Commit: `559afcdd3a0c0f0a5a602bdb8716228dc75ab822`.
 - Test status: source-level change committed; Godot/Android runtime behavior is **not yet tested**. Run CI and request a phone check at the next visual milestone.
 - Exact next task: verify the latest CI run, then continue map-foundation QA. Do not begin Admin-1 import until archive provenance, topology, parent crosswalk and mobile-size gates pass.
+
+
+## 2026-12-11 — latest pinch-release CI verification and map-foundation handoff
+- Rechecked live default branch and latest commit: `2707111e143b63c681ecbf5342c8576965261b22` (documentation handoff checkpoint).
+- GitHub Actions run `48821642924` for that commit completed successfully. The single `validate` job passed checkout, official Godot 4.4.1 installation, headless project import/script validation, landscape settings, country map schema, and JSON validation.
+- Re-fetched `scripts/main.gd`, `project.godot`, `scenes/main.tscn`, and `tools/validate_world_data.py`. Source confirms cached country polygons, outer-ring rendering, interior-ring cutouts and hole-aware selection, pinch zoom, one-finger pan/tap, zoom buttons, and multi-touch tap/pan suppression until all fingers are released.
+- Read-only scan of the live 177-feature GeoJSON found one 360-degree longitude seam edge in Antarctica's world-spanning polygon; no additional antimeridian-crossing edge was found. This is a map-seam observation, not a confirmed defect or a geometry/topology certification.
+- No game code, map data, dependencies, assets, gameplay scope, or architecture changed in this checkpoint.
+- **Still unverified:** Android runtime/touch behavior, post-landscape visual layout, exact user editor/runtime version alignment (reported Godot 4.8.stable vs CI 4.4.1), Admin-1 official ZIP checksum, full topology/self-intersection/overlap validation, 458 unmatched parent records, and mobile reduction/performance.
+- **Next exact task:** user runs the current project on the Android phone and checks landscape layout, zoom buttons, one-finger pan/tap, two-finger pinch, and release of both fingers without unintended country selection. Then continue offline Admin-1 provenance/topology/crosswalk validation; do not import Admin-1 until all gates pass.
