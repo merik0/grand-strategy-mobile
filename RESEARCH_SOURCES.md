@@ -484,3 +484,41 @@ Status: source-level research expanded; no implementation authorization inferred
 ### 17.6 Research status and next exact task
 - Broad discovery and the main source-level comparisons are complete enough to avoid repeating them. Remaining meaningful research is narrow: inspect Province Map Builder downloadable package/source and Map Province Creator Codeberg source if access becomes available; inspect GoHUD bundled icon/font notices and Themey's bundled font license; then produce a final candidate matrix with confidence labels.
 - Do not build a test project inside the game repository, import add-ons/assets, change the engine/CI version, or change architecture during the research-only phase.
+
+
+## 18. Final targeted license checks and research closeout — 2026-12-11
+
+### 18.1 GoHUD bundled fonts and icon notices
+- Inspected `THIRD_PARTY_NOTICES.md` at GoHUD commit `bb04e49a0bf30303d23f2e884c6a34ce1d118b1c`.
+- GoHUD code and original artwork are MIT. The notice identifies 84 default icons as original package artwork under MIT; 171 of 187 game icons and all 1,000 library icons use Tabler Icons 3.46.0 path data under MIT with Paweł Kuna's notice; remaining game icons are original GoHUD drawings under MIT.
+- Bundled Cinzel, Roboto, Nunito, Baloo 2 and Noto Sans CJK fonts are separately SIL Open Font License 1.1. The notice says the relevant OFL text files must accompany redistributed font files. The Noto CJK fonts are subset/re-metricked and keep their font names; the notice says none uses the Reserved Font Name.
+- The notice also documents third-party logos (Apple/Discord/Google) and their trademark/brand-guideline constraints. These are not recommended for this project; avoid those brand-specific sign-in icons unless a relevant official integration is intentionally approved.
+- This resolves the previous bundled-font-license uncertainty for GoHUD. It does not resolve Android device compatibility or the Godot 4.4.1 CI vs 4.7+ plugin support mismatch.
+
+### 18.2 Themey bundled font license checks
+- Inspected Themey's exact font paths in its current tree at commit `678c5574b3a9274437c0c1e0ac15395056b5fc5f`.
+- Spacey theme's Nunito Sans and Share font folders contain OFL 1.1 notices. The Clashy theme's Acme font is identified in Google's official `google/fonts` OFL file as SIL OFL 1.1, with reserved font name "Acme". The project must retain each font's copyright/license notice if bundling those font files; modified font files must observe OFL reserved-name rules.
+- Themey's own license split remains: MIT for code/non-image files, CC0 for images except MaterialIcons, which carries a separate Apache 2.0 license. Its bundled fonts have their own OFL terms and are not covered by MIT/CC0 merely because they ship in the same repository.
+- This resolves the prior font-license uncertainty. No Themey files were copied.
+
+### 18.3 Candidate matrix — research result, not integration approval
+| Candidate | Best use | License evidence | Version/platform evidence | Current status |
+|---|---|---|---|---|
+| Native Godot Control + Theme | Baseline strategy HUD and panels | Godot engine built-in | Matches the existing Godot 4.x/GDScript project without an extra plugin; still requires phone layout testing | **Lowest-risk baseline recommendation** |
+| GoHUD 1.3.0 | Ready-made touch HUD widgets, dialogs, safe-area and localization patterns | MIT code/artwork; bundled OFL fonts; Tabler MIT icon portions; trademarked sign-in marks require care | plugin.cfg says Godot 4.7+; project CI remains 4.4.1; no physical Android device test confirmed | **Strong isolated evaluation candidate; not approved** |
+| Themey | Individual theme resources and visuals | MIT code, CC0 images except Apache-2.0 MaterialIcons; included fonts OFL 1.1 | Godot 4.x project; actual 4.8 runtime/phone behavior not verified | **Selective visual candidate; not approved** |
+| Province Map Builder | Province authoring, region metadata and runtime region queries | Godot Asset Library listing says MIT; exact GitLab source/license not independently inspected | Listing says Godot 4.6, Community support, unstable; user's editor is 4.8, CI 4.4.1 | **Best documented province-authoring candidate; source audit incomplete** |
+| Map Province Creator | Alternative province authoring | Asset Library listing says MIT | Listing says Godot 4.4; source host unavailable in this environment; capabilities/export unverified | **Unverified alternative; do not select yet** |
+| OpenGS | Stable province IDs and map lookup/border architecture reference | Exact upstream LICENSE inspected: MIT | Its 3D/shader/SDF/RenderingDevice path does not directly match current 2D Compatibility renderer | **Reference-only; reuse only selected data concepts if later approved** |
+| GS Map Editor | Map-editor/lookup pipeline reference | Exact LICENSE inspected: MIT | GDExtension manifest lists Android ABI paths, but this does not prove binaries/device compatibility; compute path uses RenderingDevice | **Reference-only/high risk** |
+| Crusade | Versioned schema, validation, migrations, save safety and tests | Repository LICENSE recorded as MIT | Isometric TileMap editor/data model, not a geographic province map; Android behavior not independently verified | **Patterns-only reference** |
+
+### 18.4 Research conclusions and remaining blockers
+- Broad discovery, actual source inspection for OpenGS/Crusade/GoHUD/Themey/GS Map Editor, the live map renderer review, and the principal license checks are now complete enough for a handoff. Do not repeat these searches without a concrete new question or changed version/source.
+- The exact Province Map Builder GitLab source package and Map Province Creator Codeberg source could not be inspected in this environment. Their Asset Library metadata is not a substitute for a full source audit. Do not integrate either until exact source, export format, version behavior, and Android suitability are checked.
+- No external source code, plugins, themes, fonts, maps, or art were copied into the game. No gameplay design or architecture was changed.
+- Recommended technical direction for any later approval: keep the existing cached-polygon renderer as the baseline until representative province geometry and Android profiling justify another approach; use native Godot Control/Theme as the lowest-risk UI baseline; treat GoHUD/Themey as optional isolated candidates rather than dependencies.
+- Before any implementation authorization, the user still needs to decide whether to approve a separate compatibility evaluation (without modifying the game project) for GoHUD and/or a province-authoring tool. This is optional, not a blocker to closing the research phase.
+
+### 18.5 Research phase status
+Research and preparation pass is complete to the extent possible with accessible source material. Unavailable upstream source packages are explicitly recorded as unresolved; no unsupported compatibility claims are made. Wait for explicit user authorization before any implementation or dependency evaluation that changes project files.
