@@ -88,3 +88,8 @@ This is the compact continuity note for the recent development conversation. The
 - Android experiment lacks verified root license and auth/allowlist in current code; README lists those as future work; wildcard CORS and write/editor-mutation tools make it unsuitable to install/expose.
 - ChatGPT mobile session cannot directly connect to arbitrary localhost MCP or control phone editor. GitHub integration remains the available code/repository/CI path.
 - Full findings/decision in RESEARCH_SOURCES.md section 22. No code or plugin installed or changed.
+
+## 2026-12-11 — source policy and future Claude option
+- User requested researched Godot/AI helper sources be recorded for future chats and asked not to use unrelated alternatives without discussion. Policy added to MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md; CONTINUE_HERE.md updated.
+- Claude connection is a future possibility only; user said not now. Wait for explicit readiness; no connection attempted.
+- No game code/dependencies/integrations changed.
