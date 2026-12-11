@@ -146,7 +146,7 @@ func _input(event: InputEvent) -> void:
     elif event is InputEventScreenDrag:
         var drag_index: int = event.index
         if active_touches.has(drag_index):
-            active_touches[touch_id] = event.position
+            active_touches[drag_index] = event.position
             if active_touches.size() >= 2:
                 var new_distance := _current_pinch_distance()
                 if previous_pinch_distance > 0.0 and new_distance > 0.0:
