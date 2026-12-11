@@ -129,3 +129,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Province Map Builder 0.3.1 is listed MIT and Godot 4.6, but is marked unstable; user's editor is reported 4.8 and CI remains 4.4.1. Exact source and Android runtime compatibility remain unverified. Do not integrate it.
 - No province data or plugin was copied into the game. No code or game behavior changed in this research/documentation step.
 - Next exact task: define stable country/province IDs and parent-country linkage using current country ISO3 IDs, then download and validate the official Admin-1 source in a separate data-preparation step before committing any gameplay data.
+
+## 2026-12-11 — engineering helper research
+- Inspected actual upstream README/source/license material for Profily, Godot Mobile Template save/smoke code, OpenStreetMap Racer parser/tile pipeline, Azgaar map generator, plus Mapshaper and Tippecanoe docs.
+- Recommendations, links, licenses, version compatibility, and reuse decisions are in RESEARCH_SOURCES.md section 20.
+- No code, plugin, dependency, art, or data was imported. CI remains Godot 4.4.1 while user editor is 4.8; plugin compatibility must be reconciled before adoption.
+- Exact next task remains controlled Natural Earth Admin-1 data validation; apply offline geometry cleanup/simplification and deterministic data tests, then benchmark on Android before selecting runtime architecture.
