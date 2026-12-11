@@ -318,3 +318,12 @@ This is the compact continuity note for the recent development conversation. The
 - Commit `6047885d3704f409cd7a112bd00fb8630ea4526b`; committed file has 74 data rows.
 - Viewport-culling CI run `48854380818` succeeded; no Android performance measurement.
 - Next: source-only Goiás `BRA-1294` ring duplicate/self-intersection diagnosis. No geometry repair or import.
+
+
+## 2026-12-11 — user-confirmed UI/design sequence
+- User asked to record the previously explained milestone-based UI plan in GitHub so a new chat can continue consistently.
+- Added an explicit design sequence to ROADMAP.md: Milestone 0/1 map/HUD foundation; Milestone 2 main mobile design system and playable-slice/country-overview UI; Milestone 3 system panels developed alongside approved strategy systems; Milestone 4 responsive polish, accessibility, localization, performance/stability and Android release prep.
+- Updated PROGRESS.md, CONTINUE_HERE.md, and this summary so new sessions see the same sequence and do not treat it as a scope expansion.
+- Live repository before this documentation update: default branch main, latest commit f67592f9f8e97c2332ef762bef2d20a53961e31d; Actions run 48855347727 succeeded (Godot 4.4.1 headless/project-data checks only).
+- Current milestone remains 0/1. Current exact technical next task remains non-destructive inspection of Goiás BRA-1294 ring path between repeated vertex indices 263 and 348; no repair/import.
+- Documentation-only change: no game code, data, assets, dependencies, architecture, or gameplay scope changed.
