@@ -1,0 +1,75 @@
+adm0_a3_unmatched,feature_count,admin,geonunit,sov_a3,gu_a3,review_status
+ABW,1,Aruba,Aruba,NL1,ABW,REVIEW_REQUIRED
+AIA,15,Anguilla,Anguilla,GB1,AIA,REVIEW_REQUIRED
+ALD,11,Aland,Aland,FI1,ALD,REVIEW_REQUIRED
+AND,7,Andorra,Andorra,AND,AND,REVIEW_REQUIRED
+ASM,5,American Samoa,American Samoa,US1,ASM,REVIEW_REQUIRED
+ATC,1,Ashmore and Cartier Islands,,AU1,ATC,REVIEW_REQUIRED
+ATG,8,Antigua and Barbuda,Antigua|Barbuda,ATG,ACA|ACB,REVIEW_REQUIRED
+BHR,5,Bahrain,Bahrain,BHR,BHR,REVIEW_REQUIRED
+BLM,1,Saint Barthelemy,Saint Barthelemy,FR1,BLM,REVIEW_REQUIRED
+BMU,11,Bermuda,Bermuda,GB1,BMU,REVIEW_REQUIRED
+BRB,11,Barbados,Barbados,BRB,BRB,REVIEW_REQUIRED
+CLP,1,Clipperton Island,Clipperton Island,FR1,CLP,REVIEW_REQUIRED
+COK,11,Cook Islands,Cook Islands,NZ1,COK,REVIEW_REQUIRED
+COM,3,Comoros,Comoros,COM,COM,REVIEW_REQUIRED
+CPV,22,Cape Verde,Cape Verde,CPV,CPV,REVIEW_REQUIRED
+CSI,1,Coral Sea Islands,Coral Sea Islands,AU1,CSI,REVIEW_REQUIRED
+CUW,1,Curaçao,Curaçao,NL1,CUW,REVIEW_REQUIRED
+CYM,1,Cayman Islands,Cayman Islands,GB1,CYM,REVIEW_REQUIRED
+DMA,10,Dominica,Dominica,DMA,DMA,REVIEW_REQUIRED
+ESB,1,Dhekelia Sovereign Base Area,Dhekelia Sovereign Base Area,GB1,ESB,REVIEW_REQUIRED
+FRO,1,Faroe Islands,Faroe Islands,DN1,FRO,REVIEW_REQUIRED
+FSM,4,Federated States of Micronesia,Federated States of Micronesia,FSM,FSM,REVIEW_REQUIRED
+GGY,1,Guernsey,Guernsey,GB1,GGY,REVIEW_REQUIRED
+GIB,1,Gibraltar,Gibraltar,GB1,GIB,REVIEW_REQUIRED
+GRD,7,Grenada,Grenada,GRD,GRD,REVIEW_REQUIRED
+GUM,1,Guam,Guam,US1,GUM,REVIEW_REQUIRED
+HKG,18,Hong Kong S.A.R.,Hong Kong S.A.R.,CH1,HKG,REVIEW_REQUIRED
+HMD,1,Heard Island and McDonald Islands,Heard Island and McDonald Islands,AU1,HMD,REVIEW_REQUIRED
+IMN,1,Isle of Man,Isle of Man,GB1,IMN,REVIEW_REQUIRED
+IOA,2,Indian Ocean Territories,Christmas Island|Cocos (Keeling) Islands,AU1,CCK|CXR,REVIEW_REQUIRED
+IOT,1,British Indian Ocean Territory,British Indian Ocean Territory,GB1,IOT,REVIEW_REQUIRED
+JEY,1,Jersey,Jersey,GB1,JEY,REVIEW_REQUIRED
+KAB,1,Baykonur Cosmodrome,Baykonur Cosmodrome,KA1,KAB,REVIEW_REQUIRED
+KAS,1,Siachen Glacier,Siachen Glacier,KAS,KAS,REVIEW_REQUIRED
+KIR,2,Kiribati,Kiribati,KIR,KIR,REVIEW_REQUIRED
+KNA,14,Saint Kitts and Nevis,Saint Kitts and Nevis,KNA,KNA,REVIEW_REQUIRED
+LCA,11,Saint Lucia,Saint Lucia,LCA,LCA,REVIEW_REQUIRED
+LIE,11,Liechtenstein,Liechtenstein,LIE,LIE,REVIEW_REQUIRED
+MAC,1,Macau S.A.R,Macao S.A.R,CH1,MAC,REVIEW_REQUIRED
+MAF,1,Saint Martin,Saint Martin,FR1,MAF,REVIEW_REQUIRED
+MCO,1,Monaco,Monaco,MCO,MCO,REVIEW_REQUIRED
+MDV,21,Maldives,Maldives,MDV,MDV,REVIEW_REQUIRED
+MHL,2,Marshall Islands,Marshall Islands,MHL,MHL,REVIEW_REQUIRED
+MLT,68,Malta,Malta,MLT,MLT,REVIEW_REQUIRED
+MNP,4,Northern Mariana Islands,Northern Mariana Islands,US1,MNP,REVIEW_REQUIRED
+MSR,3,Montserrat,Montserrat,GB1,MSR,REVIEW_REQUIRED
+MUS,16,Mauritius,Mauritius,MUS,MUS,REVIEW_REQUIRED
+NFK,1,Norfolk Island,Norfolk Island,AU1,NFK,REVIEW_REQUIRED
+NIU,1,Niue,Niue,NZ1,NIU,REVIEW_REQUIRED
+NRU,14,Nauru,Nauru,NRU,NRU,REVIEW_REQUIRED
+PCN,1,Pitcairn Islands,Pitcairn Islands,GB1,PCN,REVIEW_REQUIRED
+PGA,1,Spratly Is.,Spratly Islands,PGA,PGA,REVIEW_REQUIRED
+PLW,16,Palau,Palau,PLW,PLW,REVIEW_REQUIRED
+PYF,5,French Polynesia,French Polynesia,FR1,PYF,REVIEW_REQUIRED
+SGP,5,Singapore,Singapore,SGP,SGP,REVIEW_REQUIRED
+SGS,1,South Georgia and the Islands,South Georgia and South Sandwich Islands,GB1,SGS,REVIEW_REQUIRED
+SHN,3,Saint Helena,Saint Helena,GB1,SHN,REVIEW_REQUIRED
+SMR,9,San Marino,San Marino,SMR,SMR,REVIEW_REQUIRED
+SPM,2,Saint Pierre and Miquelon,Saint Pierre and Miquelon,FR1,SPM,REVIEW_REQUIRED
+STP,2,Sao Tome and Principe,Sao Tome and Principe,STP,STP,REVIEW_REQUIRED
+SXM,1,Sint Maarten,Sint Maarten,NL1,SXM,REVIEW_REQUIRED
+SYC,26,Seychelles,Seychelles,SYC,SYC,REVIEW_REQUIRED
+TCA,6,Turks and Caicos Islands,Turks and Caicos Islands,GB1,TCA,REVIEW_REQUIRED
+TON,5,Tonga,Tonga,TON,TON,REVIEW_REQUIRED
+TUV,1,Tuvalu,Tuvalu,TUV,TUV,REVIEW_REQUIRED
+UMI,8,United States Minor Outlying Islands,Baker Island|Howland Island|Jarvis Island|Johnston Atoll|Midway Islands|Navassa Island|Wake Atoll,US1,BQI|DQI|FQI|HQI|JQI|LQI|MQI|WQI,REVIEW_REQUIRED
+USG,1,US Naval Base Guantanamo Bay,US Naval Base Guantanamo Bay,CU1,USG,REVIEW_REQUIRED
+VAT,1,Vatican,Vatican,VAT,VAT,REVIEW_REQUIRED
+VCT,6,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,VCT,VCT,REVIEW_REQUIRED
+VGB,1,British Virgin Islands,British Virgin Islands,GB1,VGB,REVIEW_REQUIRED
+VIR,3,United States Virgin Islands,United States Virgin Islands,US1,VIR,REVIEW_REQUIRED
+WLF,3,Wallis and Futuna,Wallis and Futuna,FR1,WLF,REVIEW_REQUIRED
+WSB,1,Akrotiri Sovereign Base Area,Akrotiri Sovereign Base Area,GB1,WSB,REVIEW_REQUIRED
+WSM,11,Samoa,Samoa,WSM,WSM,REVIEW_REQUIRED
