@@ -117,3 +117,12 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Preferred future live editor bridge: hybridindie/godot-mcp stable when a supported host/client exists. Desktop alternatives: Godot MCP Toolkit and Beckett Lite. OREBRON is fallback. Android Godot MCP experiment remains research-only; do not install/expose current version because license/security/client path are unverified.
 - Claude may be connected later. User explicitly said not now; do not connect, request credentials, or change integrations until they say it is ready.
 - AI helpers are development-only, not game dependencies. Keep GitHub as source of truth.
+
+
+## Latest continuation — 2026-12-11
+- Read `COUNTRY_PROVINCE_SCHEMA.md` before preparing province data. It defines immutable IDs, source crosswalks, parent-country references, geometry checks, and import gates.
+- Existing country GeoJSON has 177 features and unique ISO3 codes; `data/countries.json` is still a placeholder. No Admin-1 data has been imported.
+- Schema commit: `2d0f09ff74ef75be99b905d02fda1b0c9acc9e4b`. Source policy/Claude note is in commit `2d0a4f78943cb7dd1ec4eaa0c510b4d2e4f8dcdf`.
+- Actions run 48803902120 passed on commit 2d0a4f78943cb7dd1ec4eaa0c510b4d2e4f8dcdf. It checks Godot 4.4.1 headless import and existing country data only.
+- Exact next task: validate the official Natural Earth Admin-1 v5.1.1 archive: attributes, unique source keys, geometry, coverage, parent-country matches, and size. Do not import before reporting validation.
+- No game code, plugin, asset, or gameplay system changed in the schema step. Landscape/touch still need phone validation.
