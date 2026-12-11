@@ -704,3 +704,43 @@ This is a data-inspection checkpoint, not an import approval. No game code, proj
 - Keep current 177-country map as the far-zoom baseline.
 - Still required: official ZIP download/checksum verification when available; polygon topology/self-intersection and overlap checks; explicit resolution/reporting of 458 unmatched-parent features; a reduced mobile data artifact and size/memory benchmark; meaningful Android visual/touch test.
 - No Province Map Builder, tile reader, new renderer, addon, or other dependency is selected by this checkpoint.
+
+## 24. Additional AI helpers and phone-only workflow review (2026-12-11)
+
+Research only. No plugin, server, API key, dependency, or project code was installed or changed. Existing source-policy rules remain in force: these are candidates, not approvals.
+
+### 24.1 Android-first in-editor assistant candidate: GD AI Assistant
+- Repository: https://github.com/MASTE2REZVE/gd-ai-assistant — root LICENSE is MIT; latest visible release is v1.1.0 (2026-10-21); latest inspected commit is unsigned (c248ea8b21ff834bf0cea4f332ee341dd777000c).
+- README claims Android-first design, tablet testing, Godot 4.4+ requirement, and testing on Godot 4.7.2 stable. It includes an in-editor chat/agent, project/scene/script/editor tools, scene run/error retrieval, and ASK/PLAN/AGENT/AUTO modes. AGENT is described as asking for approval before each edit.
+- Source inspection confirmed a user://gd_ai_assistant.cfg ConfigFile settings store, project path guard (blocks .., project.godot, .godot, .git, .import, .uid, and the add-on's own source from writes), local backup/restore code, post-write script/scene/resource verification, and an editor run/error tool. Backup retention is capped at 20 files. This was a targeted code review, not a full security audit or independent Android test.
+- The plugin requires a provider API key for remote services; README lists providers with varying free tiers. ConfigFile storage under user:// is not a reason to assume keys are encrypted or free API use is unlimited. It is not a ChatGPT/GitHub bridge, and the README's advertised safeguards have not been independently tested on this project.
+- Decision: most relevant new phone-side experiment, but research-only. Before any trial, audit provider/network handling, all file-write/delete/scene-save paths, tool approval flow, backup rollback and Android UI/performance. Test only in a disposable branch/copy with no production secrets. Do not install into the main game yet.
+
+### 24.2 Native Godot MCP candidate: Godot MCP Native
+- Repository: https://github.com/yurineko73/Godot-MCP-Native — MIT; current Asset Store listing version 1.0.8, minimum Godot 4.6, last updated 2026-07-30, explicitly marked unstable.
+- Native Godot implementation; no Node.js/Python runtime dependency in the plugin; Asset Store advertises 155 tools for scene/script/node/editor/runtime/debug operations. It supports HTTP or stdio transport. HTTP authentication is optional in its configuration, while the publisher's own security guidance says to enable authentication, use a strong token, never commit tokens, and use HTTPS for remote access.
+- It may be easier to install in an Android editor than desktop-host bridges, but the source does not prove Android editor operation or a supported ChatGPT mobile client path. HTTP mode is not permission to expose an unauthenticated editor server to a network.
+- Decision: research-only fallback, not approved to install. Require an Android smoke test, exact editor-version test, authentication-on default, least-privilege toolset, loopback-only access unless a secure reviewed tunnel is explicitly designed, and a working MCP client path.
+
+### 24.3 Desktop/cloud bridge update: Godot AI
+- Repository: https://github.com/hi-godot/godot-ai — MIT; upstream README currently states Godot 4.5+ (4.7+ recommended), uv/Python server, MCP client, 46 tools / 120+ operations, authenticated local connections, loopback-only editor WebSocket, and signed releases. It sends limited anonymous usage metadata; the project documents opt-out using GODOT_AI_DISABLE_TELEMETRY=true or DISABLE_TELEMETRY=true.
+- Strong security/documentation posture and useful live scene/script/run/test/screenshot access. However it requires a local Python/uv host and a separate MCP client. No Android-hosted ChatGPT connection was demonstrated.
+- Decision: desktop/cloud-host candidate only. It does not solve the current phone-only workflow; no install.
+
+### 24.4 Codex and ChatGPT cloud task availability
+- OpenAI Help Center: Codex is included across ChatGPT plans, but Codex Cloud is not included with Free or Go; eligible paid/workspace plans can create/publish an environment on web or desktop and then continue cloud tasks on mobile. Sources: https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan and https://help.openai.com/en/articles/20001545-using-codex-cloud.
+- This project can already be inspected, edited in controlled batches, committed, and CI-checked through the currently connected GitHub tools in this session. Therefore no plan change or extra service is needed for the current repository workflow. Codex Cloud is a possible future workflow only if the account/workspace becomes eligible and an environment can be prepared.
+- The regular GitHub connector documented by OpenAI is primarily read/search; Codex is the product path for code-writing/pushing in that standard experience. The active GitHub tool connection available in this project session currently exposes repository write actions, which have been used and verified.
+
+### 24.5 Official Android editor constraints
+- Godot's official Android editor documentation describes the editor as early access; it notes no external script editor support and phone UX not optimized. It also says Forward+ is not recommended due to severe performance issues. Source: https://docs.godotengine.org/en/stable/tutorials/editor/using_the_android_editor.html.
+- These limitations reinforce the project's approach: keep code/review/CI work in GitHub where possible; use the Android editor primarily for project import, running, and device-specific visual/touch verification. Do not assume an editor plugin or MCP server is Android-compatible solely because it is written in GDScript.
+
+### 24.6 Recommendation for this project
+1. Use now: current ChatGPT + connected GitHub tools + GitHub Actions. This already permits controlled repository work and repeatable headless validation.
+2. Best phone-side candidate to investigate later: GD AI Assistant, only in a disposable copy after a full source/security/Android compatibility check. Its API-key/provider model is separate from ChatGPT and may incur provider usage limits/costs.
+3. Potential native bridge experiment: Godot MCP Native, only after its unstable status, auth defaults, Android support, and client connectivity are resolved.
+4. Desktop/cloud future: Godot Editor MCP or Godot AI with a compatible host/client; neither should be installed in the game runtime.
+5. Never install two editor agents/MCP bridges together for the first test. Keep main branch clean, ask before enabling any tool with write/execute permissions, and review every diff.
+
+No helper was installed or approved by this research.
