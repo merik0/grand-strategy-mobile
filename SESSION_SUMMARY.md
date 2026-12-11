@@ -61,3 +61,12 @@ This is the compact continuity note for the recent development conversation. The
 - CI run 48793979518 was in progress at last check. No success claim until verified.
 - Selection logic change is committed but not yet runtime-tested. Renderer still fills only outer rings; visual rendering of holes remains unresolved.
 - Exact next task: verify Actions, then continue the smallest verified Milestone 0/1 map-foundation improvement.
+
+## 2026-12-11 — GeoJSON interior-ring rendering
+- Inspected the live renderer, progress/handoff files, research catalog, and GeoJSON structure. Found exactly one interior ring in the dataset: South Africa; Lesotho is a separate feature drawn later.
+- Updated `scripts/main.gd` to paint the interior ring using the map background before later country features are drawn, so Lesotho can appear inside its geographic boundary. This is a small adaptation of the current renderer, not a new map system or dependency.
+- Commit: `98e5d1b83e4460b7c265f7ce4c15be0c3bab86cb`.
+- Source re-fetch confirmed the saved code. Actions run `48795416824` was queued at the last check; no CI success claimed yet.
+- No Godot 4.8 runtime or Android visual/performance test has been performed for this rendering change.
+- Next: verify CI, then request one landscape screenshot to verify the map layout and South Africa/Lesotho rendering.
+
