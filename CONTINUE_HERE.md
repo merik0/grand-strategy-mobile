@@ -58,3 +58,11 @@ Implementation is authorized only within GAME_FEATURES.md and the existing roadm
 
 ## ALWAYS-CURRENT GITHUB RULE
 GitHub is the canonical project memory. Synchronize progress, handoff, decisions, tests, sources/licenses, latest verified commit, limitations, and one exact next task after every meaningful change. Reconcile documents when rules/phases change. Verify saved files and CI before ending a session. Never leave stale instructions for a new chat.
+
+
+## Latest verified implementation update — 2026-12-11
+- Commit: fa40577b26c4df8aba4cf03bf46a447c576e64be.
+- scripts/main.gd now prevents a multi-touch gesture's final release from triggering a country tap. Source fetch confirmed the saved code.
+- GitHub Actions run 48791470497 was in progress at last check; verify before claiming success.
+- Phone test still required: pinch zoom, then release both fingers; no country should become selected as a side effect.
+- Next task: verify Actions, inspect any failure, and request this short device test. Do not add new gameplay features.
