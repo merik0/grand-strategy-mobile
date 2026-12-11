@@ -159,3 +159,12 @@ undefined
 - [ ] Verify CI run `48854380818`.
 - [ ] Measure Android frame rate/frame time at world view and zoomed regional view; compare before/after if baseline is available.
 - Do not claim a measured performance gain until device testing. Continue with small map-foundation optimizations only; no new strategy feature without approved scope.
+
+
+## 2026-12-11 — Admin-1 crosswalk review checkpoint
+- [x] Reopen and verify the user's source archive (size/hash/ZIP integrity).
+- [x] Recompute the 74 unmatched `adm0_a3` groups / 458 features against the game's 177 country ISO3 codes.
+- [x] Add review-only CSV `data/review/admin1_unmatched_parent_crosswalk_review.csv`; all 74 rows retain `REVIEW_REQUIRED` and source fields. No automatic mapping or data import.
+- [x] Verify viewport-culling CI run `48854380818` = success (headless Godot 4.4.1 only).
+- [ ] Inspect Goiás `BRA-1294` repeated/consecutive/near-duplicate ring coordinates and self-intersection using unchanged source bytes; diagnosis only.
+- [ ] After that, continue evidence-backed crosswalk classifications; keep ambiguous/special/disputed rows `REVIEW_REQUIRED`.
