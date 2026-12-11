@@ -122,3 +122,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Not tested: Godot 4.8 runtime rendering, visual coastline/outline quality, and Android performance. The cutout approach uses the current flat map background, so it is suitable for the present uniform background; revisit if the map background becomes textured.
 - Current milestone remains 0/1 mobile map foundation. Exact next task: verify CI; if it passes, arrange one landscape phone screenshot to visually confirm the South Africa/Lesotho area and overall map layout. Do not move to province data until the current map foundation is visually verified.
 
+
+## 2026-12-11 — province-data source evaluation
+- Reviewed the official Natural Earth 1:10m Admin-1 States/Provinces source and the Province Map Builder candidate against the live project engine/CI constraints.
+- Recommended data candidate: official Natural Earth 5.1.1 Admin-1 (over 4,500 first-order subdivisions; 14.22 MB package). It is public-domain Natural Earth data, but the publisher labels the theme beta, documents small-country/disputed-area coverage gaps, and warns that subdivision boundaries/codes change frequently.
+- Province Map Builder 0.3.1 is listed MIT and Godot 4.6, but is marked unstable; user's editor is reported 4.8 and CI remains 4.4.1. Exact source and Android runtime compatibility remain unverified. Do not integrate it.
+- No province data or plugin was copied into the game. No code or game behavior changed in this research/documentation step.
+- Next exact task: define stable country/province IDs and parent-country linkage using current country ISO3 IDs, then download and validate the official Admin-1 source in a separate data-preparation step before committing any gameplay data.
