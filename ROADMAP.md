@@ -122,3 +122,11 @@ undefined
 - [ ] Verify CI run `48830179937`.
 - [ ] Verify updated HUD on Android alongside landscape map layout.
 - No gameplay system or Admin-1 province data added.
+
+
+## 2026-12-11 — map information HUD
+- [x] Display existing selected-country ISO3 identifier.
+- [x] Display existing selected-country continent beside ISO3 (commit `9844636246068d0e9561a98bdae6c2410aeab005`).
+- [ ] Verify CI run `48830914266`.
+- [ ] Confirm selected-country details fit and remain readable on Android landscape layout.
+- Next milestone after HUD validation: design/implement a country information panel using only current country attributes; no new systems until approved.
