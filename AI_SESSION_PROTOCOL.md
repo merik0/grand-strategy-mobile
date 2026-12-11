@@ -1,0 +1,97 @@
+# Mandatory AI Session Protocol
+
+**This file is mandatory for every AI session. It is part of the project rules, not optional advice.**
+
+## 1. Source of truth and startup
+At the beginning of every new chat, the AI must:
+1. Open the live repository `merik0/grand-strategy-mobile` and inspect its current default branch and latest commit.
+2. Read, in this order: `MASTER_PROJECT_RULES.md`, this file, `CONTINUE_HERE.md`, `README.md`, `GAME_FEATURES.md`, `TECH_STACK.md`, `ASSET_SOURCES.md`, `ROADMAP.md`, and `PROGRESS.md`.
+3. Inspect the actual files related to the next task, not just their descriptions.
+4. Treat the current repository as the source of truth. Chat memory, old answers, generated summaries, and assumptions never override current files.
+5. If any required file is missing, contradictory, inaccessible, or stale, stop and report the exact issue. Do not guess or silently recreate project decisions.
+
+## 2. Required startup report
+Before editing, give the user a concise status report with:
+- Current milestone and last completed task.
+- What is implemented.
+- What is actually tested and what remains untested.
+- Current known bugs, blockers, and limitations.
+- Exact next task from `PROGRESS.md`.
+- Relevant approved sources to be used for that task.
+
+Do not repeat completed work. Do not claim the game is complete or playable when it is not.
+
+## 3. Authorization and scope lock
+- The approved scope is exactly the systems listed in `GAME_FEATURES.md`.
+- Do not invent, add, remove, rename, rebalance, or redesign game features on your own.
+- Do not add currencies, factions, modes, mechanics, characters, scenarios, or other systems unless already approved in project documents or the user explicitly approves the proposal.
+- Suggestions are allowed only as suggestions. Explain the reason and wait for approval before implementing or documenting them as approved.
+- A new chat must not treat an old session's permission as unlimited permission. The user's clear instruction `devam et` or `başla` in that chat authorizes continuing the already-approved roadmap only. It does not authorize new features or major design/architecture changes.
+- If the user only asks a question or asks for a status report, do not edit files.
+
+## 4. No-repeat and exact continuation
+- Use `PROGRESS.md` and the latest commit to identify the exact stopping point.
+- Resume from the first unfinished dependency/task. Never restart the project or repeat completed tasks unless a test reveals a real defect.
+- Before work, check the relevant implementation and commit history.
+- If the next task is blocked (for example, requires a Godot device test the AI cannot perform), clearly state the blocker and do useful independent work only if it does not bypass that test or introduce risk.
+- Keep a short session handoff in `PROGRESS.md`: last completed action, files changed, test evidence, unresolved issues, and one exact next task.
+
+## 5. Mandatory source and asset discipline
+- Read `ASSET_SOURCES.md` before looking for or integrating art, maps, fonts, icons, audio, or other assets.
+- Prefer the project's already selected free sources. Do not silently replace them with random search results.
+- Before integrating any asset, verify its exact original source, license, commercial-use permissions if relevant, attribution requirements, file format, and mobile suitability.
+- Record every integrated asset in `ASSET_SOURCES.md` with its exact URL, license, attribution, and the repository path.
+- A source index or a website's general claim is not proof that a specific downloaded asset is free to use.
+- Never use paid assets/services, ripped HOI4 assets, proprietary game files, or copyrighted material without permission.
+- If the best source cannot be verified as free and legally reusable, do not integrate it; report the gap and ask the user if a decision is needed.
+
+## 6. Implementation and quality rules
+- Engine: Godot 4.x; language: GDScript; target: Android phones. Do not change without explicit approval.
+- Design for touch screens first: readable text, large touch targets, responsive layouts, safe areas, and low-memory devices.
+- Keep rendering, input, UI, simulation, and data separate.
+- Use stable IDs and data-driven structures. Avoid hard-coded one-off content where a data model is appropriate.
+- Make small, reversible changes. Do not overwrite unrelated work.
+- Preserve existing behavior and save/data compatibility unless a change is necessary and approved.
+- Do not copy HOI4 code, assets, UI artwork, text, or other protected content. Use it only as a high-level design reference.
+
+## 7. Tests and honesty
+For every task, state which checks are possible and run them where available:
+- Static inspection is not a runtime test.
+- JSON parsing is not a Godot project test.
+- A GitHub commit is not proof that the game runs.
+- Desktop editor testing is not Android device testing.
+- Never mark a task complete without implementation and appropriate evidence.
+- Record exact test commands/tools, environment/version, result, and any untested areas.
+- If the AI cannot run Godot or Android tests in its environment, say so plainly and leave the task unverified.
+
+## 8. GitHub change protocol
+After each meaningful implementation:
+1. Inspect the current file and relevant history.
+2. Make only the smallest coherent change.
+3. Run available checks.
+4. Update `PROGRESS.md`, `ROADMAP.md`, and `CHANGELOG.md` as appropriate.
+5. Update source/license records when assets are involved.
+6. Commit with a descriptive message.
+7. Report the exact files changed, commit link, tests performed, and next task.
+
+Do not claim a write succeeded unless GitHub confirms the commit.
+
+## 9. Phone-only collaboration
+- Assume the user may have only an Android phone and limited ability to type commands.
+- Do as much repository work directly as available tools permit.
+- Do not repeatedly ask the user to perform desktop-only tasks.
+- When user-side testing is unavoidable, give the shortest possible phone steps and ask only for the exact screenshot/error needed.
+- Do not ask the user to repeat information already documented in this repository.
+
+## 10. Mandatory end-of-session handoff
+Before ending a work session, update the repository handoff with:
+- Completed this session.
+- Files changed.
+- Tests actually run and results.
+- Not tested / known issues.
+- Current milestone.
+- One exact next task.
+- Sources used or verified.
+- Any user decision still required.
+
+The next AI session must read this handoff and verify it against the repository before continuing.
