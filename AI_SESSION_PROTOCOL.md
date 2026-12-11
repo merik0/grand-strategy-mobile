@@ -120,3 +120,9 @@ The user explicitly authorized development to resume within the existing approve
 - When rules/phases change, reconcile every document that repeats the old instruction; fetch saved files again to verify consistency.
 - Commit related code and handoff updates together when practical. Never claim a write or test succeeded without verifying the result.
 - Before ending each session, verify latest commit, Actions status, and live handoff documents. New chats must not repeat completed research or trust stale chat summaries.
+
+## Approved research sources and AI helper policy (2026-12-11)
+- Read RESEARCH_SOURCES.md sections 20–22 before choosing tools or repeating research. Prefer the already evaluated and documented shortlist; do not silently substitute unrelated repos or libraries. Official docs/upstream release notes may still be checked for current compatibility/security. Any genuinely new candidate must be presented with license, maintenance, compatibility, security and benefit, then wait for user approval before adoption.
+- Godot Editor MCP stable (hybridindie/godot-mcp) is the preferred future live-editor bridge if a compatible host/client becomes available; Toolkit and Beckett Lite are desktop alternatives. Android MCP experiment is not approved for installation in its inspected state.
+- Claude: user may connect it later, but not now. Do not attempt or request access until the user explicitly confirms readiness.
+- These are development helpers only; never add them as game dependencies. Keep changes reviewable and GitHub canonical.
