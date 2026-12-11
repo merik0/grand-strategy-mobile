@@ -159,3 +159,11 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Later game work not started: playable strategic slice (country overview, pause/time, province ownership, AI tick, save/load), core politics/diplomacy/economy/research/military/events, scenario/content/localization/polish, Android release.
 - No Admin-1 data import or gameplay code change in the latest documentation checkpoint.
 - **Next exact task:** user-side Android check of landscape map, zoom buttons, pan, tap, pinch, and multi-touch release. After that continue offline data validation. Keep every meaningful result in GitHub.
+
+## Latest handoff — AI helper research refresh (2026-12-11)
+- AI helper research expanded in RESEARCH_SOURCES.md section 24. Main findings: current GitHub + Actions workflow remains the practical primary tool; GD AI Assistant is the most relevant phone-side experiment but is not approved/installed; Godot MCP Native is MIT but marked unstable and has optional HTTP auth; Godot AI is a well-documented desktop-host bridge but requires uv/Python + MCP client. Codex Cloud is not included with Free/Go.
+- Targeted review of GD AI Assistant source found path guard, backups, post-write verification and local ConfigFile settings, but this is not a full security audit or proof of Android compatibility. Do not put production secrets into it or install into the main project without a separate review and user approval.
+- No addon, MCP server, API key, dependency, game code, data, or gameplay feature was installed/changed.
+- Latest CI before this research: run 48815931663 completed successfully.
+- Existing milestone status unchanged: mobile map foundation is implemented and CI-validated; actual Android visual/touch validation and Admin-1 full topology/provenance/mobile reduction remain open; playable strategy slice and later systems have not started.
+- Exact next task: continue offline Admin-1 provenance/topology and reduced-data checks; keep phone screenshot validation as a device-only gate. All meaningful discoveries remain recorded in GitHub.
