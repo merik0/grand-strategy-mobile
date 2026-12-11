@@ -304,3 +304,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - CI run `48830179937` was queued when this note was written; verify its final result before treating the change as CI-validated.
 - No Android runtime test yet. No new gameplay feature, data, dependency, asset, or architecture change.
 - Next: verify CI, then continue the approved map foundation edge-case/layout checks. Keep Admin-1 data out of runtime until its validation and parent mapping gates are resolved.
+
+
+## 2026-12-11 — selected-country continent detail
+- Commit `9844636246068d0e9561a98bdae6c2410aeab005` adds the existing GeoJSON continent value next to ISO3 in the selected-country HUD. Clearing selection clears all selected metadata.
+- CI run `48830914266` queued; verify result. Phone-side visual test pending.
+- No gameplay or province-data scope expansion.
