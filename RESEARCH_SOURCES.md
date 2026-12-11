@@ -618,3 +618,40 @@ The user asked for helpers that let an AI inspect and work with the actual Godot
 - No AI agent addon, external server, package, or dependency was installed or copied into the game.
 - Top desktop candidates: Godot MCP Toolkit (broad toolkit) and Beckett Lite (embedded, inspect/run/observe). OREBRON is another capable alternative. Do not integrate multiple MCP bridges simultaneously.
 - The game itself should remain independent of all these developer-only helpers.
+
+## 22. Live Godot editor control and Android-hosted MCP — deeper research (2026-12-11)
+
+This section answers whether an AI assistant can inspect/control the actual editor, including the user's Android-only workflow. It adds an Android-hosted experiment to section 21's desktop options; it does not approve installation.
+
+### 22.1 Best overall live-editor bridge: Godot Editor MCP
+- Repository: https://github.com/hybridindie/godot-mcp (MIT; upstream default branch inspected; repository updated 2026-12-09).
+- Stable channel 2026.11.04: Godot 4.4–4.7, validated on 4.7; beta channel 2026.11.04b2: verified against Godot 4.8-beta2. README requires Python 3.11+, uv, an in-editor addon and a local MCP server.
+- Inspected capabilities: live scene tree/project settings, scene/node/script/signal editing through editor APIs, GDScript parse checks, play/run, runtime input, logs, screenshots, performance profiling, export/build, static analysis and cross-scene refactors. It documents dry-run/confirm/precondition gates, mutation persistence verdicts, audit history and project-defined tools.
+- Stable branch: https://github.com/hybridindie/godot-mcp/tree/stable. Main is beta; never mix server/addon versions. MIT license: https://github.com/hybridindie/godot-mcp/blob/stable/LICENSE.
+- Host limitation: requires a local Python/uv MCP host and compatible MCP client, plus enabling the Godot addon. Strongest general candidate if a supported desktop/cloud development host becomes available. This ChatGPT conversation cannot directly attach to an arbitrary localhost MCP server just because the Godot addon is installed.
+- Decision: top overall candidate, not installed. Prove exact user's Godot build compatibility and a supported MCP client/host path first. The 4.8 beta channel does not prove support for every 4.8 stable/custom build.
+
+### 22.2 Android-specific experiment: Godot MCP Android
+- Repository: https://github.com/GeorgeMee/godot-mcp-android (main; last pushed 2026-06-29; small project, 4 stars / 1 fork at inspection; no root LICENSE file found).
+- README describes an experimental Godot editor plugin for AI agents running in Termux or on a PC. It starts HTTP JSON-RPC on 127.0.0.1:8765 and WebSocket on 127.0.0.1:8766 from inside the Android editor. Initial tools include project info, scene tree, add node, set node property, save scene, list/read/write files, scan filesystem, resource validation and editor log.
+- Inspected actual plugin.gd, mcp_http_server.gd, mcp_websocket_server.gd and mcp_dispatcher.gd. Code confirms localhost binding by default, but current HTTP/WS handlers do not authenticate requests; HTTP response sends Access-Control-Allow-Origin: *. README itself lists token-based access and allowlist as future work before exposing beyond localhost. Dispatcher exposes write_file/add_node/set_node_property/save_scene. No root license was found. Latest commit inspected: 5df91076250ece38ab182b2ca8b8a4a5d9a2d938 (2026-06-29).
+- This is a genuine phone-side experiment and worth tracking, but it is not approved for installation/use: experimental, no verified license, no auth/allowlist, broad write/editor mutation tools, and no demonstrated secure bridge into this ChatGPT session. Keep bound to loopback; never expose it to LAN/public internet or use a tunnel/port-forward with this version.
+- Decision: research-only; do not install or copy. Revisit only after a license is added/verified, authentication + per-tool permissions + request limits are implemented and reviewed, compatibility is tested on the user's exact Android editor build, and a real supported AI client connection is demonstrated.
+
+### 22.3 Other editor bridges revisited
+- Godot MCP Toolkit: https://github.com/NPGameDev/godot-mcp-toolkit — MIT, broad editor/playtest API, but documented bridge requires desktop Node.js 22+ and Windows/macOS/Linux. Good desktop alternative, not Android-native.
+- Beckett Godot MCP Lite: https://github.com/beckettlab/beckett-godot-mcp — MIT Lite, embedded editor server with inspect/run/screenshot/runtime tree/logs/performance monitor; still requires a compatible local MCP client. Promising, but not proven as an Android-hosted ChatGPT bridge.
+- OREBRON: https://github.com/OREBRON/godot-mcp — Godot 4.4+, binary plus editor addon; local AI client required. Good desktop fallback.
+
+### 22.4 What ChatGPT can and cannot do in the current setup
+- Available today: connected GitHub integration can inspect repository files, make controlled file/commit updates, and read GitHub Actions. This is real project assistance, but not a live connection to the Godot app on the phone.
+- Not available in this conversation: direct access to the phone's Godot editor viewport, touch input, local filesystem, or arbitrary MCP endpoint at 127.0.0.1. Installing an addon alone does not grant ChatGPT mobile that access.
+- Termux may be able to act as a same-device local client for an Android plugin, but that would be a separate local agent/client workflow, not this ChatGPT session. Do not claim otherwise.
+- If a desktop/cloud host is later available, prefer Godot Editor MCP stable with exact matching addon/server version, or Toolkit; keep it on localhost, use explicit approval gates, review every diff, and keep GitHub as source of truth.
+
+### 22.5 Final decision and exact next step
+1. Do not install any editor bridge or modify game code now.
+2. For current phone-only work, continue GitHub-based code review/edit/test. Use the user's Godot app for actual on-device visual/touch checks only when needed.
+3. Keep hybridindie/godot-mcp as the first desktop/cloud-host candidate; keep GeorgeMee/godot-mcp-android as an experimental research lead only.
+4. Before any bridge integration, require: verified license, exact engine/editor compatibility, secure authentication, localhost-only binding, least-privilege tool allowlist, dry-run/confirm for mutations, audit trail, and a tested ChatGPT-compatible MCP host/client path.
+5. This research changed documentation only. No addon, server, package, or game code was installed/copied/modified.
