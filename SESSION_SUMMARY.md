@@ -166,3 +166,12 @@ This is the compact continuity note for the recent development conversation. The
 - Added architecture references and license cautions for Age Of History Of Conquest (GPL-3.0), SOVEREIGN (license not found; no reuse), and Sparta (MIT but Godot 4.7/out of current scope).
 - Added official Godot renderer, profiling, navigation, thread-safety and mobile QA references.
 - No code/assets/data/dependencies/renderer settings or gameplay scope changed.
+
+
+## 2026-12-11 — multi-touch gesture correction
+- Audited current repository startup files, project settings, scene, workflow, world-data validator, and live map input script.
+- Found and corrected pinch-release state handling: a multi-touch gesture no longer falls through into one-finger panning when one finger is lifted.
+- Changed only `scripts/main.gd`; commit `559afcdd3a0c0f0a5a602bdb8716228dc75ab822`.
+- CI had passed on the prior commit (run 48820609781); latest commit CI and Godot/Android runtime behavior still need verification.
+- No province data import, plugin, dependency, asset, gameplay feature, or architecture change.
+- Next: verify latest Actions, then continue existing map-foundation QA.
