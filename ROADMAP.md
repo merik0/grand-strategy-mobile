@@ -77,3 +77,10 @@ Do not mark tasks complete until implementation and evidence exist.
 - Implemented and CI-validated: country map foundation, landscape configuration, on-screen zoom controls, pan/tap/pinch input code, country/province schema, and existing 177-country data validation.
 - Still awaiting Android device visual/touch verification, full Admin-1 validation and mobile-size benchmark, then a playable strategic slice and later core systems/content/release.
 - Latest verified CI run: `48814592034`, completed successfully on the documentation checkpoint.
+
+
+## 2026-12-11 — Admin-1 source and schema review
+- Official Natural Earth v5.1.1 Admin-1 source page and public-domain terms rechecked. Beta caveats documented: missing small/disputed jurisdictions, incomplete statistical codes, uncertain/blank names, frequent administrative changes and possible reprojection issues from insufficient vertices.
+- Official archive/checksum remains unverified; full topology validation remains incomplete. Existing pinned source export still has 4,596 features, 4,138 exact parent matches and 458 unmatched parent-code features.
+- Canonical ID schema confirmed as COUNTRY_PROVINCE_SCHEMA.md. Older conflicting docs/PROVINCE_DATA_SCHEMA.md marked superseded for ID decisions.
+- No import or runtime/gameplay code change. Next: verify official archive and topology, then measure reduced mobile data before any integration.
