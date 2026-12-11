@@ -298,3 +298,9 @@ This is the compact continuity note for the recent development conversation. The
 - Updated zoom-in/out hit-test layout to match rendered HUD buttons after the panel height change. Commit `9d0ab740e51a1e0e2b4a8dfaad689b304d3c860f`.
 - CI run `48834242056` queued; Android touch test pending.
 - No gameplay/province data changes.
+
+
+## 2026-12-11 — responsive HUD text layout
+- Bounded map header and country info text draw widths to the actual panel interior, improving narrow-screen layout behavior. Commit `d959fe1e54bab1e533f7abf39d765131df970346`.
+- CI run `48834770249` queued at handoff; no Android runtime screenshot/test in this session.
+- No game feature or data additions.
