@@ -655,3 +655,52 @@ This section answers whether an AI assistant can inspect/control the actual edit
 3. Keep hybridindie/godot-mcp as the first desktop/cloud-host candidate; keep GeorgeMee/godot-mcp-android as an experimental research lead only.
 4. Before any bridge integration, require: verified license, exact engine/editor compatibility, secure authentication, localhost-only binding, least-privilege tool allowlist, dry-run/confirm for mutations, audit trail, and a tested ChatGPT-compatible MCP host/client path.
 5. This research changed documentation only. No addon, server, package, or game code was installed/copied/modified.
+
+
+## 23. Natural Earth Admin-1 v5.1.1 — pinned source-data validation (2026-12-11)
+
+This is a data-inspection checkpoint, not an import approval. No game code, project data, renderer, dependency, or gameplay scope was changed.
+
+### 23.1 Exact source inspected
+- Official dataset page: https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
+- Official dataset page lists version 5.1.1, over 4,500 internal first-order divisions, and a 14.22 MB archive. It explicitly labels the theme beta and documents missing coverage for Antarctica, some disputed areas, tiny island nations, and principalities.
+- Official maintained source repository inspected: https://github.com/nvkelso/natural-earth-vector
+- Pinned upstream repository commit: `ca96624a56bd078437bca8184e78163e5039ad19`.
+- Pinned version file: `10m_cultural/ne_10m_admin_1_states_provinces.VERSION.txt`, content `5.1.1`, blob SHA `ac14c3dfaa865ea332c62348d1bca867bdbbd1cf`.
+- Inspected GeoJSON export: `geojson/ne_10m_admin_1_states_provinces.geojson`, blob SHA `4a8438f98ac7dfec7dc1739b1eaf91398ad33f22`, 39,959,249 UTF-8 characters.
+- Important provenance limitation: the official Natural Earth ZIP archive was not successfully downloaded in this environment. Inspection used the version-pinned Natural Earth-maintained GitHub source/export. Do not claim archive checksum or byte-for-byte equivalence to the official ZIP.
+
+### 23.2 Structural results from the pinned GeoJSON
+- 4,596 features; 4,596 unique `adm1_code` values; no duplicate `adm1_code` values.
+- 4,501 distinct non-empty `iso_3166_2` values; this field is not unique across all features and must not be used as the permanent project ID.
+- Geometry types: 3,945 Polygon and 651 MultiPolygon; no other or empty geometry types.
+- 1,295,319 coordinate positions; 8,646 rings; 111 interior rings across 94 features.
+- Basic checks found 0 non-finite/out-of-range coordinates, 0 unclosed rings, and 0 rings shorter than four positions.
+- These checks do not prove polygon topology, absence of self-intersections, overlap correctness, or political completeness. Those remain separate validation gates.
+- `name` and `name_en` are empty for 7 features. Do not invent names.
+- `type_en` is empty for 372 features; administrative type labels are inconsistent across countries and should be optional metadata, not a gameplay rule.
+
+### 23.3 Parent-country matching against current project data
+- Current project Admin-0 file: `data/world_countries.geojson`, 177 features with `iso3` project-country codes.
+- Exact match on Admin-1 `adm0_a3` to project `iso3`: 4,138 of 4,596 Admin-1 features.
+- All 177 current project country codes have at least one exact-matching Admin-1 feature.
+- Remaining 458 features use 74 distinct `adm0_a3` values absent from the current 177-country file. No safe automatic fallback to `sov_a3` was found for those unmatched features.
+- Do not silently attach those 458 features to a sovereign state, add new countries, or discard them. Keep them in an unresolved-parent report until the user-approved project scope and a deterministic mapping policy resolve them.
+- Parent links must use the project's stable `cty:<ISO3>` IDs only after an exact validated crosswalk exists.
+
+### 23.4 Mobile-size implication
+- The inspected GeoJSON export is about 39.96 MB text, versus about 128 KB for the current 177-country GeoJSON (roughly 312 times as large).
+- The official ZIP listing is 14.22 MB compressed; compressed size is not a runtime-memory estimate.
+- Do not load the full Admin-1 GeoJSON into the current Android map just because the archive is downloadable. Keep the existing Admin-0 layer; perform data reduction/partitioning experiments offline and benchmark before any runtime architecture decision.
+
+### 23.5 Licensing and data caveats
+- Natural Earth's official Terms of Use state that its vector/raster data is public domain and may be used commercially or modified: https://www.naturalearthdata.com/about/terms-of-use/
+- Natural Earth's Admin-1 page warns the theme is beta, that some tiny/disputed jurisdictions are absent, and that subdivision boundaries/codes change frequently.
+- Natural Earth licensing clarification discusses GADM-dependent Admin-1 attributes (English type and valid-from/valid-to fields) and recommends removing those columns if avoiding the related licensing concern. Before any derivative export, inspect the actual source attributes and exclude those GADM-dependent fields from the project copy; do not assume public-domain status resolves third-party attribute caveats.
+- Keep provenance, source codes, source version, and processing history. Do not treat names/statistical codes as permanent identity.
+
+### 23.6 Decision and remaining gates
+- Candidate accepted for further offline preparation only; not approved for runtime import.
+- Keep current 177-country map as the far-zoom baseline.
+- Still required: official ZIP download/checksum verification when available; polygon topology/self-intersection and overlap checks; explicit resolution/reporting of 458 unmatched-parent features; a reduced mobile data artifact and size/memory benchmark; meaningful Android visual/touch test.
+- No Province Map Builder, tile reader, new renderer, addon, or other dependency is selected by this checkpoint.
