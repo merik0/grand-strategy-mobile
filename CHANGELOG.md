@@ -81,3 +81,9 @@
 - Country hit-testing now excludes GeoJSON interior rings (holes) after confirming the point is inside the outer ring. Commit: b6fc5d07892be8c68b9283d88b5a2789276d3940.
 - Updated progress/handoff documentation and corrected README's stale research-only phase statement.
 - CI run 48793979518 was pending at documentation time; runtime and Android behavior remain unverified.
+
+## 2026-12-11 — GeoJSON interior-ring rendering
+- Added rendering of the current dataset's GeoJSON interior ring as a background cutout; later country features (including Lesotho) are still drawn in normal dataset order.
+- Preserved the existing cached-polygon architecture; no dependency or gameplay feature added.
+- Commit: `98e5d1b83e4460b7c265f7ce4c15be0c3bab86cb`. CI run `48795416824` was queued at the last check; runtime/Android visual validation remains pending.
+
