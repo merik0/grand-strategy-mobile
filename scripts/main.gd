@@ -59,31 +59,43 @@ func _build_country_shapes() -> void:
         for polygon in polygons:
             if not polygon is Array or polygon.is_empty():
                 continue
-            var coordinates: Array = polygon[0]
-            var ring := PackedVector2Array()
+            var ring := _build_geo_ring(polygon[0])
+            if ring.size() < 3:
+                continue
+
+            var holes: Array[PackedVector2Array] = []
+            for ring_index in range(1, polygon.size()):
+                var hole := _build_geo_ring(polygon[ring_index])
+                if hole.size() >= 3:
+                    holes.append(hole)
+
             var min_lon := INF
             var min_lat := INF
             var max_lon := -INF
             var max_lat := -INF
-            for coordinate in coordinates:
-                if not coordinate is Array or coordinate.size() < 2:
-                    continue
-                var lon := float(coordinate[0])
-                var lat := float(coordinate[1])
-                ring.append(Vector2(lon, lat))
-                min_lon = minf(min_lon, lon)
-                min_lat = minf(min_lat, lat)
-                max_lon = maxf(max_lon, lon)
-                max_lat = maxf(max_lat, lat)
-            if ring.size() >= 3:
-                country_shapes.append({
-                    "name": country_name,
-                    "ring": ring,
-                    "bounds": Rect2(
-                        Vector2(min_lon, min_lat),
-                        Vector2(max_lon - min_lon, max_lat - min_lat)
-                    )
-                })
+            for point in ring:
+                min_lon = minf(min_lon, point.x)
+                min_lat = minf(min_lat, point.y)
+                max_lon = maxf(max_lon, point.x)
+                max_lat = maxf(max_lat, point.y)
+
+            country_shapes.append({
+                "name": country_name,
+                "ring": ring,
+                "holes": holes,
+                "bounds": Rect2(
+                    Vector2(min_lon, min_lat),
+                    Vector2(max_lon - min_lon, max_lat - min_lat)
+                )
+            })
+
+func _build_geo_ring(coordinates: Array) -> PackedVector2Array:
+    var ring := PackedVector2Array()
+    for coordinate in coordinates:
+        if not coordinate is Array or coordinate.size() < 2:
+            continue
+        ring.append(Vector2(float(coordinate[0]), float(coordinate[1])))
+    return ring
 
 func _map_scale() -> float:
     var size := get_viewport_rect().size
@@ -270,10 +282,21 @@ func _select_country_at(screen_position: Vector2) -> void:
         if not bounds.has_point(world):
             continue
         var ring: PackedVector2Array = shape["ring"]
-        if ring.size() >= 3 and Geometry2D.is_point_in_polygon(world, ring):
-            selected_country = str(shape["name"])
-            queue_redraw()
-            return
+        if ring.size() < 3 or not Geometry2D.is_point_in_polygon(world, ring):
+            continue
+
+        var inside_hole := false
+        var holes: Array = shape.get("holes", [])
+        for hole in holes:
+            if Geometry2D.is_point_in_polygon(world, hole):
+                inside_hole = true
+                break
+        if inside_hole:
+            continue
+
+        selected_country = str(shape["name"])
+        queue_redraw()
+        return
     selected_country = ""
     queue_redraw()
 
