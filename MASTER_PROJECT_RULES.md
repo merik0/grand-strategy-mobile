@@ -47,26 +47,15 @@ A feature is complete only when its implementation exists, relevant checks pass,
 `AI_SESSION_PROTOCOL.md` is mandatory for every AI session. Read and follow it before any project work. It defines startup inspection, exact continuation, approved scope, source/license discipline, testing honesty, GitHub updates, and end-of-session handoff. If it conflicts with a casual assumption or an old chat summary, follow the live repository documents and ask the user when a real requirement conflict remains.
 
 
-## Research-first phase lock (user-approved — 2026-12-11)
-- The current phase is **research and preparation only**. Do not write, modify, refactor, or add game implementation code; do not import plugins/assets; do not change scenes or project settings until the user explicitly says to begin implementation.
-- During this phase, research the whole project needs: grand-strategy systems, province/map pipelines and editors, simulation/data architecture, UI/HUD, graphic themes/icons/fonts, mobile touch UX, save/load, settings, localization, performance, automated testing, and free asset sources.
-- Search GitHub and official/primary documentation broadly. Inspect real source files and exact license terms; distinguish verified facts from README claims and unverified compatibility.
-- Build and maintain a ranked research catalog with source URL, checked date, relevant files/features, license and attribution, engine/version, Android suitability, maintenance status, risks, and status (reference-only / candidate / approved / integrated).
-- Look for better alternatives before settling on a candidate. Do not assume the current shortlist is exhaustive or that a popular/starred repository is automatically best.
-- Do not copy entire repositories into our game. If later implementation is authorized, select only the smallest useful, license-compatible components and document provenance/notices.
-- Suggestions that would alter gameplay scope or architecture must be presented to the user first. Do not add them to approved design docs until the user approves.
-- End the research phase with a concise report of what was researched, strongest candidates, unresolved gaps, and whether meaningful further research remains. Only resume game implementation after explicit user authorization.
+## CURRENT PHASE — IMPLEMENTATION AUTHORIZED (2026-12-11)
+The user explicitly authorized development to resume within the existing approved GAME_FEATURES.md and ROADMAP.md scope. The earlier research-only lock is historical and superseded. Do not expand gameplay scope, change major architecture, use paid assets, or integrate dependencies with unresolved licenses/compatibility without asking the user.
 
 
-## Current phase override — implementation authorized (2026-12-11)
-The user explicitly authorized development to resume on 2026-12-11. This supersedes the earlier research-only phase lock below. Continue only the already approved scope in GAME_FEATURES.md and ROADMAP.md. This does not authorize scope expansion, new unapproved gameplay features, major architecture changes, paid resources, or dependencies with unresolved licenses/compatibility. Ask before those decisions.
-
-
-## Always-current GitHub source-of-truth rule (user-approved 2026-12-11)
-- GitHub is the canonical project memory. Keep it synchronized during every session, not just at the end.
-- Before work, verify the live default branch/latest commit and read the current handoff, progress, relevant design/source files, and latest test evidence. Live repository state overrides chat summaries.
-- After every meaningful implementation, test, discovery, blocker, or user decision, update the relevant documentation in the same session. At minimum keep PROGRESS.md, CONTINUE_HERE.md, and SESSION_SUMMARY.md aligned; update ROADMAP.md, CHANGELOG.md, RESEARCH_SOURCES.md, TECH_STACK.md, and ASSET_SOURCES.md when their facts change.
-- Always record current phase/milestone, implemented vs tested status, exact engine and CI versions, latest verified commit, test outcomes, limitations, sources/licenses, and one exact next task.
-- When a rule or phase changes, search and reconcile every handoff/status document that repeats the old rule. Fetch the saved files again to verify the final content is consistent.
-- Commit related code and handoff updates together when practical. Never claim a file update or test succeeded without checking the live saved file or result.
-- Before ending a session, verify latest commit, Actions status, and live handoff documents. New chats must not repeat completed research or trust stale chat summaries.
+## ALWAYS-CURRENT GITHUB SOURCE-OF-TRUTH RULE (user-approved 2026-12-11)
+- GitHub is the canonical project memory. Keep it synchronized throughout every session, not only at the end.
+- Before work, verify the live default branch/latest commit, current handoff/progress, relevant design/source files, and latest test evidence. Live repository state overrides chat summaries.
+- After every meaningful implementation, test, discovery, blocker, or user decision, update relevant docs in the same session. At minimum keep PROGRESS.md, CONTINUE_HERE.md, and SESSION_SUMMARY.md aligned; update ROADMAP.md, CHANGELOG.md, RESEARCH_SOURCES.md, TECH_STACK.md, and ASSET_SOURCES.md when their facts change.
+- Record phase/milestone, implemented vs tested status, exact engine/CI versions, latest verified commit, test outcomes, limitations, sources/licenses, and one exact next task.
+- When rules/phases change, reconcile every document that repeats the old instruction; fetch saved files again to verify consistency.
+- Commit related code and handoff updates together when practical. Never claim a write or test succeeded without verifying the result.
+- Before ending each session, verify latest commit, Actions status, and live handoff documents. New chats must not repeat completed research or trust stale chat summaries.
