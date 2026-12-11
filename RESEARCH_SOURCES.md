@@ -781,3 +781,24 @@ No helper was installed or approved by this research.
 - Mobile simplification/TopoJSON comparison: not run.
 - Android visual/touch check: still pending from the device.
 - No game data import, code change, new dependency, or architecture decision made by this review.
+
+
+## 26. Grand-strategy and Android tool scan — 2026-12-11
+
+This is a source-review shortlist only. No addon, code, project data, or architecture was changed.
+
+### Strong reference projects
+- **OpenGS** — https://github.com/Thomas-Holtvedt/opengs — MIT. Open-source Godot grand-strategy map with selectable provinces, map modes, smooth borders, country labels and an in-game province editor. Its current project configuration targets Godot 4.6 and Forward Plus (https://github.com/Thomas-Holtvedt/opengs/blob/main/project.godot). Use as an architecture/algorithm reference for map modes, province selection and border rendering; do not copy its 3D/Forward+ architecture into this project's existing 2D/mobile design without approval.
+- **OpenGS Map Tool** — https://github.com/Thomas-Holtvedt/opengs-maptool — MIT. Standalone Python desktop tool for generating province/territory maps and metadata, with density images, terrain assignment, lakes and jagged boundaries. It generates new procedural divisions from images; it is not a substitute for the project's real administrative-boundary source. Useful only for understanding offline map-authoring workflows or optional test fixtures.
+- **Civ2025** — https://github.com/Gamowy/Civ2025 — MIT, Godot 4.3 Android strategy-game reference. README lists generated maps, turn system, resources, city expansion, fog of war and units. Inspect for mobile UI/input, turn-loop and save/export patterns only; do not copy assets or game content and do not add its features to this project's scope.
+- **GS Map Editor** — https://github.com/OneBogdan01/gs-map-editor — MIT, Godot 4.5 C++ GDExtension. Has province/country editing, smooth borders and map texture pipeline experiments. It is a desktop/editor-oriented reference, with no verified Android build for this project; do not integrate binaries or change the renderer based on it.
+
+### Candidate addons and performance tools
+- **Province Map Builder** — https://github.com/oskarunn/province-map-builder and https://godotengine.org/asset-library/asset/4973 — MIT, version 0.3.1, marked unstable, supports Godot 4.6–4.6.3. Provides layered regions, Voronoi subdivision, region metadata, selection and pathfinding. This project's CI is currently Godot 4.4.1, so it is not a compatible drop-in. Also procedural subdivision differs from our official Admin-1 geography. Keep as a design/code reference only unless compatibility and data workflow are proven.
+- **Profily** — https://github.com/nodlag/profily — MIT, zero dependencies, Godot 4.6+. Reports FPS/1% lows, RAM/VRAM, draw calls, scene stats and includes tests/demo. Good future profiling candidate, but not compatible with current Godot 4.4.1 CI baseline without a deliberate engine upgrade; first use Godot's built-in profiler. Do not add it now.
+- **Godot SQLite** — https://github.com/2shady4u/godot-sqlite — MIT, Android arm64 support is listed. Current Asset Library v4.9 is marked unstable and requires Godot 4.7.1; listed download is 72.10 MB. This is too large/version-sensitive for immediate adoption. Re-evaluate only when save-game requirements justify a database and test actual Android export. JSON/resource-based save design may be enough initially; no storage architecture chosen here.
+
+### Compatibility and decision rule
+- Current CI baseline is Godot 4.4.1; the user's phone editor was previously observed as Godot 4.8.stable. These are not interchangeable. Any addon must be tested against the CI engine and Android export target before approval.
+- For every candidate, verify license file, exact release, engine version, platform binaries, source code, dependencies, maintenance/tests, project fit and measured performance. Prefer source/algorithm reuse and isolated experiments over copying full projects or adding dependencies.
+- No tool from this scan is approved for integration. No gameplay feature, renderer, database, map format or architecture decision was changed.
