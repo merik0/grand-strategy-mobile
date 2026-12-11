@@ -328,3 +328,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Commit `63cf80e8f0dfecb25fc5808b6686d74840974c05` highlights selected map features by ISO3 identity (with safe name fallback only when a code is missing), rather than display name alone. This supports multiple features/fragments sharing one country identity.
 - CI run `48833717847` queued; verify result. Phone visual test pending.
 - No province import or gameplay scope change.
+
+
+## 2026-12-11 — zoom control touch alignment
+- Commit `9d0ab740e51a1e0e2b4a8dfaad689b304d3c860f` aligns both zoom button hit-test rectangles with the rendered button position using the actual 112px country-panel layout, correcting the stale 86px offset.
+- CI run `48834242056` queued; verify result. Android touch behavior not yet tested.
+- No gameplay or data scope change.
