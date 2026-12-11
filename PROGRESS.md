@@ -429,3 +429,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Archive reverified: 14,909,524 bytes, SHA-256 `efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05`, ZIP integrity passed.
 - No code/data import or runtime change. No CI run needed for source-only analysis.
 - Next exact task: validate all neighboring Admin-1 boundaries around Goiás/DF, shared edges and positive-area overlaps, using a non-destructive report only.
+
+
+## 2026-12-11 — Goiás / DF neighboring-boundary validation
+- Diagnostic candidate: Goiás outer shell with the DF loop represented as a hole. Valid geometry, original area preserved to floating-point precision, zero positive-area overlap with DF.
+- Exact source DF boundary is fully identical to Goiás's 86-coordinate loop. The five valid shared-boundary neighbors are Bahia BRA-624, Mato Grosso BRA-602, Mato Grosso do Sul BRA-600, Minas Gerais BRA-601, and Tocantins BRA-596. Candidate overlap area with every neighbor is zero; shared boundaries remain coincident.
+- No geometry written, exported, imported, or committed. Original source archive unchanged. Visual renderer review still required.
+- Next exact task: inspect whether the current map renderer correctly paints the DF enclave as a hole; if not, propose a minimal rendering-only fix. Do not integrate Admin-1 geometry.
