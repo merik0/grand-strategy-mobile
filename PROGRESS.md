@@ -205,3 +205,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - No plugin, API key, server, dependency, game code, or data was added. No project architecture or gameplay scope changed.
 - Latest CI before this research: run 48815931663 completed successfully (Godot 4.4.1 headless validation, landscape config, current country data checks).
 - Next: continue offline Admin-1 topology/provenance/reduction validation and prepare a deterministic map smoke test; request device screenshot only at the next meaningful visual checkpoint.
+
+
+## 2026-12-11 — source validation status
+- Completed: rechecked official Natural Earth Admin-1 v5.1.1 source description and public-domain terms; captured beta/coverage/attribute/geometry caveats; detected and resolved a documentation precedence conflict by marking the older proposal superseded.
+- Still open: official ZIP checksum/byte verification, full topology/self-intersection/overlap validation, review/exclusion policy for 458 unmatched features, mobile simplification and measured size/performance, Android device visual/touch validation.
+- Existing pinned export counts are research facts only; no data has been imported. No gameplay/runtime code changed.
