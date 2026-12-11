@@ -138,3 +138,8 @@
 ## 2026-12-11 — map HUD continent detail
 - Added continent display next to ISO3 for the selected country, sourced from the existing GeoJSON. Commit `9844636246068d0e9561a98bdae6c2410aeab005`.
 - CI run `48830914266` queued; Android visual check pending.
+
+
+## 2026-12-11 — country information card
+- Expanded lower HUD to show a labelled country card with name, ISO3 and continent sourced from existing GeoJSON; adjusted map hit-test boundary. Commit `64b848f2d44d7e50aa34a2e23c5808c9e660db01`.
+- CI run `48831335517` queued at commit time; Android visual check pending.
