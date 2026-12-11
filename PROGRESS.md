@@ -219,3 +219,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - TopoJSON is worth a measured offline size comparison; docs report typical 2–5x smaller than GeoJSON, but no project-specific result exists and runtime format is not selected.
 - No Admin-1 source/archive exists in this repo, so topology/simplification tests were not run. Official archive checksum remains unverified. No game code/data/dependency changed.
 - Next: obtain the pinned source archive in a suitable environment, run read-only diagnostics, then create separate derived candidates and compare metrics. Android map visual/touch validation remains a separate device gate.
+
+
+## 2026-12-11 — grand-strategy tool research
+- Added source-reviewed references: OpenGS (MIT, Godot 4.6/Forward+, map algorithms reference), OpenGS Map Tool (MIT, desktop Python procedural province authoring only), Civ2025 (MIT, Godot 4.3 Android strategy reference), GS Map Editor (MIT, Godot 4.5 C++ editor extension; Android not verified).
+- Evaluated candidates: Province Map Builder (MIT but unstable and Godot 4.6–4.6.3 only), Profily (MIT, Godot 4.6+), Godot SQLite (MIT, v4.9 marked unstable, minimum Godot 4.7.1, 72.10 MB). None approved or installed.
+- Compatibility warning: CI baseline Godot 4.4.1 differs from user's previously observed Godot 4.8 editor. No candidate should be added before CI and Android export testing.
+- Built-in Godot profiler remains first choice. No gameplay scope, architecture, renderer, save format or project code changed.
