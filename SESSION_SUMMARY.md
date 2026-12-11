@@ -160,3 +160,9 @@ This is the compact continuity note for the recent development conversation. The
 - Reviewed additional open-source grand-strategy/mobile references and candidate utilities: OpenGS, OpenGS Map Tool, Civ2025, GS Map Editor, Province Map Builder, Profily and Godot SQLite.
 - Findings, links, licenses and version/platform caveats are recorded in RESEARCH_SOURCES.md and ASSET_SOURCES.md.
 - No integration or installation. No runtime code, map data, architecture or gameplay scope changed.
+
+
+## 2026-12-11 — simulation and Android performance research
+- Added architecture references and license cautions for Age Of History Of Conquest (GPL-3.0), SOVEREIGN (license not found; no reuse), and Sparta (MIT but Godot 4.7/out of current scope).
+- Added official Godot renderer, profiling, navigation, thread-safety and mobile QA references.
+- No code/assets/data/dependencies/renderer settings or gameplay scope changed.
