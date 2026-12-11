@@ -269,3 +269,9 @@ This is the compact continuity note for the recent development conversation. The
 - Commit: `7971b777222f6e9ab5d752b394441320c31714b9`.
 - CI run `48830179937` queued, pending verification; no Android test performed.
 - No game scope/data/dependency/architecture expansion. Admin-1 province import remains blocked.
+
+
+## 2026-12-11 — continent metadata in map HUD
+- Selected-country HUD now shows ISO3 and continent using existing GeoJSON attributes. Commit `9844636246068d0e9561a98bdae6c2410aeab005`.
+- CI run `48830914266` queued, pending result; Android visual check pending.
+- No new gameplay systems or province import.
