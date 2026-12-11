@@ -14,6 +14,7 @@ var country_shapes: Array[Dictionary] = []
 var camera_offset := Vector2.ZERO
 var zoom_level := 0.95
 var selected_country := ""
+var selected_country_iso3 := ""
 var active_touches: Dictionary = {}
 var touch_start_positions: Dictionary = {}
 var previous_pinch_distance := 0.0
@@ -81,6 +82,7 @@ func _build_country_shapes() -> void:
 
             country_shapes.append({
                 "name": country_name,
+                "iso3": str(properties.get("iso3", "")),
                 "ring": ring,
                 "holes": holes,
                 "bounds": Rect2(
@@ -176,9 +178,11 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
         country_label = selected_country
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 28.0 * s),
         country_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19.0 * s), TEXT_MAIN)
+    var detail_label := "İki parmakla yakınlaştır • Sürükleyerek haritayı taşı"
+    if not selected_country_iso3.is_empty():
+        detail_label = "Ülke kodu: " + selected_country_iso3
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 51.0 * s),
-        "İki parmakla yakınlaştır • Sürükleyerek haritayı taşı",
-        HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), TEXT_ACCENT)
+        detail_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), TEXT_ACCENT)
 
     var button_size := 52.0 * s
     var button_x := viewport.x - margin - button_size - 12.0 * s
@@ -311,9 +315,11 @@ func _select_country_at(screen_position: Vector2) -> void:
             continue
 
         selected_country = str(shape["name"])
+        selected_country_iso3 = str(shape["iso3"])
         queue_redraw()
         return
     selected_country = ""
+    selected_country_iso3 = ""
     queue_redraw()
 
 func _set_zoom(value: float) -> void:
