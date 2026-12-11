@@ -166,7 +166,7 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     var s := _ui_scale()
     var margin := 16.0 * s
     var top_height := 60.0 * s
-    var bottom_height := 86.0 * s
+    var bottom_height := 112.0 * s
     draw_rect(Rect2(margin, margin, viewport.x - margin * 2.0, top_height), PANEL)
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, margin + 33.0 * s),
         "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT, -1, int(20.0 * s), TEXT_MAIN)
@@ -175,17 +175,18 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
 
     var bottom_y := viewport.y - bottom_height - margin
     draw_rect(Rect2(margin, bottom_y, viewport.x - margin * 2.0, bottom_height), PANEL)
-    var country_label := "Bir ülke seç"
+    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 25.0 * s),
+        "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, -1, int(12.0 * s), TEXT_ACCENT)
+    var country_label := "Haritadan bir ülke seç"
+    var detail_label := "Seçilen ülkenin bilgileri burada gösterilir"
     if not selected_country.is_empty():
         country_label = selected_country
-    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 28.0 * s),
-        country_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19.0 * s), TEXT_MAIN)
-    var detail_label := "İki parmakla yakınlaştır • Sürükleyerek haritayı taşı"
-    if not selected_country_iso3.is_empty():
-        detail_label = selected_country_iso3
+        detail_label = "ISO3: " + selected_country_iso3
         if not selected_country_continent.is_empty():
-            detail_label += "  •  " + selected_country_continent
-    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 51.0 * s),
+            detail_label += "  •  Kıta: " + selected_country_continent
+    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 55.0 * s),
+        country_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19.0 * s), TEXT_MAIN)
+    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 83.0 * s),
         detail_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), TEXT_ACCENT)
 
     var button_size := 52.0 * s
@@ -276,7 +277,7 @@ func _is_map_area(point: Vector2) -> bool:
     var size := get_viewport_rect().size
     var margin := 12.0 * _ui_scale()
     var top_limit := margin + 60.0 * _ui_scale()
-    var bottom_limit := size.y - 102.0 * _ui_scale()
+    var bottom_limit := size.y - 128.0 * _ui_scale()
     return point.y > top_limit and point.y < bottom_limit
 
 func _is_zoom_in_button(point: Vector2) -> bool:
