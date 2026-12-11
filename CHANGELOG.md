@@ -92,3 +92,6 @@
 
 ## 2026-12-11 — live editor and Android MCP research
 - Added section 22 to RESEARCH_SOURCES.md and aligned handoff/progress/session notes. Documented best desktop bridge and Android experiment security/license blockers. No game code or dependency changed.
+
+## 2026-12-11 — approved source policy and Claude handoff
+- Recorded user-approved source-selection rules, no-unapproved-new-dependencies policy, and deferred Claude connection in project rules/protocol/handoff. No game code or integration changed.
