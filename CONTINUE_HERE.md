@@ -191,3 +191,10 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - All are research/reference candidates only. No addons installed, no code or game data changed, and no new gameplay systems approved.
 - Current CI Godot version is 4.4.1; user's phone editor was previously observed as 4.8. Version compatibility must be checked before using addons.
 - Next priority remains Admin-1 source archive verification and province geometry QA. For performance, use built-in Godot profiler first; consider Profily only after compatibility testing. Consider SQLite only if save requirements justify it and Android export is verified.
+
+
+## Latest handoff — strategy simulation and Android QA research (2026-12-11)
+- New reference/license screening and official Godot mobile/performance findings are recorded in RESEARCH_SOURCES.md and ASSET_SOURCES.md.
+- Age Of History Of Conquest is GPL-3.0: architecture reference only; no code copied or approved for reuse. SOVEREIGN has no LICENSE file found in this review: no code/assets/data reuse. Sparta is MIT but Godot 4.7 and outside current scope/baseline.
+- Official guidance emphasizes renderer choice by target hardware, measuring on real devices, keeping navigation graph complexity bounded, and respecting AStar thread-safety. No renderer or simulation architecture decision changed.
+- No game code/data/dependency changed. Continue Admin-1 source verification and topology QA; later build deterministic simulation tests and collect Android performance metrics.
