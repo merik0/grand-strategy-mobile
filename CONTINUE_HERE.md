@@ -3,6 +3,7 @@
 We are continuing **Grand Strategy Mobile**, an Android-first grand strategy game whose primary reference is Hearts of Iron IV (HOI4). It should have comparable strategic depth while being original and designed for touch screens. This is not the separate Eternal Dusk project.
 
 ## Mandatory first steps
+0. Read and obey `AI_SESSION_PROTOCOL.md` before doing anything else. It is mandatory.
 1. Inspect the GitHub repository `merik0/grand-strategy-mobile` on its current default branch.
 2. Read `MASTER_PROJECT_RULES.md`, `README.md`, `PROGRESS.md`, `ROADMAP.md`, `GAME_FEATURES.md`, `TECH_STACK.md`, and `ASSET_SOURCES.md`.
 3. Inspect the actual files and latest commit. Do not rely on chat memory alone.
