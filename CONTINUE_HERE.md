@@ -167,3 +167,12 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Latest CI before this research: run 48815931663 completed successfully.
 - Existing milestone status unchanged: mobile map foundation is implemented and CI-validated; actual Android visual/touch validation and Admin-1 full topology/provenance/mobile reduction remain open; playable strategy slice and later systems have not started.
 - Exact next task: continue offline Admin-1 provenance/topology and reduced-data checks; keep phone screenshot validation as a device-only gate. All meaningful discoveries remain recorded in GitHub.
+
+
+## Latest handoff — Natural Earth source review (2026-12-11)
+- Official Natural Earth Admin-1 v5.1.1 page and public-domain terms rechecked. See ASSET_SOURCES.md and RESEARCH_SOURCES.md for source URLs and caveats.
+- The source remains beta and has coverage gaps, incomplete statistical codes, uncertain/blank names, changing administrative boundaries/codes and potential reprojection issues. Do not treat it as authoritative complete country coverage.
+- Existing pinned export inspection facts: 4,596 features; 4,138 exact parent matches to current 177-country data; 458 unmatched features. No guessing/auto-assignment.
+- Official ZIP/checksum could not be verified in this environment; full topology validation and mobile reduction are not done. No province import or gameplay/runtime code change.
+- Canonical schema is COUNTRY_PROVINCE_SCHEMA.md. docs/PROVINCE_DATA_SCHEMA.md is retained as a historical proposal but marked superseded for ID decisions.
+- Next exact task: obtain the official archive in a suitable environment and run reproducible topology validation; then create and measure a reduced mobile candidate. Keep all import gates closed until reviewed.
