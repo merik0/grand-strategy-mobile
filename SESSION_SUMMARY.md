@@ -129,3 +129,13 @@ This is the compact continuity note for the recent development conversation. The
 - Admin-1 remaining data gates: official ZIP checksum/provenance, full topology/self-intersection/overlap checks, 458 unmatched parent-code review, offline reduction and mobile performance. No province data has been imported.
 - Game milestones still remaining: playable strategic slice; core strategy systems; scenario/content/localization/polish; Android release/export.
 - Next task: Android device validation of the existing map before moving into further province-data preparation. Record meaningful changes and test evidence in GitHub.
+
+## 2026-12-11 — AI helper research refresh
+- Added a targeted comparison of three new Godot AI helper candidates and current Codex Cloud availability to RESEARCH_SOURCES.md section 24.
+- GD AI Assistant (MIT) is the most phone-relevant lead but its Android-first claim, API-provider key handling, edit approval, backups and rollback still need independent testing. It is not a ChatGPT/GitHub bridge. Not installed.
+- Godot MCP Native (MIT) is a native Godot plugin with no external runtime dependency but is marked unstable and HTTP auth is optional. Not installed.
+- Godot AI (MIT) has a documented authenticated local bridge and test tools but needs Godot 4.7+ plus uv/Python and a separate MCP client; desktop/cloud oriented. Not installed.
+- Codex Cloud is not included with Free/Go. Current connected GitHub tools and Actions remain sufficient for repository edits/CI in this workflow.
+- Official Android editor docs identify early-access and phone-UX limitations; use it for actual device run/visual checks rather than assuming remote agent control.
+- No project code, data, dependencies, plugins, API keys, architecture or gameplay scope changed. Latest CI before this documentation refresh: run 48815931663 succeeded.
+- Next: continue offline Admin-1 validation and mobile-data reduction; no helper installation without explicit user approval.
