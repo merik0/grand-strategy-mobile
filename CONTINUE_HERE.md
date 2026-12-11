@@ -45,12 +45,12 @@ For every substantial task:
 - Other projects such as Sovereign and AGPL-licensed references have explicit reuse restrictions recorded in the research index.
 - These are research candidates, **not dependencies already integrated**. No code or art from the new UI candidates has been copied.
 
-## Exact next task
-1. Check Actions run `48781722259` for the research-catalog commit; at handoff it was still in progress. Record its final result only after it finishes.
-2. Review the current landscape map renderer and inspect more source code from OpenGS/Crusade for a lightweight, stable province-data and map-selection path suitable for Android.
-3. Evaluate GoHUD and Themey with a minimal isolated compatibility/performance review; do not add either framework to the game until the benefit, version support, and asset licensing are confirmed.
-4. Make the next small, reversible improvement within the current map milestone; run CI/headless checks and update PROGRESS/CHANGELOG.
-5. Request one phone screenshot only after a meaningful landscape layout milestone. Keep country details/gameplay systems behind the existing map validation gate.
+## Exact next task — RESEARCH ONLY
+1. Treat the comprehensive research snapshot and source-level deep dive in RESEARCH_SOURCES.md as completed baseline; do not repeat broad discovery.
+2. Continue only with targeted source/license verification for the named gaps: Province Map Builder package, GoHUD/Themey exact source/assets, and GS Map Editor extension requirements.
+3. Compare cached polygons versus a province ID lookup map, and native Godot Control versus one minimal UI candidate. Keep findings separate from approved design.
+4. Give the user a concise evidence-based research report and identify decisions requiring approval.
+5. Keep the research-only lock active. No code, scene, project setting, plugin, asset, gameplay, or architecture changes until explicit implementation authorization.
 
 ## Authorization
 The user's instruction to continue authorizes work along the already approved roadmap and the open-source-first workflow. It does not authorize unapproved gameplay features, major architecture changes, paid assets/services, or license-risky code reuse.
