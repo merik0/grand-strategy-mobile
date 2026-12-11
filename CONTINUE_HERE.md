@@ -98,3 +98,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - OpenStreetMap Racer is a streaming architecture reference only; Azgaar Map Generator is procedural-world algorithm reference only; Tippecanoe is a possible offline vector-tile pipeline, not a current runtime dependency.
 - No external code or addon was copied. Current CI Godot 4.4.1 vs user editor 4.8 is a compatibility blocker for newer addons.
 - Continue with official Natural Earth Admin-1 source validation and map-specific data tests. Do not add plugins or change map architecture without a measured reason.
+
+## AI coding-agent research — 2026-12-11
+- Read RESEARCH_SOURCES.md section 21 before repeating research. Candidates: Godot MCP Toolkit, Beckett Lite, OREBRON Godot MCP, godot-agent. They are developer-only editor bridges, not game dependencies.
+- Current Android phone + Godot Android editor + ChatGPT mobile workflow does not provide the local desktop MCP host/client these tools generally require. Do not install them in the game yet. Continue using connected GitHub tools for repo changes and CI; keep edits small/reviewable.
+- Correct engine fact: official archive lists Godot 4.8-rc3, not stable; latest stable is 4.7.2. CI currently uses EOL 4.4.1. Do not claim 4.8 stable. Next version task: verify user's exact About version, then validate 4.7.2 as stable CI baseline and optionally run a separate 4.8-rc3 compatibility check.
+- No MCP addon, server, package, or game code was installed/changed during this research.
