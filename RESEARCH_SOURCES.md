@@ -60,6 +60,40 @@ For every substantial implementation task, the AI must:
 - Search result describes a Godot map prototype using province ID textures, lookup textures, compute shaders, and shaders.
 - Status: **reference only**. Before any use, inspect the current repository license and compatibility; compute-shader support/performance on target Android devices is not established.
 
+
+### 6. Sparta — Godot grand strategy + tactical battle prototype
+- Repository: https://github.com/Lacaedemon/sparta
+- GitHub API checked 2026-12-11: public, active, GDScript, MIT license; README describes Godot 4.7.
+- README describes a playable campaign map with diplomacy joined to a real-time tactical battle layer, plus architecture and replay documentation.
+- Research value: campaign/simulation separation, event handoff between game layers, replay/testing architecture, and documentation discipline.
+- Status: **technical reference only; not integrated**. Its tactical combat is not automatically part of our approved design.
+- Android suitability and individual asset licenses still require inspection.
+
+### 7. Grand Strategy Map GDextension — province rendering/editor tools
+- Repository: https://github.com/OneBogdan01/gs-map-editor
+- GitHub API checked 2026-12-11: public, active, C++, MIT license; Godot 4.5 GDExtension according to README.
+- README describes province/country data editor tooling, map lookup textures, political masks, and smooth-border rendering.
+- Research value: province map data pipeline, lookup textures, map editor workflow, and border-rendering approaches.
+- Status: **technical reference only; not integrated**. C++ GDExtension and target-device/Android compatibility are significant constraints; prefer learning the data/rendering concepts before considering native code.
+
+### 8. Ironbound — expanded Godot RTS derived from Open RTS
+- Repository: https://github.com/destinjones/ironbound
+- GitHub API checked 2026-12-11: public, active, GDScript, MIT license; README describes Godot 4.7 and a test harness.
+- Research value: data-driven content, AI/simulation organization, automated scenario tests, and long-running project maintenance.
+- Status: **technical reference only; not integrated**. RTS-specific mechanics are not approved additions to our grand-strategy scope.
+
+### 9. Medieval Economy RTS — typed GDScript and test/QA reference
+- Repository: https://github.com/CubaStromek/medieval-economy-rts
+- GitHub API checked 2026-12-11: public, active, GDScript, AGPL-3.0; README describes Godot 4.7.
+- Research value: typed GDScript patterns, renderer/control separation, synthetic tests, QA documentation, and source provenance.
+- Status: **reference-only; no code reuse planned without a separate license review**. AGPL obligations are materially different from MIT and must not be overlooked.
+
+### 10. Sovereign — large GDScript grand-strategy prototype
+- Repository: https://github.com/InvestmentMDideas/sovereign-game
+- GitHub API checked 2026-12-11: public, active, GDScript; README describes Godot 4.6.2, 112 nations, 193 game provinces, and 21 simulation systems.
+- Research value: modular simulation systems, country/province data, map modes, and headless simulation testing.
+- Status: **reference-only**. GitHub reports no repository license, so treat all code/assets as copyrighted and do not copy or adapt code unless a clear license is added and verified.
+
 ## Official technical and license references
 
 - Godot documentation: https://docs.godotengine.org/
@@ -79,3 +113,10 @@ For every substantial implementation task, the AI must:
 - Reviewed Vercix map prototype as a shader/lookup-texture research lead; its license and Android suitability remain unverified.
 - No code, addon, asset, or dependency from these repositories was copied or added in this research pass.
 - Next step: when the map/province implementation reaches its approved milestone, inspect OpenGS source files relevant to province geometry, map modes, and borders; compare with a lightweight 2D approach before proposing any adoption.
+
+### 2026-12-11 — expanded open-source survey
+- Searched GitHub for Godot grand-strategy, province-map, campaign simulation, and reusable strategy-game code.
+- Verified repository metadata: Sparta (MIT, GDScript, Godot 4.7 per README); OneBogdan01/gs-map-editor (MIT, C++ GDExtension); Ironbound (MIT, GDScript, Godot 4.7 per README); Medieval Economy RTS (AGPL-3.0, GDScript); Sovereign (no GitHub license detected; code reuse prohibited unless licensing is clarified).
+- Reviewed current GitHub README search results for these projects. No source code was copied or imported during this survey.
+- Highest-priority source inspections for future tasks: OpenGS and gs-map-editor for province/map rendering concepts; Sovereign and Sparta for simulation architecture and save/replay/test patterns; Ironbound for automated scenario-test design.
+- A source being MIT does not mean every bundled asset has the same license; inspect file-level asset credits and notices before reuse.
