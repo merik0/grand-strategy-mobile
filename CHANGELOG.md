@@ -111,3 +111,9 @@
 - Verified the latest documentation checkpoint's GitHub Actions run `48821642924` succeeded after the pinch-release input correction.
 - Re-inspected current map input, scene, landscape settings and country data validator. Android runtime and visual/touch behavior remain unverified.
 - No additional game code, data, asset, dependency or gameplay change in this checkpoint.
+
+
+## 2026-12-11 — Android map touch/zoom user check
+- User reports that the map remains responsive and the zoom-in and zoom-out limits stop correctly on their Android device. This is user-reported device testing; no screenshot was required or supplied. Do not describe it as an independently observed test.
+- Phone-side check now covers basic touch response and both zoom boundaries. Landscape visual quality and edge-case map behavior are not independently confirmed.
+- Next task: continue the existing Admin-1 data gate only — verify official Natural Earth archive provenance/checksum, then run full topology and parent-code validation. Do not import province geometry until all gates and review are complete.
