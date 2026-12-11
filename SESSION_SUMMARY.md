@@ -262,3 +262,10 @@ This is the compact continuity note for the recent development conversation. The
 - Reconfirmed the saved Goiás diagnosis and all previous archive-validation results. No new geometry processing was performed.
 - The previously uploaded ZIP is not mounted in this active runtime. The 74-code crosswalk cannot be reproduced from the summaries alone, so no speculative counts/table were created. Next environment needs the exact ZIP or a source-attribute export.
 - No code/data/dependency/architecture/gameplay changes. Exact next task: produce the review-only 74-parent-code CSV from source fields and counts, marking ambiguous rows `REVIEW_REQUIRED`; do not import Admin-1 data.
+
+
+## 2026-12-11 — map HUD selected-country code
+- Added ISO3 display for the selected country in `scripts/main.gd`; uses the existing GeoJSON `iso3` field and clears when no country is selected.
+- Commit: `7971b777222f6e9ab5d752b394441320c31714b9`.
+- CI run `48830179937` queued, pending verification; no Android test performed.
+- No game scope/data/dependency/architecture expansion. Admin-1 province import remains blocked.
