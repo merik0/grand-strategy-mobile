@@ -262,3 +262,120 @@ No project listed here is being copied wholesale. Any integration must be a mini
 - **Save/settings:** study CodingQuests Save System for versioned/atomic writes, SaveMadeEasy for nested-data convenience, and Settings Menu Lite for ConfigFile patterns. Build the game's save schema around country/province/simulation state rather than assuming every world entity is a scene node.
 - **No wholesale imports:** do not add whole sample games, sample scenes, demo assets, unrelated inventories or RTS gameplay. Integrate only a specific reviewed component after it proves value.
 - **Research boundary:** a public repository, MIT label, or asset-catalog listing does not prove every bundled font, icon, texture, or third-party file has the same license. Inspect exact files and preserve required notices.
+
+
+## 14. Comprehensive research pass — 2026-12-11 (research-only; no game changes)
+
+This is a dated research snapshot for future chats. Treat this section and the earlier sections as the completed baseline; do not repeat broad discovery unless a source is stale, a specific task needs deeper inspection, or a better alternative has appeared. The current research-only phase remains locked: no implementation code, scenes, project settings, plugins, or assets were changed by this research pass.
+
+### 14.1 Strategic map and province pipeline
+
+**Current strongest research candidates**
+1. **Province Map Builder** — https://godotengine.org/asset-library/asset/4973  
+   Asset Library listing: version 0.3.1, Godot 4.6, MIT, dated 2026-04-21. It builds province maps from a source image, divides it into region layers, stores metadata per region, and renders an interactive map at runtime. This is the closest concept match for a 2D province authoring pipeline. Before adoption, inspect the downloadable source, exact file tree, map format, hit-testing, and actual mobile runtime behavior. Candidate, not integrated.
+2. **OpenGS** — https://github.com/Thomas-Holtvedt/opengs  
+   Previously inspected GDScript MIT project; province importer, stable IDs, Resource model, lookup/border texture generation and cache are useful source-level references. Its 3D/Forward+ direction is not a reason to switch our 2D Android project. Candidate/reference, not integrated.
+3. **Crusade** — https://github.com/saman-mb/crusade-rts  
+   Previously inspected MIT/GDScript/Godot 4.4.1 source. Useful map schema validation, serialization/migration, coordinate math, editor/undo, navigation graph and headless tests. Isometric RTS architecture is reference-only.
+4. **GS Map Editor** — https://store.godotengine.org/asset/tycro-dev/grand-strategy-map-editor/  
+   Asset Store lists MIT, Godot 4.4 minimum, 30.95 MB, C++ GDExtension, unstable version. Lookup textures and smooth border pipeline are useful ideas, but native extension/compute requirements and unstable status make it a risky Android dependency. Reference-only.
+5. **dementive/gsg** — https://github.com/dementive/gsg  
+   Archived C++/Godot 4.5 MIT prototype. Useful province ID/lookup texture and borders research; not an adoption candidate for our GDScript stack.
+
+**Architecture conclusion (research recommendation, not approved implementation):** Keep province metadata/data independent from map pixels and rendering. Evaluate a 2D image-based region ID map with stable integer IDs, a separate province metadata database, and precomputed selection/bounds/indexing. Benchmark polygon hit-testing vs image/ID lookup on representative Android hardware before choosing. Avoid compute shaders/GDExtension as baseline because the current project uses Compatibility renderer; Godot's renderer comparison says Compatibility does not support compute shaders.
+
+### 14.2 Simulation and strategy architecture
+
+- **Sparta** — https://github.com/Lacaedemon/sparta — MIT/GDScript, Godot 4.7 claim; campaign-state/replay and test architecture are useful, but tactical layer is outside our approved scope unless already documented.
+- **Ironbound** — https://github.com/destinjones/ironbound — MIT/GDScript, Godot 4.7 claim; JSON data-driven content and scenario test harness are useful engineering patterns, not gameplay additions.
+- **Sovereign** — https://github.com/InvestmentMDideas/sovereign-game — public GDScript prototype, license not verified; inspect ideas only, no code reuse.
+- **Open RTS** — https://github.com/lampe-games/godot-open-rts — MIT/GDScript, Godot 4.3 claim; scene/input/AI/minimap/fog examples are generic references only.
+- **Medieval Economy RTS** — https://github.com/CubaStromek/medieval-economy-rts — AGPL-3.0; no reuse without a deliberate legal review.
+- **Grand Strategy Maker** — https://github.com/SamTheBlow/grand-strategy-maker — MIT was previously reported; use as a data/editor reference only after current source/version verification.
+- **Conquest** — https://github.com/argosopentech/Conquest — Godot 3-era legacy; not suitable as a direct Godot 4 dependency.
+
+**Architecture conclusion:** A deterministic, testable simulation core separated from Godot Nodes/UI is the strongest general direction to evaluate. Keep content in validated data files/resources with stable IDs and explicit schema versions. Use reproducible scenario tests for country/province state transitions. These are engineering recommendations, not new game features.
+
+### 14.3 UI, HUD, themes and menus
+
+1. **GoHUD** — https://github.com/thruthesky/gohud  
+   README says Godot 4.7+, pure GDScript, MIT, 14 presets, touch targets, safe area, RTL, localization and 1,287 icons. Strongest all-in-one UI toolkit candidate. Physical Android device compatibility/performance is not proven by the README; test a tiny isolated sample before adoption. Do not assume all bundled icons/skins share code license without checking asset notices.
+2. **Them​​ey** — https://github.com/wadlo/Themey  
+   Godot 4.x themes. Repository states code/non-image files MIT; graphics mostly CC0 except `src/material` under Apache 2.0. Strong modular visual-theme candidate; inspect exact theme and fonts individually.
+3. **GTML** — https://github.com/Niekvdm/godot-plugins-gtml  
+   MIT; HTML/CSS-like reactive UI authoring and flexbox. Interesting but introduces a parser/runtime layer; compare against native Control nodes before adoption.
+4. **Godot Main Menu** — https://github.com/jackboyman01/Godot-Main-Menu  
+   MIT template; Godot 4.6 claim. Useful navigation/settings persistence example; not a complete UI system.
+5. **Settings Menu Lite** — https://github.com/godot-forge/settings-menu-lite-godot  
+   MIT. ConfigFile/settings UI reference; desktop-only options such as resolution/fullscreen must not be copied blindly to mobile.
+6. **Pixel UI Free** — https://godotengine.org/asset-library/asset/5494  
+   Asset Library page states CC BY 4.0, Godot 4.3–4.7, tested on Forward+, Mobile and Compatibility; plain Theme resource with buttons, panels, tabs and 20 icons. Its pixel look may not match the game's eventual visual direction; credit line is required if used.
+7. **Theme Assist** — https://store.godotengine.org/asset/undiscovered-entertainment/theme-assist/  
+   Asset Store lists MIT, Godot 4.4+, 526 KB, version 2.3.0-beta, explicitly marked unstable. Worth a later quick comparison with Themey, but not a dependency until stability and source are checked.
+
+**UI conclusion:** First compare native Godot Control/Theme with a small Themey theme subset and GoHUD's exact required widgets. Avoid adopting multiple overlapping UI frameworks. Prioritize landscape safe-area layout, large touch targets, scalable text, responsive side/top panels, and low draw-call/texture overhead. Do not settle the visual art direction from a generic demo theme.
+
+### 14.4 Save/load, settings and persistence
+
+- **CodingQuests Godot Save System** — https://github.com/CodingQuests/godot-save-system — MIT, Godot 4.7+ claim; versioned slots, metadata, atomic temp-file writes, migrations and error handling. README reports Windows testing; Android remains unverified.
+- **SaveMadeEasy** — https://github.com/AdamKormos/SaveMadeEasy — MIT; convenient nested data/Resource save patterns, but README notes limitations and OS-ID-bound encryption tradeoffs.
+- **Settings Menu Lite** — above; ConfigFile settings patterns only.
+- **Crusade** — above; map schema, serializer, validator and migrator examples.
+
+**Conclusion:** Research a versioned save schema for simulation state (world date, country/province IDs, ownership/state, approved economic/military data) rather than serializing the whole scene tree. Use atomic writes, backups/slot metadata, schema migrations, validation and corruption/error handling. Exact save fields must follow GAME_FEATURES.md and are not being designed/implemented in this research phase.
+
+### 14.5 Art, icons, fonts, maps and asset discovery
+
+- **Kenney** — https://kenney.nl/assets — strong CC0 source for UI/icon packs and generic game art; verify each pack page and include source record.
+- **Quaternius** — https://quaternius.com/ — useful free stylized 3D assets; verify pack-specific license and mobile polygon/texture budgets.
+- **Poly Haven** — https://polyhaven.com/ — CC0 textures/HDRIs/models; likely more relevant if a 3D visual layer is later approved.
+- **ambientCG** — https://ambientcg.com/ — CC0 PBR materials; use selectively, likely not a priority for a 2D strategy map.
+- **Tabler Icons** — https://tabler.io/icons — MIT icon library; verify package/version and preserve license notice.
+- **Google Fonts** — https://fonts.google.com/ — check each font family’s license (often OFL, but do not assume); retain OFL text with redistributed fonts.
+- **OpenGameArt** — https://opengameart.org/ — mixed licenses; per-asset verification mandatory.
+- **Free Game Dev Assets catalog** — https://github.com/TMHSDigital/Free-Game-Dev-Assets — curated catalog links to external resources and records licenses. The catalog data license does not relicense the linked assets. Strong discovery index; verify the original asset page for every candidate.
+- **Natural Earth** — https://www.naturalearthdata.com/ — current world-country data source in project; verify exact dataset scale/version and terms when replacing/updating.
+- **Classic Dark Fantasy RPG UI Kit** — https://amompharetus.itch.io/classic-dark-fantasy-rpg-ui-kit — surfaced as CC0 with OFL fonts, but it is an RPG kit and not a confirmed fit for grand strategy; treat as an optional visual inspiration only, not a selected asset.
+- **Neon Harbor** — https://github.com/chmod36/neon-harbor — active Godot 4.7 sample with useful documented Kenney CC0 and OFL font provenance, but its own code/content licenses are noncommercial; do not reuse its code/content. Its credits layout is a useful example of vendor-license documentation.
+
+**Asset conclusion:** Prefer clean, readable, restrained strategy-map visual language over unrelated fantasy RPG inventory art. Prioritize map labels, terrain, country/province symbols, neutral/selected/contested state palettes, UI frame assets, and readable fonts. Every actual asset must have its own exact license and credit record. Do not download/import assets during the research-only phase.
+
+### 14.6 Official Godot mobile and renderer findings
+
+- Official renderer overview: https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html  
+  Compatibility is intended for older/low-end mobile and 2D; Mobile is intended for newer Vulkan-capable mobile devices; Forward+ is desktop-focused and not the default choice for this Android-first project. Compatibility has widest reach and does not support compute shaders. This supports keeping current Compatibility as the conservative baseline until actual device benchmarks justify a change.
+- Official system requirements: https://docs.godotengine.org/en/stable/about/system_requirements.html  
+  Godot's editor requirements are separate from exported-game requirements. Its current stable page lists minimum Android editor hardware and OS by renderer; do not infer the user's phone runtime capability from the editor running. Target exported game performance must be tested separately.
+- Godot mobile update: https://godotengine.org/article/godot-mobile-update-apr-2026/  
+  Mobile GPU/driver diversity is a real stability issue; test on actual target devices and avoid assuming a single renderer result generalizes.
+- Official docs should be rechecked against the project's actual Godot version before a future implementation decision.
+
+### 14.7 Ranked candidate decisions (research ranking only)
+
+| Area | First candidate to evaluate | Alternative | Current decision |
+|---|---|---|---|
+| 2D provinces | Province Map Builder | OpenGS data pipeline; Crusade editor/data patterns | No adoption yet |
+| Province renderer | Native 2D ID-map or polygon benchmark | GS Map Editor lookup/shader concepts | Keep Compatibility-friendly baseline |
+| Simulation/testing | Pure GDScript state core + scenario tests inspired by Ironbound/Sparta | Crusade validators | Architecture recommendation only |
+| Touch UI | Native Godot Control vs GoHUD sample | Themey theme subset | No framework selected |
+| Visual themes | Themey | Pixel UI Free / Theme Assist | No art direction locked |
+| Save/load | Versioned/atomic save principles from CodingQuests | SaveMadeEasy patterns | No plugin selected |
+| Asset discovery | Free Game Dev Assets catalog + Kenney/Tabler/Google Fonts | OpenGameArt per-asset | No assets imported |
+
+### 14.8 Explicit exclusions and open gaps
+- No source repository was copied wholesale; no code, shader, plugin, font, theme, texture, sound or other asset from this research pass was imported into the game.
+- Public visibility does not mean open source. Missing license = no copying.
+- MIT on repository code does not automatically license bundled fonts, artwork, sound or third-party libraries.
+- AGPL and noncommercial licenses require separate legal review and are not assumed compatible.
+- GDExtension, compute shaders, Forward+ and large UI frameworks require real Android build/performance evidence before use.
+- The current map dataset is 177 country-level Natural Earth features, not a playable province map. No province source dataset has yet been selected for actual integration.
+- No verified Android FPS, RAM, battery, APK size, input latency, save reliability, or low-end device benchmark exists.
+- Exact final visual direction and asset selection remain open; do not silently turn these research references into approved design requirements.
+
+### 14.9 New-chat no-repeat contract
+A new AI session must:
+1. Read this entire RESEARCH_SOURCES.md and CONTINUE_HERE.md before searching broadly.
+2. Treat this dated research snapshot as the completed baseline and not repeat the same general repository discovery.
+3. Verify the latest repo commit and source status. Only search again when a specific implementation question requires deeper file inspection, a listed source has changed, or a demonstrably better candidate is needed.
+4. Continue from the explicit next step in CONTINUE_HERE.md.
+5. Keep the research-only lock in place until the user explicitly authorizes implementation.
