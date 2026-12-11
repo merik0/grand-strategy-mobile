@@ -373,3 +373,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Existing project settings remain landscape orientation (0), 1280x720 viewport and `stretch/aspect=expand`. Do not change aspect/orientation solely based on this editor-embedded screenshot.
 - User can use the four-corners maximize/fullscreen control on the embedded game toolbar to expand the preview. A separate standalone Android export/runtime check is still needed to verify actual device fullscreen behavior.
 - No code or project settings changed from this screenshot review.
+
+
+## 2026-12-11 — country selection highlight identity fix
+- Changed selected-country fill comparison from display-name equality to ISO3 equality when both selected and feature ISO3 are present; retains name fallback only when an ISO3 value is absent. This ensures every polygon/fragment belonging to a selected country is highlighted consistently when the source uses multiple features with the same ISO3.
+- Commit: `63cf80e8f0dfecb25fc5808b6686d74840974c05`.
+- CI run `48833717847` queued at handoff time; verify conclusion. Android visual test not performed in this session.
+- No new gameplay feature, data, dependency, asset, or architecture change. Province data remains unimported.
