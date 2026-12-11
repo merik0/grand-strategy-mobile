@@ -95,3 +95,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Verification: fetched the saved source and confirmed the multi-touch flag, tap guard, and reset logic are present. GitHub Actions run 48791470497 was still in progress at the last check; no pass/fail claim yet.
 - Not verified: actual Android multi-touch behavior on the user's phone. CI is not a substitute for device testing.
 - Exact next task: wait for/check Actions result, then review any failure. If CI passes, ask user to test pinch zoom and ensure releasing fingers does not select a country. Keep the current map architecture and approved feature scope.
+
+## 2026-12-11 — strict country GeoJSON validation
+- Inspected all 177 live GeoJSON country features: 177 unique three-character ISO3 IDs, 289 polygon rings, 4,729 coordinate pairs; no missing names/IDs/geometries, unsupported geometry types, duplicate IDs, unclosed/undersized rings, non-finite coordinates, or out-of-range longitude/latitude values were found.
+- Added `tools/validate_world_data.py`, a reusable structural validator for country IDs, Polygon/MultiPolygon rings, ring closure, and coordinate bounds.
+- Added the validator to `.github/workflows/godot-validation.yml`. Workflow run after this commit is pending; no CI pass is claimed yet.
+- This is data-quality validation only. It does not validate polygon topology, visual rendering, touch input, or Android performance.
+- Current phase remains Milestone 0/1 mobile map foundation. Country map, touch pan/pinch, selection, zoom controls and landscape config are implemented; the user reports the touch behavior works. The post-landscape visual layout and Android performance remain unverified.
+- Exact next task: verify the new Actions run; inspect and fix any validator/engine errors. Then continue only with verified map-foundation work. Do not add gameplay features or change map architecture without approval.
