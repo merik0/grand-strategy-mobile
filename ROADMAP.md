@@ -145,3 +145,10 @@ undefined
 - [ ] Verify CI run `48833717847`.
 - [ ] Verify highlight behavior on Android for a country represented by multiple map features.
 - Province data remains separate and unimported.
+
+
+## 2026-12-11 — mobile map controls
+- [x] Align zoom-in/out hit areas with the rendered button coordinates after the country information panel height increased (commit `9d0ab740e51a1e0e2b4a8dfaad689b304d3c860f`).
+- [ ] Verify CI run `48834242056`.
+- [ ] Android device confirmation of both zoom buttons.
+- Continue reviewing map input/layout edge cases before adding new strategy systems.
