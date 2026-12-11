@@ -552,3 +552,42 @@ Research and preparation pass is complete to the extent possible with accessible
 - The broad UI/plugin research remains closed; do not repeat it.
 - Next implementation dependency: define a stable country/province identity and parent-country schema, then perform a separate controlled import/validation of official Natural Earth 1:10m Admin-1 data. Do not add Province Map Builder as a runtime dependency.
 - Keep source data, normalized game data, and runtime rendering separate. Preserve current country map as the zoomed-out layer.
+
+## 20. Engineering helpers and reusable code — supplemental research (2026-12-11)
+
+This is a targeted expansion of the existing open-source-first research rule. It does not replace sections 1–19 and does not authorize importing dependencies. Upstream files were inspected from default branches during this session; pin an exact commit/release and re-check its license before reuse.
+
+### 20.1 Highest-value candidates
+
+| Candidate | Source inspected | License / engine | Useful parts | Decision |
+|---|---|---|---|---|
+| Profily | https://github.com/nodlag/profily — README, plugin.cfg, plugin tree, LICENSE | MIT; plugin metadata says Godot 4.6+ | FPS/frame-time, RAM/VRAM, draw calls, node counts, safe-area overlay, performance graph, debug packets | Top candidate for a later dev-only profiling build. User editor is 4.8, but CI currently runs 4.4.1; do not add until CI/editor compatibility is reconciled. Keep out of release builds if adopted. |
+| Godot Mobile Template | https://github.com/AlparslanSemiz/godot-mobile-template — README, LICENSE, autoload/save_service.gd, smoke driver | MIT; README states Godot 4.7.2, Android/iOS | Versioned JSON saves, temp-file then rename, corrupt-save preservation, migration hook, seeded smoke test, simulated touch input, warning/error logger, capture workflow | Patterns-only reference. Do not replace our project with the template. Adapt selected save/test patterns when those roadmap systems are implemented. |
+| OpenStreetMap Racer | https://github.com/egore/openstreetmap-racer — README, scripts/osm_parser.gd, scripts/osm_tile_manager.gd, tools/bake_osm_tiles.py | Root license not verified in this pass | Disk tile cache, worker-thread parsing, bounded per-frame main-thread instancing, staged feature queues, load/unload radius, self-contained tile baking | Architecture reference only. It is a 3D OSM driving game, not a political map; streaming is excessive for the current 177-country layer. Revisit only if province profiling proves whole-map loading too expensive. |
+| Fantasy Map Generator for Godot | https://github.com/hongshen-yang/azgaar_map_generator — README, map_generator.gd, add-on LICENSE and NOTICE | Apache-2.0; README claims Godot 4.2+ | GeoJSON serializer, Voronoi/Delaunay examples, territory growth, polygon merging, map-data pipeline and CLI | Algorithm reference, not a candidate for current Earth map data. It generates fictional/procedural worlds. Preserve LICENSE/NOTICE and mark modifications if code is ever reused. |
+| Mapshaper | https://mapshaper.org/docs/guides/geojson-for-web-maps.html | Offline tool; verify exact package/license before bundling (no bundling planned) | Data cleaning, field filtering, topology cleanup, projection, simplification, precision reduction, GeoJSON/TopoJSON export | Strong offline data-preparation tool. Use outside Android runtime to validate/simplify geography. Preserve source geometry; test antimeridian and ring winding. |
+| Tippecanoe | https://github.com/mapbox/tippecanoe | BSD-2-Clause; command-line vector tile builder | Multi-zoom vector tiles; country layer at low zoom and states/provinces at high zoom | Future data-pipeline option only. Project has no MVT reader/runtime yet; do not add until needed and a reader is selected. |
+| Province Map Builder | https://godotengine.org/asset-library/asset/4973 | MIT; listing says Godot 4.6, marked unstable | Region layers, editor authoring, metadata, click queries, pathfinding | Do not integrate now. Image/Voronoi authoring is not a drop-in renderer for real-world Admin-1 boundaries; unstable and narrow compatibility range. |
+
+### 20.2 Engineering practices to borrow
+- Map geometry preparation: Mapshaper cleaning, WGS84 validation, field pruning, topology-aware simplification, precision control, and explicit antimeridian checks. Keep a high-detail source copy; create separately versioned mobile render data.
+- Zoom-level data: Tippecanoe demonstrates countries at low zoom and states/provinces at higher zoom. Adopt the data principle without MVT immediately: current country data remains far zoom; Admin-1 is a candidate close-zoom layer.
+- Large-map loading: OpenStreetMap Racer's parse-worker/main-thread-instancing split and per-frame work budget are useful only if profiling shows spikes. Scene-tree mutation remains on main thread. Do not copy 3D-specific classes.
+- Automated quality: Mobile Template's seeded smoke driver, simulated touch events, warning/error capture, and deterministic tests are useful patterns for our CI. Add a map-specific smoke scenario before major systems accumulate.
+- Save safety: its versioned JSON migration, temp-file write + rename, and preserving corrupt saves are useful when Milestone 2 save/load begins. Adapt ownership/state IDs to docs/PROVINCE_DATA_SCHEMA.md; do not copy demo score fields.
+- Profiling: Profily can measure FPS/frame-time, RAM/VRAM, draw calls, and scene counts on actual devices. Optimize from measurements, not guesses.
+
+### 20.3 Compatibility and licensing blockers
+- Main CI currently installs Godot 4.4.1; user has reported Godot 4.8.stable. Profily metadata says 4.6+ and Mobile Template says 4.7.2. Do not add either until the CI version strategy is deliberately reconciled and tested.
+- OpenStreetMap Racer root license was not verified; architecture reference only until exact license review.
+- Azgaar add-on uses Apache-2.0 and includes NOTICE. Any future code reuse must preserve LICENSE/NOTICE and mark modified files.
+- No candidate code, addon, runtime dependency, art, or data was copied into the game in this research pass.
+
+### 20.4 Prioritized shortlist and next step
+1. Immediate: use Mapshaper offline to prepare and validate Natural Earth Admin-1 once the source archive is available.
+2. Next testing improvement: design a deterministic map smoke test (GeoJSON load, feature count, geometry validity, country tap, pan/pinch release) using existing headless CI; keep device-only checks distinct.
+3. Before province integration: benchmark current 177-country map, then Admin-1 candidate data on the lowest practical Android device; choose whole-file, spatial-index, or tile strategy from measured results.
+4. Later: evaluate Profily in a separate development-only test branch after Godot CI is aligned to 4.6+.
+5. When save/load enters roadmap: adapt versioned atomic-save/migration patterns from the mobile template.
+
+No implementation or dependency integration was performed by this research entry.
