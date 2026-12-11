@@ -304,3 +304,9 @@ This is the compact continuity note for the recent development conversation. The
 - Bounded map header and country info text draw widths to the actual panel interior, improving narrow-screen layout behavior. Commit `d959fe1e54bab1e533f7abf39d765131df970346`.
 - CI run `48834770249` queued at handoff; no Android runtime screenshot/test in this session.
 - No game feature or data additions.
+
+
+## 2026-12-11 — map rendering optimization
+- Added viewport culling for off-screen country shapes before polygon point conversion/drawing. Commit `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319`.
+- CI run `48854380818` queued; Android frame-time/FPS check not yet performed.
+- No new feature or data added.
