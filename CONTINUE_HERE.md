@@ -111,3 +111,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Android-specific lead: GeorgeMee/godot-mcp-android is experimental, no verified root license, no auth/allowlist in inspected HTTP/WS code, wildcard CORS, and powerful file/scene mutation tools. Research only; never install/expose it in current state.
 - Current ChatGPT session cannot attach to arbitrary localhost MCP or directly view/control user's phone Godot editor. Continue GitHub connector for repository/code/Actions work; actual phone viewport/touch tests require user-run Godot build/screenshots.
 - No addon/server/package or game code installed/copied/modified. Any future bridge requires verified license, exact engine compatibility, secure localhost-only auth, allowlist/approval gates, audit log, and a proven compatible MCP host/client.
+
+## User-approved source policy and Claude note — 2026-12-11
+- User asked future chats to use the researched helper/source list and not repeatedly search for unrelated alternatives. Read RESEARCH_SOURCES.md sections 20–22 first. Prefer documented shortlist; official docs/upstream updates can be checked for compatibility/security. Propose genuinely new sources to user with rationale/license/compatibility/security and wait for approval before adopting.
+- Preferred future live editor bridge: hybridindie/godot-mcp stable when a supported host/client exists. Desktop alternatives: Godot MCP Toolkit and Beckett Lite. OREBRON is fallback. Android Godot MCP experiment remains research-only; do not install/expose current version because license/security/client path are unverified.
+- Claude may be connected later. User explicitly said not now; do not connect, request credentials, or change integrations until they say it is ready.
+- AI helpers are development-only, not game dependencies. Keep GitHub as source of truth.
