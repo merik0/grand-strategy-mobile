@@ -138,3 +138,13 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Licensing: check Natural Earth's Admin-1 GADM-dependent attributes and exclude English type / valid-from / valid-to fields from derivative copy if avoiding the related attribute caveat.
 - No code, game data, dependencies, addons, or gameplay features changed.
 - Exact next task: official ZIP provenance/checksum verification, polygon topology/self-intersection and overlap checks, unresolved-parent report for 458 unmatched features, then an offline reduced-data/mobile-size benchmark. Do not import until reviewed.
+
+
+## Latest handoff — CI passed, phone verification next (2026-12-11)
+- Live repo latest commit: `e5561c7eea7375562c13b0a76e5928458c223610`.
+- Latest GitHub Actions run `48813882848`: **completed / success**. Godot 4.4.1 headless import/scripts, landscape settings, country GeoJSON validator, and JSON checks all passed.
+- Current `scripts/main.gd` includes cached polygon rendering/hit testing, interior-ring handling, one-finger pan/tap, two-finger pinch zoom, and a multi-touch tap-suppression guard. Source inspection confirms the code paths exist; phone runtime/visual behavior is still not verified here.
+- Natural Earth Admin-1 v5.1.1 remains a candidate only. Prior pinned-export inspection found 4,596 features, 4,138 matches to current project countries, 458 unmatched features across 74 parent codes, and about 39.96 MB GeoJSON. Full topology checks, official ZIP checksum/provenance, unresolved-parent handling, and mobile-size reduction remain outstanding. No guessed country mappings.
+- Official download page labels Admin-1 beta and notes tiny/disputed-country coverage gaps and frequent boundary changes. The official CDN archive could not be fetched in this environment; checksum verification remains open.
+- No new game code/data/dependencies/assets were added in this checkpoint.
+- **Next action:** ask the user to run the current project on the phone and verify landscape layout, zoom, pan, tap, pinch, and multi-touch release behavior. Then continue offline Admin-1 validation; do not import until the validation gates pass and results are reviewed.
