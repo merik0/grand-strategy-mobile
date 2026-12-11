@@ -113,3 +113,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Not yet tested: Godot 4.8 editor runtime, Android selection behavior, map drawing of holes, and performance impact. The renderer still fills only outer rings, so this fix addresses selection correctness only; visual hole rendering remains a limitation.
 - Current milestone: 0/1 mobile map foundation.
 - Exact next task: verify Actions run 48793979518; if successful, next review rendering/hit-testing edge cases without changing architecture, then schedule one meaningful landscape phone check.
+
+## 2026-12-11 — GeoJSON hole rendering fix
+- Commit: 98e5d1b83e4460b7c265f7ce4c15be0c3bab86cb.
+- Updated `scripts/main.gd` to render the existing GeoJSON interior ring as a map-background cutout. The dataset inspection found one such hole: South Africa's interior ring, with Lesotho represented as a separate country feature later in draw order; this lets Lesotho render over the cutout.
+- This is a focused rendering correction using the existing cached polygon data and draw pipeline; no new dependency, feature, or architecture was introduced.
+- Source was fetched after commit and the new cutout drawing block was confirmed. GitHub Actions run 48795416824 was queued at the last check; CI result is not yet known.
+- Not tested: Godot 4.8 runtime rendering, visual coastline/outline quality, and Android performance. The cutout approach uses the current flat map background, so it is suitable for the present uniform background; revisit if the map background becomes textured.
+- Current milestone remains 0/1 mobile map foundation. Exact next task: verify CI; if it passes, arrange one landscape phone screenshot to visually confirm the South Africa/Lesotho area and overall map layout. Do not move to province data until the current map foundation is visually verified.
+
