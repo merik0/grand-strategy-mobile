@@ -133,3 +133,8 @@
 - Added the selected country's ISO3 code to the map HUD using the existing GeoJSON property. Selection clear resets the displayed code.
 - Commit: `7971b777222f6e9ab5d752b394441320c31714b9`.
 - CI run `48830179937` pending at commit time; Android visual validation not yet performed.
+
+
+## 2026-12-11 — map HUD continent detail
+- Added continent display next to ISO3 for the selected country, sourced from the existing GeoJSON. Commit `9844636246068d0e9561a98bdae6c2410aeab005`.
+- CI run `48830914266` queued; Android visual check pending.
