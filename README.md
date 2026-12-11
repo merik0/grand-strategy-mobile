@@ -1,16 +1,15 @@
 # Grand Strategy Mobile
 
-**Android-first grand strategy game inspired by the strategic depth and presentation of Hearts of Iron IV (HOI4).** HOI4 is the main design reference, not a source-code or asset source. The game must be an original project designed for touch screens.
+**Android-first grand strategy game inspired by the strategic depth and presentation of Hearts of Iron IV (HOI4).** HOI4 is the primary design reference, not a source-code or asset source. The game must be an original project designed for touch screens.
 
 ## Current status
+The repository contains an early Godot scaffold and a first world-country map prototype:
+- Godot project configuration and main scene
+- GDScript map renderer with initial pan/zoom and country selection logic
+- Reduced Natural Earth country-boundary GeoJSON (177 country-level features)
+- Placeholder country data
 
-The repository currently contains the first technical scaffold:
-- Godot project configuration
-- Main scene and GDScript entry point
-- Initial pan/zoom input prototype
-- Placeholder country JSON
-
-This is **not yet a playable strategy game**. A real world map, province data, country selection, simulation, AI, and the full game systems remain unimplemented and untested.
+This is **not yet a playable strategy game**. Country-level boundaries are not strategic provinces, and the full simulation, AI, diplomacy, economy, military and other approved systems remain unimplemented. Runtime tests are pending.
 
 ## Technology
 - Godot 4.x (exact editor version must be recorded when selected)
@@ -19,22 +18,11 @@ This is **not yet a playable strategy game**. A real world map, province data, c
 - JSON / Godot Resources for game data
 - GitHub as the source of truth
 
-## Design direction
-Aim for HOI4-like strategic depth: political management, diplomacy, industry, production, research, armed forces, fronts, logistics, intelligence, events, and scenarios. The agreed scope is recorded in `GAME_FEATURES.md`. Do not silently expand it.
-
 ## Start
-1. Install/open a compatible Godot 4.x editor.
-2. Import `project.godot`.
-3. Run the main scene.
-4. Treat the current screen as an input/map placeholder, not as completed gameplay.
+1. Open/import `project.godot` in a compatible Godot 4.x editor.
+2. Run the main scene.
+3. Check whether the country map appears and whether pan/zoom/selection work.
+4. Report errors and the exact Godot version. Do not assume the prototype is verified until run.
 
 ## Continuity
-Before making changes, every new contributor or AI session must read:
-1. `MASTER_PROJECT_RULES.md`
-2. `PROGRESS.md`
-3. `ROADMAP.md`
-4. `GAME_FEATURES.md`
-5. `TECH_STACK.md`
-6. `ASSET_SOURCES.md`
-
-Then inspect the actual repository and current diffs. Never assume a task is complete because a document says it was planned. Keep implemented, tested, and planned work separate.
+Before making changes, every new contributor or AI session must read `MASTER_PROJECT_RULES.md`, `PROGRESS.md`, `ROADMAP.md`, `GAME_FEATURES.md`, `TECH_STACK.md`, and `ASSET_SOURCES.md`, then inspect the actual repository and diffs.
