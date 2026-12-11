@@ -368,3 +368,15 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - UI sequence is now documented in ROADMAP.md: major visual design starts in Milestone 2, system panels are built alongside Milestone 3 systems, final mobile polish is Milestone 4. No gameplay scope or architecture changed.
 - Exact next technical task remains the source-only diagnosis of the unchanged Goiás BRA-1294 ring path between repeated coordinate indices 263 and 348. Do not repair/import geometry or guess the 74 unmatched parent mappings.
 - No runtime code/data/dependency/assets changed in this documentation update.
+
+
+## Latest continuation checkpoint — Goiás BRA-1294 source diagnosis (2026-12-11)
+- Reopened Library archive and reverified size/hash/ZIP integrity (14,909,524 bytes; SHA-256 `efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05`; ZIP test passed).
+- Goiás `BRA-1294` is a Polygon with one 1,417-coordinate exterior ring. The reported self-touch coordinate repeats at indices 263 and 348.
+- The 86-coordinate closed path between those indices is a simple loop, with no other crossings against the remainder of the Goiás ring. Crucially, it is geometrically identical to the entire sole ring of `BRA-599` Distrito Federal (Hausdorff distance 0; shared perimeter 2.98084809720958 degrees). It represents the DF enclave boundary encoded as a loop attached to the Goiás exterior ring at one point, explaining the invalid self-touch.
+- A non-destructive Shapely `make_valid` preview returns a valid Polygon with unchanged area to floating-point noise and no positive-area overlap with DF. Diagnostic evidence only; no repair/export/import accepted and source bytes unchanged.
+- Before any production decision: visually compare a derived topology, run full neighboring-boundary/overlap checks, and if approved store a separately versioned derived geometry with provenance. Never overwrite the Natural Earth source.
+- 74 unmatched parent-code review CSV remains at `data/review/admin1_unmatched_parent_crosswalk_review.csv`; all rows are conservatively `REVIEW_REQUIRED`. No Admin-1 province import.
+- Current milestone: 0/1 map foundation. UI timing remains: main visual design system begins in Milestone 2; system panels alongside Milestone 3; final mobile polish Milestone 4.
+- No code/runtime data/assets/dependencies/gameplay/architecture changed. No CI required for this source-only diagnostic.
+- **Next exact task:** build a non-destructive neighboring-boundary validation report for the Goiás/DF enclave (check every touching Admin-1 feature, shared edges, positive-area overlaps, and derived validity); do not write or integrate repaired geometry.
