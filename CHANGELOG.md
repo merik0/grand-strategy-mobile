@@ -165,3 +165,9 @@
 - Archive SHA-256 reverified; ZIP integrity passed. CSV commit `6047885d3704f409cd7a112bd00fb8630ea4526b`.
 - Verified viewport-culling CI run `48854380818` succeeded (headless validation only).
 - Next: inspect Goiás `BRA-1294` ring coordinate repetition/self-intersection without modifying source geometry.
+
+
+## 2026-12-11 — UI/design roadmap clarified
+- Documented the user-confirmed timing for major UI design: begin the main visual system in Milestone 2, develop approved system panels alongside Milestone 3 systems, and complete mobile/accessibility/localization/performance polish in Milestone 4.
+- Clarified that the current country info card is a basic prototype, not final UI; Milestone 0/1 remains focused on map/HUD foundation and verification.
+- No gameplay scope, code, runtime data, assets, dependencies, or architecture changed.
