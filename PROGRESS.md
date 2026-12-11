@@ -141,3 +141,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Important correction: official Godot archive currently lists 4.8-rc3 (8 Dec 2026), not 4.8 stable; latest stable is 4.7.2 (18 Aug 2026). Existing CI is 4.4.1 (EOL). Do not silently use an RC as production baseline.
 - User workflow is Android phone + Godot Android editor + ChatGPT mobile; researched MCP bridges generally need a local desktop host/client. No agent addon was installed or code changed.
 - Next: verify exact Godot About/version string if user can share it; plan stable CI baseline migration from 4.4.1 to 4.7.2 with a separate optional/manual 4.8-rc3 compatibility run. Continue GitHub-based review until a supported local host exists.
+
+## 2026-12-11 — live editor / Android MCP research
+- Deep-inspected hybridindie/godot-mcp (MIT; stable Godot 4.4–4.7, beta verified 4.8-beta2; live editor scene/script/run/debug/screenshot/profile tools with safety gates) and GeorgeMee/godot-mcp-android (Android editor plugin experiment with Termux/PC transport).
+- Android experiment source confirms localhost HTTP/WS servers, but no auth in current handlers, wildcard CORS, file-write and scene-mutation tools, README lists auth/allowlist as future work, and no root LICENSE was found. Do not install or expose it.
+- ChatGPT in this conversation cannot connect directly to arbitrary localhost MCP or see/control the phone's Godot viewport. Connected GitHub integration can continue repo edits and Actions checks.
+- Full decision and links recorded in RESEARCH_SOURCES.md section 22. No game code/addon/server/package changed.
