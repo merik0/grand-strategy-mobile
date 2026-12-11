@@ -32,7 +32,7 @@
 - Keep map geometry and textures appropriately sized; use simplified rendering where needed.
 
 ## Current implementation
-- project.godot configures a portrait-first 720×1280 reference viewport, canvas-items scaling, and the Compatibility renderer.
+- project.godot configures a landscape-first 1280×720 reference viewport, canvas-items scaling with expand aspect handling, handheld landscape orientation, and the Compatibility renderer.
 - scenes/main.tscn loads scripts/main.gd.
 - scripts/main.gd draws Natural Earth country polygons, shows a basic mobile HUD, supports tap selection, one-finger pan, two-finger pinch zoom, and on-screen zoom buttons.
 - data/world_countries.geojson contains the reduced 177-feature country-boundary dataset.
@@ -41,4 +41,7 @@
 ## Validation status
 - GitHub Actions workflow .github/workflows/godot-validation.yml installs Godot 4.4.1 from the official Godot release archive, then runs a headless editor import and JSON/GeoJSON checks.
 - The first workflow attempt failed before project validation because its third-party setup action could not be resolved. The workflow was changed to use the official release archive; the rerun result must be checked.
-- No successful Godot runtime or Android device test has yet been recorded.
+- The user previously confirmed the main scene launched in Godot 4.8.stable before the landscape change. The post-landscape layout has not yet been visually confirmed on the phone; no Android export/runtime test has been recorded.
+
+## Current phase lock
+Research and preparation only. No implementation code, scenes, project settings, plugins, or assets may be changed until the user explicitly authorizes implementation. The research catalog and exact next research task are in RESEARCH_SOURCES.md and PROGRESS.md.
