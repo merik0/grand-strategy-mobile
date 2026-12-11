@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 — phone layout adjustment
+- Fixed touch-index variable references after the user reported the project did not launch (`c1198f6`, `c45e48c`).
+- User confirmed the main scene launches in Godot 4.8.stable and supplied a screenshot of the portrait map.
+- Increased the initial map zoom and adjusted HUD margins, text sizes, and zoom-button hit areas for phone readability (`740265e`).
+- The updated visual layout and touch interactions still require a fresh user-side check; no Android export/runtime test is claimed.
+
 ## 2026-12-11 — documentation and validation
 - Added RESEARCH_SOURCES.md with public Godot strategy-map references and mandatory license/reuse checks.
 - Verified GitHub Actions run 48776393245 on commit 48f8d8a4e60cd4f739c26cb329e2e8d9196535b7 succeeded.
