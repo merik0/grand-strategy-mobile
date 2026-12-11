@@ -135,3 +135,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Recommendations, links, licenses, version compatibility, and reuse decisions are in RESEARCH_SOURCES.md section 20.
 - No code, plugin, dependency, art, or data was imported. CI remains Godot 4.4.1 while user editor is 4.8; plugin compatibility must be reconciled before adoption.
 - Exact next task remains controlled Natural Earth Admin-1 data validation; apply offline geometry cleanup/simplification and deterministic data tests, then benchmark on Android before selecting runtime architecture.
+
+## 2026-12-11 — AI coding-agent research
+- Researched Godot MCP Toolkit, Beckett Godot MCP Lite, OREBRON Godot MCP, godot-agent, and lifeiscontent/godot-mcp. Exact links, features, host requirements, version notes, and adoption decision are in RESEARCH_SOURCES.md section 21.
+- Important correction: official Godot archive currently lists 4.8-rc3 (8 Dec 2026), not 4.8 stable; latest stable is 4.7.2 (18 Aug 2026). Existing CI is 4.4.1 (EOL). Do not silently use an RC as production baseline.
+- User workflow is Android phone + Godot Android editor + ChatGPT mobile; researched MCP bridges generally need a local desktop host/client. No agent addon was installed or code changed.
+- Next: verify exact Godot About/version string if user can share it; plan stable CI baseline migration from 4.4.1 to 4.7.2 with a separate optional/manual 4.8-rc3 compatibility run. Continue GitHub-based review until a supported local host exists.
