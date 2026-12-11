@@ -116,3 +116,9 @@ Do not mark tasks complete until implementation and evidence exist.
 - No geometry was repaired, no crosswalk was fabricated, no source archive/province dataset was committed, and no game code/data/dependencies/architecture/gameplay scope changed.
 - **Exact next task for a new session:** create a review-only CSV/table proposal for the 74 unmatched parent codes and counts using the verified source attributes plus the current 177 country codes; classify obvious parent relationships only where source evidence is explicit, label all ambiguous cases `REVIEW_REQUIRED`, and do not integrate the data. Then ask the user only for any necessary scope decision.
 undefined
+
+## 2026-12-11 — selected-country identity HUD
+- [x] Show the selected country's existing ISO3 identifier in the lower map HUD (implementation commit `7971b777222f6e9ab5d752b394441320c31714b9`).
+- [ ] Verify CI run `48830179937`.
+- [ ] Verify updated HUD on Android alongside landscape map layout.
+- No gameplay system or Admin-1 province data added.
