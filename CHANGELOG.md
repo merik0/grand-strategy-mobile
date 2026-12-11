@@ -105,3 +105,9 @@
 ## 2026-12-11 — pinch-release input guard
 - Prevented the remaining finger in a multi-touch pinch gesture from unintentionally becoming a one-finger map pan before all touches are released.
 - Runtime and Android behavior remain unverified pending CI and device checks.
+
+
+## 2026-12-11 — pinch-release validation checkpoint
+- Verified the latest documentation checkpoint's GitHub Actions run `48821642924` succeeded after the pinch-release input correction.
+- Re-inspected current map input, scene, landscape settings and country data validator. Android runtime and visual/touch behavior remain unverified.
+- No additional game code, data, asset, dependency or gameplay change in this checkpoint.
