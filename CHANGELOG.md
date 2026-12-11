@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 — open-source-first workflow
+- Added a standing open-source-first engineering rule to MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md: search GitHub and official docs, inspect real source files, compare alternatives, and reuse/adapt suitable licensed code where technically appropriate.
+- Expanded RESEARCH_SOURCES.md with Sparta, gs-map-editor, Ironbound, Medieval Economy RTS, and Sovereign; recorded license differences and reuse restrictions.
+- Inspected actual OpenGS province importer/resource/map texture generator and gs-map-editor rendering/selection scripts; recorded architecture lessons. No external code/assets/addons were copied.
+- Updated CONTINUE_HERE.md and SESSION_SUMMARY.md with the user's request to avoid building everything from scratch and to batch phone checks.
+- Research is mandatory for substantial engineering tasks, but external projects cannot introduce unapproved gameplay features or override our Android/Godot constraints.
+
 ## 2026-12-11 — landscape-first map layout
 - Changed the base viewport from portrait 720×1280 to landscape 1280×720 and set handheld orientation to landscape (`aac0ac3`).
 - Kept `canvas_items` stretching and set aspect handling to `expand` for varying screen ratios.
