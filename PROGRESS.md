@@ -43,13 +43,12 @@ Province/state-level map, strategic simulation clock, country management panels,
 - Added a CI assertion for landscape settings (`1e47b18`).
 - Updated the technical stack and roadmap to make landscape-first presentation explicit.
 
-### Exact next task — SOURCE-DRIVEN LANDSCAPE MAP MILESTONE
-1. Inspect the latest landscape commits and Actions run; confirm the project settings and current main.gd behavior.
-2. Study actual OpenGS source files for province definitions/import, province resources, map texture generation, caching, borders, and map selection. Compare gs-map-editor's lookup texture/render pipeline, while treating its C++ GDExtension and GPU-compute requirements as a mobile compatibility risk.
-3. Study Sparta's pure campaign-state/test approach and Ironbound's scenario harness as references for later simulation testing; do not add their gameplay features.
-4. Based on the source review, propose and implement only a small Android-friendly improvement within the current approved map milestone. Do not import a large dependency or change renderer/architecture without approval.
-5. Run the available Godot 4.4.1 CI/headless import and data checks. Request one phone screenshot only after a meaningful batch, not after each edit.
-6. Keep country details/gameplay systems blocked until the landscape map/layout validation gate is satisfied.
+### Exact next task — RESEARCH ONLY
+1. Continue targeted source/license verification for the remaining gaps in RESEARCH_SOURCES.md: Province Map Builder package, GoHUD/Themey exact source/assets, and GS Map Editor extension requirements.
+2. Compare cached polygons with image-based province-ID lookup at a conceptual/source level; do not choose or implement a new architecture without approval.
+3. Compare native Godot Control/Theme with one minimal UI framework sample, including version, license, package, and Android compatibility evidence.
+4. Produce a concise research report with verified findings, unverified claims, risks, and user decisions needed.
+5. No implementation code, scene, project setting, plugin, or asset changes until explicit user authorization.
 
 ### Progress measurement
 Do not invent a completion percentage. Track verified milestones; the current work is still an early prototype.
