@@ -5,6 +5,7 @@
 - Language: GDScript.
 - Target: Android first.
 - Presentation: 2D strategy map and touch-first UI.
+- Screen orientation: landscape-first (horizontal), because the global strategy map needs width for legibility and side panels.
 - Data: JSON for initial editable datasets; Godot Resources may be used where typed resources are more suitable.
 - Version control: GitHub repository is the authoritative project record.
 
