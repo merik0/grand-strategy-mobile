@@ -37,6 +37,8 @@ jobs:
               assert setting in config, f"Missing landscape setting: {setting}"
           print("OK: landscape viewport, orientation, and expand stretch")
           PY
+      - name: Validate country map data schema
+        run: python3 tools/validate_world_data.py
       - name: Validate JSON data
         run: |
           python3 - <<'PY'
