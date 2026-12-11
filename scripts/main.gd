@@ -127,7 +127,15 @@ func _draw() -> void:
     var viewport := get_viewport_rect().size
     draw_rect(Rect2(Vector2.ZERO, viewport), MAP_BACKGROUND, true)
 
+    var viewport_bounds := Rect2(Vector2.ZERO, viewport)
+    var scale := _map_scale()
     for shape in country_shapes:
+        var bounds: Rect2 = shape["bounds"]
+        var screen_top_left := _world_to_screen(bounds.position.x, bounds.position.y + bounds.size.y)
+        var screen_bounds := Rect2(screen_top_left, Vector2(bounds.size.x * scale, bounds.size.y * scale))
+        if not screen_bounds.intersects(viewport_bounds):
+            continue
+
         var country_name := str(shape["name"])
         var country_iso3 := str(shape["iso3"])
         var ring: PackedVector2Array = shape["ring"]
