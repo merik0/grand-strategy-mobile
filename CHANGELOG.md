@@ -89,3 +89,6 @@
 
 ## 2026-12-11 — engineering helper research
 - Added supplemental source review and prioritized reuse shortlist to RESEARCH_SOURCES.md section 20. No game code, plugin, dependency, or data changed.
+
+## 2026-12-11 — live editor and Android MCP research
+- Added section 22 to RESEARCH_SOURCES.md and aligned handoff/progress/session notes. Documented best desktop bridge and Android experiment security/license blockers. No game code or dependency changed.
