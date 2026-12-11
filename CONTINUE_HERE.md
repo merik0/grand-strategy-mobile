@@ -184,3 +184,10 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - TopoJSON size comparison remains an experiment; docs report 2–5x smaller than equivalent GeoJSON in general, but this project has no measured result.
 - No source import, runtime format decision, dependency, or code change. Official source archive checksum and full Admin-1 topology remain open. Android visual/touch check remains pending.
 - Next: obtain the pinned Admin-1 source in a suitable environment, preserve it untouched, run read-only topology and crosswalk diagnostics, then compare separate simplified candidates. Keep import gate closed.
+
+
+## Latest handoff — tool research shortlist (2026-12-11)
+- New references saved in RESEARCH_SOURCES.md and ASSET_SOURCES.md: OpenGS, OpenGS Map Tool, Civ2025, GS Map Editor, Province Map Builder, Profily, Godot SQLite.
+- All are research/reference candidates only. No addons installed, no code or game data changed, and no new gameplay systems approved.
+- Current CI Godot version is 4.4.1; user's phone editor was previously observed as 4.8. Version compatibility must be checked before using addons.
+- Next priority remains Admin-1 source archive verification and province geometry QA. For performance, use built-in Godot profiler first; consider Profily only after compatibility testing. Consider SQLite only if save requirements justify it and Android export is verified.
