@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "note": "Placeholder only; real country and province geometry is not included yet.",
+  "countries": [
+    {
+      "id": "example_country",
+      "name": "Example Country",
+      "color": "#587b91",
+      "capital": "Example Capital"
+    }
+  ]
+}
