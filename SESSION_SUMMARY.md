@@ -175,3 +175,12 @@ This is the compact continuity note for the recent development conversation. The
 - CI had passed on the prior commit (run 48820609781); latest commit CI and Godot/Android runtime behavior still need verification.
 - No province data import, plugin, dependency, asset, gameplay feature, or architecture change.
 - Next: verify latest Actions, then continue existing map-foundation QA.
+
+
+## 2026-12-11 — latest CI and map foundation verification
+- Verified latest default-branch checkpoint `2707111e143b63c681ecbf5342c8576965261b22`.
+- GitHub Actions run `48821642924` completed successfully; its validation job passed official Godot 4.4.1 setup, headless project import/scripts, landscape settings, country map schema, and JSON validation.
+- Re-inspected the live map script, scene, project configuration, world-data validator, and country GeoJSON. Current input logic retains multi-touch state until all fingers release; no unintended pan/tap fallback is present in the inspected code path.
+- Read-only GeoJSON scan found one Antarctica world-seam longitude edge; no additional >180-degree longitude jumps. This is not a full topology test and no code change was justified.
+- No game code/data/dependency/asset/gameplay/architecture changes in this checkpoint.
+- Android visual/touch validation remains pending. Next: phone-side landscape, pan, tap, zoom-button, pinch and release test; then Admin-1 provenance/topology/crosswalk and mobile-reduction gates.
