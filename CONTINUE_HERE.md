@@ -289,3 +289,11 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - No geometry repair or import. Keep source untouched. Next inspect the ring path between those indices and make a non-destructive assessment; do not choose a repair/exclusion without a documented rationale.
 - Province data remains blocked: 458 unmatched features / 74 parent codes; crosswalk proposal and mobile simplification/benchmark remain outstanding. No runtime or gameplay changes.
 - **Next exact task:** prepare a review-only table for all 74 unmatched parent codes; use explicit evidence only and mark uncertain rows `REVIEW_REQUIRED`. Do not integrate province geometry.
+
+
+## New-session verification — 2026-12-11 19:51 +03
+- Default branch: `main`; latest commit verified: `aeab4a6be5012723a397d7b5c7c2341a73e15f9e`.
+- Actions run `48829443552` completed successfully (Godot 4.4.1 headless/project-data checks only).
+- Required project rules, scope, technical stack, asset rules, roadmap, progress, session summary, research index, and country/province schema were re-read.
+- The active runtime does not currently expose the previously uploaded ZIP, so no new 74-code counts or CSV were generated. Do not fabricate the table. Attach the exact Natural Earth v5.1.1 ZIP in the next environment, or provide an attribute-only export containing `adm0_a3` and `admin`.
+- Next task remains: build a review-only crosswalk for all 74 unmatched parent codes, preserving per-code feature counts; classify only explicit evidence and mark all uncertainty `REVIEW_REQUIRED`. Keep the source archive unchanged and do not import province geometry.
