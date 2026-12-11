@@ -139,3 +139,73 @@ These notes are based on actual source files inspected through the repositories'
 - Reviewed current GitHub README search results for these projects. No source code was copied or imported during this survey.
 - Highest-priority source inspections for future tasks: OpenGS and gs-map-editor for province/map rendering concepts; Sovereign and Sparta for simulation architecture and save/replay/test patterns; Ironbound for automated scenario-test design.
 - A source being MIT does not mean every bundled asset has the same license; inspect file-level asset credits and notices before reuse.
+
+
+## 11. Broader UI, graphics, and reusable Godot code research — 2026-12-11
+
+This section expands the research scope beyond strategy-map repositories. These are candidates/reference projects, not automatically approved dependencies. No source code, plugin, theme, or artwork from this section has been copied into our game.
+
+### UI framework and touch-first HUD
+
+#### GoHUD — broad Godot 4.7+ game UI toolkit
+- Repository: https://github.com/thruthesky/gohud
+- Checked 2026-12-11: active public repository; GitHub metadata and LICENSE report MIT; README says Godot 4.7+, pure GDScript, touch/safe-area aware; current README describes version 1.3.0 and 14 themes.
+- Relevant features: menus, dialogs, sheets, forms, HUD bars, lists, tabs, quick slots, virtual joystick, icons, responsive behavior, localization, accessibility.
+- Why it matters: the closest researched candidate for a coherent touch-friendly UI toolkit rather than hand-drawing every HUD element.
+- Risks: broad toolkit may be more than this map prototype needs; user project CI currently targets Godot 4.4.1 while the user has shown Godot 4.8.stable. Asset Store currently marks the surfaced version unstable. Check release stability, exact package size, performance, and individual icon/art licenses before adoption.
+- Status: **high-priority evaluation candidate; not integrated**. First make a minimal isolated test with only required widgets and verify on Godot 4.8 / Android before deciding whether to add it.
+
+#### Themey — Godot UI themes and artwork
+- Repository: https://github.com/wadlo/Themey
+- Checked 2026-12-11: active public Godot 4.x project; MIT LICENSE for code/non-image files. README states graphics are CC0 except `src/material`, which is Apache 2.0.
+- Includes .tres themes and associated graphics; surfaced styles include Clashy vector UI and Spacey clean/sci-fi UI.
+- Why it matters: reusable theme resources and visual skinning may improve consistency without building every button/panel texture ourselves.
+- Risks: inspect individual font licenses and all artwork provenance; Material icon files retain Apache 2.0 requirements. The available styles may need adaptation to the approved grand-strategy visual direction.
+- Status: **high-priority visual reference; selected files not yet integrated**.
+
+#### GTML — HTML/CSS-like Godot UI authoring
+- Repository: https://github.com/Niekvdm/godot-plugins-gtml
+- GitHub repository metadata reports MIT; README describes a Godot 4 plugin with reactive bindings, CSS/flexbox, live reload, and examples for HUDs, inventory, and settings.
+- Why it matters: a possible way to build complex panels with declarative layout and reduce repetitive GDScript UI wiring.
+- Risks: adds a UI framework and parsing/runtime layer; exact license file and minimum Godot version must be verified before reuse. Not automatically better than native Godot Control nodes or GoHUD.
+- Status: **comparison reference only; not integrated**.
+
+#### dot-ui — screen stack and settings/HUD components
+- Repository: https://github.com/modcommunity/dot-ui
+- Search result describes Godot 4 screens/HUD/menus, screen stack, settings panel, rebinding, and data-driven HUD. GitHub repository metadata did not expose a license and a LICENSE file was not verified during this pass.
+- Status: **reference-only; no code reuse until a clear license and exact version are verified**.
+
+### Visual theme / main menu reference
+
+#### Godot Main Menu template
+- Repository: https://github.com/jackboyman01/Godot-Main-Menu
+- Checked 2026-12-11: public, active, MIT LICENSE; README describes Godot 4.6, start/options/credits/exit, fade transitions, audio settings, and settings saved to user://.
+- README identifies bundled Manrope font under SIL Open Font License and includes the font license file.
+- Why it matters: practical reference for menu navigation, transitions, audio sliders, settings persistence, and typography.
+- Status: **reference only; not integrated**. It is a template, not a complete game UI; inspect exact font notice if font is ever reused.
+
+### Map rendering, editor workflow, and persistence
+
+#### Crusade — 2D Godot map/editor engineering
+- Repository: https://github.com/saman-mb/crusade-rts
+- Checked 2026-12-11: active public GDScript project; MIT LICENSE; README identifies Godot 4.4.1 and headless-tested core.
+- Actual source tree includes map schema/validator/serializer/migrator/file I/O, coordinate and camera math, navigation graph, terrain rendering, and an in-game editor with undo/redo.
+- Why it matters: strong code-level reference for versioned JSON map data, validation/migration, crash-safe save patterns, coordinate picking, editor commands, and headless tests.
+- Risks: it is an isometric RTS, not a geographic grand-strategy map. Its art assets may have separate provenance/licenses; do not copy bundled textures until their individual terms are verified.
+- Status: **high-priority engineering reference; not integrated**.
+
+#### Godot Inventory System
+- Repository: https://github.com/CodingQuests/godot-inventory-system
+- Checked 2026-12-11: active public GDScript repository; MIT LICENSE; README says Godot 4.7+ and Compatibility renderer.
+- Actual source tree separates inventory data/logic from GUI scenes and includes item resources, slot UI, and save/load demo.
+- Why it matters: later reference for data/UI separation and reusable data-driven panels if an already-approved game system needs it.
+- Status: **future reference only; not relevant to current map milestone**. Demo artwork comes from Kenney Tiny Dungeon and must retain its separate attribution/license terms.
+
+### Research decision — what to evaluate first
+1. **Map/province pipeline:** OpenGS + Province Map Builder + gs-map-editor, while preferring a 2D/GDScript/mobile-compatible route over 3D/GDExtension/GPU-compute dependencies.
+2. **Touch HUD and menus:** GoHUD first, Themey for theme resources, and the simple Main Menu template for navigation/settings patterns. Compare with native Godot Control nodes before adopting any framework.
+3. **Map data, serialization, and testing:** Crusade's schema/validator/migrator/serializer and headless-tested pure-core patterns.
+4. **Simulation architecture:** Sparta, Ironbound, and Sovereign as documented earlier, with strict license checks.
+5. **Art and fonts:** evaluate exact files, not just source sites; record asset-level license and attribution separately.
+
+No project listed here is being copied wholesale. Any integration must be a minimal, isolated, tested selection and must not add unapproved game features or change the approved architecture.
