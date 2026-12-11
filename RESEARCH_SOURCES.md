@@ -449,3 +449,38 @@ Status: source-level research expanded; no implementation authorization inferred
 3. Compare a small native Godot Control/Theme sample with GoHUD and Themey without modifying the game project. Verify the individual assets and fonts.
 4. Keep GS Map Editor as a technical reference unless its Android compute/renderer path is proven on target devices.
 5. Keep all project implementation, asset imports, project setting changes, and dependency decisions blocked until the user explicitly authorizes implementation.
+
+
+## 17. Map authoring and rendering trade-offs — 2026-12-11
+
+### 17.1 Inspecting the project's actual current map implementation
+- Inspected `scripts/main.gd` and `project.godot` at the live project head. The current map is a 2D GDScript renderer using Natural Earth GeoJSON (177 country features), one cached outer ring per polygon part, cached geographic bounding rectangles, `Geometry2D.is_point_in_polygon` for selection, and direct `draw_colored_polygon`/`draw_polyline` calls.
+- The cache avoids rebuilding coordinate arrays during each selection and drawing pass. It does **not** spatially index countries: selection still loops through all cached shapes and performs bounding-box rejection before point-in-polygon. There is no province-ID raster, province geometry, or adjacency graph in the current project.
+- The current importer reads only `polygon[0]` (outer ring), so GeoJSON interior holes are not represented. This is a known limitation to retain in future map-format evaluations, not a change to implement during research.
+
+### 17.2 Cached polygons vs province-ID lookup texture — comparison, not a decision
+- Cached polygons (current approach): keeps source geometry editable and compact for the existing low-detail 177-country overview; no texture-generation pipeline or GPU compute is required; selection cost depends on candidate polygon count and vertex count, with the current bounding-rectangle early rejection. It will need spatial partitioning/LOD or another strategy if the map grows to many thousands of provinces.
+- Province-ID lookup raster (OpenGS reference): can make point selection a pixel/color lookup and support region/border masks, but requires a canonical raster resolution, stable ID-to-color mapping, texture memory, import/bake tooling, and careful handling of coastlines, narrow regions, antialiasing, and IDs. OpenGS's inspected border/SDF pipeline relies on rendering/texture processing and GPU Jump Flooding; it is not directly suitable for the current Compatibility renderer baseline.
+- A hybrid is technically possible (polygon source of truth + generated ID raster for hit testing), but adds pipeline complexity and duplicated representations. No evidence yet proves that this is necessary for the project's actual province count or target Android devices.
+- Research conclusion: **retain cached polygons as the baseline reference for the current prototype; do not switch architecture now.** Re-evaluate only after a representative province dataset and measurable Android profiling exist. This is a technical recommendation, not an approved architecture change.
+
+### 17.3 Province authoring candidates — current evidence
+- Province Map Builder official Asset Library entry: https://godotengine.org/asset-library/asset/4973 — v0.3.1, MIT, Godot 4.6, Community, listed 2026-04-21. The associated project documentation describes image-outline import, hierarchical layers (e.g. continent/country/province), Voronoi subdivision with Lloyd relaxation, typed region metadata, editor paint/inspect modes, runtime click/query/mutation API and region pathfinding. The project is associated with https://gitlab.com/OskarUnn/province-map-builder and docs at https://oskarunn.gitlab.io/province-map-builder/.
+- Exact GitLab repository package/source and its current license file could not be fetched in this environment. The MIT status above is the Asset Library listing, not an independent source-file license audit. The listing's Godot 4.6 floor and Community support status make it a candidate for a separate copy-only evaluation, not an approved dependency for the user's 4.8 editor/4.4.1 CI mix.
+- Map Province Creator official Asset Library entry: https://godotengine.org/asset-library/asset/4733 — v0.2.0, MIT, Godot 4.4, Community, author VoxelChicken, listed 2026-07-14; no ratings surfaced. The listing's View files link resolves to https://codeberg.org/VoxelChicken/Godot-MapProvinceCreator, but the source host was inaccessible in this research environment. Capabilities beyond “design map provinces”, package internals, export format, maintenance and Android suitability remain unverified.
+- Comparison: Province Map Builder has substantially more documented workflow detail and runtime functionality; Map Province Creator has a lower stated engine floor but too little verified technical evidence to recommend it. Neither is selected or integrated.
+
+### 17.4 Native Godot UI vs GoHUD/Themey
+- Native Godot Control + Theme: no third-party dependency, naturally aligned with the project's GDScript/engine baseline, and enough built-in controls to build a strategy HUD. It requires project-specific layout/styling work but minimizes version and plugin risk. No native UI prototype has been built in this research-only phase.
+- GoHUD: MIT code; inspected plugin.cfg at upstream tree commit `bb04e49a0bf30303d23f2e884c6a34ce1d118b1c`; version 1.3.0 declares Godot 4.7+ support. Stronger ready-made mobile features (safe area, keyboard awareness, touch targets, RTL) but it conflicts with the current Godot 4.4.1 CI floor unless engine/CI compatibility is resolved. Its Android device support is not verified here.
+- Themey: MIT code and CC0 image files except MaterialIcons, which has a separate Apache 2.0 notice; bundled font license remains to be checked. It offers theme assets more than a complete strategy UI system. Individual asset licenses must be honored.
+- Recommendation for later evaluation: use native Control/Theme as the compatibility baseline; test GoHUD in a separate throwaway project only if the team first resolves the engine version floor. Use Themey selectively as a visual reference or individual asset candidate after font/asset license checks. No dependency is approved.
+
+### 17.5 Official Godot Android/rendering facts
+- Official renderer docs state Compatibility supports low-end/mobile hardware and 2D, while RenderingDevice is unavailable in Compatibility; Mobile renderer uses RenderingDevice and supports compute shaders, with a performance caveat on older devices. This supports keeping compute-heavy GDExtension paths out of the current Compatibility baseline unless separately justified and tested.
+- Official Android editor docs say GDExtension plugins require the developer to provide native Android binaries. A manifest declaring Android library paths is therefore not proof that binaries exist, load, or work on the target device.
+- Sources: https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html and https://docs.godotengine.org/en/4.7/tutorials/editor/using_the_android_editor.html.
+
+### 17.6 Research status and next exact task
+- Broad discovery and the main source-level comparisons are complete enough to avoid repeating them. Remaining meaningful research is narrow: inspect Province Map Builder downloadable package/source and Map Province Creator Codeberg source if access becomes available; inspect GoHUD bundled icon/font notices and Themey's bundled font license; then produce a final candidate matrix with confidence labels.
+- Do not build a test project inside the game repository, import add-ons/assets, change the engine/CI version, or change architecture during the research-only phase.
