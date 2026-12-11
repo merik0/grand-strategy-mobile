@@ -39,8 +39,13 @@ Province/state-level map, strategic simulation clock, country management panels,
 - Added a CI assertion for landscape settings (`1e47b18`).
 - Updated the technical stack and roadmap to make landscape-first presentation explicit.
 
-### Exact next task — AUTOMATED VALIDATION
-Check the GitHub Actions run triggered by the landscape commits. If it passes, the next phone check should be one landscape screenshot only; defer individual gesture testing until the layout is visually confirmed. If CI fails, inspect its actual log and fix the cause before asking the user to test. Do not implement the country information panel until landscape map layout and touch controls have been validated.
+### Exact next task — SOURCE-DRIVEN LANDSCAPE MAP MILESTONE
+1. Inspect the latest landscape commits and Actions run; confirm the project settings and current main.gd behavior.
+2. Study actual OpenGS source files for province definitions/import, province resources, map texture generation, caching, borders, and map selection. Compare gs-map-editor's lookup texture/render pipeline, while treating its C++ GDExtension and GPU-compute requirements as a mobile compatibility risk.
+3. Study Sparta's pure campaign-state/test approach and Ironbound's scenario harness as references for later simulation testing; do not add their gameplay features.
+4. Based on the source review, propose and implement only a small Android-friendly improvement within the current approved map milestone. Do not import a large dependency or change renderer/architecture without approval.
+5. Run the available Godot 4.4.1 CI/headless import and data checks. Request one phone screenshot only after a meaningful batch, not after each edit.
+6. Keep country details/gameplay systems blocked until the landscape map/layout validation gate is satisfied.
 
 ### Progress measurement
 Do not invent a completion percentage. Track verified milestones; the current work is still an early prototype.
