@@ -5,7 +5,7 @@ We are continuing **Grand Strategy Mobile**, an Android-first grand strategy gam
 ## Mandatory first steps
 0. Read and obey AI_SESSION_PROTOCOL.md before doing anything else. It is mandatory.
 1. Inspect the GitHub repository merik0/grand-strategy-mobile on its current default branch and verify the latest commit and Actions status.
-2. Read MASTER_PROJECT_RULES.md, AI_SESSION_PROTOCOL.md, CONTINUE_HERE.md, README.md, GAME_FEATURES.md, TECH_STACK.md, ASSET_SOURCES.md, ROADMAP.md, and PROGRESS.md.
+2. Read MASTER_PROJECT_RULES.md, AI_SESSION_PROTOCOL.md, CONTINUE_HERE.md, README.md, GAME_FEATURES.md, TECH_STACK.md, ASSET_SOURCES.md, ROADMAP.md, PROGRESS.md, and RESEARCH_SOURCES.md.
 3. Inspect the actual source files and relevant commit history. Do not rely on chat memory alone.
 4. Give the required startup report: completed, implemented, tested, untested, blockers, exact next task, and relevant approved sources.
 5. Resume the first unfinished task in PROGRESS.md; do not repeat completed work.
@@ -26,12 +26,12 @@ We are continuing **Grand Strategy Mobile**, an Android-first grand strategy gam
 - The map uses reduced Natural Earth country boundaries (177 country-level features); these are not strategic provinces.
 - The mobile HUD, country tap selection, pan, pinch zoom, and plus/minus zoom controls are implemented in code but still require runtime/device validation.
 - The plus/minus touch hit areas were aligned with their visible buttons in commit 9cceae4.
-- The CI workflow was changed to install Godot from the official release archive in commit 92e55be; check the latest Actions run before relying on it.
-- Godot 4.4.1 is the CI target only. The user's installed Godot version is not yet recorded.
-- The first CI attempt failed at setup because a third-party setup action could not be resolved; that attempt did not validate the project.
+- GitHub Actions run 48776393245 for commit 48f8d8a4e60cd4f739c26cb329e2e8d9196535b7 completed successfully. It performed a Godot 4.4.1 headless editor import and JSON/GeoJSON checks.
+- Godot 4.4.1 is the CI target only. The user's installed editor version is not yet recorded.
+- CI success does not establish that the game launches or works on Android.
 
 ## Exact continuation
-Check the new CI run for commit 92e55be. If CI passes, record that evidence, then continue with the documented Godot/Android runtime validation. If CI fails, inspect its logs and fix only the reported issue. Do not implement the country information panel until the map prototype's required validation has been completed.
+The next task is user-device validation: open/import the repository in the Android Godot editor, run the main scene, and check map visibility, country tap selection, one-finger pan, two-finger pinch zoom, and both zoom buttons. Record the user's exact Godot version and any errors. Do not implement the country information panel until this validation has been completed. If the user cannot run the scene, troubleshoot only the exact error they provide and do not make speculative changes.
 
 ## Authorization
 A clear "devam et" or "başla" in the current chat authorizes continuing the already-approved roadmap only. It does not authorize new features or major redesign.
