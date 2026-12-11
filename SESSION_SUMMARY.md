@@ -154,3 +154,9 @@ This is the compact continuity note for the recent development conversation. The
 - Reviewed Mapshaper official docs and upstream license (MPL-2.0). Recorded it as an offline preparation candidate only; no installation/integration.
 - TopoJSON is a possible size-comparison candidate, not a selected runtime format. No project-specific reduction measurements exist.
 - No code, game data, dependency or gameplay scope changed. Next: obtain pinned Admin-1 source and run reproducible read-only diagnostics, then benchmark separate derived candidates.
+
+
+## 2026-12-11 — tool research update
+- Reviewed additional open-source grand-strategy/mobile references and candidate utilities: OpenGS, OpenGS Map Tool, Civ2025, GS Map Editor, Province Map Builder, Profily and Godot SQLite.
+- Findings, links, licenses and version/platform caveats are recorded in RESEARCH_SOURCES.md and ASSET_SOURCES.md.
+- No integration or installation. No runtime code, map data, architecture or gameplay scope changed.
