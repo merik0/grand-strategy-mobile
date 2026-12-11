@@ -387,3 +387,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Commit: `9d0ab740e51a1e0e2b4a8dfaad689b304d3c860f`.
 - CI run `48834242056` queued at handoff time; verify conclusion. Android runtime touch verification is not yet performed.
 - No game design, gameplay system, map data, province data, dependency, asset, or architecture changes.
+
+
+## 2026-12-11 — responsive HUD text bounds
+- Updated the map header and country-information text draw calls to use available panel widths instead of unlimited text width. The map title and section title now use bounded alignment/width, and country name/detail lines are constrained to the information card's inner width to reduce overlap/clipping on narrower viewports.
+- Commit: `d959fe1e54bab1e533f7abf39d765131df970346`.
+- CI run `48834770249` was queued at handoff time; verify final result. No Godot executable/Android runtime test was performed in this environment; visual layout on device remains unverified.
+- No gameplay, country data, province data, dependency, asset, or architecture change. Admin-1 remains unimported.
