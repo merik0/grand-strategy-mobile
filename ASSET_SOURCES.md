@@ -64,3 +64,14 @@ No external art, portrait, font, or sound asset has been integrated yet.
 - Potential offline-only uses: topology inspection/cleanup, simplification candidate generation, preserving small shapes with keep-shapes, and exporting TopoJSON for a measured size comparison. Mapshaper docs say TopoJSON quantization/shared arcs can often make output 2–5x smaller than equivalent GeoJSON; this is a general tool claim, not a measurement on this project's data.
 - Important caveat: Mapshaper only detects shared arcs from exactly matching coordinates; near-matching boundaries may remain duplicated. -clean and simplification intersection rollback are aids, not proof that boundaries are correct. Keep untouched source and validate every derived artifact independently.
 - Not installed or integrated. No Godot runtime dependency selected.
+
+
+## Godot grand-strategy / Android development references (2026-12-11)
+- OpenGS (MIT): https://github.com/Thomas-Holtvedt/opengs — Godot grand-strategy map reference (selectable provinces, map modes, smooth borders, labels, province editor). Current project is Godot 4.6 / Forward Plus; reference only, not a direct fit for this project's existing mobile map architecture.
+- OpenGS Map Tool (MIT): https://github.com/Thomas-Holtvedt/opengs-maptool — desktop Python province/territory map generator with density/terrain/lake support. Can inform offline authoring only; it procedurally generates regions and does not replace real Admin-1 boundaries.
+- Civ2025 (MIT): https://github.com/Gamowy/Civ2025 — Godot 4.3 Android strategy game reference; turn loop, resources, generated maps, fog of war and mobile implementation patterns. Study code patterns only; no content/assets copied.
+- GS Map Editor (MIT): https://github.com/OneBogdan01/gs-map-editor — Godot 4.5 C++ editor extension for province/country map editing and smooth-border experiments. Android compatibility not verified; reference only.
+- Province Map Builder (MIT, unstable, Godot 4.6–4.6.3): https://godotengine.org/asset-library/asset/4973 . Not compatible with current CI Godot 4.4.1 as a drop-in and its procedural Voronoi workflow is not our real-world Admin-1 dataset.
+- Profily (MIT, zero dependencies, Godot 4.6+): https://github.com/nodlag/profily . Future profiling candidate; current CI baseline 4.4.1 means don't install until engine compatibility is deliberately resolved. Built-in profiler remains first choice.
+- Godot SQLite (MIT): https://github.com/2shady4u/godot-sqlite . Android arm64 listed, but Asset Library v4.9 requires Godot 4.7.1, is marked unstable and is 72.10 MB. Not suitable for immediate adoption; reconsider only if a database is justified by save requirements and Android export is tested.
+- No candidate is installed or approved. Verify exact license, release, platform, dependencies, source and CI compatibility before any integration.
