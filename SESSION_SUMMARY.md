@@ -213,3 +213,11 @@ This is the compact continuity note for the recent development conversation. The
 - Latest default-branch commit checked: `c53019ba6916ed12d3fcd6c481cc39cd1f9030b0` (`Clarify Admin-1 checksum evidence and parent mapping`). GitHub Actions run `48823546941` completed successfully; Godot 4.4.1 headless project/script import, landscape settings, country-map schema and JSON validation all passed.
 - Re-attempted official Natural Earth archive retrieval using the publisher's linked download URL. The web fetch endpoint reports the binary URL inaccessible, and the direct download attempt failed. No bytes were obtained; do not claim a checksum or topology test.
 - No game source, assets, dependencies, province data, architecture or gameplay rules changed. The next blocker is still acquisition of the exact official 5.1.1 archive in an environment that can retrieve binary files; then perform checksum, ZIP/version, geometry/topology and full parent-layer crosswalk validation.
+
+
+## 2026-12-11 — exact official ZIP link retrieval retry
+- Opened the official Natural Earth Admin-1 v5.1.1 page and extracted its publisher-linked archive URL: https://www.naturalearthdata.com/http/www.naturalearthdata.com/download/10m/cultural/ne_10m_admin_1_states_provinces.zip . The publisher page identifies the archive as 14.22 MB and labels the theme beta, with documented coverage and maintenance caveats.
+- Tried that exact publisher URL through the available web retrieval and direct binary-download paths. Both failed before any file bytes were obtained. No ZIP file exists in the project workspace; no hash, ZIP integrity, embedded version, or topology result is claimed.
+- No source/game code, data, dependency, architecture, or gameplay scope changed. Keep the Admin-1 import gate closed.
+- Latest checked commit before this note: dfa7434a838fb1720f6e7b256029e96582fa80a9. GitHub Actions run 48827461679 completed successfully; this validates only the existing Godot 4.4.1 headless/project-data checks, not the Admin-1 archive or Android runtime.
+- Next exact task: resume archive-byte verification only when a suitable download-capable environment is available; then hash the untouched ZIP before extracting or transforming it. Do not repeat broad source research or claim the data gate is complete.
