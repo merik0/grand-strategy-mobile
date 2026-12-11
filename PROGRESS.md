@@ -380,3 +380,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Commit: `63cf80e8f0dfecb25fc5808b6686d74840974c05`.
 - CI run `48833717847` queued at handoff time; verify conclusion. Android visual test not performed in this session.
 - No new gameplay feature, data, dependency, asset, or architecture change. Province data remains unimported.
+
+
+## 2026-12-11 — zoom button hit-area alignment
+- Fixed the zoom-in and zoom-out hit-test rectangles in `scripts/main.gd` to use the same 112px bottom-panel height used by the rendered HUD. Previously the input hit areas were calculated using 86px, so they did not align with the drawn buttons after the country panel grew.
+- Commit: `9d0ab740e51a1e0e2b4a8dfaad689b304d3c860f`.
+- CI run `48834242056` queued at handoff time; verify conclusion. Android runtime touch verification is not yet performed.
+- No game design, gameplay system, map data, province data, dependency, asset, or architecture changes.
