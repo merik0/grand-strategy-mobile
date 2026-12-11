@@ -228,7 +228,9 @@ func _input(event: InputEvent) -> void:
                     _set_zoom(zoom_level * new_distance / previous_pinch_distance)
                 previous_pinch_distance = new_distance
                 touch_moved = true
-            else:
+            elif not multi_touch_gesture:
+                # Once a gesture has involved multiple fingers, do not turn
+                # the remaining finger into a one-finger pan after pinch release.
                 camera_offset += event.relative
                 touch_moved = true
                 queue_redraw()
