@@ -90,3 +90,9 @@ Do not mark tasks complete until implementation and evidence exist.
 - [x] Verify GitHub Actions after the multi-touch pinch-release correction — run `48821642924`, conclusion `success`; Godot 4.4.1 headless import/scripts, landscape settings, country schema and JSON checks passed.
 - [ ] Verify landscape layout and touch behavior on the Android device (pan, tap, zoom buttons, pinch and multi-touch release). CI does not replace this device test.
 - Remaining Admin-1 gates are unchanged: official ZIP/checksum provenance, full topology/self-intersection/overlap validation, 458 unmatched parent-code handling, and reduced-data/mobile performance measurement. No province import yet.
+
+
+## 2026-12-11 — Android map touch/zoom user check
+- User reports that the map remains responsive and the zoom-in and zoom-out limits stop correctly on their Android device. This is user-reported device testing; no screenshot was required or supplied. Do not describe it as an independently observed test.
+- Phone-side check now covers basic touch response and both zoom boundaries. Landscape visual quality and edge-case map behavior are not independently confirmed.
+- Next task: continue the existing Admin-1 data gate only — verify official Natural Earth archive provenance/checksum, then run full topology and parent-code validation. Do not import province geometry until all gates and review are complete.
