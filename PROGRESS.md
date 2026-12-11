@@ -351,3 +351,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Current milestone remains Milestone 1 mobile map foundation. User-reported pan/touch and zoom-boundary checks remain the available device evidence; landscape visual layout and this new ISO3 HUD label still need phone confirmation.
 - Admin-1 remains a separate blocked data gate: Goiás source ring issue and 74 unmatched parent codes; do not import province geometry or change its source.
 - Next exact task: verify run `48830179937`; then continue Milestone 1 by checking map rendering/input edge cases and existing mobile layout without expanding scope.
+
+
+## 2026-12-11 — selected-country continent detail
+- Added the existing GeoJSON `continent` property to the cached country shape and display it beside the selected country's ISO3 code in the lower HUD. Selection clear resets continent metadata too.
+- Commit: `9844636246068d0e9561a98bdae6c2410aeab005`.
+- CI run `48830914266` was queued at documentation time; verify its conclusion. No Android test yet for this HUD detail.
+- No new gameplay feature, country data, province data, dependency, asset, or architecture change. Admin-1 import remains blocked pending its separate validation.
