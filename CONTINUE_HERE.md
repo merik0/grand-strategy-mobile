@@ -176,3 +176,11 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Official ZIP/checksum could not be verified in this environment; full topology validation and mobile reduction are not done. No province import or gameplay/runtime code change.
 - Canonical schema is COUNTRY_PROVINCE_SCHEMA.md. docs/PROVINCE_DATA_SCHEMA.md is retained as a historical proposal but marked superseded for ID decisions.
 - Next exact task: obtain the official archive in a suitable environment and run reproducible topology validation; then create and measure a reduced mobile candidate. Keep all import gates closed until reviewed.
+
+
+## Latest handoff — Admin-1 validation pipeline review (2026-12-11)
+- Repository audit confirms there is no Admin-1 source file in the project yet. Existing tools/validate_world_data.py covers only the 177-country Admin-0 GeoJSON and does not prove polygon topology or province parent mapping.
+- Mapshaper official docs and upstream license reviewed. MPL-2.0, offline-only candidate; exact shared coordinates are required for reliable shared-arc topology. -clean, self-intersection rollback, keep-shapes, and TopoJSON export are possible experiments, not approved pipeline decisions.
+- TopoJSON size comparison remains an experiment; docs report 2–5x smaller than equivalent GeoJSON in general, but this project has no measured result.
+- No source import, runtime format decision, dependency, or code change. Official source archive checksum and full Admin-1 topology remain open. Android visual/touch check remains pending.
+- Next: obtain the pinned Admin-1 source in a suitable environment, preserve it untouched, run read-only topology and crosswalk diagnostics, then compare separate simplified candidates. Keep import gate closed.
