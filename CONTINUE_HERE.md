@@ -217,3 +217,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - No code, data, assets, dependencies, architecture, or gameplay scope changed.
 - **Still open:** Android landscape/touch test; Admin-1 official archive checksum/provenance; full topology/self-intersection/overlap validation; explicit handling of 458 unmatched parent-code features; reduced mobile dataset and measured Android memory/frame time.
 - **Next exact task:** ask the user for one phone run/screenshot at this visual milestone and confirm landscape layout, zoom buttons, pan, tap, pinch, and multi-touch release. Then resume offline Admin-1 validation without importing data prematurely.
+
+
+## 2026-12-11 — Android map touch/zoom user check
+- User reports that the map remains responsive and the zoom-in and zoom-out limits stop correctly on their Android device. This is user-reported device testing; no screenshot was required or supplied. Do not describe it as an independently observed test.
+- Phone-side check now covers basic touch response and both zoom boundaries. Landscape visual quality and edge-case map behavior are not independently confirmed.
+- Next task: continue the existing Admin-1 data gate only — verify official Natural Earth archive provenance/checksum, then run full topology and parent-code validation. Do not import province geometry until all gates and review are complete.
