@@ -281,3 +281,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Latest default-branch commit checked: `c53019ba6916ed12d3fcd6c481cc39cd1f9030b0` (`Clarify Admin-1 checksum evidence and parent mapping`). GitHub Actions run `48823546941` completed successfully; Godot 4.4.1 headless project/script import, landscape settings, country-map schema and JSON validation all passed.
 - Re-attempted official Natural Earth archive retrieval using the publisher's linked download URL. The web fetch endpoint reports the binary URL inaccessible, and the direct download attempt failed. No bytes were obtained; do not claim a checksum or topology test.
 - No game source, assets, dependencies, province data, architecture or gameplay rules changed. The next blocker is still acquisition of the exact official 5.1.1 archive in an environment that can retrieve binary files; then perform checksum, ZIP/version, geometry/topology and full parent-layer crosswalk validation.
+
+
+## 2026-12-11 — one-step official archive retrieval retry
+- Official Natural Earth Admin-1 v5.1.1 page was re-opened and its direct download link inspected. Publisher lists the standard archive as 14.22 MB and explicitly marks the theme beta; it documents missing Admin-1 coverage for Antarctica, some disputed areas, tiny island nations and several principalities, plus incomplete statistical codes and known boundary/reprojection concerns.
+- One focused retrieval attempt was made against the publisher's linked ZIP URL from the available runtime; it failed before any bytes were obtained. Therefore no ZIP integrity, SHA-256/MD5, embedded VERSION.txt, or byte-equivalence result can be claimed.
+- No code/data/dependency was changed and no archive was added. Existing 4,596-feature pinned-export inspection remains separate from official ZIP verification. Import gates remain closed.
+- Latest default-branch commit before this note: c53019ba6916ed12d3fcd6c481cc39cd1f9030b0. Its Actions run 48823546941 completed successfully (Godot 4.4.1 headless import/scripts, landscape config, country-map schema, and JSON checks). This CI does not validate Admin-1 or Android runtime.
+- Next one-step task: obtain the official ZIP bytes through an environment that can download the publisher's binary file, then record its exact byte count and SHA-256 before doing any geometry work.
