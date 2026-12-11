@@ -147,3 +147,10 @@ This is the compact continuity note for the recent development conversation. The
 - Official archive checksum and full topology validation remain pending; no mobile province data generated or imported.
 - Canonical province ID contract: COUNTRY_PROVINCE_SCHEMA.md. The older docs/PROVINCE_DATA_SCHEMA.md proposal is superseded for ID decisions.
 - No gameplay/runtime code or architecture changed.
+
+
+## 2026-12-11 — Admin-1 pipeline review
+- Inspected existing validator and repository tree: no Admin-1 source file is present. Current validator only checks the 177-country Admin-0 data structure and coordinate/ring basics; it is not a topology validator.
+- Reviewed Mapshaper official docs and upstream license (MPL-2.0). Recorded it as an offline preparation candidate only; no installation/integration.
+- TopoJSON is a possible size-comparison candidate, not a selected runtime format. No project-specific reduction measurements exist.
+- No code, game data, dependency or gameplay scope changed. Next: obtain pinned Admin-1 source and run reproducible read-only diagnostics, then benchmark separate derived candidates.
