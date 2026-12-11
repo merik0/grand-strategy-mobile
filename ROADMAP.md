@@ -168,3 +168,16 @@ undefined
 - [x] Verify viewport-culling CI run `48854380818` = success (headless Godot 4.4.1 only).
 - [ ] Inspect Goiás `BRA-1294` repeated/consecutive/near-duplicate ring coordinates and self-intersection using unchanged source bytes; diagnosis only.
 - [ ] After that, continue evidence-backed crosswalk classifications; keep ambiguous/special/disputed rows `REVIEW_REQUIRED`.
+
+
+## 2026-12-11 — UI/design implementation sequence (user-confirmed)
+This section clarifies the order and timing of visual design work within the existing approved scope. It does not add gameplay systems or change the approved feature list.
+
+- **Milestone 0–1 — map foundation (current):** keep the current map/HUD readable and touch-friendly; fix verified layout/input defects only. Do not pause the map/data foundation to build a large collection of unfinished menus. The current country card is a basic prototype, not the final visual design.
+- **Milestone 2 — playable strategic slice:** begin the main visual design system alongside the first playable slice. Establish a consistent mobile strategy-game visual language (typography, spacing, colors, panel hierarchy, buttons, icons and map overlays), then apply it to the country overview and the already-approved slice controls: pause/time progression, province ownership/AI tick, and save/load. Design only the controls and information required by the approved features; do not invent additional systems or unsupported country statistics.
+- **Milestone 3 — system-specific screens:** design and implement the screens/panels needed for the approved politics, diplomacy, economy/industry/production, research, military/fronts/logistics, events and intelligence systems as those systems are implemented. Reuse the Milestone 2 design system for consistency; do not create all screens as disconnected mockups in advance.
+- **Milestone 4 — final visual and mobile polish:** responsive layout across phone aspect ratios, safe areas, readable text, touch target sizing, accessibility, Turkish/English localization, performance and stability polish, save compatibility, and Android release preparation.
+
+**Design quality gates:** mobile landscape first; large touch targets; readable at phone scale; low-memory/performance awareness; use only assets/resources cleared under ASSET_SOURCES.md; verify exact license and attribution before integration; keep HOI4 as high-level inspiration only and create original UI/art. CI/editor previews do not replace Android device verification. Do not mark visual work complete until it is implemented and checked at the appropriate level.
+
+**Current status:** Milestone 0/1 remains active. Major UI design has a planned start at Milestone 2; no final visual theme or complete screen set is claimed as implemented today.
