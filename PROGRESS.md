@@ -289,3 +289,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - No code/data/dependency was changed and no archive was added. Existing 4,596-feature pinned-export inspection remains separate from official ZIP verification. Import gates remain closed.
 - Latest default-branch commit before this note: c53019ba6916ed12d3fcd6c481cc39cd1f9030b0. Its Actions run 48823546941 completed successfully (Godot 4.4.1 headless import/scripts, landscape config, country-map schema, and JSON checks). This CI does not validate Admin-1 or Android runtime.
 - Next one-step task: obtain the official ZIP bytes through an environment that can download the publisher's binary file, then record its exact byte count and SHA-256 before doing any geometry work.
+
+
+## 2026-12-11 — exact official ZIP link retrieval retry
+- Opened the official Natural Earth Admin-1 v5.1.1 page and extracted its publisher-linked archive URL: https://www.naturalearthdata.com/http/www.naturalearthdata.com/download/10m/cultural/ne_10m_admin_1_states_provinces.zip . The publisher page identifies the archive as 14.22 MB and labels the theme beta, with documented coverage and maintenance caveats.
+- Tried that exact publisher URL through the available web retrieval and direct binary-download paths. Both failed before any file bytes were obtained. No ZIP file exists in the project workspace; no hash, ZIP integrity, embedded version, or topology result is claimed.
+- No source/game code, data, dependency, architecture, or gameplay scope changed. Keep the Admin-1 import gate closed.
+- Latest checked commit before this note: dfa7434a838fb1720f6e7b256029e96582fa80a9. GitHub Actions run 48827461679 completed successfully; this validates only the existing Godot 4.4.1 headless/project-data checks, not the Admin-1 archive or Android runtime.
+- Next exact task: resume archive-byte verification only when a suitable download-capable environment is available; then hash the untouched ZIP before extracting or transforming it. Do not repeat broad source research or claim the data gate is complete.
