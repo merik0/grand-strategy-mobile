@@ -126,3 +126,15 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Actions run 48803902120 passed on commit 2d0a4f78943cb7dd1ec4eaa0c510b4d2e4f8dcdf. It checks Godot 4.4.1 headless import and existing country data only.
 - Exact next task: validate the official Natural Earth Admin-1 v5.1.1 archive: attributes, unique source keys, geometry, coverage, parent-country matches, and size. Do not import before reporting validation.
 - No game code, plugin, asset, or gameplay system changed in the schema step. Landscape/touch still need phone validation.
+
+
+## Latest handoff — 2026-12-11 Admin-1 source validation
+- Current phase remains Milestone 0/1 mobile map foundation; this is not a playable strategy game.
+- Pinned and inspected Natural Earth-maintained Admin-1 v5.1.1 GeoJSON export from upstream commit `ca96624a56bd078437bca8184e78163e5039ad19`, blob `4a8438f98ac7dfec7dc1739b1eaf91398ad33f22`. Official ZIP download/checksum was not verified.
+- Structural checks: 4,596 features, unique `adm1_code`, 3,945 Polygon / 651 MultiPolygon, 1.295M coordinates, 111 interior rings, no basic coordinate/ring closure failures. Full topology validation remains outstanding.
+- Parent mapping: 4,138 features match current 177 project countries; 458 features across 74 parent codes do not. Do not map these by guess or add country scope.
+- 7 features lack names; 372 lack `type_en`. Do not invent data.
+- Export size is ~39.96 MB (~312x current Admin-0 GeoJSON text); no full-world runtime loading or renderer change.
+- Licensing: check Natural Earth's Admin-1 GADM-dependent attributes and exclude English type / valid-from / valid-to fields from derivative copy if avoiding the related attribute caveat.
+- No code, game data, dependencies, addons, or gameplay features changed.
+- Exact next task: official ZIP provenance/checksum verification, polygon topology/self-intersection and overlap checks, unresolved-parent report for 458 unmatched features, then an offline reduced-data/mobile-size benchmark. Do not import until reviewed.
