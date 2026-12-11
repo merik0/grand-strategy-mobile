@@ -129,12 +129,18 @@ func _draw() -> void:
 
     for shape in country_shapes:
         var country_name := str(shape["name"])
+        var country_iso3 := str(shape["iso3"])
         var ring: PackedVector2Array = shape["ring"]
         var points := PackedVector2Array()
         for coordinate in ring:
             points.append(_world_to_screen(coordinate.x, coordinate.y))
         if points.size() >= 3:
-            var fill := MAP_SELECTED if country_name == selected_country else MAP_FILL
+            var is_selected := false
+            if not selected_country_iso3.is_empty() and not country_iso3.is_empty():
+                is_selected = country_iso3 == selected_country_iso3
+            else:
+                is_selected = country_name == selected_country
+            var fill := MAP_SELECTED if is_selected else MAP_FILL
             draw_colored_polygon(points, fill)
 
             # GeoJSON interior rings are water cutouts. Draw the cutout first;
