@@ -25,4 +25,6 @@ This is **not yet a playable strategy game**. Country-level boundaries are not s
 4. Report errors and the exact Godot version. Do not assume the prototype is verified until run.
 
 ## Continuity
+Every AI session must first read and obey [`AI_SESSION_PROTOCOL.md`](AI_SESSION_PROTOCOL.md), including its startup report, scope lock, source rules, test requirements, and session handoff. This is mandatory.
+
 Before making changes, every new contributor or AI session must read `MASTER_PROJECT_RULES.md`, `PROGRESS.md`, `ROADMAP.md`, `GAME_FEATURES.md`, `TECH_STACK.md`, and `ASSET_SOURCES.md`, then inspect the actual repository and diffs.
