@@ -346,3 +346,12 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Commit `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319` skips country polygon draw work when the projected country bounds do not intersect the current viewport. Visible country geometry is drawn using the existing path.
 - CI run `48854380818` queued; verify result. Android performance/visual test still required; no measured FPS claim.
 - No gameplay or data scope change; Admin-1 remains unimported.
+
+
+## 2026-12-11 — Admin-1 unmatched parent review table
+- Reopened Library archive and verified SHA-256 `efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05` and ZIP integrity.
+- Recomputed 74 unmatched `adm0_a3` parent codes / 458 features against the game's current 177 ISO3 values. Added `data/review/admin1_unmatched_parent_crosswalk_review.csv` with 74 rows and source attributes (`admin`, `geonunit`, `sov_a3`, `gu_a3`, counts). Every row is explicitly `REVIEW_REQUIRED`; no speculative parent mapping.
+- CSV commit `6047885d3704f409cd7a112bd00fb8630ea4526b`; committed row count verified.
+- Viewport-culling CI `48854380818` = success (Godot 4.4.1 headless validation only; no Android profiling).
+- No province import or gameplay/code change.
+- Next exact task: inspect source Goiás `BRA-1294` repeated/consecutive/near-duplicate ring coordinates and reported self-intersection without editing geometry.
