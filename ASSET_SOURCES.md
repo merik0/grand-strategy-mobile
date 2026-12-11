@@ -75,3 +75,15 @@ No external art, portrait, font, or sound asset has been integrated yet.
 - Profily (MIT, zero dependencies, Godot 4.6+): https://github.com/nodlag/profily . Future profiling candidate; current CI baseline 4.4.1 means don't install until engine compatibility is deliberately resolved. Built-in profiler remains first choice.
 - Godot SQLite (MIT): https://github.com/2shady4u/godot-sqlite . Android arm64 listed, but Asset Library v4.9 requires Godot 4.7.1, is marked unstable and is 72.10 MB. Not suitable for immediate adoption; reconsider only if a database is justified by save requirements and Android export is tested.
 - No candidate is installed or approved. Verify exact license, release, platform, dependencies, source and CI compatibility before any integration.
+
+
+## Grand-strategy architecture and mobile performance references (2026-12-11)
+- Age Of History Of Conquest: https://github.com/exgg1453/Age-Of-History-Of-Conquest — GPL-3.0; Android/desktop, JSON scenarios, province map, turn loop/economy/AI/diplomacy milestone reference. Architecture study only; no code copied; GPL obligations require separate review before reuse.
+- SOVEREIGN: https://github.com/InvestmentMDideas/sovereign-game — Godot 4.6.2/Forward+ README describes a 193-province/112-nation prototype with 21 monthly systems. No LICENSE file found during this review; do not reuse code/assets/data unless a valid license is confirmed. Desktop/engine-version mismatch also prevents direct adoption.
+- Sparta: https://github.com/Lacaedemon/sparta — MIT but Godot 4.7 and includes tactical battle scope; not a fit for current 4.4.1 baseline, no integration.
+- Official renderer guidance: https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html — Compatibility targets broadest/older mobile, Mobile for newer devices, Forward+ desktop-focused. No renderer switch approved.
+- Official profiling: https://docs.godotengine.org/en/stable/tutorials/performance/general_optimization.html — measure on target devices, identify bottlenecks, optimize, measure again; CPU profiling alone may miss GPU/OS issues.
+- Navigation performance: https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_optimizing_performance.html — overly complex nav polygons/edges cost performance; keep simulation adjacency separate from visual border geometry.
+- Thread safety: https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html — NavigationServer queries support threading; AStar instances must not be concurrently accessed from multiple threads.
+- Godot mobile update (11 Apr 2026): https://godotengine.org/article/godot-mobile-update-apr-2026/ — Android driver diversity, 4.6 instrumented tests and Perfetto tracing.
+- No tool installed or approved. No renderer, data format, save system, simulation architecture or gameplay feature changed.
