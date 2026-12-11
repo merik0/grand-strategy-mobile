@@ -591,3 +591,30 @@ This is a targeted expansion of the existing open-source-first research rule. It
 5. When save/load enters roadmap: adapt versioned atomic-save/migration patterns from the mobile template.
 
 No implementation or dependency integration was performed by this research entry.
+
+## 21. AI coding assistants that can operate Godot — research (2026-12-11)
+
+The user asked for helpers that let an AI inspect and work with the actual Godot project, not merely more code libraries. These are editor bridges / MCP servers. They are optional developer tools, not runtime game dependencies.
+
+| Candidate | Source | Verified claims from upstream docs | Compatibility / deployment note | Decision |
+|---|---|---|---|---|
+| Godot MCP Toolkit | https://github.com/NPGameDev/godot-mcp-toolkit | MIT; editor plugin + companion npm bridge; scene/node/script/resource tools, playtest/runtime inspection, screenshots, logs, project-specific extension API; docs state 4.2–4.7 tested and 4.8+ not blocked by capability checks | Bridge requires Node.js 22+ and Windows/macOS/Linux desktop. 4.8 is not blocked, but documented tested matrix currently stops at 4.7. Android phone-only workflow is not a practical supported host for the full bridge. | Best broad feature candidate for a future desktop workflow; do not install in this phone-only project yet. |
+| Beckett Godot MCP (Lite) | https://github.com/beckettlab/beckett-godot-mcp | MIT Lite; embedded GDScript EditorPlugin; 56 tools; inspect/author/run/see, screenshot, live scene tree, performance monitors and logs | Requires a compatible local MCP client/host and running Godot editor. Verify exact Godot 4.8 support and client compatibility before adoption. Full playtesting features are paid; Lite is enough for inspect/run/observe. | Promising lighter candidate; no install until local host/client is available and compatibility is proven. |
+| OREBRON Godot MCP | https://github.com/OREBRON/godot-mcp | Godot 4.4+ stated; script checks, run project, logs, runtime input, screenshots, scene/editor tools; server can work without editor for some project checks | Needs a local binary/server and editor addon for full live editor operations; documented development/testing is 4.7.2. | Technically relevant but not a phone-only integration today. |
+| godot-agent | https://github.com/dannroda/godot-agent | Runs ACP coding agents inside Godot with editor tools, plans, permission modes, checks, review and playtests | Requires Godot 4.7+; docs mention tested 4.7.2 and 4.8-rc1. Requires an ACP agent runtime/client. | Strong future desktop option; do not assume ChatGPT mobile can host it. |
+| lifeiscontent/godot-mcp | https://github.com/lifeiscontent/godot-mcp | GDScript MCP addon for scene tree, scripts/resources, project settings and editor control | Exact 4.8 compatibility and current maintenance/security posture need review. | Lower priority; no install. |
+
+### Important engine-version correction
+- Official Godot archive, checked 2026-12-11, lists Godot 4.8 as release candidate 3 (dated 8 Dec 2026), not stable. Latest stable is Godot 4.7.2 (18 Aug 2026). Sources: https://godotengine.org/download/archive/ and https://godotengine.org/download/archive/4.8-rc3/.
+- Therefore do not describe 4.8 as stable or silently set the production CI baseline to 4.8 RC. Existing CI's 4.4.1 is end-of-life. Recommended policy: move stable CI baseline to 4.7.2 after controlled validation; optionally add a separate non-blocking/manual 4.8-rc3 compatibility job. Recheck official archive before updating versions.
+- User's earlier editor screenshot/version description is not enough to establish exact installed build. Confirm About/version string before claiming local 4.8 compatibility.
+
+### Practical limitation for this project
+- Current workflow is Android phone + Godot Android editor + ChatGPT mobile. These MCP projects generally expect a local desktop host (Node/Go/Python/ACP client) and a local editor connection. ChatGPT's connected GitHub integration can inspect/change repository files and check CI, but it does not expose the user's live Godot editor, local filesystem, or viewport automatically.
+- Do not add a large MCP addon merely to claim AI assistance. First choose a supported host/client, confirm exact Godot version, inspect permissions/security (local bridge tokens, arbitrary code execution/editor mutation), then test in a separate branch. Never expose a bridge to the public network.
+- For now continue using existing GitHub integration for repository inspection, focused edits, and CI; use occasional device screenshots only for visual checks that cannot be inferred from code. Keep every edit reviewable and reversible.
+
+### Decision
+- No AI agent addon, external server, package, or dependency was installed or copied into the game.
+- Top desktop candidates: Godot MCP Toolkit (broad toolkit) and Beckett Lite (embedded, inspect/run/observe). OREBRON is another capable alternative. Do not integrate multiple MCP bridges simultaneously.
+- The game itself should remain independent of all these developer-only helpers.
