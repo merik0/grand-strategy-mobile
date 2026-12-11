@@ -48,3 +48,9 @@ The user authorized continuation of the existing approved roadmap on 2026-12-11.
 - [ ] Android release/export preparation.
 
 Do not mark tasks complete until implementation and evidence exist.
+
+
+## 2026-12-11 — data-source decision checkpoint
+- For the unfinished "Define stable country/province data schema" and "Add province/state-level geometry" tasks, the preferred source candidate is Natural Earth 1:10m Admin-1 v5.1.1. It is first-order administrative data, not final gameplay-balanced provinces. Beta status, missing tiny/disputed jurisdictions, and changing subdivisions/codes must be accounted for.
+- Keep Admin-0 country polygons as the far-zoom layer; evaluate Admin-1 as a closer-zoom layer after stable IDs and parent links are defined.
+- Province Map Builder remains unintegrated due unstable status and unverified exact source/Android compatibility.
