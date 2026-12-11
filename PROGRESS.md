@@ -211,3 +211,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Completed: rechecked official Natural Earth Admin-1 v5.1.1 source description and public-domain terms; captured beta/coverage/attribute/geometry caveats; detected and resolved a documentation precedence conflict by marking the older proposal superseded.
 - Still open: official ZIP checksum/byte verification, full topology/self-intersection/overlap validation, review/exclusion policy for 458 unmatched features, mobile simplification and measured size/performance, Android device visual/touch validation.
 - Existing pinned export counts are research facts only; no data has been imported. No gameplay/runtime code changed.
+
+
+## 2026-12-11 — Admin-1 validation pipeline review
+- Audited existing repository files: Admin-1 source is not present in the repo. The current tools/validate_world_data.py validates only the 177-country Admin-0 GeoJSON (feature count, IDs, Polygon/MultiPolygon structure, ring closure, finite/ranged coordinates). It does not test Admin-1 topology, self-intersections, shared-edge consistency, overlaps or province-parent crosswalks.
+- Reviewed Mapshaper official topology/simplification documentation and upstream license. It is MPL-2.0 and remains an offline-only candidate; its topology detection depends on exact shared coordinates. -clean, keep-shapes and simplification intersection rollback can assist but do not replace independent validation.
+- TopoJSON is worth a measured offline size comparison; docs report typical 2–5x smaller than GeoJSON, but no project-specific result exists and runtime format is not selected.
+- No Admin-1 source/archive exists in this repo, so topology/simplification tests were not run. Official archive checksum remains unverified. No game code/data/dependency changed.
+- Next: obtain the pinned source archive in a suitable environment, run read-only diagnostics, then create separate derived candidates and compare metrics. Android map visual/touch validation remains a separate device gate.
