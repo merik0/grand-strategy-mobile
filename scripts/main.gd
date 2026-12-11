@@ -174,10 +174,11 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     var top_height := 60.0 * s
     var bottom_height := 112.0 * s
     draw_rect(Rect2(margin, margin, viewport.x - margin * 2.0, top_height), PANEL)
+    var header_text_width := maxf(120.0 * s, viewport.x - 260.0 * s)
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, margin + 33.0 * s),
-        "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT, -1, int(20.0 * s), TEXT_MAIN)
-    draw_string(ThemeDB.fallback_font, Vector2(viewport.x - 210.0 * s, margin + 32.0 * s),
-        "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_LEFT, -1, int(16.0 * s), TEXT_ACCENT)
+        "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT, header_text_width * 0.55, int(20.0 * s), TEXT_MAIN)
+    draw_string(ThemeDB.fallback_font, Vector2(viewport.x - margin - 190.0 * s, margin + 32.0 * s),
+        "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(16.0 * s), TEXT_ACCENT)
 
     var bottom_y := viewport.y - bottom_height - margin
     draw_rect(Rect2(margin, bottom_y, viewport.x - margin * 2.0, bottom_height), PANEL)
@@ -190,10 +191,11 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
         detail_label = "ISO3: " + selected_country_iso3
         if not selected_country_continent.is_empty():
             detail_label += "  •  Kıta: " + selected_country_continent
+    var info_text_width := maxf(100.0 * s, viewport.x - 48.0 * s)
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 55.0 * s),
-        country_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19.0 * s), TEXT_MAIN)
+        country_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(19.0 * s), TEXT_MAIN)
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 83.0 * s),
-        detail_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), TEXT_ACCENT)
+        detail_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(13.0 * s), TEXT_ACCENT)
 
     var button_size := 52.0 * s
     var button_x := viewport.x - margin - button_size - 12.0 * s
