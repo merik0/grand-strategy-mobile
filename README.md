@@ -5,26 +5,27 @@
 ## Current status
 The repository contains an early Godot scaffold and a first world-country map prototype:
 - Godot project configuration and main scene
-- GDScript map renderer with initial pan/zoom and country selection logic
+- GDScript map renderer with country tap selection, pan, pinch zoom, and on-screen zoom controls
+- Basic portrait-oriented mobile HUD
 - Reduced Natural Earth country-boundary GeoJSON (177 country-level features)
 - Placeholder country data
 
-This is **not yet a playable strategy game**. Country-level boundaries are not strategic provinces, and the full simulation, AI, diplomacy, economy, military and other approved systems remain unimplemented. Runtime tests are pending.
+This is **not yet a playable strategy game**. Country-level boundaries are not strategic provinces, and the full simulation, AI, diplomacy, economy, military and other approved systems remain unimplemented. Godot and Android runtime tests are pending.
 
 ## Technology
-- Godot 4.x (exact editor version must be recorded when selected)
-- GDScript
-- Android-first, 2D map-based presentation
+- Godot 4.x and GDScript
+- Android-first, portrait-oriented 2D map presentation
 - JSON / Godot Resources for game data
 - GitHub as the source of truth
+- CI validation target: Godot 4.4.1; this is not yet confirmation of the user's installed editor version
 
 ## Start
-1. Open/import `project.godot` in a compatible Godot 4.x editor.
+1. Open/import project.godot in the user's compatible Godot 4.x editor.
 2. Run the main scene.
-3. Check whether the country map appears and whether pan/zoom/selection work.
-4. Report errors and the exact Godot version. Do not assume the prototype is verified until run.
+3. Check whether the country map appears and whether tap selection, pan, pinch zoom, and both zoom buttons work.
+4. Report the exact Godot version and any errors. Do not assume the prototype is verified until it has been run.
 
 ## Continuity
-Every AI session must first read and obey [`AI_SESSION_PROTOCOL.md`](AI_SESSION_PROTOCOL.md), including its startup report, scope lock, source rules, test requirements, and session handoff. This is mandatory.
+Every AI session must first read and obey AI_SESSION_PROTOCOL.md, including its startup report, scope lock, source rules, test requirements, and session handoff. This is mandatory.
 
-Before making changes, every new contributor or AI session must read `MASTER_PROJECT_RULES.md`, `PROGRESS.md`, `ROADMAP.md`, `GAME_FEATURES.md`, `TECH_STACK.md`, and `ASSET_SOURCES.md`, then inspect the actual repository and diffs.
+Before making changes, every new contributor or AI session must read MASTER_PROJECT_RULES.md, PROGRESS.md, ROADMAP.md, GAME_FEATURES.md, TECH_STACK.md, and ASSET_SOURCES.md, then inspect the actual repository and diffs.
