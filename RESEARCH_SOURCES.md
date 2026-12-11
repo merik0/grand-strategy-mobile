@@ -94,6 +94,25 @@ For every substantial implementation task, the AI must:
 - Research value: modular simulation systems, country/province data, map modes, and headless simulation testing.
 - Status: **reference-only**. GitHub reports no repository license, so treat all code/assets as copyrighted and do not copy or adapt code unless a clear license is added and verified.
 
+
+### Source-code inspection notes — 2026-12-11
+These notes are based on actual source files inspected through the repositories' Git trees and file contents, not only README descriptions.
+
+- OpenGS province pipeline:
+  - `core/database/province_importer.gd` loads province definitions and history separately, assigning stable province IDs, type, RGB color, center, terrain, owner, and controller.
+  - `core/game objects/province.gd` stores province identity and ownership relationships as a Resource.
+  - `map/map_texture_generator.gd` builds lookup/border textures from province-color pixels, uses packed byte arrays, caches generated data, and performs bounded/partial border-distance refreshes.
+  - Research lesson: a stable province-data model and a separate visual lookup map can scale better than relying only on polygon hit-testing. Its GPU/3D implementation is not automatically suitable for our Android 2D renderer.
+- gs-map-editor pipeline:
+  - `demo/scripts/map_render.gd` and political/province SDF shaders demonstrate lookup textures and shader-based political map rendering.
+  - `demo/scripts/province_selector.gd` maps a selected surface position back to a province-map pixel and resolves the pixel color to a province ID.
+  - Research lesson: province selection can be data-driven via map pixels/IDs. However, this repository uses C++ GDExtension/3D and GPU compute concepts; treat them as design references until Android Compatibility-renderer feasibility is proven.
+- Sparta:
+  - README documents a turn-based campaign layer joined to a tactical battle layer, replay logs, architecture documentation, and a test suite. We should study its pure campaign-state and test design only where it fits our approved systems; tactical battle gameplay is not approved by this project's scope.
+- Ironbound:
+  - README describes a Godot 4.7 GDScript project with moddable JSON data and a scenario test harness. Its data-driven content and reproducible scenario tests are useful engineering references; its RTS mechanics are not scope additions.
+- No code, shader, addon, or asset from these repositories has been copied into this project. Any future reuse still requires exact-file license/asset review, compatibility review, attribution, and tests.
+
 ## Official technical and license references
 
 - Godot documentation: https://docs.godotengine.org/
