@@ -158,3 +158,10 @@
 ## 2026-12-11 — viewport culling
 - Added projected-bounds viewport culling to skip off-screen country polygon conversion/drawing. Commit `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319`.
 - CI run `48854380818` queued; Android performance measurement pending.
+
+
+## 2026-12-11 — Admin-1 review-only parent crosswalk
+- Added `data/review/admin1_unmatched_parent_crosswalk_review.csv` with 74 unmatched parent-code rows and 458 total source features. Includes source parent/sovereign/geounit fields and leaves all rows `REVIEW_REQUIRED`; no province import.
+- Archive SHA-256 reverified; ZIP integrity passed. CSV commit `6047885d3704f409cd7a112bd00fb8630ea4526b`.
+- Verified viewport-culling CI run `48854380818` succeeded (headless validation only).
+- Next: inspect Goiás `BRA-1294` ring coordinate repetition/self-intersection without modifying source geometry.
