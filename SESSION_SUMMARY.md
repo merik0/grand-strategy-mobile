@@ -28,24 +28,19 @@ This is the compact continuity note for the recent development conversation. The
 - This remains an early map prototype, not a playable grand-strategy game. See PROGRESS.md for exact implemented/unimplemented features and test limits.
 
 ## Exact next work
-The continuation documents were reconciled on 2026-12-11. Treat this historical session summary as background only; current phase and next task are authoritative in MASTER_PROJECT_RULES.md, AI_SESSION_PROTOCOL.md, CONTINUE_HERE.md, PROGRESS.md, and RESEARCH_SOURCES.md.
-
-Active phase: research and preparation only. No implementation until explicit user authorization.
-
-configuration and Godot 4.8.stable user observation.
-2. Inspect actual source files (not just READMEs) from OpenGS and gs-map-editor for province geometry, map lookup textures, borders, selection, and editor/data workflow; compare against an Android-friendly 2D GDScript approach.
-3. Inspect Sparta, Ironbound, and Sovereign for simulation/data architecture and headless tests only where relevant. Do not reuse Sovereign code without a clear license; assess AGPL obligations separately before using Medieval Economy RTS code.
-4. Batch a coherent map/UI improvement, run the available Godot 4.4.1 CI and static checks, and avoid asking the user for repeated screenshots.
-5. Request one phone screenshot only after a meaningful landscape milestone. Do not implement a country details panel or new gameplay systems until the current map/layout validation gate is met.
+1. Continue Milestone 0/1 only, within the approved project scope.
+2. Inspect existing code and verified defects before edits; use the research catalog as the completed baseline.
+3. Keep Android device validation distinct from CI/editor checks.
+4. Synchronize all handoff/progress docs after meaningful work and verify the live repository before ending.
 
 ## Test honesty
 - CI uses Godot 4.4.1; the user's editor screenshot showed Godot 4.8.stable. Do not assume these versions behave identically.
 - CI success validates only the exact automated checks in the workflow.
 - Do not claim Android export, runtime performance, landscape appearance, or touch gestures have passed unless directly tested and recorded.
 
-## AUTHORITATIVE HANDOFF — 2026-12-11
-- User authorized implementation to resume within existing approved GAME_FEATURES.md and ROADMAP.md scope. This supersedes earlier wait-for-authorization wording in this historical summary.
+## Current handoff — implementation authorized
+- User authorized implementation within existing GAME_FEATURES.md and ROADMAP.md scope.
 - Research baseline is RESEARCH_SOURCES.md sections 14–18; do not repeat broad research.
-- Current milestone is project/mobile map foundation. Existing implementation and test limitations are in PROGRESS.md.
-- GitHub is canonical project memory. Update progress, continuation, session summary, changelog and relevant technical/source docs after every meaningful change; verify live saved files and Actions before ending.
-- Exact next task: continue the smallest verified Milestone 0/1 map-foundation improvement; no unapproved gameplay or architecture changes.
+- Current milestone: project/mobile map foundation. Landscape/touch behavior remains unverified on the user's Android device.
+- GitHub is canonical project memory; synchronize docs and verify latest commit/Actions after meaningful work.
+- Exact next task: continue the smallest verified Milestone 0/1 improvement; no unapproved gameplay or architecture changes.
