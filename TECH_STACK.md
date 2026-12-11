@@ -45,3 +45,10 @@
 
 ## Current phase lock
 Research and preparation only. No implementation code, scenes, project settings, plugins, or assets may be changed until the user explicitly authorizes implementation. The research catalog and exact next research task are in RESEARCH_SOURCES.md and PROGRESS.md.
+
+
+## Current phase and validation (corrected 2026-12-11)
+- Implementation is authorized within the existing scope in `GAME_FEATURES.md` and `ROADMAP.md`; the earlier research-only lock above is historical and superseded.
+- Current work remains Milestone 0/1 mobile map foundation. Landscape/touch appearance still needs phone validation.
+- CI Godot 4.4.1 checks must be distinguished from the user's reported Godot editor version and from Android device tests.
+- Read `COUNTRY_PROVINCE_SCHEMA.md` before preparing Admin-1 province data. No Admin-1 data or new runtime dependency has been integrated.
