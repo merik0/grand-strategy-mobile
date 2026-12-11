@@ -310,3 +310,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Commit `9844636246068d0e9561a98bdae6c2410aeab005` adds the existing GeoJSON continent value next to ISO3 in the selected-country HUD. Clearing selection clears all selected metadata.
 - CI run `48830914266` queued; verify result. Phone-side visual test pending.
 - No gameplay or province-data scope expansion.
+
+
+## 2026-12-11 — country information panel layout
+- Commit `64b848f2d44d7e50aa34a2e23c5808c9e660db01` expands the lower map HUD to a country info card showing the existing country name, ISO3, and continent. Empty state is labelled. The lower map hit-test boundary was adjusted for the taller panel.
+- CI run `48831335517` queued; verify result. Android layout/touch confirmation pending.
+- No gameplay/data/architecture expansion; Admin-1 remains unimported.
