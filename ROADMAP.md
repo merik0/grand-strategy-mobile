@@ -61,3 +61,12 @@ Do not mark tasks complete until implementation and evidence exist.
 - [ ] Validate official Natural Earth Admin-1 v5.1.1 archive and source fields before import.
 - [ ] Build a deterministic source-to-project ID crosswalk after validation.
 - [ ] Add province/state-level geometry suitable for gameplay only after validation and review.
+
+
+## 2026-12-11 — Admin-1 data validation checkpoint
+- [x] Inspect the pinned Natural Earth 5.1.1 source export's version, attributes, feature count, basic geometry structure, and exact parent-code coverage against the current 177-country file.
+- [ ] Verify the official ZIP archive and checksum/byte provenance (the archive download was unavailable during this inspection).
+- [ ] Run full polygon topology/self-intersection/overlap validation.
+- [ ] Resolve or explicitly exclude the 458 features whose 74 parent codes are not in the current project country file; never guess sovereign mappings.
+- [ ] Produce a reduced mobile data candidate and measure size/memory/performance before any runtime import.
+- [ ] Review the results before integrating any Admin-1 geometry. No import or architecture change is approved by the research checkpoint.
