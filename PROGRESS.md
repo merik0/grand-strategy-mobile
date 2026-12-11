@@ -234,3 +234,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Reviewed Sparta MIT/Godot 4.7; not adopted due engine and scope mismatch.
 - Added official Godot renderer, profiling, navigation-performance, thread-safety and 2026 mobile QA references. Key direction: measure on actual Android hardware; do not select renderer/addons based on desktop assumptions; keep simulation adjacency separate from visual geometry.
 - No code, asset, data, dependency, renderer setting, architecture or gameplay scope changed.
+
+
+## 2026-12-11 — multi-touch gesture correction
+- Inspected the live mobile input flow and found a verified interaction edge case: after a two-finger pinch, releasing one finger could let the remaining finger continue as a one-finger pan before the gesture ended.
+- Updated `scripts/main.gd` so a gesture that has involved multiple fingers remains classified as multi-touch until all fingers are released. This prevents an unintended pan during pinch release; normal single-finger pan remains available for gestures that began with one finger.
+- Commit: `559afcdd3a0c0f0a5a602bdb8716228dc75ab822`.
+- Test status: source-level change committed; Godot/Android runtime behavior is **not yet tested**. Run CI and request a phone check at the next visual milestone.
+- Exact next task: verify the latest CI run, then continue map-foundation QA. Do not begin Admin-1 import until archive provenance, topology, parent crosswalk and mobile-size gates pass.
