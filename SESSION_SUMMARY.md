@@ -287,3 +287,8 @@ This is the compact continuity note for the recent development conversation. The
 - Reviewed user screenshot: it is Godot editor with embedded game preview; surrounding panels are editor chrome, not part of game screen. Existing landscape 1280x720 + expand settings left unchanged.
 - Fullscreen/maximize control is the four-corners icon on the embedded game toolbar. Actual standalone Android fullscreen remains to be checked.
 - No code/settings change.
+
+
+## 2026-12-11 — map selection consistency
+- Selection highlight now compares ISO3 codes when available, so all map features for the selected country identity can share highlight state; name fallback remains for missing codes. Commit `63cf80e8f0dfecb25fc5808b6686d74840974c05`.
+- CI run `48833717847` queued; Android check pending.
