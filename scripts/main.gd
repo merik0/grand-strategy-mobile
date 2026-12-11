@@ -11,7 +11,7 @@ const TEXT_ACCENT := Color("#e4c27a")
 
 var countries: Array = []
 var camera_offset := Vector2.ZERO
-var zoom_level := 1.0
+var zoom_level := 1.12
 var selected_country := ""
 var active_touches: Dictionary = {}
 var touch_start_positions: Dictionary = {}
@@ -87,18 +87,18 @@ func _draw() -> void:
     _draw_mobile_hud(viewport)
 
 func _ui_scale() -> float:
-    return clampf(get_viewport_rect().size.x / 900.0, 0.85, 1.35)
+    return clampf(get_viewport_rect().size.x / 720.0, 1.0, 1.25)
 
 func _draw_mobile_hud(viewport: Vector2) -> void:
     var s := _ui_scale()
-    var margin := 12.0 * s
-    var top_height := 52.0 * s
-    var bottom_height := 72.0 * s
+    var margin := 16.0 * s
+    var top_height := 60.0 * s
+    var bottom_height := 86.0 * s
     draw_rect(Rect2(margin, margin, viewport.x - margin * 2.0, top_height), PANEL)
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, margin + 33.0 * s),
-        "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT, -1, int(18.0 * s), TEXT_MAIN)
-    draw_string(ThemeDB.fallback_font, Vector2(viewport.x - 190.0 * s, margin + 32.0 * s),
-        "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_LEFT, -1, int(14.0 * s), TEXT_ACCENT)
+        "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT, -1, int(20.0 * s), TEXT_MAIN)
+    draw_string(ThemeDB.fallback_font, Vector2(viewport.x - 210.0 * s, margin + 32.0 * s),
+        "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_LEFT, -1, int(16.0 * s), TEXT_ACCENT)
 
     var bottom_y := viewport.y - bottom_height - margin
     draw_rect(Rect2(margin, bottom_y, viewport.x - margin * 2.0, bottom_height), PANEL)
@@ -106,12 +106,12 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     if not selected_country.is_empty():
         country_label = selected_country
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 28.0 * s),
-        country_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(17.0 * s), TEXT_MAIN)
+        country_label, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19.0 * s), TEXT_MAIN)
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 51.0 * s),
         "İki parmakla yakınlaştır • Sürükleyerek haritayı taşı",
-        HORIZONTAL_ALIGNMENT_LEFT, -1, int(11.0 * s), TEXT_ACCENT)
+        HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), TEXT_ACCENT)
 
-    var button_size := 44.0 * s
+    var button_size := 52.0 * s
     var button_x := viewport.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
     draw_rect(Rect2(button_x, button_y, button_size, button_size), PANEL)
@@ -190,16 +190,16 @@ func _current_pinch_distance() -> float:
 func _is_map_area(point: Vector2) -> bool:
     var size := get_viewport_rect().size
     var margin := 12.0 * _ui_scale()
-    var top_limit := margin + 52.0 * _ui_scale()
-    var bottom_limit := size.y - 84.0 * _ui_scale()
+    var top_limit := margin + 60.0 * _ui_scale()
+    var bottom_limit := size.y - 102.0 * _ui_scale()
     return point.y > top_limit and point.y < bottom_limit
 
 func _is_zoom_in_button(point: Vector2) -> bool:
     var size := get_viewport_rect().size
     var s := _ui_scale()
-    var margin := 12.0 * s
-    var button_size := 44.0 * s
-    var bottom_y := size.y - 72.0 * s - margin
+    var margin := 16.0 * s
+    var button_size := 52.0 * s
+    var bottom_y := size.y - 86.0 * s - margin
     var button_x := size.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
     return Rect2(button_x, button_y, button_size, button_size).has_point(point)
@@ -207,9 +207,9 @@ func _is_zoom_in_button(point: Vector2) -> bool:
 func _is_zoom_out_button(point: Vector2) -> bool:
     var size := get_viewport_rect().size
     var s := _ui_scale()
-    var margin := 12.0 * s
-    var button_size := 44.0 * s
-    var bottom_y := size.y - 72.0 * s - margin
+    var margin := 16.0 * s
+    var button_size := 52.0 * s
+    var bottom_y := size.y - 86.0 * s - margin
     var button_x := size.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
     return Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size).has_point(point)
