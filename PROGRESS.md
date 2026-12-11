@@ -366,3 +366,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Commit: `64b848f2d44d7e50aa34a2e23c5808c9e660db01`.
 - CI run `48831335517` queued at handoff time; verify its conclusion. Android visual/touch test still required for the new panel height and map hit area.
 - No gameplay system, country/province data, dependency, asset, or architecture change. Admin-1 import remains blocked by the existing data-validation and crosswalk gates.
+
+
+## 2026-12-11 — Android editor screenshot review
+- User supplied a screenshot of the project running inside the Godot editor's embedded game/remote preview toolbar. The surrounding Scene/FileSystem docks and editor chrome are not part of the game viewport; the screenshot does not demonstrate a clipped standalone Android game window.
+- Existing project settings remain landscape orientation (0), 1280x720 viewport and `stretch/aspect=expand`. Do not change aspect/orientation solely based on this editor-embedded screenshot.
+- User can use the four-corners maximize/fullscreen control on the embedded game toolbar to expand the preview. A separate standalone Android export/runtime check is still needed to verify actual device fullscreen behavior.
+- No code or project settings changed from this screenshot review.
