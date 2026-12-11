@@ -6,7 +6,7 @@
 The repository contains an early Godot scaffold and a first world-country map prototype:
 - Godot project configuration and main scene
 - GDScript map renderer with country tap selection, pan, pinch zoom, and on-screen zoom controls
-- Basic portrait-oriented mobile HUD
+- Basic landscape-oriented mobile HUD
 - Reduced Natural Earth country-boundary GeoJSON (177 country-level features)
 - Placeholder country data
 
@@ -14,10 +14,13 @@ This is **not yet a playable strategy game**. Country-level boundaries are not s
 
 ## Technology
 - Godot 4.x and GDScript
-- Android-first, portrait-oriented 2D map presentation
+- Android-first, landscape-oriented 2D map presentation
 - JSON / Godot Resources for game data
 - GitHub as the source of truth
 - CI validation target: Godot 4.4.1; this is not yet confirmation of the user's installed editor version
+
+## Current phase
+The project is currently in a **research and preparation only** phase. Do not modify game code, scenes, project settings, plugins, or imported assets until the user explicitly authorizes implementation. See MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md.
 
 ## Start
 1. Open/import project.godot in the user's compatible Godot 4.x editor.
