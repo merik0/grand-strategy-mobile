@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 — landscape-first map layout
+- Changed the base viewport from portrait 720×1280 to landscape 1280×720 and set handheld orientation to landscape (`aac0ac3`).
+- Kept `canvas_items` stretching and set aspect handling to `expand` for varying screen ratios.
+- Recalculated UI scale using both viewport dimensions and adjusted initial map zoom for the wider layout (`9d4b656`).
+- Added a GitHub Actions assertion for landscape orientation, viewport dimensions, and expand scaling (`1e47b18`).
+- Updated TECH_STACK.md, ROADMAP.md, and PROGRESS.md. Phone visual validation and the new CI run are pending; no pass is claimed yet.
+
 ## 2026-12-11 — phone layout adjustment
 - Fixed touch-index variable references after the user reported the project did not launch (`c1198f6`, `c45e48c`).
 - User confirmed the main scene launches in Godot 4.8.stable and supplied a screenshot of the portrait map.
