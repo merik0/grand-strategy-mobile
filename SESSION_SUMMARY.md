@@ -52,3 +52,12 @@ This is the compact continuity note for the recent development conversation. The
 - Source was fetched after commit and the new guard/reset logic was confirmed.
 - Latest Actions run 48791470497 was still in progress at the last check; Android device behavior remains untested.
 - Next: verify CI, then ask user to test pinch zoom and finger release on phone.
+
+
+## 2026-12-11 — latest continuation
+- Fixed country selection across GeoJSON interior holes: main.gd now stores polygon holes and excludes them during point-in-polygon selection.
+- Code commit: b6fc5d07892be8c68b9283d88b5a2789276d3940.
+- Updated PROGRESS and README to correct stale research-only phase language; README commit aa9c3017c700f8ba2ab2845772b4045955e1e324.
+- CI run 48793979518 was in progress at last check. No success claim until verified.
+- Selection logic change is committed but not yet runtime-tested. Renderer still fills only outer rings; visual rendering of holes remains unresolved.
+- Exact next task: verify Actions, then continue the smallest verified Milestone 0/1 map-foundation improvement.
