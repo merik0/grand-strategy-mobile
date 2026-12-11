@@ -70,3 +70,10 @@ This is the compact continuity note for the recent development conversation. The
 - No Godot 4.8 runtime or Android visual/performance test has been performed for this rendering change.
 - Next: verify CI, then request one landscape screenshot to verify the map layout and South Africa/Lesotho rendering.
 
+
+## 2026-12-11 — province-data research checkpoint
+- Evaluated Natural Earth 1:10m Admin-1 v5.1.1 as the strongest current candidate for real first-order administrative geometry: over 4,500 subdivisions, 14.22 MB, public domain; publisher flags beta status, coverage gaps for some small/disputed states, and frequently changing boundaries/codes.
+- Evaluated Province Map Builder 0.3.1: Asset Library lists MIT/Godot 4.6 and unstable; exact source/Android behavior not verified, so no integration.
+- Official Godot docs support future triangulation/precomputed-mesh profiling for large frequently redrawn polygons; no renderer architecture change made.
+- No code, plugin, or map dataset changed. Updated RESEARCH_SOURCES.md, ASSET_SOURCES.md, PROGRESS.md, and CONTINUE_HERE.md with findings and next task.
+- Next: define stable country/province IDs and parent-country mapping, then validate the official Admin-1 download before import.
