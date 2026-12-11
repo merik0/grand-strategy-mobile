@@ -202,7 +202,7 @@ func _is_zoom_in_button(point: Vector2) -> bool:
     var bottom_y := size.y - 72.0 * s - margin
     var button_x := size.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
-    return Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size).has_point(point)
+    return Rect2(button_x, button_y, button_size, button_size).has_point(point)
 
 func _is_zoom_out_button(point: Vector2) -> bool:
     var size := get_viewport_rect().size
@@ -212,7 +212,7 @@ func _is_zoom_out_button(point: Vector2) -> bool:
     var bottom_y := size.y - 72.0 * s - margin
     var button_x := size.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
-    return Rect2(button_x, button_y, button_size, button_size).has_point(point)
+    return Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size).has_point(point)
 
 func _select_country_at(screen_position: Vector2) -> void:
     var world := _screen_to_world(screen_position)
