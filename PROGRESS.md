@@ -163,3 +163,15 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Exact next task: validate the official Natural Earth Admin-1 v5.1.1 download against the schema (fields, IDs, coverage, parent-country matches, geometry, size). Do not import it until validation results are reviewed.
 - Latest verified checks: GitHub Actions run 48803902120 succeeded on commit 2d0a4f78943cb7dd1ec4eaa0c510b4d2e4f8dcdf. This validates CI Godot 4.4.1 headless import and existing country data only; it does not test Admin-1, Godot 4.8 runtime, or Android behavior.
 - Current milestone remains 0/1 mobile map foundation. Landscape/touch visual validation on the user's phone is still pending.
+
+
+## 2026-12-11 — pinned Admin-1 source-data validation
+- Inspected Natural Earth Admin-1 v5.1.1 from a version-pinned Natural Earth-maintained GitHub source export (upstream commit `ca96624a56bd078437bca8184e78163e5039ad19`; GeoJSON blob `4a8438f98ac7dfec7dc1739b1eaf91398ad33f22`). The official ZIP could not be downloaded in this environment, so archive checksum/byte equivalence is not verified.
+- 4,596 features; 4,596 unique `adm1_code`; 3,945 Polygon / 651 MultiPolygon; 1,295,319 coordinate positions; 111 interior rings across 94 features.
+- Basic geometry checks: no empty/other geometries, non-finite/out-of-range coordinates, unclosed rings, or undersized rings. This is not a full topology/self-intersection validation.
+- Seven features have no name; 372 lack `type_en`. Do not invent missing metadata.
+- Exact parent matching: 4,138 features map to the existing 177 project countries; 458 features across 74 parent codes are absent from the current Admin-0 country file. No automatic sovereign-code fallback is approved.
+- GeoJSON export is about 39.96 MB versus about 128 KB for the current country file (~312x). Full-world runtime loading is not approved; prepare/reduce offline and benchmark.
+- Natural Earth calls the theme beta and notes coverage gaps. Licensing clarification requires reviewing/excluding GADM-dependent Admin-1 attributes (English type and valid-from/valid-to) from derivative copies if avoiding that concern.
+- No dataset, code, addon, renderer, or gameplay feature was imported or changed.
+- Exact next task: complete official ZIP provenance/checksum verification when accessible, perform polygon topology/self-intersection and overlap checks, and produce an unresolved-parent report for the 458 unmatched features. Do not import until these gates and mobile-size testing are reviewed.
