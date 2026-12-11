@@ -95,3 +95,8 @@
 
 ## 2026-12-11 — approved source policy and Claude handoff
 - Recorded user-approved source-selection rules, no-unapproved-new-dependencies policy, and deferred Claude connection in project rules/protocol/handoff. No game code or integration changed.
+
+
+## 2026-12-11 — country/province schema baseline
+- Added `COUNTRY_PROVINCE_SCHEMA.md` defining immutable project IDs, country-parent relationships, upstream source crosswalks, geometry validation, and safe import gates.
+- No province dataset, game code, renderer, addon, or gameplay feature was added. Next step is validation of the official Natural Earth Admin-1 source before any import.
