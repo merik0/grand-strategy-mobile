@@ -66,3 +66,12 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - GitHub Actions run 48791470497 was in progress at last check; verify before claiming success.
 - Phone test still required: pinch zoom, then release both fingers; no country should become selected as a side effect.
 - Next task: verify Actions, inspect any failure, and request this short device test. Do not add new gameplay features.
+
+
+## 2026-12-11 — GeoJSON interior-ring selection fix
+- Latest implementation commit: b6fc5d07892be8c68b9283d88b5a2789276d3940; handoff/progress follow-up commits: ff b9d600344f73b57c4dace67b2690d689fe9f16 and aa9c3017c700f8ba2ab2845772b4045955e1e324.
+- scripts/main.gd now caches GeoJSON interior rings and excludes points inside holes from country hit-testing.
+- CI run 48793979518 was in progress at last check; verify before claiming success.
+- Renderer still draws only outer rings, so holes may still appear filled visually. No Android/Godot 4.8 runtime test has been performed for this change.
+- Implementation remains authorized within the existing approved scope. README and PROGRESS were corrected to remove stale research-only instructions.
+- Exact next task: verify CI, then inspect the next map edge case without changing the approved architecture or adding gameplay features.
