@@ -42,3 +42,11 @@
 - Added a GitHub Actions workflow to perform a Godot 4.4.1 headless editor import and JSON/GeoJSON checks.
 - Replaced the workflow's unresolvable third-party Godot setup action with the official Godot release archive.
 - Added reduced Natural Earth country boundary GeoJSON (177 features) and initial country polygon rendering.
+
+
+## 2026-12-11 — targeted research continuation
+- Inspected the current map renderer and compared its cached-polygon selection approach with OpenGS-style province-ID lookup textures. No architecture decision or code change was made.
+- Compared Province Map Builder and Map Province Creator listings; exact upstream source access remains incomplete for both candidates.
+- Compared native Godot Control/Theme with GoHUD and Themey; documented engine-version and per-asset license constraints.
+- Checked official Godot renderer and Android editor documentation for Compatibility/RenderingDevice and GDExtension Android requirements.
+- No code, scene, project settings, plugins, or assets changed.
