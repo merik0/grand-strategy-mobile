@@ -380,3 +380,10 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Current milestone: 0/1 map foundation. UI timing remains: main visual design system begins in Milestone 2; system panels alongside Milestone 3; final mobile polish Milestone 4.
 - No code/runtime data/assets/dependencies/gameplay/architecture changed. No CI required for this source-only diagnostic.
 - **Next exact task:** build a non-destructive neighboring-boundary validation report for the Goiás/DF enclave (check every touching Admin-1 feature, shared edges, positive-area overlaps, and derived validity); do not write or integrate repaired geometry.
+
+
+## Latest continuation — Goiás/DF topology validation (2026-12-11)
+- Source archive remains unchanged and hash/ZIP-verified. Goiás BRA-1294's repeated-point loop is exactly Distrito Federal BRA-599's complete boundary.
+- In-memory diagnostic candidate with DF represented as a hole: valid; area preserved to floating-point precision; zero positive-area overlap with DF or the five shared-boundary valid neighbors (Bahia BRA-624, Mato Grosso BRA-602, Mato Grosso do Sul BRA-600, Minas Gerais BRA-601, Tocantins BRA-596). Shared boundaries remain coincident.
+- No repair approved or exported; no province import, runtime changes, or CI run.
+- Next exact task: inspect map rendering of the DF enclave/cutout using the current main script; determine if the renderer's existing hole drawing path correctly handles this topology. Any fix must be minimal, rendering-only, and separately validated. Keep source geometry out of runtime.
