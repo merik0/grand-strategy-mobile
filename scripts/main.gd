@@ -18,6 +18,7 @@ var active_touches: Dictionary = {}
 var touch_start_positions: Dictionary = {}
 var previous_pinch_distance := 0.0
 var touch_moved := false
+var multi_touch_gesture := false
 var mouse_dragging := false
 var mouse_press_position := Vector2.ZERO
 
@@ -169,11 +170,13 @@ func _input(event: InputEvent) -> void:
         if event.pressed:
             active_touches[touch_index] = event.position
             touch_start_positions[touch_index] = event.position
-            touch_moved = false
-            if active_touches.size() == 2:
+            if active_touches.size() >= 2:
+                multi_touch_gesture = true
                 previous_pinch_distance = _current_pinch_distance()
+            elif active_touches.size() == 1:
+                touch_moved = false
         else:
-            var was_single_tap := active_touches.size() == 1 and not touch_moved
+            var was_single_tap := active_touches.size() == 1 and not touch_moved and not multi_touch_gesture
             if was_single_tap and _is_map_area(event.position):
                 if _is_zoom_in_button(event.position):
                     _set_zoom(zoom_level * 1.2)
@@ -184,6 +187,10 @@ func _input(event: InputEvent) -> void:
             active_touches.erase(touch_index)
             touch_start_positions.erase(touch_index)
             previous_pinch_distance = _current_pinch_distance() if active_touches.size() >= 2 else 0.0
+            if active_touches.is_empty():
+                touch_moved = false
+                multi_touch_gesture = false
+                previous_pinch_distance = 0.0
 
     elif event is InputEventScreenDrag:
         var drag_index: int = event.index
