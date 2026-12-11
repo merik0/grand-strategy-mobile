@@ -20,6 +20,23 @@ jobs:
           godot --version
       - name: Validate project import and scripts
         run: godot --headless --editor --path . --quit
+      - name: Validate landscape display settings
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          config = Path("project.godot").read_text(encoding="utf-8")
+          required = [
+              "window/size/viewport_width=1280",
+              "window/size/viewport_height=720",
+              "window/size/window_width_override=1280",
+              "window/size/window_height_override=720",
+              'window/handheld/orientation=0',
+              'window/stretch/aspect="expand"',
+          ]
+          for setting in required:
+              assert setting in config, f"Missing landscape setting: {setting}"
+          print("OK: landscape viewport, orientation, and expand stretch")
+          PY
       - name: Validate JSON data
         run: |
           python3 - <<'PY'
