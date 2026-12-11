@@ -84,3 +84,9 @@ Do not mark tasks complete until implementation and evidence exist.
 - Official archive/checksum remains unverified; full topology validation remains incomplete. Existing pinned source export still has 4,596 features, 4,138 exact parent matches and 458 unmatched parent-code features.
 - Canonical ID schema confirmed as COUNTRY_PROVINCE_SCHEMA.md. Older conflicting docs/PROVINCE_DATA_SCHEMA.md marked superseded for ID decisions.
 - No import or runtime/gameplay code change. Next: verify official archive and topology, then measure reduced mobile data before any integration.
+
+
+## 2026-12-11 — pinch-release CI checkpoint
+- [x] Verify GitHub Actions after the multi-touch pinch-release correction — run `48821642924`, conclusion `success`; Godot 4.4.1 headless import/scripts, landscape settings, country schema and JSON checks passed.
+- [ ] Verify landscape layout and touch behavior on the Android device (pan, tap, zoom buttons, pinch and multi-touch release). CI does not replace this device test.
+- Remaining Admin-1 gates are unchanged: official ZIP/checksum provenance, full topology/self-intersection/overlap validation, 458 unmatched parent-code handling, and reduced-data/mobile performance measurement. No province import yet.
