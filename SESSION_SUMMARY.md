@@ -248,3 +248,9 @@ This is the compact continuity note for the recent development conversation. The
 - Source README says the theme is beta, coverage excludes some small/disputed units and principalities, statistical codes are incomplete, and some Brazil/North Africa/Central Asia boundaries may be undersampled for reprojection. It identifies Natural Earth as public-domain data; retain attribution/source/version and the beta caveats in the project data provenance.
 - No geometry was repaired, no crosswalk was fabricated, no source archive/province dataset was committed, and no game code/data/dependencies/architecture/gameplay scope changed.
 - **Exact next task for a new session:** create a review-only CSV/table proposal for the 74 unmatched parent codes and counts using the verified source attributes plus the current 177 country codes; classify obvious parent relationships only where source evidence is explicit, label all ambiguous cases `REVIEW_REQUIRED`, and do not integrate the data. Then ask the user only for any necessary scope decision.
+
+
+## 2026-12-11 — Additional source-record diagnostic
+- Inspected the actual uploaded Natural Earth 5.1.1 `BRA-1294` feature. It is Goiás, Brazil (`adm0_a3=BRA`, `BR-GO`, `ne_id=1159309897`), a Polygon with 1,417 exterior-ring coordinate entries.
+- The reported self-intersection point (-47.3024818588507, -16.040054212432) is an identical repeated vertex at exterior-ring indices 263 and 348 (zero-based). This localizes the topology issue but does not by itself justify repairing or excluding it.
+- Source remains unchanged; no repair/import/game code or gameplay scope changes. Continue with the unmatched parent-code crosswalk review (74 codes/458 features) and mark ambiguity instead of guessing.
