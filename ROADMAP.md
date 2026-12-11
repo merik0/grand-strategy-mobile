@@ -130,3 +130,11 @@ undefined
 - [ ] Verify CI run `48830914266`.
 - [ ] Confirm selected-country details fit and remain readable on Android landscape layout.
 - Next milestone after HUD validation: design/implement a country information panel using only current country attributes; no new systems until approved.
+
+
+## 2026-12-11 — country info panel layout
+- [x] Expand selected-country HUD into a labelled country information card using only current fields (name, ISO3, continent), commit `64b848f2d44d7e50aa34a2e23c5808c9e660db01`.
+- [x] Adjust map hit-test boundary for the taller panel.
+- [ ] Verify CI run `48831335517`.
+- [ ] Confirm panel readability and map touch area on Android landscape.
+- Next: after phone confirmation, continue the map foundation with a small map navigation/layout pass. Do not invent country stats or import Admin-1 data prematurely.
