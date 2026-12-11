@@ -143,3 +143,8 @@
 ## 2026-12-11 — country information card
 - Expanded lower HUD to show a labelled country card with name, ISO3 and continent sourced from existing GeoJSON; adjusted map hit-test boundary. Commit `64b848f2d44d7e50aa34a2e23c5808c9e660db01`.
 - CI run `48831335517` queued at commit time; Android visual check pending.
+
+
+## 2026-12-11 — selection highlight consistency
+- Updated selected-country map highlight to use ISO3 identity when available, with name fallback. Commit `63cf80e8f0dfecb25fc5808b6686d74840974c05`.
+- CI run `48833717847` queued; Android visual check pending.
