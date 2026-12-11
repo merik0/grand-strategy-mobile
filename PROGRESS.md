@@ -411,3 +411,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Separately verified viewport-culling CI run `48854380818` completed successfully on code commit `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319`. This is headless Godot 4.4.1 validation, not Android FPS/device profiling.
 - No game runtime code, design, architecture, gameplay feature, dependency, or asset changed during this data-review task.
 - Exact next task: inspect the Goiás (`BRA-1294`) ring's repeated/consecutive/near-duplicate coordinates and self-intersection location against the unchanged source geometry; document diagnosis only, do not repair or import.
+
+
+## 2026-12-11 — UI/design roadmap clarified and user-confirmed
+- User confirmed that development should follow the existing milestone plan and asked that the UI/design timing be written into GitHub for future chats.
+- ROADMAP now explicitly defines the sequence: keep Milestone 0/1 focused on verified map/HUD foundation; begin the main mobile visual design system alongside the Milestone 2 playable strategic slice; build system-specific panels as Milestone 3 systems are implemented; complete responsive/accessibility/localization/performance polish in Milestone 4.
+- This is sequencing clarification only. It adds no gameplay feature, does not change GAME_FEATURES.md, and does not authorize scope expansion or a major architecture change. Current country info card remains a basic prototype, not final UI.
+- Current milestone remains Milestone 0/1. Latest live repository commit before this documentation update: f67592f9f8e97c2332ef762bef2d20a53961e31d; latest Actions run 48855347727 completed successfully (Godot 4.4.1 headless/project-data validation only).
+- Latest source-data handoff remains: inspect the unchanged Goiás BRA-1294 exterior-ring path between repeated coordinate indices 263 and 348; diagnosis only, no repair/import. Province integration remains blocked by the existing review gates.
+- No game code, runtime data, assets, dependencies, or project settings changed in this update.
