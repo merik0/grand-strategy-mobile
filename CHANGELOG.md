@@ -75,3 +75,9 @@
 - Prevented pinch/multi-touch completion from being interpreted as a country-selection tap.
 - No gameplay features, map architecture, assets, or plugins added.
 - Commit: fa40577b26c4df8aba4cf03bf46a447c576e64be.
+
+
+## 2026-12-11 — GeoJSON interior-ring selection fix
+- Country hit-testing now excludes GeoJSON interior rings (holes) after confirming the point is inside the outer ring. Commit: b6fc5d07892be8c68b9283d88b5a2789276d3940.
+- Updated progress/handoff documentation and corrected README's stale research-only phase statement.
+- CI run 48793979518 was pending at documentation time; runtime and Android behavior remain unverified.
