@@ -48,3 +48,7 @@ The roadmap below records approved future implementation milestones; it is **not
 - [ ] Android release/export preparation.
 
 Do not mark tasks complete until implementation and evidence exist.
+
+
+## AUTHORITATIVE CURRENT PHASE — IMPLEMENTATION AUTHORIZED (2026-12-11)
+The user authorized continuation of the existing approved roadmap. This supersedes the earlier research-only gate at the top of this file. Continue Milestone 0/1 only as appropriate; no unapproved scope expansion, major architecture change, paid asset, or unverified dependency. GitHub freshness protocol is mandatory; see MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md.
