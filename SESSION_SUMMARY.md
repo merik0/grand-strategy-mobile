@@ -310,3 +310,11 @@ This is the compact continuity note for the recent development conversation. The
 - Added viewport culling for off-screen country shapes before polygon point conversion/drawing. Commit `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319`.
 - CI run `48854380818` queued; Android frame-time/FPS check not yet performed.
 - No new feature or data added.
+
+
+## 2026-12-11 — review-only Admin-1 parent crosswalk
+- Revalidated the user-supplied archive bytes (14,909,524 bytes; SHA-256 `efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05`; ZIP test passed).
+- Reproduced 74 unmatched parent codes across 458 features against the current 177-country dataset. Added `data/review/admin1_unmatched_parent_crosswalk_review.csv`, 74 rows, preserving source attributes and counts; all remain `REVIEW_REQUIRED` to avoid guessed geopolitical mappings.
+- Commit `6047885d3704f409cd7a112bd00fb8630ea4526b`; committed file has 74 data rows.
+- Viewport-culling CI run `48854380818` succeeded; no Android performance measurement.
+- Next: source-only Goiás `BRA-1294` ring duplicate/self-intersection diagnosis. No geometry repair or import.
