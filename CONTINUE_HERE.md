@@ -52,5 +52,5 @@ For every substantial task:
 4. Give the user a concise evidence-based research report and identify decisions requiring approval.
 5. Keep the research-only lock active. No code, scene, project setting, plugin, asset, gameplay, or architecture changes until explicit implementation authorization.
 
-## Authorization
-The user's instruction to continue authorizes work along the already approved roadmap and the open-source-first workflow. It does not authorize unapproved gameplay features, major architecture changes, paid assets/services, or license-risky code reuse.
+## Authorization and phase gate
+The user's instruction to continue authorizes the current research/preparation task only. The active phase lock in MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md overrides any implementation-oriented wording in older notes. Do not edit game code, scenes, project settings, import plugins/assets, or change approved gameplay/architecture until the user explicitly authorizes implementation. Open-source-first research and documentation updates are allowed.
