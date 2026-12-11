@@ -69,3 +69,9 @@
 - User authorized implementation to resume within the existing approved roadmap and GAME_FEATURES.md scope.
 - Added the always-current GitHub source-of-truth rule; removed stale research-only handoff instructions.
 - Research catalog remains the completed baseline; no broad research repetition is needed.
+
+
+## 2026-12-11 — multi-touch selection guard
+- Prevented pinch/multi-touch completion from being interpreted as a country-selection tap.
+- No gameplay features, map architecture, assets, or plugins added.
+- Commit: fa40577b26c4df8aba4cf03bf46a447c576e64be.
