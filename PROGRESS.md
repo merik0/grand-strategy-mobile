@@ -394,3 +394,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Commit: `d959fe1e54bab1e533f7abf39d765131df970346`.
 - CI run `48834770249` was queued at handoff time; verify final result. No Godot executable/Android runtime test was performed in this environment; visual layout on device remains unverified.
 - No gameplay, country data, province data, dependency, asset, or architecture change. Admin-1 remains unimported.
+
+
+## 2026-12-11 — viewport culling for country polygons
+- Added a screen-space bounding-rectangle check in `_draw()` before building/drawing each country's polygon points. Country shapes whose projected bounds do not intersect the viewport are skipped for that frame; visible shapes retain the existing polygon, hole and border drawing path.
+- Commit: `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319`.
+- CI run `48854380818` queued at handoff time; verify final result. No Android FPS benchmark or visual device test performed; performance benefit is expected to be most noticeable while zoomed/panned into a region and must be measured on device.
+- No game design, gameplay feature, source map data, province data, dependency, asset, or architecture changes.
