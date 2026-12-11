@@ -198,3 +198,12 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Age Of History Of Conquest is GPL-3.0: architecture reference only; no code copied or approved for reuse. SOVEREIGN has no LICENSE file found in this review: no code/assets/data reuse. Sparta is MIT but Godot 4.7 and outside current scope/baseline.
 - Official guidance emphasizes renderer choice by target hardware, measuring on real devices, keeping navigation graph complexity bounded, and respecting AStar thread-safety. No renderer or simulation architecture decision changed.
 - No game code/data/dependency changed. Continue Admin-1 source verification and topology QA; later build deterministic simulation tests and collect Android performance metrics.
+
+
+## Latest handoff — multi-touch gesture correction (2026-12-11)
+- Live repo was checked; latest pre-change CI was successful (run 48820609781).
+- Fixed a verified touch-state edge case in `scripts/main.gd`: after a pinch gesture, the remaining finger no longer becomes a one-finger pan before all touches are released.
+- Commit: `559afcdd3a0c0f0a5a602bdb8716228dc75ab822`.
+- Not yet tested in Godot runtime or on Android. CI result for this commit must be checked before calling it validated.
+- Existing scope remains unchanged. No new gameplay systems, data, assets, plugins, or dependencies added.
+- Next exact task: check Actions for the commit above; then continue Milestone 0/1 map QA and keep phone validation separate from CI evidence.
