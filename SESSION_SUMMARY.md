@@ -28,7 +28,11 @@ This is the compact continuity note for the recent development conversation. The
 - This remains an early map prototype, not a playable grand-strategy game. See PROGRESS.md for exact implemented/unimplemented features and test limits.
 
 ## Exact next work
-1. Refresh the outdated continuation details in CONTINUE_HERE.md and PROGRESS.md so they reflect the committed landscape configuration and Godot 4.8.stable user observation.
+The continuation documents were reconciled on 2026-12-11. Treat this historical session summary as background only; current phase and next task are authoritative in MASTER_PROJECT_RULES.md, AI_SESSION_PROTOCOL.md, CONTINUE_HERE.md, PROGRESS.md, and RESEARCH_SOURCES.md.
+
+Active phase: research and preparation only. No implementation until explicit user authorization.
+
+configuration and Godot 4.8.stable user observation.
 2. Inspect actual source files (not just READMEs) from OpenGS and gs-map-editor for province geometry, map lookup textures, borders, selection, and editor/data workflow; compare against an Android-friendly 2D GDScript approach.
 3. Inspect Sparta, Ironbound, and Sovereign for simulation/data architecture and headless tests only where relevant. Do not reuse Sovereign code without a clear license; assess AGPL obligations separately before using Medieval Economy RTS code.
 4. Batch a coherent map/UI improvement, run the available Godot 4.4.1 CI and static checks, and avoid asking the user for repeated screenshots.
