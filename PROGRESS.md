@@ -7,8 +7,8 @@
 - Godot project configuration and main scene.
 - GDScript country polygon renderer and initial country selection.
 - Reduced Natural Earth 1:110m Admin-0 GeoJSON with 177 country-level features.
-- Portrait-first 720×1280 reference viewport with canvas_items scaling and Compatibility renderer.
-- Basic mobile HUD and on-screen plus/minus zoom buttons.
+- Landscape-first 1280×720 reference viewport with canvas_items scaling, expand aspect handling, handheld landscape orientation, and Compatibility renderer.
+- Basic mobile HUD and on-screen plus/minus zoom buttons; latest sizing is based on landscape viewport dimensions.
 - One-finger map drag, one-finger tap selection, and two-finger pinch zoom code.
 - Mouse drag/wheel remains available for desktop editor testing.
 - Corrected the plus/minus button hit areas to match the visible controls.
@@ -28,16 +28,19 @@ Province/state-level map, strategic simulation clock, country management panels,
 - Map projection is a simple equirectangular display approximation.
 - Pinch gesture handling and touch controls require Godot/Android runtime tests.
 - HUD currently provides only basic map status and zoom controls, not full strategy menus.
-- The user reports that the main scene now launches and displays the world map in Godot **4.8.stable** (visible in the 2026-12-11 screenshot). This is a user-observed editor run, not a verified Android export/runtime test.
-- The screenshot showed the map too small in the portrait preview. A responsive HUD/map sizing adjustment was committed afterward; its visual result has not yet been rechecked by the user.
+- The user reports that the main scene launches in Godot **4.8.stable** (2026-12-11 screenshot). This is a user-observed editor run, not a verified Android export/runtime test.
+- The user said the map remained too small and explicitly requested landscape orientation. The project has now been switched to landscape; the resulting layout has not yet been checked on the phone.
 
 ### Last completed task
-- Fixed the touch index typing/reference errors reported by the user; commits `c1198f6` and `c45e48c`.
-- User launched the main scene successfully in Godot 4.8.stable and shared a screenshot showing the world map.
-- Adjusted initial map zoom and portrait HUD sizing in commit `740265e`; this visual adjustment has not yet been rechecked on the user's phone.
+- Fixed touch index errors reported by the user (`c1198f6`, `c45e48c`).
+- User confirmed the main scene launches in Godot 4.8.stable.
+- Changed project orientation and base viewport to landscape 1280×720; retained canvas_items scaling and added expand aspect handling (`aac0ac3`).
+- Recalculated HUD scale from both landscape dimensions and adjusted initial map zoom (`9d4b656`).
+- Added a CI assertion for landscape settings (`1e47b18`).
+- Updated the technical stack and roadmap to make landscape-first presentation explicit.
 
-### Exact next task — USER VISUAL CHECK
-Ask the user to refresh the project to the latest GitHub commit and share one screenshot of the updated map. Then verify tap selection, one-finger pan, two-finger pinch zoom, and both zoom buttons. Do not implement the country information panel until the current map controls and layout are validated.
+### Exact next task — AUTOMATED VALIDATION
+Check the GitHub Actions run triggered by the landscape commits. If it passes, the next phone check should be one landscape screenshot only; defer individual gesture testing until the layout is visually confirmed. If CI fails, inspect its actual log and fix the cause before asking the user to test. Do not implement the country information panel until landscape map layout and touch controls have been validated.
 
 ### Progress measurement
 Do not invent a completion percentage. Track verified milestones; the current work is still an early prototype.
