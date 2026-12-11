@@ -316,3 +316,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Commit `64b848f2d44d7e50aa34a2e23c5808c9e660db01` expands the lower map HUD to a country info card showing the existing country name, ISO3, and continent. Empty state is labelled. The lower map hit-test boundary was adjusted for the taller panel.
 - CI run `48831335517` queued; verify result. Android layout/touch confirmation pending.
 - No gameplay/data/architecture expansion; Admin-1 remains unimported.
+
+
+## Screenshot review — 2026-12-11
+- Latest user screenshot shows the game inside Godot's embedded preview; editor docks/toolbars around it are not game UI. No clear evidence of the standalone Android app being cropped.
+- Project is already configured landscape, 1280x720, stretch aspect expand. Do not alter these settings based only on embedded preview. Use the preview's four-corners maximize control; verify standalone Android separately.
+- No code/settings change made for this screenshot.
