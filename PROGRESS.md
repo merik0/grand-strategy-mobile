@@ -420,3 +420,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Current milestone remains Milestone 0/1. Latest live repository commit before this documentation update: f67592f9f8e97c2332ef762bef2d20a53961e31d; latest Actions run 48855347727 completed successfully (Godot 4.4.1 headless/project-data validation only).
 - Latest source-data handoff remains: inspect the unchanged Goiás BRA-1294 exterior-ring path between repeated coordinate indices 263 and 348; diagnosis only, no repair/import. Province integration remains blocked by the existing review gates.
 - No game code, runtime data, assets, dependencies, or project settings changed in this update.
+
+
+## 2026-12-11 — Goiás BRA-1294 ring diagnosis
+- Completed source-only inspection of the repeated coordinate path at ring indices 263 and 348.
+- The 86-coordinate closed loop is exactly the full Distrito Federal (`BRA-599`) boundary (Hausdorff distance 0; identical perimeter 2.98084809720958 degrees). It is a DF enclave/cutout loop attached to the Goiás exterior ring at one point, explaining the self-intersection.
+- A diagnostic Shapely `make_valid` preview is valid, preserves area to floating-point noise and has zero positive-area overlap with DF. Preview was not exported or adopted; source archive remains unchanged.
+- Archive reverified: 14,909,524 bytes, SHA-256 `efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05`, ZIP integrity passed.
+- No code/data import or runtime change. No CI run needed for source-only analysis.
+- Next exact task: validate all neighboring Admin-1 boundaries around Goiás/DF, shared edges and positive-area overlaps, using a non-destructive report only.
