@@ -802,3 +802,32 @@ This is a source-review shortlist only. No addon, code, project data, or archite
 - Current CI baseline is Godot 4.4.1; the user's phone editor was previously observed as Godot 4.8.stable. These are not interchangeable. Any addon must be tested against the CI engine and Android export target before approval.
 - For every candidate, verify license file, exact release, engine version, platform binaries, source code, dependencies, maintenance/tests, project fit and measured performance. Prefer source/algorithm reuse and isolated experiments over copying full projects or adding dependencies.
 - No tool from this scan is approved for integration. No gameplay feature, renderer, database, map format or architecture decision was changed.
+
+
+## 27. Strategy simulation architecture and Android performance research (2026-12-11)
+
+### Grand-strategy reference codebases reviewed
+- **Age Of History Of Conquest** — https://github.com/exgg1453/Age-Of-History-Of-Conquest — repository README states GPL-3.0, Android + desktop, JSON scenario data, moddable province-map architecture, and milestones covering map selection, turn loop, economy, country AI and diplomacy. This is a useful architecture/QA reference for data-driven scenarios and milestone separation. **Do not copy code into this project without a separate GPL-3.0 compatibility decision**; license obligations can affect distribution. Its own README says its code was written from scratch and map data generated from public-domain Natural Earth. No files copied.
+- **SOVEREIGN** — https://github.com/InvestmentMDideas/sovereign-game — README describes a Godot 4.6.2 / Forward+ prototype with 193 provinces, 112 nations, 21 monthly simulation systems and 22 autoloads. Its repository LICENSE file was not found during this review, so **no code/assets/data may be reused** until a valid license is confirmed. Also its Forward+ target is desktop-oriented and not a drop-in for our Godot 4.4.1 CI/mobile baseline. Treat only the public README as a high-level architecture example, not as a proven performance target.
+- **Sparta** — https://github.com/Lacaedemon/sparta — MIT, but Godot 4.7 and includes a real-time tactical battle layer. Not a fit for this project's current engine baseline or map-first scope; do not import its battle layer or assets. At most, its published documentation can be consulted for general project organization; no tactical mechanics were studied or copied.
+
+### Godot mobile rendering and profiling — official guidance
+- Renderer overview: https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html . Godot distinguishes Forward+, Mobile and Compatibility. Official docs describe Compatibility as broadest for older/low-end mobile hardware; Mobile for newer mobile devices; Forward+ is desktop-focused and poorly optimized on mobile. The right choice depends on the actual device and required rendering features. **This is not approval to switch the project's renderer**; test a separate build first.
+- General optimization: https://docs.godotengine.org/en/stable/tutorials/performance/general_optimization.html . Measure before optimizing; compare on target devices; CPU-only profiling can miss GPU and OS bottlenecks; profile -> identify bottleneck -> optimize -> profile again. Keep performance-oriented data structures and compact access patterns in mind, but avoid premature micro-optimization.
+- Navigation performance: https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_optimizing_performance.html . Large navigation meshes and excessive polygon edges can cause costly synchronization/path queries. This supports keeping province adjacency/pathfinding data separate and compact rather than treating detailed drawn borders as a navigation mesh. No pathfinding implementation is selected here.
+- Thread safety: https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html . NavigationServer queries can be thread-friendly; AStar2D/AStar3D/AStarGrid2D instances are not safe for simultaneous use from multiple threads. This is a future implementation constraint, not a reason to add multithreading now.
+- Godot mobile update (11 Apr 2026): https://godotengine.org/article/godot-mobile-update-apr-2026/ . Official update describes Android GPU/driver diversity, Android instrumented testing support in Godot 4.6, and Perfetto tracing. These are useful future QA options, but require suitable build/device infrastructure and do not replace our phone test.
+
+### Project-specific decisions (research only)
+1. Keep Godot 4.4.1 CI compatibility as the immediate baseline; separately record the user's editor version. Do not install a plugin requiring 4.6/4.7 or upgrade engine solely for a tool.
+2. Keep map display geometry, administrative data, province adjacency, and simulation state as distinct layers. Do not derive game logic from visual polygon edges every frame.
+3. Prefer deterministic, data-driven turn/month simulation with explicit update order and tests; no new game systems are approved by this research.
+4. For AI, begin with bounded, explainable decision scoring and deterministic test scenarios; avoid heavyweight ML/runtime services on Android unless a measured need appears.
+5. For save data, start with the simplest tested project-compatible format; database plugins remain unapproved until save size/query needs justify them and Android exports pass.
+6. Device QA should record target device, OS, renderer, resolution, frame-time/FPS, memory, loading time, crash logs and repeatability. Never claim mobile performance from desktop CI alone.
+7. Reuse source only after checking the exact repository LICENSE, dependencies, engine version and Android platform support. GPL and unlicensed projects are references only unless legal compatibility is reviewed.
+
+### Status
+- Completed: reference project/license screening and official Godot mobile/performance documentation review.
+- Not done: full source audit of external projects, engine/renderer experiments, province dataset import, Android profiling, or gameplay-system implementation.
+- No code, assets, data, dependencies, renderer settings, architecture or gameplay scope changed.
