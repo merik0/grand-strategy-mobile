@@ -34,4 +34,4 @@ We are continuing **Grand Strategy Mobile**, an Android-first grand strategy gam
 The next task is user-device validation: open/import the repository in the Android Godot editor, run the main scene, and check map visibility, country tap selection, one-finger pan, two-finger pinch zoom, and both zoom buttons. Record the user's exact Godot version and any errors. Do not implement the country information panel until this validation has been completed. If the user cannot run the scene, troubleshoot only the exact error they provide and do not make speculative changes.
 
 ## Authorization
-A clear "devam et" or "başla" in the current chat authorizes continuing the already-approved roadmap only. It does not authorize new features or major redesign.
+A clear "devam et" or "başla" in the current chat authorizes continuing the already-approved roadmap and the open-source research/implementation workflow. It does not authorize unapproved gameplay features, major architecture changes, paid resources, or license-risky reuse.
