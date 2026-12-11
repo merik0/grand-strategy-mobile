@@ -153,3 +153,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - New candidates require user-facing rationale and approval before adoption; official docs/upstream updates remain allowed for compatibility/security checks.
 - User mentioned Claude may be connected later but explicitly said not now. No connection or credential request is authorized until the user says ready.
 - No game code, dependencies, or integrations changed.
+
+
+## 2026-12-11 — stable country/province schema baseline
+- Created `COUNTRY_PROVINCE_SCHEMA.md` (commit `2d0f09ff74ef75be99b905d02fda1b0c9acc9e4b`).
+- Defined immutable project IDs, source-code crosswalks, country/province record shapes, parent-country links, geometry validation, import gates, and explicit non-decisions.
+- The schema is a documented design baseline only. No Admin-1 dataset has been downloaded/imported; no game code, renderer, plugin, or gameplay feature changed.
+- Existing `data/countries.json` remains a placeholder. Existing GeoJSON contains 177 country features with unique ISO3 identifiers, which can seed country project IDs.
+- Exact next task: validate the official Natural Earth Admin-1 v5.1.1 download against the schema (fields, IDs, coverage, parent-country matches, geometry, size). Do not import it until validation results are reviewed.
+- Latest verified checks: GitHub Actions run 48803902120 succeeded on commit 2d0a4f78943cb7dd1ec4eaa0c510b4d2e4f8dcdf. This validates CI Godot 4.4.1 headless import and existing country data only; it does not test Admin-1, Godot 4.8 runtime, or Android behavior.
+- Current milestone remains 0/1 mobile map foundation. Landscape/touch visual validation on the user's phone is still pending.
