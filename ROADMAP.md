@@ -152,3 +152,10 @@ undefined
 - [ ] Verify CI run `48834242056`.
 - [ ] Android device confirmation of both zoom buttons.
 - Continue reviewing map input/layout edge cases before adding new strategy systems.
+
+
+## 2026-12-11 — map rendering performance
+- [x] Skip country polygons whose projected bounds do not intersect the viewport (commit `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319`).
+- [ ] Verify CI run `48854380818`.
+- [ ] Measure Android frame rate/frame time at world view and zoomed regional view; compare before/after if baseline is available.
+- Do not claim a measured performance gain until device testing. Continue with small map-foundation optimizations only; no new strategy feature without approved scope.
