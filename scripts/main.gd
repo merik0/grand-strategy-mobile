@@ -123,10 +123,10 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
-        var touch_id := event.index
+        var touch_index: int = event.index
         if event.pressed:
-            active_touches[touch_id] = event.position
-            touch_start_positions[touch_id] = event.position
+            active_touches[touch_index] = event.position
+            touch_start_positions[touch_index] = event.position
             touch_moved = false
             if active_touches.size() == 2:
                 previous_pinch_distance = _current_pinch_distance()
@@ -139,13 +139,13 @@ func _input(event: InputEvent) -> void:
                     _set_zoom(zoom_level / 1.2)
                 else:
                     _select_country_at(event.position)
-            active_touches.erase(touch_id)
-            touch_start_positions.erase(touch_id)
+            active_touches.erase(touch_index)
+            touch_start_positions.erase(touch_index)
             previous_pinch_distance = _current_pinch_distance() if active_touches.size() >= 2 else 0.0
 
     elif event is InputEventScreenDrag:
-        var touch_id := event.index
-        if active_touches.has(touch_id):
+        var drag_index: int = event.index
+        if active_touches.has(drag_index):
             active_touches[touch_id] = event.position
             if active_touches.size() >= 2:
                 var new_distance := _current_pinch_distance()
