@@ -58,3 +58,8 @@
 - Research/preparation is complete to the extent possible with accessible sources. No game code, scenes, project settings, plugins, assets, or gameplay design changed.
 - Next action: present findings and wait for explicit user authorization before implementation or dependency evaluation.
 \n\n## 2026-12-11 — implementation authorization and repository freshness rule\n- User authorized development to resume within the existing approved game scope.\n- Added a mandatory always-current GitHub source-of-truth rule: synchronize progress, handoff, test evidence, sources, and exact next task after meaningful work; verify live files and Actions before ending sessions.\n- Removed the completed research-only phase lock from active handoff instructions. Research catalog remains the baseline and must not be repeated unnecessarily.\n
+
+## 2026-12-11 — implementation resumed and continuity rule
+- User authorized implementation to resume within the existing approved roadmap and GAME_FEATURES.md scope; earlier research-only lock is superseded.
+- Added mandatory always-current GitHub source-of-truth rule to project instructions and handoff docs.
+- Research catalog remains the completed baseline; no broad research repetition required.
