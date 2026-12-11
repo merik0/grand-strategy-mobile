@@ -110,3 +110,12 @@ This is the compact continuity note for the recent development conversation. The
 - GeoJSON export ~39.96 MB, roughly 312x current Admin-0 GeoJSON text. No runtime import approved.
 - Reviewed Natural Earth beta/coverage notes and GADM-dependent attribute licensing caveat. No code/data/dependency changes.
 - Next: verify official archive provenance/checksum, topology, unmatched-parent handling, and reduced mobile-data size/performance before any import.
+
+
+## 2026-12-11 — latest verified CI and next device check
+- Checked live default-branch commit `e5561c7eea7375562c13b0a76e5928458c223610` and Actions run `48813882848`: completed successfully.
+- Passed steps include Godot 4.4.1 headless import/script validation, landscape configuration, the country GeoJSON structural validator, and JSON/177-feature checks.
+- Inspected current `scripts/main.gd`: multi-touch gestures suppress the final tap selection; pinch zoom updates from two active touch positions; gesture state resets when all fingers release. This has not been proven on the Android device.
+- Natural Earth Admin-1 official archive retrieval failed in this environment. Existing pinned-export statistics remain research evidence only; official ZIP checksum and full topology checks are still open. The 458 features whose parent codes do not match current project countries must not be guessed into another country.
+- No game code, map data, plugin, asset, or gameplay system changed.
+- Next: user-side phone validation of landscape map, zoom, pan, tap, pinch, and multi-touch release; then resume offline Admin-1 provenance/topology/reduction checks. No Admin-1 import is authorized by this checkpoint.
