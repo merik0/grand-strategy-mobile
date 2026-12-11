@@ -275,3 +275,9 @@ This is the compact continuity note for the recent development conversation. The
 - Selected-country HUD now shows ISO3 and continent using existing GeoJSON attributes. Commit `9844636246068d0e9561a98bdae6c2410aeab005`.
 - CI run `48830914266` queued, pending result; Android visual check pending.
 - No new gameplay systems or province import.
+
+
+## 2026-12-11 — country info panel
+- Expanded selected-country HUD into a labelled info card with country name, ISO3 and continent from existing GeoJSON fields; updated lower map interaction boundary. Commit `64b848f2d44d7e50aa34a2e23c5808c9e660db01`.
+- CI run `48831335517` queued; phone-side visual and touch test pending.
+- No fabricated country stats and no province import.
