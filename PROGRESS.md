@@ -226,3 +226,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Evaluated candidates: Province Map Builder (MIT but unstable and Godot 4.6–4.6.3 only), Profily (MIT, Godot 4.6+), Godot SQLite (MIT, v4.9 marked unstable, minimum Godot 4.7.1, 72.10 MB). None approved or installed.
 - Compatibility warning: CI baseline Godot 4.4.1 differs from user's previously observed Godot 4.8 editor. No candidate should be added before CI and Android export testing.
 - Built-in Godot profiler remains first choice. No gameplay scope, architecture, renderer, save format or project code changed.
+
+
+## 2026-12-11 — strategy simulation and mobile performance review
+- Reviewed Age Of History Of Conquest (GPL-3.0) as a data-driven province-map/turn/economy/AI/diplomacy architecture reference; no code copied and GPL reuse not approved.
+- Reviewed SOVEREIGN README as a high-level Godot simulation architecture example; no LICENSE file found, so code/assets/data are not reusable on current evidence. It targets Godot 4.6.2/Forward+ and is not a direct mobile/CI match.
+- Reviewed Sparta MIT/Godot 4.7; not adopted due engine and scope mismatch.
+- Added official Godot renderer, profiling, navigation-performance, thread-safety and 2026 mobile QA references. Key direction: measure on actual Android hardware; do not select renderer/addons based on desktop assumptions; keep simulation adjacency separate from visual geometry.
+- No code, asset, data, dependency, renderer setting, architecture or gameplay scope changed.
