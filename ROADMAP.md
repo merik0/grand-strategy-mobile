@@ -12,10 +12,10 @@
 - [x] Select Natural Earth 1:110m Admin-0 country-boundary data.
 - [x] Add reduced country GeoJSON.
 - [x] Add country polygon renderer and selection logic.
-- [x] Set portrait-first reference viewport and canvas scaling.
+- [x] Set landscape-first 1280×720 reference viewport, expand scaling, and handheld landscape orientation.
 - [x] Add mobile HUD and on-screen zoom buttons.
 - [x] Add code for one-finger pan, tap selection, and two-finger pinch zoom.
-- [ ] Verify all map controls in Godot and on an Android device.
+- [ ] Verify landscape orientation, map layout, and all map controls in Godot on the Android device.
 - [ ] Improve map projection, edge cases, and small-screen layout based on tests.
 - [ ] Define stable country/province data schema.
 - [ ] Add province/state-level geometry suitable for gameplay.
