@@ -292,3 +292,9 @@ This is the compact continuity note for the recent development conversation. The
 ## 2026-12-11 — map selection consistency
 - Selection highlight now compares ISO3 codes when available, so all map features for the selected country identity can share highlight state; name fallback remains for missing codes. Commit `63cf80e8f0dfecb25fc5808b6686d74840974c05`.
 - CI run `48833717847` queued; Android check pending.
+
+
+## 2026-12-11 — zoom control hit-area correction
+- Updated zoom-in/out hit-test layout to match rendered HUD buttons after the panel height change. Commit `9d0ab740e51a1e0e2b4a8dfaad689b304d3c860f`.
+- CI run `48834242056` queued; Android touch test pending.
+- No gameplay/province data changes.
