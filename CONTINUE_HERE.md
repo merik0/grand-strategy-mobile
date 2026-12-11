@@ -297,3 +297,10 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Required project rules, scope, technical stack, asset rules, roadmap, progress, session summary, research index, and country/province schema were re-read.
 - The active runtime does not currently expose the previously uploaded ZIP, so no new 74-code counts or CSV were generated. Do not fabricate the table. Attach the exact Natural Earth v5.1.1 ZIP in the next environment, or provide an attribute-only export containing `adm0_a3` and `admin`.
 - Next task remains: build a review-only crosswalk for all 74 unmatched parent codes, preserving per-code feature counts; classify only explicit evidence and mark all uncertainty `REVIEW_REQUIRED`. Keep the source archive unchanged and do not import province geometry.
+
+
+## 2026-12-11 — selected-country identity HUD
+- Commit `7971b777222f6e9ab5d752b394441320c31714b9` adds the selected country's existing ISO3 identifier to the map HUD. Country name remains visible; no selection clears both fields.
+- CI run `48830179937` was queued when this note was written; verify its final result before treating the change as CI-validated.
+- No Android runtime test yet. No new gameplay feature, data, dependency, asset, or architecture change.
+- Next: verify CI, then continue the approved map foundation edge-case/layout checks. Keep Admin-1 data out of runtime until its validation and parent mapping gates are resolved.
