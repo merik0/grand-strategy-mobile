@@ -358,3 +358,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Commit: `9844636246068d0e9561a98bdae6c2410aeab005`.
 - CI run `48830914266` was queued at documentation time; verify its conclusion. No Android test yet for this HUD detail.
 - No new gameplay feature, country data, province data, dependency, asset, or architecture change. Admin-1 import remains blocked pending its separate validation.
+
+
+## 2026-12-11 — country information panel layout
+- Expanded the lower map HUD into a clearer country-information card: section label, country name, ISO3, and continent. Empty-state copy explains that selecting a country fills the card. This only presents existing GeoJSON fields; no population/economy/army or other unsupported values were invented.
+- Increased the map tap/select area's lower boundary to avoid selecting through the taller panel.
+- Commit: `64b848f2d44d7e50aa34a2e23c5808c9e660db01`.
+- CI run `48831335517` queued at handoff time; verify its conclusion. Android visual/touch test still required for the new panel height and map hit area.
+- No gameplay system, country/province data, dependency, asset, or architecture change. Admin-1 import remains blocked by the existing data-validation and crosswalk gates.
