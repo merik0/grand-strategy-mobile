@@ -9,7 +9,10 @@
 - Version control: GitHub repository is the authoritative project record.
 
 ## Version policy
-The exact Godot editor/runtime version is **not yet verified or pinned**. Before selecting a version, check the current stable Godot 4 release and Android export compatibility. Record the exact tested version here and in PROGRESS.md. Do not silently upgrade project format.
+- CI currently targets Godot 4.4.1 using the official Linux release archive.
+- Godot 4.4.1 is a CI validation target, not yet confirmed as the user's installed editor version.
+- Record the user's exact editor/runtime version only after it is read from their Godot app.
+- Do not silently upgrade the project format or engine version.
 
 ## Architecture principles
 - Separate map rendering, input handling, simulation, UI, and game data.
@@ -27,5 +30,14 @@ The exact Godot editor/runtime version is **not yet verified or pinned**. Before
 - Profile memory, frame time, battery use, and loading on actual Android devices.
 - Keep map geometry and textures appropriately sized; use simplified rendering where needed.
 
-## Current scaffold
-The current initial project has project.godot, scenes/main.tscn, scripts/main.gd, and data/countries.json. It draws a placeholder background/grid and supports basic drag plus mouse-wheel zoom. Actual Android touch testing and Godot editor validation have not yet been recorded.
+## Current implementation
+- project.godot configures a portrait-first 720×1280 reference viewport, canvas-items scaling, and the Compatibility renderer.
+- scenes/main.tscn loads scripts/main.gd.
+- scripts/main.gd draws Natural Earth country polygons, shows a basic mobile HUD, supports tap selection, one-finger pan, two-finger pinch zoom, and on-screen zoom buttons.
+- data/world_countries.geojson contains the reduced 177-feature country-boundary dataset.
+- data/countries.json remains placeholder country data.
+
+## Validation status
+- GitHub Actions workflow .github/workflows/godot-validation.yml installs Godot 4.4.1 from the official Godot release archive, then runs a headless editor import and JSON/GeoJSON checks.
+- The first workflow attempt failed before project validation because its third-party setup action could not be resolved. The workflow was changed to use the official release archive; the rerun result must be checked.
+- No successful Godot runtime or Android device test has yet been recorded.
