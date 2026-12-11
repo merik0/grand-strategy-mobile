@@ -12,11 +12,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Install Godot 4.4.1
-        uses: firebelley/setup-godot@v1
-        with:
-          version: 4.4.1
-          use-dotnet: false
+      - name: Install Godot 4.4.1 from official release
+        run: |
+          wget -q https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip -O /tmp/godot.zip
+          python3 -m zipfile -e /tmp/godot.zip /tmp/godot
+          sudo install /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
       - name: Validate project import and scripts
         run: godot --headless --editor --path . --quit
       - name: Validate JSON data
@@ -30,6 +31,6 @@ jobs:
               print(f"OK: {path}")
           geo = json.loads(Path("data/world_countries.geojson").read_text(encoding="utf-8"))
           assert geo.get("type") == "FeatureCollection"
-          assert len(geo.get("features", [])) > 0
+          assert len(geo.get("features", [])) == 177
           print(f"OK: GeoJSON features={len(geo['features'])}")
           PY
