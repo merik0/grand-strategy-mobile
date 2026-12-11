@@ -153,3 +153,8 @@
 ## 2026-12-11 — zoom button touch alignment
 - Fixed zoom control hit rectangles to match rendered button positions under the 112px lower country panel. Commit `9d0ab740e51a1e0e2b4a8dfaad689b304d3c860f`.
 - CI run `48834242056` queued; Android verification pending.
+
+
+## 2026-12-11 — viewport culling
+- Added projected-bounds viewport culling to skip off-screen country polygon conversion/drawing. Commit `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319`.
+- CI run `48854380818` queued; Android performance measurement pending.
