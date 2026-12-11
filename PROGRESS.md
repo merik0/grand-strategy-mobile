@@ -28,13 +28,16 @@ Province/state-level map, strategic simulation clock, country management panels,
 - Map projection is a simple equirectangular display approximation.
 - Pinch gesture handling and touch controls require Godot/Android runtime tests.
 - HUD currently provides only basic map status and zoom controls, not full strategy menus.
-- Godot 4.4.1 is the CI target; the user's installed editor version is unknown.
+- The user reports that the main scene now launches and displays the world map in Godot **4.8.stable** (visible in the 2026-12-11 screenshot). This is a user-observed editor run, not a verified Android export/runtime test.
+- The screenshot showed the map too small in the portrait preview. A responsive HUD/map sizing adjustment was committed afterward; its visual result has not yet been rechecked by the user.
 
 ### Last completed task
-Verified successful GitHub Actions validation for commit 48f8d8a4e60cd4f739c26cb329e2e8d9196535b7 and documented open-source strategy-map research references in RESEARCH_SOURCES.md.
+- Fixed the touch index typing/reference errors reported by the user; commits `c1198f6` and `c45e48c`.
+- User launched the main scene successfully in Godot 4.8.stable and shared a screenshot showing the world map.
+- Adjusted initial map zoom and portrait HUD sizing in commit `740265e`; this visual adjustment has not yet been rechecked on the user's phone.
 
-### Exact next task — BLOCKED ON USER DEVICE VALIDATION
-The user must open/import the repository in their Android Godot editor and run the main scene once. Check whether the world map appears, then test country tap selection, one-finger pan, two-finger pinch zoom, and both on-screen zoom buttons. Ask the user to report the exact Godot version and share one screenshot or the exact error if it fails. Do not implement the country information panel or change the map architecture before this validation is complete.
+### Exact next task — USER VISUAL CHECK
+Ask the user to refresh the project to the latest GitHub commit and share one screenshot of the updated map. Then verify tap selection, one-finger pan, two-finger pinch zoom, and both zoom buttons. Do not implement the country information panel until the current map controls and layout are validated.
 
 ### Progress measurement
 Do not invent a completion percentage. Track verified milestones; the current work is still an early prototype.
