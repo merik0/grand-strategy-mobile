@@ -27,3 +27,9 @@ Aim for a clean, information-rich HOI4-inspired strategy map: legible country co
 
 ## Asset manifest
 No external art, portrait, font, or sound asset has been integrated yet.
+
+
+## Candidate geographic data — not integrated (2026-12-11)
+- **Natural Earth 1:10m Admin-1 States/Provinces**, official source: https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
+- Official page lists version 5.1.1, over 4,500 first-order subdivisions, 14.22 MB download, and public-domain Natural Earth data. It also labels the theme beta and notes coverage gaps for some small states/disputed areas and that subdivision data changes frequently.
+- Proposed use: closer-zoom administrative layer only, linked to existing country features through stable ISO3/adm0_a3 mapping. It is not yet downloaded or included in the project. Validate fields, geometry, coverage, licensing provenance, and mobile size before integration.
