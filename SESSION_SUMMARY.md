@@ -82,3 +82,9 @@ This is the compact continuity note for the recent development conversation. The
 - Inspected upstream README/source/license material for Profily, Godot Mobile Template save/smoke code, OpenStreetMap Racer parser/tile pipeline, Azgaar map generator, plus Mapshaper and Tippecanoe docs.
 - Main findings, links, licenses, compatibility and reuse decisions are in RESEARCH_SOURCES.md section 20.
 - No code or addon integrated. Highest-value next actions: offline Admin-1 geometry preparation, deterministic map smoke tests, device profiling before tile architecture, later evaluate Profily after CI engine version alignment.
+
+## 2026-12-11 — live editor and Android MCP research
+- Inspected Godot Editor MCP (hybridindie/godot-mcp, MIT; stable 4.4–4.7, beta 4.8-beta2) and Android experiment (GeorgeMee/godot-mcp-android, localhost HTTP/WS, Termux/PC). Reviewed actual Android plugin/server/dispatcher source.
+- Android experiment lacks verified root license and auth/allowlist in current code; README lists those as future work; wildcard CORS and write/editor-mutation tools make it unsuitable to install/expose.
+- ChatGPT mobile session cannot directly connect to arbitrary localhost MCP or control phone editor. GitHub integration remains the available code/repository/CI path.
+- Full findings/decision in RESEARCH_SOURCES.md section 22. No code or plugin installed or changed.
