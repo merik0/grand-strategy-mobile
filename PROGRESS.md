@@ -59,14 +59,11 @@ Research and preparation only. The implementation milestones in ROADMAP.md are f
 - Research-only conclusion: native Godot Control/Theme is the lowest-risk UI baseline; cached polygons remain the map baseline until province-scale data and Android profiling justify a change. These are recommendations only, not approved architecture changes.
 - No third-party code, plugins, assets, fonts, or map data were integrated. No game code, scenes, project settings, or gameplay design were changed.
 
-### Exact next task — WAIT FOR USER AUTHORIZATION
-Research/preparation is complete to the extent possible with accessible source material. Present the final findings and wait. Do not start implementation, import dependencies, run an in-project plugin trial, change engine/CI versions, or alter architecture until the user explicitly authorizes the next phase.
-
-1. Continue targeted source/license verification for the remaining gaps in RESEARCH_SOURCES.md: Province Map Builder package, GoHUD/Themey exact source/assets, and GS Map Editor extension requirements.
-2. Compare cached polygons with image-based province-ID lookup at a conceptual/source level; do not choose or implement a new architecture without approval.
-3. Compare native Godot Control/Theme with one minimal UI framework sample, including version, license, package, and Android compatibility evidence.
-4. Produce a concise research report with verified findings, unverified claims, risks, and user decisions needed.
-5. No implementation code, scene, project setting, plugin, or asset changes until explicit user authorization.
+### Exact next task — IMPLEMENTATION
+1. Continue Milestone 0/1 by validating the current map foundation and fixing only verified defects.
+2. Do not add gameplay features or change major architecture without user approval.
+3. Keep CI 4.4.1 evidence separate from Godot 4.8.stable phone/editor evidence.
+4. Update handoff and test evidence after meaningful changes; verify latest commit and Actions.
 
 ### Progress measurement
 Do not invent a completion percentage. Track verified milestones; the current work is still an early prototype.
@@ -79,3 +76,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - CI runs Godot 4.4.1; user's editor was reported as Godot 4.8.stable. Keep these test contexts separate.
 - Exact next task: inspect and improve the existing mobile map foundation only, using the smallest verified fix; then run CI and update this handoff. No new gameplay features or major architecture changes.
 - GitHub freshness rule: update this file, CONTINUE_HERE.md, SESSION_SUMMARY.md and CHANGELOG.md after meaningful work; verify latest commit, saved files and Actions before ending.
+
+
+## ALWAYS-CURRENT GITHUB SOURCE-OF-TRUTH RULE (user-approved 2026-12-11)
+- GitHub is the canonical project memory. Keep it synchronized throughout every session, not only at the end.
+- Before work, verify the live default branch/latest commit, current handoff/progress, relevant design/source files, and latest test evidence. Live repository state overrides chat summaries.
+- After every meaningful implementation, test, discovery, blocker, or user decision, update relevant docs in the same session. At minimum keep PROGRESS.md, CONTINUE_HERE.md, and SESSION_SUMMARY.md aligned; update ROADMAP.md, CHANGELOG.md, RESEARCH_SOURCES.md, TECH_STACK.md, and ASSET_SOURCES.md when their facts change.
+- Record phase/milestone, implemented vs tested status, exact engine/CI versions, latest verified commit, test outcomes, limitations, sources/licenses, and one exact next task.
+- When rules/phases change, reconcile every document that repeats the old instruction; fetch saved files again to verify consistency.
+- Commit related code and handoff updates together when practical. Never claim a write or test succeeded without verifying the result.
+- Before ending each session, verify latest commit, Actions status, and live handoff documents. New chats must not repeat completed research or trust stale chat summaries.
