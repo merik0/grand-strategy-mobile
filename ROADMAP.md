@@ -138,3 +138,10 @@ undefined
 - [ ] Verify CI run `48831335517`.
 - [ ] Confirm panel readability and map touch area on Android landscape.
 - Next: after phone confirmation, continue the map foundation with a small map navigation/layout pass. Do not invent country stats or import Admin-1 data prematurely.
+
+
+## 2026-12-11 — country selection rendering
+- [x] Match selected-country highlight by ISO3 identity where available; retain name fallback for missing identifiers (commit `63cf80e8f0dfecb25fc5808b6686d74840974c05`).
+- [ ] Verify CI run `48833717847`.
+- [ ] Verify highlight behavior on Android for a country represented by multiple map features.
+- Province data remains separate and unimported.
