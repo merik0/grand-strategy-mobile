@@ -281,3 +281,11 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Source README says the theme is beta, coverage excludes some small/disputed units and principalities, statistical codes are incomplete, and some Brazil/North Africa/Central Asia boundaries may be undersampled for reprojection. It identifies Natural Earth as public-domain data; retain attribution/source/version and the beta caveats in the project data provenance.
 - No geometry was repaired, no crosswalk was fabricated, no source archive/province dataset was committed, and no game code/data/dependencies/architecture/gameplay scope changed.
 - **Exact next task for a new session:** create a review-only CSV/table proposal for the 74 unmatched parent codes and counts using the verified source attributes plus the current 177 country codes; classify obvious parent relationships only where source evidence is explicit, label all ambiguous cases `REVIEW_REQUIRED`, and do not integrate the data. Then ask the user only for any necessary scope decision.
+
+
+## Latest continuation checkpoint — 2026-12-11 (Goiás diagnosis)
+- Reopened and inspected the uploaded archive record `BRA-1294`: Goiás, Brazil; `adm0_a3=BRA`, `iso_3166_2=BR-GO`, `ne_id=1159309897`; Polygon with 1,417 exterior coordinate entries.
+- Invalidity: `Ring Self-intersection[-47.3024818588507 -16.040054212432]`. That exact vertex is repeated at exterior-ring coordinate indices 263 and 348 (zero-based). This pinpoints the ring issue, but does not yet prove whether it is an intentional retrace or bad topology.
+- No geometry repair or import. Keep source untouched. Next inspect the ring path between those indices and make a non-destructive assessment; do not choose a repair/exclusion without a documented rationale.
+- Province data remains blocked: 458 unmatched features / 74 parent codes; crosswalk proposal and mobile simplification/benchmark remain outstanding. No runtime or gameplay changes.
+- **Next exact task:** prepare a review-only table for all 74 unmatched parent codes; use explicit evidence only and mark uncertain rows `REVIEW_REQUIRED`. Do not integrate province geometry.
