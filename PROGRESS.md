@@ -86,3 +86,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - When rules/phases change, reconcile every document that repeats the old instruction; fetch saved files again to verify consistency.
 - Commit related code and handoff updates together when practical. Never claim a write or test succeeded without verifying the result.
 - Before ending each session, verify latest commit, Actions status, and live handoff documents. New chats must not repeat completed research or trust stale chat summaries.
+
+
+## 2026-12-11 implementation update — touch gesture guard
+- Updated scripts/main.gd to track whether a multi-touch gesture occurred and suppress country selection for the remainder of that gesture. The flag resets after all active fingers are released.
+- This prevents the final finger release after pinch/pan from being interpreted as a single-tap country selection.
+- Change committed as fa40577b26c4df8aba4cf03bf46a447c576e64be.
+- Verification: fetched the saved source and confirmed the multi-touch flag, tap guard, and reset logic are present. GitHub Actions run 48791470497 was still in progress at the last check; no pass/fail claim yet.
+- Not verified: actual Android multi-touch behavior on the user's phone. CI is not a substitute for device testing.
+- Exact next task: wait for/check Actions result, then review any failure. If CI passes, ask user to test pinch zoom and ensure releasing fingers does not select a country. Keep the current map architecture and approved feature scope.
