@@ -340,3 +340,9 @@ GitHub is the canonical project memory. Synchronize progress, handoff, decisions
 - Commit `d959fe1e54bab1e533f7abf39d765131df970346` constrains map header and country info text to the available panel widths, with right alignment for the header section label. Intended to reduce text overlap/clipping on narrow viewports.
 - CI run `48834770249` queued; verify result. No Android visual test yet.
 - No gameplay/data scope change; province geometry remains unimported.
+
+
+## 2026-12-11 — map viewport culling
+- Commit `8d8a7cdf93ec8f82bd261745eaf43af6bac7d319` skips country polygon draw work when the projected country bounds do not intersect the current viewport. Visible country geometry is drawn using the existing path.
+- CI run `48854380818` queued; verify result. Android performance/visual test still required; no measured FPS claim.
+- No gameplay or data scope change; Admin-1 remains unimported.
