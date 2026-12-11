@@ -20,7 +20,7 @@ This is **not yet a playable strategy game**. Country-level boundaries are not s
 - CI validation target: Godot 4.4.1; this is not yet confirmation of the user's installed editor version
 
 ## Current phase
-The project is currently in a **research and preparation only** phase. Do not modify game code, scenes, project settings, plugins, or imported assets until the user explicitly authorizes implementation. See MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md.
+The project is currently in the **implementation-authorized** phase, limited to the approved scope in GAME_FEATURES.md and ROADMAP.md. Do not add unapproved gameplay features, make major architecture changes, or integrate unverified dependencies. See MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md.
 
 ## Start
 1. Open/import project.godot in the user's compatible Godot 4.x editor.
