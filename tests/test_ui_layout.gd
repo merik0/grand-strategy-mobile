@@ -42,7 +42,12 @@ func _initialize() -> void:
                 return
             if not TestCheck.check(self, top + top_height < bottom_y, "tests/test_ui_layout.gd: check 6"):
                 return
-            if not TestCheck.check(self, bottom_y + bottom_height <= viewport.y - bottom, "tests/test_ui_layout.gd: check 7"):
+            if not TestCheck.check(
+                    self,
+                    bottom_y + bottom_height < viewport.y - bottom
+                        or is_equal_approx(bottom_y + bottom_height, viewport.y - bottom),
+                    "bottom HUD panel stays within the safe bottom edge"
+            ):
                 return
             if not TestCheck.check(self, zoom_in.size.x >= 48.0 * 0.85, "tests/test_ui_layout.gd: check 8"):
                 return
