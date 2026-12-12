@@ -1,14 +1,16 @@
 extends SceneTree
 
-const MainMap = preload("res://scripts/main.gd")
 const TestCheck = preload("res://tests/test_check.gd")
 
 
 func _initialize() -> void:
-    if not TestCheck.check(self, MainMap.can_instantiate(), "main map script must be instantiable before spatial-grid test"):
+    var main_script = load("res://scripts/main.gd")
+    if not TestCheck.check(self, main_script != null, "main.gd must load before spatial-grid test"):
         return
-    var map = MainMap.new()
+    if not TestCheck.check(self, main_script.can_instantiate(), "main.gd must be instantiable before spatial-grid test"):
+        return
 
+    var map = main_script.new()
     map.country_shapes = [
         {"bounds": Rect2(Vector2(0.0, 0.0), Vector2(15.0, 15.0))}
     ]
