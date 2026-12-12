@@ -668,3 +668,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Follow-up inspection found `project.godot` still contained `window/handheld/orientation=6` even though the prior session note and CI assertion said `4`. Corrected the actual project file to `window/handheld/orientation=4` (`SCREEN_SENSOR_LANDSCAPE`); verified the live file now contains `4` and still has `pointing/emulate_mouse_from_touch=false`. Commit: `5da5e8826951e662ab03c9a60f792b57178d3c54`.
 - Rechecked `scripts/main.gd`: 12 px scaled tap threshold exists, viewport resize redraw connection exists, and no `var scale := _map_scale()` shadow remains.
 - Latest Actions run `48968864064` for the correction is still `queued`; all five phone checks and debugger/version capture remain unverified. Do not resume feature/UI expansion until CI and the consolidated Android check are completed.
+
+
+## 2026-12-12 — validation queue recheck
+- Rechecked latest Actions run `48968864064`: its `validate` job is still `queued` with no start time or runner assigned. Multiple earlier runs are also queued. GitHub's public status page currently reports Actions operational; this does not identify the repository-specific queue cause. No test success is claimed.
+- Re-inspected `_input()` and `UI_LAYOUT.map_interaction_rect()` against zoom-button rectangles: zoom controls sit inside the map interaction vertical band, so the `_is_map_area()` guard does not exclude the zoom tap positions in the current layout. No additional code change was justified.
+- Current source checks remain present: touch-to-mouse emulation disabled, scaled 12 px tap threshold, viewport resize redraw, `map_scale` naming, sensor-landscape orientation `4`.
+- Next: wait for/obtain a started CI run, then complete Android touch/debugger checks. Do not resume HUD feature work before validation.
