@@ -421,4 +421,4 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 ## Latest UI pass — country information panel hierarchy (2026-12-12)
 - Code commit: `2d5c7a25169bcd3c3b5a9c2a14722e67f698a425`.
 - The existing country panel now has a subtle gold side accent and clearer title / country / metadata hierarchy, using only existing country name, ISO3 and continent fields.
-- Verify CI for this commit before treating it as validated. Device-specific text fit and safe areas remain unverified.
+- Godot 4.4.1 headless CI passed (run 48948062761). Device-specific text fit and safe areas remain unverified.
