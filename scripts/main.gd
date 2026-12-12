@@ -305,11 +305,15 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
         draw_line(Vector2(divider_x, bottom_y + 43.0 * s),
             Vector2(divider_x, bottom_y + 91.0 * s), PANEL_EDGE, maxf(1.0, s))
         if not iso_label.is_empty():
+            var iso_font_size := UI_LAYOUT.fit_text_font_size(
+                ThemeDB.fallback_font, iso_label, meta_width, int(12.0 * s), int(9.0 * s))
             draw_string(ThemeDB.fallback_font, Vector2(meta_x, bottom_y + 62.0 * s),
-                iso_label, HORIZONTAL_ALIGNMENT_LEFT, meta_width, int(12.0 * s), TEXT_SECONDARY)
+                iso_label, HORIZONTAL_ALIGNMENT_LEFT, meta_width, iso_font_size, TEXT_SECONDARY)
         if not continent_label.is_empty():
+            var continent_font_size := UI_LAYOUT.fit_text_font_size(
+                ThemeDB.fallback_font, continent_label, meta_width, int(12.0 * s), int(9.0 * s))
             draw_string(ThemeDB.fallback_font, Vector2(meta_x, bottom_y + 84.0 * s),
-                continent_label, HORIZONTAL_ALIGNMENT_LEFT, meta_width, int(12.0 * s), TEXT_SECONDARY)
+                continent_label, HORIZONTAL_ALIGNMENT_LEFT, meta_width, continent_font_size, TEXT_SECONDARY)
     else:
         var compact_detail := iso_label
         if not continent_label.is_empty():
@@ -318,17 +322,15 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
             compact_detail += continent_label
         if compact_detail.is_empty():
             compact_detail = "Ülke bilgileri burada görüntülenecek"
+        var detail_font_size := UI_LAYOUT.fit_text_font_size(
+            ThemeDB.fallback_font, compact_detail, content_width, int(12.0 * s), int(9.0 * s))
         draw_string(ThemeDB.fallback_font, Vector2(content_left, bottom_y + 88.0 * s),
-            compact_detail, HORIZONTAL_ALIGNMENT_LEFT, content_width, int(12.0 * s), TEXT_SECONDARY)
+            compact_detail, HORIZONTAL_ALIGNMENT_LEFT, content_width, detail_font_size, TEXT_SECONDARY)
 
-    var country_font_size := int(22.0 * s)
-    var minimum_country_font_size := int(14.0 * s)
-    while country_font_size > minimum_country_font_size and ThemeDB.fallback_font.get_string_size(
-            country_label, HORIZONTAL_ALIGNMENT_LEFT, -1, country_font_size).x > country_text_width:
-        country_font_size -= 1
+    var country_font_size := UI_LAYOUT.fit_text_font_size(
+        ThemeDB.fallback_font, country_label, country_text_width, int(22.0 * s), int(14.0 * s))
     draw_string(ThemeDB.fallback_font, Vector2(content_left, bottom_y + 63.0 * s),
         country_label, HORIZONTAL_ALIGNMENT_LEFT, country_text_width, country_font_size, TEXT_MAIN)
-
     var zoom_in_rect: Rect2 = layout["zoom_in_rect"]
     var zoom_out_rect: Rect2 = layout["zoom_out_rect"]
     draw_style_box(control_style, zoom_in_rect)
