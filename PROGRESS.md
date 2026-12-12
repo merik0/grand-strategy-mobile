@@ -473,4 +473,4 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Refined the existing country information panel only: added a restrained gold side accent, clearer section label / country-name / metadata hierarchy, and secondary text color for the metadata line.
 - Kept the same existing data fields (country name, ISO3, continent); no new gameplay or country data was introduced. Panel dimensions, shared HUD geometry, map selection, pan/pinch, and zoom hit-testing remain unchanged.
 - Code commit: `2d5c7a25169bcd3c3b5a9c2a14722e67f698a425`.
-- Validation pending: inspect the Godot CI result. Actual Android typography/clipping and safe-area behavior still require an on-device landscape run.
+- Godot 4.4.1 headless CI passed for this code commit (run 48948062761, conclusion success). Actual Android typography/clipping and safe-area behavior still require an on-device landscape run.
