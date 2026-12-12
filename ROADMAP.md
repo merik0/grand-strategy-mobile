@@ -282,3 +282,12 @@ This section clarifies the order and timing of visual design work within the exi
 - [x] Move the top title strip and zoom-control visuals to native responsive Godot Controls (implementation present; CI/device validation pending).
 - [ ] Verify the complete native HUD in Godot CI and on Android; confirm title, panel, zoom taps, map selection, pan, and pinch.
 - These are implementation checkboxes only, not test-completion claims. Milestone 1 Android verification remains open.
+
+
+## 2026-12-12 — input reliability fixes
+- [x] Disable Android touch-to-mouse emulation to prevent duplicate input paths (implementation present; validation pending).
+- [x] Apply a scaled tap-movement threshold while retaining one-finger pan updates (implementation present; validation pending).
+- [x] Trigger redraw when viewport size changes (implementation present; validation pending).
+- [x] Rename local map scale variables to avoid shadowing `Node2D.scale` (implementation present; validation pending).
+- [x] Enable sensor-based reverse landscape orientation while remaining landscape-only (implementation present; validation pending).
+- [ ] Verify CI and perform consolidated Android input/debugger checks. No test completion is implied by the implementation checkboxes.
