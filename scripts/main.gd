@@ -84,11 +84,17 @@ func _build_country_shapes() -> void:
             if ring.size() < 3:
                 continue
 
+            var ring_outline := ring.duplicate()
+            ring_outline.append(ring[0])
             var holes: Array[PackedVector2Array] = []
+            var hole_outlines: Array[PackedVector2Array] = []
             for ring_index in range(1, polygon.size()):
                 var hole := _build_geo_ring(polygon[ring_index])
                 if hole.size() >= 3:
                     holes.append(hole)
+                    var hole_outline := hole.duplicate()
+                    hole_outline.append(hole[0])
+                    hole_outlines.append(hole_outline)
 
             var min_lon := INF
             var min_lat := INF
@@ -105,7 +111,9 @@ func _build_country_shapes() -> void:
                 "iso3": str(properties.get("iso3", "")),
                 "continent": str(properties.get("continent", "")),
                 "ring": ring,
+                "ring_outline": ring_outline,
                 "holes": holes,
+                "hole_outlines": hole_outlines,
                 "bounds": Rect2(
                     Vector2(min_lon, min_lat),
                     Vector2(max_lon - min_lon, max_lat - min_lat)
@@ -173,19 +181,25 @@ func _draw() -> void:
             # GeoJSON interior rings are water cutouts. Draw the cutout first;
             # any country feature contained inside it is drawn later in dataset order.
             var holes: Array = shape.get("holes", [])
-            for hole in holes:
+            var hole_outlines: Array = shape.get("hole_outlines", [])
+            for hole_index in range(holes.size()):
+                var hole: PackedVector2Array = holes[hole_index]
                 var hole_points := PackedVector2Array()
                 for coordinate in hole:
                     hole_points.append(_world_to_screen(coordinate.x, coordinate.y))
                 if hole_points.size() >= 3:
                     draw_colored_polygon(hole_points, MAP_BACKGROUND)
-                    var hole_outline := hole_points.duplicate()
-                    hole_outline.append(hole_points[0])
-                    draw_polyline(hole_outline, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
+                    var hole_outline_points: PackedVector2Array = []
+                    var source_hole_outline: PackedVector2Array = hole_outlines[hole_index]
+                    for coordinate in source_hole_outline:
+                        hole_outline_points.append(_world_to_screen(coordinate.x, coordinate.y))
+                    draw_polyline(hole_outline_points, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
 
-            var outline := points.duplicate()
-            outline.append(points[0])
-            draw_polyline(outline, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
+            var source_outline: PackedVector2Array = shape["ring_outline"]
+            var outline_points := PackedVector2Array()
+            for coordinate in source_outline:
+                outline_points.append(_world_to_screen(coordinate.x, coordinate.y))
+            draw_polyline(outline_points, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
 
     _draw_mobile_hud(viewport)
 
