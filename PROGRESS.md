@@ -497,3 +497,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Fill polygons, viewport culling, source GeoJSON coordinates, country selection and pan/pinch/zoom behavior remain unchanged. This is a narrow allocation/repeated-work reduction; no performance percentage is claimed.
 - Code commit: `cfb1b3f675965bc10fd2786aa5c9c28de3c19e3a`.
 - Verify Godot CI for this commit. Android frame-time and memory effects have not been profiled on device.
+
+
+## 2026-12-12 — Spatially indexed country picking
+- Added a 15-degree longitude/latitude grid index built once after country shapes load. Each shape index is registered in every grid cell touched by its geographic bounds.
+- Country picking now converts the tap to world coordinates and checks only shapes indexed in that cell before running the existing bounds, point-in-polygon, and hole tests.
+- Selection identity, GeoJSON geometry, rendering, pan/pinch/zoom and HUD behavior are unchanged. This reduces candidate scans for typical taps; no measured speedup is claimed.
+- Code commit: `0897c8eba6df752d7028abad1570495a4d38ca03`.
+- Validate with Godot CI and review antimeridian / grid-edge cases before calling it complete. Android tap latency is not device-profiled.
