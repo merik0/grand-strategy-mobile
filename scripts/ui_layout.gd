@@ -42,3 +42,8 @@ static func country_info_layout(content_width: float, scale: float) -> Dictionar
         "metadata_width": metadata_width,
         "divider_x": divider_x
     }
+
+static func map_interaction_rect(viewport: Vector2, layout: Dictionary) -> Rect2:
+    var top_limit := float(layout["top_margin"]) + float(layout["top_height"])
+    var bottom_limit := float(layout["bottom_y"])
+    return Rect2(Vector2(0.0, top_limit), Vector2(viewport.x, maxf(0.0, bottom_limit - top_limit)))
