@@ -459,3 +459,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Added one shared `_zoom_button_size()` helper and used it for drawing and both zoom hit-test rectangles. This removes the size mismatch without changing pan, pinch, country selection, or zoom behavior.
 - Code commit: `2588866776bdfd792b7adabd555b3126d056139f`.
 - Godot 4.4.1 headless CI for the code commit passed (run 48947508346, conclusion success). Actual Android touch accuracy remains unverified until a device run.
+
+
+## 2026-12-12 — Shared responsive HUD layout geometry
+- Added `_hud_layout(viewport)` as the single source for top/bottom panel dimensions, map interaction bounds, and zoom button rectangles.
+- HUD drawing and touch hit-testing now read the same computed rectangles. This reduces the chance of controls appearing in one place while responding somewhere else when viewport dimensions change.
+- Preserved the existing map renderer, country data, selection logic, pan/pinch gestures, and gameplay scope.
+- Code commit: `c3db71c300250119d754d71b1320c0b4d1fcc50a`.
+- Validation pending: check the Godot 4.4.1 CI run for this commit. No Android device test has been performed; safe-area insets are not yet explicitly queried from the OS.
