@@ -548,3 +548,10 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Commit: `13cd495d08b50c0f47192e568a63c439e4b59045`.
 - This is a small usability copy change only; selection and gesture code are unchanged. Latest CI run `48957758119` was queued at last check, so validation is not yet confirmed.
 - Next: verify current Actions status and inspect the rendered HUD on Android after CI. Do not claim a visual/device pass based on headless tests alone.
+
+
+## 2026-12-12 — Native country panel handoff
+- The lower country-information panel has been migrated to a native `PanelContainer`/`Control` hierarchy in `scripts/country_info_panel.gd`; `scripts/main.gd` instantiates it in a `CanvasLayer` and updates its responsive geometry. The drawn map, title strip, and zoom controls remain in the existing renderer.
+- Follow-up fix `12be6b16969f9bea9c8f13e919f29fea82727c5d` sets actual HBox stretch ratios to match the 66/34 wide-layout text-width calculation.
+- CI runs `48967316968` and `48967301078` were queued at last check; no successful result is confirmed. No Godot runtime or Android test has been performed after the native Control migration.
+- Next exact task: verify CI on the native panel commits; then continue the approved first-pass HUD migration without changing map tap, drag, pinch, zoom, or Admin-1 validation gate.
