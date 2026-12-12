@@ -251,3 +251,11 @@ This section clarifies the order and timing of visual design work within the exi
 - Commits: helper `503218f61406c2dc3201602e3111a8683de7c48a`; integration `9db2fe9fee753db882ae27e021e3a2a39335673b`; test `dbd273fc2f5f6851a01ac970d2d686b032a0dea0`; workflow `6ca6dfe90bf490912ad5b75b619d28e0fca97f71`.
 - Full UI and map regression checks are still awaiting the newest Actions result; physical Android verification is still required. This is presentation/layout only and does not add gameplay features or Admin-1 runtime data.
 - Next: verify Actions and continue first-pass country panel polish, preserving map selection, drag, pinch, and zoom behavior.
+
+
+## 2026-12-12 — Map gesture region separated from HUD
+- Added `UI_LAYOUT.map_interaction_rect()` and routed `_is_map_area()` through it. The map gesture rectangle explicitly excludes the top title strip and bottom country-information panel; zoom buttons remain handled by their existing dedicated hit regions.
+- Added `tests/test_map_interaction_region.gd` covering landscape viewport sizes and confirming HUD boundary points are excluded from the map gesture region. Wired it into GitHub Actions.
+- Commits: layout helper `ea05bdd601f37711f73f983da1f1d52b9f5fd943`; input integration `a16db9725de66765fa3616e9d9a483b96939fda7`; test `4be25f0e025dafbac26c347233f1129b9a4bc772`; workflow `c0fc4658cc9220b9392491b5e04fa32eaf9f1179`.
+- This protects intended gesture ownership; physical-device drag/pinch and tap tests are still required. No gameplay features or province/state runtime data were added.
+- Next: verify the newest Actions run, then continue the approved country panel polish and Android first-pass review. Preserve Admin-1 validation gate.
