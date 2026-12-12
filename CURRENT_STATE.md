@@ -44,3 +44,5 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Data/licensing: `ASSET_SOURCES.md`, `COUNTRY_PROVINCE_SCHEMA.md`. Research: `RESEARCH_SOURCES.md`. History: `PROGRESS.md`, `SESSION_SUMMARY.md`, `CONTINUE_HERE.md`.
 - Advisory GDScript lint workflow: `.github/workflows/gdscript-lint.yml`; pinned `gdtoolkit==4.5.0`, `gdlint scripts tests`, `continue-on-error: true`, no Godot install, `gdformat`, or auto-format. `.gdlintrc` max-line-length is 120.
 - Godot validation workflow: `.github/workflows/godot-validation.yml`; now has 10-minute job timeout and same-ref concurrency cancellation. Workflow still targets Godot 4.4.1.
+
+- CI queue follow-up (2026-12-12): added the same workflow/ref concurrency group with `cancel-in-progress: true` to `.github/workflows/gdscript-lint.yml` (commit `432ba97`). This complements the existing Godot validation workflow setting and prevents superseded advisory lint runs on the same ref from accumulating. The GitHub Actions scheduling/runner-capacity root cause remains unverified; do not report CI as passing until a run completes.
