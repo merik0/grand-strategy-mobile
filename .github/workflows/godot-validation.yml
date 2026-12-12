@@ -26,6 +26,8 @@ jobs:
         run: godot --headless --path . --script res://tests/test_country_spatial_grid.gd
       - name: Test shared UI theme tokens and styles
         run: godot --headless --path . --script res://tests/test_ui_theme.gd
+      - name: Test responsive HUD layout and safe areas
+        run: godot --headless --path . --script res://tests/test_ui_layout.gd
       - name: Validate landscape display settings
         run: |
           python3 - <<'PY'
