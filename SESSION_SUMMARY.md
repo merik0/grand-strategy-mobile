@@ -435,3 +435,10 @@ This is the compact continuity note for the recent development conversation. The
 - Earlier Actions run `48957439488` was queued at last inspection; the latest push has triggered a new run. Do not claim the full suite passes until its conclusion is successful.
 - No gameplay scope, country data, province data, external assets, or map gesture behavior was intentionally changed. Android runtime, Turkish font glyphs, and narrow-device readability remain unverified.
 - Exact next task: verify the newest Actions run; then complete the first-pass HUD review and only request a single meaningful Android device check when the CI baseline is available.
+
+
+## 2026-12-12 — Empty country panel guidance
+- Updated the unselected-country state in the existing country information panel: it now prompts the player to tap the map to select a country instead of showing generic placeholder metadata. The hint appears in the metadata area on wide panels and in the stacked detail line on narrow panels.
+- Commit: `13cd495d08b50c0f47192e568a63c439e4b59045`.
+- This is a small usability copy change only; selection and gesture code are unchanged. Latest CI run `48957758119` was queued at last check, so validation is not yet confirmed.
+- Next: verify current Actions status and inspect the rendered HUD on Android after CI. Do not claim a visual/device pass based on headless tests alone.
