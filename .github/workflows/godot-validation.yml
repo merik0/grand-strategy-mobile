@@ -20,6 +20,8 @@ jobs:
           godot --version
       - name: Validate project import and scripts
         run: godot --headless --editor --path . --quit
+      - name: Test inclusive country picking bounds
+        run: godot --headless --path . --script res://tests/test_country_bounds.gd
       - name: Validate landscape display settings
         run: |
           python3 - <<'PY'
