@@ -356,3 +356,12 @@ This is the compact continuity note for the recent development conversation. The
 - Inspected all exterior rings in the active 177-country GeoJSON. Fiji/Russia multipart geometry is represented as separate polygon parts; the only adjacent longitude jump above 180 degrees is Antarctica polygon 7's +180 to -180 seam closure at latitude -84.71338.
 - No reproducible data defect was established; no code or geometry changed. The seam's rendered appearance and Android hit-testing remain unverified.
 - Next: deterministic bounds/grid maximum-edge validation, then the approved Milestone 2 design-system specification and country overview UI. Admin-1 stays out of runtime pending its independent validation gate.
+
+
+## 2026-12-12 — Inclusive country-picking bounds fix
+- Identified a real edge case in the country hit-test prefilter: Godot Rect2.has_point() excludes right/bottom edges, whereas bounds are derived from inclusive GeoJSON extrema.
+- Added _bounds_contains_inclusive() and replaced the prefilter call; point-in-polygon and hole checks are unchanged.
+- Added a headless GDScript regression test for all rectangle edges, inside/outside points, and Rect2.has_point() behavior; wired it into GitHub Actions.
+- Commits: b93bb8fa1d775067648edeff33c957248f80f580, f7b55de5b48af967097c36bc87008bd7c94ceb40, 781684617c3ed9b496aa7ad54aac2ce25f5abc04.
+- Latest CI runs were pending when recorded. No Android/Godot 4.8 runtime test yet.
+- Next: verify CI; then proceed to Milestone 2 UI design-system specification. Admin-1 data remains outside runtime pending its separate validation gate.
