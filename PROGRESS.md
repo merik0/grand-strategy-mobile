@@ -444,3 +444,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - No renderer code change is justified by this check: generic hole fill/selection paths already exist, while the target feature is absent from the active dataset. Do not introduce Admin-1 geometry or change map scope without the existing validation/approval gate.
 - Current verified state: map renderer supports holes in principle; active world map is country-level only; Admin-1 work remains research/review only. Device-specific full-screen/touch verification still requires an Android run and is not proven by source inspection or headless CI.
 - Next exact task: continue validating the country-level map foundation and phone layout using current scene/project settings; separately prepare the approved Milestone 2 UI design-system specification (palette, typography, panels, touch targets) in docs before implementation. Do not claim the finished UI exists yet.
+
+
+## 2026-12-12 — First in-game HUD visual pass
+- Applied the initial UI design-system palette to the existing map renderer and HUD in `scripts/main.gd`: updated map/panel/text colors, added reusable rounded `StyleBoxFlat` panel/control styles, and applied them to the top status strip, country information panel, and zoom controls.
+- Preserved the existing Node2D scene, GeoJSON country geometry, country selection, pan/pinch logic, and zoom input logic. No gameplay system, dependency, asset, or province data was added.
+- GitHub code commit: `d5db6546e06eaffba56b0da4f810eefc4a22522b`. Source was fetched again after write; the style helper and rounded panel styles are present.
+- Not yet verified: Godot parse/import after this change, visual result on Godot 4.8 Android, touch-target feel, and safe-area/full-screen behavior. Headless CI cannot replace phone testing.
+- Next exact task: verify the new commit's Godot CI result. If successful, continue a focused layout pass only after checking viewport math and safe-area limitations; request a phone screenshot only at the next meaningful visual checkpoint.
