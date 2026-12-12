@@ -229,21 +229,28 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     draw_string(ThemeDB.fallback_font, Vector2(viewport.x - margin - 190.0 * s, margin + 32.0 * s),
         "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(16.0 * s), TEXT_ACCENT)
 
-    draw_style_box(panel_style, Rect2(margin, bottom_y, viewport.x - margin * 2.0, float(layout["bottom_height"])))
-    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 25.0 * s),
-        "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, -1, int(12.0 * s), TEXT_ACCENT)
+    var info_panel := Rect2(margin, bottom_y, viewport.x - margin * 2.0, float(layout["bottom_height"]))
+    draw_style_box(panel_style, info_panel)
+    var accent_bar := Rect2(info_panel.position + Vector2(0.0, 14.0 * s),
+        Vector2(3.0 * s, info_panel.size.y - 28.0 * s))
+    draw_rect(accent_bar, TEXT_ACCENT, true)
+
+    draw_string(ThemeDB.fallback_font, Vector2(26.0 * s, bottom_y + 25.0 * s),
+        "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, -1, int(11.0 * s), TEXT_ACCENT)
+
     var country_label := "Haritadan bir ülke seç"
-    var detail_label := "Seçilen ülkenin bilgileri burada gösterilir"
+    var detail_label := "Dünya haritasında bir ülkeye dokunarak ayrıntıları görüntüle"
     if not selected_country.is_empty():
         country_label = selected_country
-        detail_label = "ISO3: " + selected_country_iso3
+        detail_label = "ISO3  " + selected_country_iso3
         if not selected_country_continent.is_empty():
-            detail_label += "  •  Kıta: " + selected_country_continent
-    var info_text_width := maxf(100.0 * s, viewport.x - 48.0 * s)
-    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 55.0 * s),
-        country_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(19.0 * s), TEXT_MAIN)
-    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 83.0 * s),
-        detail_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(13.0 * s), TEXT_ACCENT)
+            detail_label += "     •     KITA  " + selected_country_continent
+
+    var info_text_width := maxf(100.0 * s, info_panel.size.x - 52.0 * s)
+    draw_string(ThemeDB.fallback_font, Vector2(26.0 * s, bottom_y + 57.0 * s),
+        country_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(20.0 * s), TEXT_MAIN)
+    draw_string(ThemeDB.fallback_font, Vector2(26.0 * s, bottom_y + 84.0 * s),
+        detail_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(12.0 * s), TEXT_SECONDARY)
 
     var zoom_in_rect: Rect2 = layout["zoom_in_rect"]
     var zoom_out_rect: Rect2 = layout["zoom_out_rect"]
