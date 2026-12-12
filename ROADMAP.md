@@ -235,3 +235,11 @@ This section clarifies the order and timing of visual design work within the exi
 - The new workflow has been queued by the latest push; do not claim success until it completes. The existing previous workflow run was still in progress at the last check.
 - This is a layout refactor, not a visual HUD redesign. No new game systems, map data, external assets, or Admin-1 runtime data were added. Real Android layout and gesture testing remain outstanding.
 - Next: verify the newest CI run, then continue the country information panel's visual hierarchy/typography while keeping the map interaction layer unchanged. Full device testing can follow after the first UI pass, with incremental automated checks retained.
+
+
+## 2026-12-12 — Adaptive country metadata layout
+- Updated the existing country information panel so wide landscape screens place ISO3 and continent metadata in a separate right-hand column, divided from the country name; narrower screens retain a stacked metadata line.
+- The country name still scales down only to the defined minimum when needed. This is presentation-only; no new country data, game mechanics, or map interaction changes.
+- Commit: `f394130ff22e4350546d749bc77b5eb7056d0b1a`.
+- The latest GitHub Actions run must be checked before declaring validation complete. Android display, Turkish text clipping, and touch behavior remain unverified on a physical device.
+- Next: check CI and continue the approved first-pass country panel polish; keep map gestures and the Admin-1 data-validation gate intact.
