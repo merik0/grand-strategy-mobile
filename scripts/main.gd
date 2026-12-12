@@ -223,11 +223,16 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     var top_height: float = layout["top_height"]
     var bottom_y: float = layout["bottom_y"]
     draw_style_box(panel_style, Rect2(margin, margin, viewport.x - margin * 2.0, top_height))
-    var header_text_width := maxf(120.0 * s, viewport.x - 260.0 * s)
+    var compact_header := viewport.x < 900.0 * s
+    var header_text_width := viewport.x - 48.0 * s
+    var header_font_size := int((18.0 if compact_header else 20.0) * s)
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, margin + 33.0 * s),
-        "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT, header_text_width * 0.55, int(20.0 * s), TEXT_MAIN)
-    draw_string(ThemeDB.fallback_font, Vector2(viewport.x - margin - 190.0 * s, margin + 32.0 * s),
-        "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(16.0 * s), TEXT_ACCENT)
+        "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT,
+        header_text_width if compact_header else header_text_width * 0.55,
+        header_font_size, TEXT_MAIN)
+    if not compact_header:
+        draw_string(ThemeDB.fallback_font, Vector2(viewport.x - margin - 190.0 * s, margin + 32.0 * s),
+            "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(16.0 * s), TEXT_ACCENT)
 
     var info_panel := Rect2(margin, bottom_y, viewport.x - margin * 2.0, float(layout["bottom_height"]))
     draw_style_box(panel_style, info_panel)
@@ -239,12 +244,12 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
         "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, -1, int(11.0 * s), TEXT_ACCENT)
 
     var country_label := "Haritadan bir ülke seç"
-    var detail_label := "Dünya haritasında bir ülkeye dokunarak ayrıntıları görüntüle"
+    var detail_label := "Haritadan ülke seç"
     if not selected_country.is_empty():
         country_label = selected_country
-        detail_label = "ISO3  " + selected_country_iso3
+        detail_label = "ISO3: " + selected_country_iso3
         if not selected_country_continent.is_empty():
-            detail_label += "     •     KITA  " + selected_country_continent
+            detail_label += "   •   Kıta: " + selected_country_continent
 
     var info_text_width := maxf(100.0 * s, info_panel.size.x - 52.0 * s)
     draw_string(ThemeDB.fallback_font, Vector2(26.0 * s, bottom_y + 57.0 * s),
