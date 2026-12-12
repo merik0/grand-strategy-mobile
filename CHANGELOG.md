@@ -191,3 +191,10 @@
 - Kept zoom actions in existing Main input hit-testing so touch handling and map gestures retain their prior ownership.
 - Commits: `99257b7a847c08d6496c92a46c72b5d84d016cd3`, `4749a1013658457d6d43a4502f641ed41a0cf874`.
 - CI run `48967761309` is queued; Godot and Android validation remain pending.
+
+
+## 2026-12-12 — touch and viewport reliability fixes
+- Disabled touch-to-mouse emulation; added scaled 12 px tap threshold without removing one-finger pan; connected viewport resize to redraw; renamed local map scale variables; enabled sensor landscape orientation.
+- Updated CI assertions for touch emulation and orientation settings.
+- Commits: `a4fa315b3b48185152470cab5fee2db0cc30368f`, `f246203f7dc011da5e23faade8816e16fc9b6c13`, `c891ff1019f0db028d64c1089bdbfbd5ef5914cd`.
+- Static inspection only; Godot CI and Android verification remain pending. Polygon triangulation and pinch zoom-center behavior were deliberately left unchanged.
