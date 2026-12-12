@@ -350,3 +350,9 @@ This is the compact continuity note for the recent development conversation. The
 - GitHub Actions run `48948852226` completed successfully; Godot 4.4.1 headless project/script import, landscape configuration, country data validation including spatial-grid vertex coverage, and JSON checks all passed.
 - This is CI validation only. Latest Android landscape/touch behavior, interior-point coverage, antimeridian visual correctness, and performance remain unverified.
 - Next exact task: audit longitude-wrap and antimeridian edge cases in the active country GeoJSON/renderer; add a regression check only for a reproducible issue. No province import or gameplay-scope change.
+
+
+## 2026-12-12 — longitude-wrap source audit
+- Inspected all exterior rings in the active 177-country GeoJSON. Fiji/Russia multipart geometry is represented as separate polygon parts; the only adjacent longitude jump above 180 degrees is Antarctica polygon 7's +180 to -180 seam closure at latitude -84.71338.
+- No reproducible data defect was established; no code or geometry changed. The seam's rendered appearance and Android hit-testing remain unverified.
+- Next: deterministic bounds/grid maximum-edge validation, then the approved Milestone 2 design-system specification and country overview UI. Admin-1 stays out of runtime pending its independent validation gate.
