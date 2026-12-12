@@ -455,3 +455,10 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Current code has a 15-degree geographic candidate grid; exact bounds, point-in-polygon, and hole tests remain the final selection checks. Empty-cell taps outside the indexed world range fall back to a full shape scan.
 - Limits: no Android test for the latest spatial-index changes; no measured FPS/tap-latency improvement; validator vertex coverage is not a proof of all polygon-interior taps or antimeridian visual correctness.
 - Exact next task: audit the source GeoJSON and renderer for longitude-wrap / antimeridian edge cases, write a deterministic regression test only if a concrete defect is demonstrated, then re-run CI. Keep Admin-1 geometry out of runtime until its separate validation/review gate is complete.
+
+
+## 2026-12-12 — longitude-wrap audit
+- Audited every exterior polygon ring in the live 177-country GeoJSON. Fiji/Russia multipart shapes are separate polygon parts; only one >180° adjacent-longitude segment exists, Antarctica polygon 7's seam closure (+180 to -180 at latitude -84.71338).
+- This is consistent with a dateline closure in the source geometry; no proven defect was found, so no source geometry or renderer code was changed.
+- The current renderer still uses direct longitude/latitude screen mapping and the active data is country-level only. Antimeridian seam appearance and tap behavior have not been validated on Android.
+- Next exact task: add deterministic validation for rectangle maximum-edge / spatial-grid candidate behavior, without changing map rendering or importing Admin-1. Then proceed to the approved Milestone 2 design-system specification and country overview UI.
