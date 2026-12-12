@@ -23,3 +23,22 @@ static func calculate(viewport: Vector2, safe: Dictionary, scale: float, button_
         "zoom_in_rect": Rect2(button_x, button_y, button_size, button_size),
         "zoom_out_rect": Rect2(button_x, button_y - button_size - 8.0 * scale, button_size, button_size)
     }
+
+static func country_info_layout(content_width: float, scale: float) -> Dictionary:
+    var wide := content_width + 28.0 * scale >= 900.0 * scale
+    var name_width := content_width
+    var metadata_x := 0.0
+    var metadata_width := 0.0
+    var divider_x := 0.0
+    if wide:
+        name_width = content_width * 0.62
+        metadata_x = content_width * 0.68
+        metadata_width = content_width * 0.32
+        divider_x = metadata_x - 10.0 * scale
+    return {
+        "wide": wide,
+        "name_width": name_width,
+        "metadata_x": metadata_x,
+        "metadata_width": metadata_width,
+        "divider_x": divider_x
+    }
