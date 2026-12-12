@@ -580,3 +580,9 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Verified current source still contains touch mouse-emulation disable, scaled 12 px tap threshold, viewport `size_changed` redraw connection, and renamed map scale locals.
 - Actions run `48968864064` is queued; no CI pass. Android checks remain pending: one tap = x1.2, 1:1 pan, slight-jitter selection, pinch without extra pan, exact Godot version and debugger warnings/errors.
 - Next: wait/check Actions; then ask user for the single consolidated phone verification. Do not continue HUD polish or add features before this gate.
+
+
+## 2026-12-12 — Actions queue and input review
+- Latest workflow run `48968864064`, job `validate`, remains `queued`; no runner has started it. Public GitHub Status reports Actions operational, so the specific cause is unknown.
+- Reviewed zoom tap gating against `UI_LAYOUT.map_interaction_rect`: current zoom button rectangles are within the accepted vertical map band; no change needed.
+- Source fixes remain present and untested. Do not add features or continue HUD polish until CI and phone validation are completed.
