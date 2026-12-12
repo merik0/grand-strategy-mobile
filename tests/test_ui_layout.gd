@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Layout = preload("res://scripts/ui_layout.gd")
+const TestCheck = preload("res://tests/test_check.gd")
 
 
 func _initialize() -> void:
@@ -29,18 +30,30 @@ func _initialize() -> void:
             var zoom_in: Rect2 = layout["zoom_in_rect"]
             var zoom_out: Rect2 = layout["zoom_out_rect"]
 
-            assert(left >= float(safe["left"]) + 8.0 * scale)
-            assert(right >= float(safe["right"]) + 8.0 * scale)
-            assert(top >= float(safe["top"]) + 8.0 * scale)
-            assert(bottom >= float(safe["bottom"]) + 8.0 * scale)
-            assert(left + right < viewport.x)
-            assert(top + top_height < bottom_y)
-            assert(bottom_y + bottom_height <= viewport.y - bottom)
-            assert(zoom_in.size.x >= 48.0 * 0.85)
-            assert(zoom_in.position.x >= 0.0 and zoom_in.end.x <= viewport.x)
-            assert(zoom_out.position.y >= top + top_height)
-            assert(zoom_out.position.x >= 0.0 and zoom_out.end.x <= viewport.x)
-            assert(zoom_in.end.y <= bottom_y)
+            if not TestCheck.check(self, left >= float(safe["left"]) + 8.0 * scale, "tests/test_ui_layout.gd: check 1"):
+                return
+            if not TestCheck.check(self, right >= float(safe["right"]) + 8.0 * scale, "tests/test_ui_layout.gd: check 2"):
+                return
+            if not TestCheck.check(self, top >= float(safe["top"]) + 8.0 * scale, "tests/test_ui_layout.gd: check 3"):
+                return
+            if not TestCheck.check(self, bottom >= float(safe["bottom"]) + 8.0 * scale, "tests/test_ui_layout.gd: check 4"):
+                return
+            if not TestCheck.check(self, left + right < viewport.x, "tests/test_ui_layout.gd: check 5"):
+                return
+            if not TestCheck.check(self, top + top_height < bottom_y, "tests/test_ui_layout.gd: check 6"):
+                return
+            if not TestCheck.check(self, bottom_y + bottom_height <= viewport.y - bottom, "tests/test_ui_layout.gd: check 7"):
+                return
+            if not TestCheck.check(self, zoom_in.size.x >= 48.0 * 0.85, "tests/test_ui_layout.gd: check 8"):
+                return
+            if not TestCheck.check(self, zoom_in.position.x >= 0.0 and zoom_in.end.x <= viewport.x, "tests/test_ui_layout.gd: check 9"):
+                return
+            if not TestCheck.check(self, zoom_out.position.y >= top + top_height, "tests/test_ui_layout.gd: check 10"):
+                return
+            if not TestCheck.check(self, zoom_out.position.x >= 0.0 and zoom_out.end.x <= viewport.x, "tests/test_ui_layout.gd: check 11"):
+                return
+            if not TestCheck.check(self, zoom_in.end.y <= bottom_y, "tests/test_ui_layout.gd: check 12"):
+                return
 
     print("OK: responsive HUD layout stays within landscape viewports and safe areas")
     quit()
