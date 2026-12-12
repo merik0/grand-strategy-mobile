@@ -630,3 +630,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Updated `.github/workflows/godot-validation.yml` so push and pull-request events consisting only of Markdown/doc changes are ignored; manual `workflow_dispatch` remains available. Workflow commit: `bb278c87b8096fb6c4123c71c6b9e1a774cfb89c`.
 - This is a CI efficiency adjustment, not evidence that tests pass. Existing queued runs are not cancelled by this change; the next non-documentation code push or a manual run will provide a meaningful validation attempt.
 - No game code, features, map data, or UI behavior changed. Next: wait for/trigger one relevant code-validation run, inspect its actual job result, then resume the planned UI refactor.
+
+
+## 2026-12-12 — Unselected country panel copy refinement
+- Changed the default country-name line from `Haritadan bir ülke seç` to `Ülke seçilmedi`. The secondary hint remains `Seçmek için haritaya dokun`, avoiding two nearly identical instructions while keeping the next action explicit.
+- Code commit: `4c54940b3e41eeed6f8762d36b4522c57a7c68a9`.
+- This is a copy-only HUD adjustment. No map selection, camera, zoom, country data, or game rules changed. A code push has triggered a fresh GitHub Actions validation run; its result must be checked before calling the change validated.
