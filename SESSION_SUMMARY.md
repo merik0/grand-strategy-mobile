@@ -460,3 +460,9 @@ This is the compact continuity note for the recent development conversation. The
 - No runtime or Android tests run. GitHub Actions was queued at the time of the last check. The five requested phone checks remain open.
 - Did not change polygon triangulation or pinch zoom-center logic; these are only listed for observation. No new gameplay features were added.
 - Next: verify Actions; then complete the single consolidated Android input/debugger check before resuming HUD polish.
+
+
+## 2026-12-12 — orientation correction
+- Follow-up live-file verification caught that orientation had not actually been changed earlier despite documentation saying it was. Fixed `project.godot` to `window/handheld/orientation=4` and verified the saved file; commit `5da5e8826951e662ab03c9a60f792b57178d3c54`.
+- Rechecked touch emulation setting, scaled tap threshold, viewport resize redraw, and local map scale naming. Implementations are present, but not runtime-tested.
+- Actions run `48968864064` remains queued. No CI success or Android validation is claimed. The next step remains CI verification followed by the five requested phone checks; no new UI/features until then.
