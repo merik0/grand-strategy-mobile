@@ -403,3 +403,9 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Progress record follows in `PROGRESS.md`; verify its latest commit and the Godot CI result before claiming validation.
 - Not yet verified on Android/Godot 4.8; no device screenshot has been received for the current landscape build.
 - Exact next task: inspect the CI result for the code commit, then continue a narrow viewport/layout review without changing map architecture or gameplay scope.
+
+
+## Latest control fix — zoom hitbox alignment (2026-12-12)
+- Code commit: `2588866776bdfd792b7adabd555b3126d056139f`.
+- A shared `_zoom_button_size()` now drives the visible control size and both zoom hit-test rectangles. This fixes the 58 px / 52 px mismatch found in the previous HUD pass.
+- See `PROGRESS.md` for validation status. Check the CI run before further implementation; Android device behavior is still unverified.
