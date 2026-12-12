@@ -850,3 +850,45 @@ This is a source-review shortlist only. No addon, code, project data, or archite
 - Source README says the theme is beta, coverage excludes some small/disputed units and principalities, statistical codes are incomplete, and some Brazil/North Africa/Central Asia boundaries may be undersampled for reprojection. It identifies Natural Earth as public-domain data; retain attribution/source/version and the beta caveats in the project data provenance.
 - No geometry was repaired, no crosswalk was fabricated, no source archive/province dataset was committed, and no game code/data/dependencies/architecture/gameplay scope changed.
 - **Exact next task for a new session:** create a review-only CSV/table proposal for the 74 unmatched parent codes and counts using the verified source attributes plus the current 177 country codes; classify obvious parent relationships only where source evidence is explicit, label all ambiguous cases `REVIEW_REQUIRED`, and do not integrate the data. Then ask the user only for any necessary scope decision.
+
+## Code-quality tooling for GDScript — checked 2026-12-12
+
+This section records research only. No dependency was installed and no workflow was changed.
+
+### gdtoolkit (gdparse, gdlint, gdformat, gdradon)
+- Sources: https://github.com/Scony/godot-gdscript-toolkit ; https://pypi.org/project/gdtoolkit/
+- Latest PyPI release observed: **4.5.0** (2025-10-09). The repository's current `setup.py` on master reports version **4.5.1**, which does not match the latest PyPI release shown; whether 4.5.1 has been published as a PyPI release is **unverified**. For a reproducible CI proposal, pin the PyPI version explicitly rather than install an unpinned latest.
+- License: MIT. The repository's complete `LICENSE` file was fetched and inspected on 2026-12-12 (Pawel Lampe, 2019).
+- Runtime: Python package; its documented install path requires Python/pip and does not require launching Godot. Suitable in principle for a GitHub Actions job without installing Godot.
+- Godot compatibility: README documents separate toolkit major versions for Godot 3 and Godot 4; it does not provide a precise Godot 4.4.1/4.8 compatibility matrix. The parser's support for every syntax construct in this project's 4.8-editor code is **unverified by this session**.
+- External test report (not independently reproduced here): another AI reports gdtoolkit 4.5.0 parsed all 12 project GDScript files in `scripts/` and `tests/`; default gdlint reported 19 findings; setting max-line-length=120 left 4 findings; gdformat --check would reformat all 12 files because of the repository's four-space indentation versus gdformat tabs. Treat these counts and formatting-diff estimates as **unverified external results** until reproduced against the current commit. Do not run gdformat or auto-format files.
+- Recommendation: if approved, use only `gdlint` with `.gdlintrc` setting `max-line-length: 120`, scoped to `scripts/` and `tests/`. Treat it as advisory/non-blocking initially.
+
+### gdUnit4
+- Sources: https://github.com/MikeSchulze/gdUnit4 ; https://godotengine.org/asset-library/asset/4390
+- Latest release observed: **v6.2.3** in the release listing; the Godot Asset Library page supplied for this task lists v6.2.0, marked unstable, with minimum Godot 4.5 and maximum 4.7.x. Version details differ by source/page snapshot; check the exact selected release before adoption.
+- License: MIT is shown by the Asset Library and the repository LICENSE page; exact LICENSE text was surfaced on the official repository page, but the GitHub API contents request redirected and did not return the file body in this session. Full-file/API verification is therefore **partially unverified**.
+- Compatibility: official compatibility table says v6.2.x requires Godot 4.5–4.7.1, so it is not compatible with this repository's Godot 4.4.1 CI target. The v5.x line lists Godot 4.3, 4.4 and 4.4.1; exact latest v5 patch and its behavior in this project are **unverified**. Do not use v6.2.x with CI 4.4.1.
+- Status: research only; no addon installed.
+
+### GUT (Godot Unit Test)
+- Source: https://github.com/bitwes/Gut
+- Latest release observed through GitHub Releases API: **v9.6.1**; repository README also lists a 9.7.1 branch for Godot 4.7.x. For the repository's Godot 4.4.1 CI target, the README compatibility table identifies **GUT 9.4.0** as the 4.3.x–4.4.x line.
+- License: MIT. The complete addon license at `addons/gut/LICENSE.md` was fetched and inspected on 2026-12-12 (Tom "Butch" Wesley, 2018).
+- Godot compatibility: version-specific; do not install the latest release blindly on Godot 4.4.1. The 9.4.0 line is the documented compatible choice for 4.4.x.
+- Status: research only; existing custom headless tests remain adequate for current needs. Migrating to GUT is not urgent.
+
+### gdmutant (mutation testing)
+- Source: https://pypi.org/project/gdmutant/
+- Latest PyPI version observed: **0.1.4** (2026-10-04).
+- License: PyPI metadata declares MIT (© 2026 kphutt); exact source-repository LICENSE file was not independently inspected in this session (**unverified**).
+- Compatibility: PyPI lists Godot 4.7.0 as release-verified and 4.3+ as expected to work; runners include GUT 9.x and gdUnit4 6.x. It requires Godot and an already installed/enabled GUT or gdUnit4 runner when using those runners.
+- Status: research note only; not suitable for the proposed Godot-free static-check job and not recommended now.
+
+### CI and adoption decision
+- Inspected current `.github/workflows/godot-validation.yml` on 2026-12-12. It runs one `validate` job on `ubuntu-latest`, installs Godot 4.4.1, then runs headless import, custom GDScript tests and data/config checks. It contains neither a top-level `concurrency` group nor `timeout-minutes`.
+- The Actions API returned 50 of 407 total workflow runs; all 50 returned runs were `queued`, with zero `in_progress` and zero `completed`. The inspected run's `validate` job itself was queued. This proves a queue backlog exists in the observed API snapshot, but does **not** establish why: runner capacity/availability, account or repository concurrency limits, service-side scheduling, and the volume of pushes cannot be distinguished from the available evidence. Cause: **unknown / unverified**.
+- A same-branch concurrency group with `cancel-in-progress: true` could reduce stale duplicate runs after rapid pushes, but it would not prove or necessarily resolve an account/runner capacity issue. Consider only after reviewing queue cause; do not apply automatically.
+- Proposed optional change (await user approval): add a separate `static-checks` workflow/job that installs pinned gdtoolkit in Python only and runs `gdlint` over `scripts/` and `tests/` with `.gdlintrc` max-line-length 120. Set `continue-on-error: true`; do not install Godot, do not run `gdformat --check`, do not auto-format or commit source files. Report lint findings, including parser errors, as advisory. The first run must actually complete before any pass/fail statement is made.
+- Current custom headless tests already cover country bounds, spatial grid, UI theme/layout, country info layout, map interaction region and panel text sizing. GUT/gdUnit4 migration is not urgent; do not replace these tests as part of this proposal.
+
