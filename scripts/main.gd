@@ -260,40 +260,50 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     var bottom_y: float = layout["bottom_y"]
     var usable_width := viewport.x - left_margin - right_margin
 
-    draw_style_box(panel_style, Rect2(left_margin, top_margin, usable_width, top_height))
+    # Compact title strip: keep the map as the dominant surface.
+    var header_rect := Rect2(left_margin, top_margin, usable_width, top_height)
+    draw_style_box(panel_style, header_rect)
     var compact_header := usable_width < 900.0 * s
-    var header_text_width := usable_width - 16.0 * s
+    var header_text_width := usable_width - 24.0 * s
     var header_font_size := int((18.0 if compact_header else 20.0) * s)
-    draw_string(ThemeDB.fallback_font, Vector2(left_margin + 8.0 * s, top_margin + 33.0 * s),
+    draw_rect(Rect2(left_margin, top_margin + 13.0 * s, 3.0 * s, 34.0 * s), TEXT_ACCENT, true)
+    draw_string(ThemeDB.fallback_font, Vector2(left_margin + 13.0 * s, top_margin + 36.0 * s),
         "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT,
         header_text_width if compact_header else header_text_width * 0.55,
         header_font_size, TEXT_MAIN)
     if not compact_header:
-        draw_string(ThemeDB.fallback_font, Vector2(viewport.x - right_margin - 190.0 * s, top_margin + 32.0 * s),
-            "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(16.0 * s), TEXT_ACCENT)
+        draw_string(ThemeDB.fallback_font, Vector2(viewport.x - right_margin - 190.0 * s, top_margin + 34.0 * s),
+            "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(15.0 * s), TEXT_ACCENT)
 
+    # Country information: label, divider, country name, then existing metadata.
     var info_panel := Rect2(left_margin, bottom_y, usable_width, float(layout["bottom_height"]))
     draw_style_box(panel_style, info_panel)
-    var accent_bar := Rect2(info_panel.position + Vector2(0.0, 14.0 * s),
-        Vector2(3.0 * s, info_panel.size.y - 28.0 * s))
-    draw_rect(accent_bar, TEXT_ACCENT, true)
+    draw_rect(Rect2(info_panel.position, Vector2(3.0 * s, info_panel.size.y)), TEXT_ACCENT, true)
 
-    draw_string(ThemeDB.fallback_font, Vector2(info_panel.position.x + 10.0 * s, bottom_y + 25.0 * s),
-        "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, -1, int(11.0 * s), TEXT_ACCENT)
+    var content_left := info_panel.position.x + 14.0 * s
+    var content_width := maxf(100.0 * s, info_panel.size.x - 28.0 * s)
+    draw_string(ThemeDB.fallback_font, Vector2(content_left, bottom_y + 22.0 * s),
+        "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, content_width, int(10.0 * s), TEXT_ACCENT)
+    draw_line(Vector2(content_left, bottom_y + 32.0 * s),
+        Vector2(info_panel.end.x - 14.0 * s, bottom_y + 32.0 * s), PANEL_EDGE, maxf(1.0, s))
 
     var country_label := "Haritadan bir ülke seç"
-    var detail_label := "Haritadan ülke seç"
+    var detail_label := "Ülke bilgileri burada görüntülenecek"
     if not selected_country.is_empty():
         country_label = selected_country
         detail_label = "ISO3: " + selected_country_iso3
         if not selected_country_continent.is_empty():
             detail_label += "   •   Kıta: " + selected_country_continent
 
-    var info_text_width := maxf(100.0 * s, info_panel.size.x - 52.0 * s)
-    draw_string(ThemeDB.fallback_font, Vector2(info_panel.position.x + 10.0 * s, bottom_y + 57.0 * s),
-        country_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(20.0 * s), TEXT_MAIN)
-    draw_string(ThemeDB.fallback_font, Vector2(info_panel.position.x + 10.0 * s, bottom_y + 84.0 * s),
-        detail_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(12.0 * s), TEXT_SECONDARY)
+    var country_font_size := int(22.0 * s)
+    var minimum_country_font_size := int(14.0 * s)
+    while country_font_size > minimum_country_font_size and ThemeDB.fallback_font.get_string_size(
+            country_label, HORIZONTAL_ALIGNMENT_LEFT, -1, country_font_size).x > content_width:
+        country_font_size -= 1
+    draw_string(ThemeDB.fallback_font, Vector2(content_left, bottom_y + 63.0 * s),
+        country_label, HORIZONTAL_ALIGNMENT_LEFT, content_width, country_font_size, TEXT_MAIN)
+    draw_string(ThemeDB.fallback_font, Vector2(content_left, bottom_y + 88.0 * s),
+        detail_label, HORIZONTAL_ALIGNMENT_LEFT, content_width, int(12.0 * s), TEXT_SECONDARY)
 
     var zoom_in_rect: Rect2 = layout["zoom_in_rect"]
     var zoom_out_rect: Rect2 = layout["zoom_out_rect"]
