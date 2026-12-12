@@ -194,6 +194,9 @@ func _ui_scale() -> float:
     var scale_y := size.y / 720.0
     return clampf(minf(scale_x, scale_y), 0.85, 1.15)
 
+func _zoom_button_size() -> float:
+    return 58.0 * _ui_scale()
+
 func _draw_mobile_hud(viewport: Vector2) -> void:
     var s := _ui_scale()
     var margin := 16.0 * s
@@ -223,7 +226,7 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 83.0 * s),
         detail_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(13.0 * s), TEXT_ACCENT)
 
-    var button_size := 58.0 * s
+    var button_size := _zoom_button_size()
     var button_x := viewport.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
     draw_style_box(control_style, Rect2(button_x, button_y, button_size, button_size))
@@ -318,7 +321,7 @@ func _is_zoom_in_button(point: Vector2) -> bool:
     var size := get_viewport_rect().size
     var s := _ui_scale()
     var margin := 16.0 * s
-    var button_size := 58.0 * s
+    var button_size := _zoom_button_size()
     var bottom_y := size.y - 112.0 * s - margin
     var button_x := size.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
@@ -328,7 +331,7 @@ func _is_zoom_out_button(point: Vector2) -> bool:
     var size := get_viewport_rect().size
     var s := _ui_scale()
     var margin := 16.0 * s
-    var button_size := 52.0 * s
+    var button_size := _zoom_button_size()
     var bottom_y := size.y - 112.0 * s - margin
     var button_x := size.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
