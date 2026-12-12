@@ -11,19 +11,31 @@ func _initialize() -> void:
         var safe := {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
         var layout: Dictionary = Layout.calculate(viewport, safe, scale, 58.0 * scale)
         var rect: Rect2 = Layout.map_interaction_rect(viewport, layout)
-                if not TestCheck.check(self, rect.position.x == 0.0, "tests/test_map_interaction_region.gd: check 1"):
+        if not TestCheck.check(self, rect.position.x == 0.0, "map interaction region starts at left edge"):
             return
-                if not TestCheck.check(self, rect.size.x == viewport.x, "tests/test_map_interaction_region.gd: check 2"):
+        if not TestCheck.check(self, rect.size.x == viewport.x, "map interaction region spans viewport width"):
             return
-                if not TestCheck.check(self, rect.position.y > 0.0, "tests/test_map_interaction_region.gd: check 3"):
+        if not TestCheck.check(self, rect.position.y > 0.0, "map interaction region starts below top HUD"):
             return
-                if not TestCheck.check(self, rect.end.y < viewport.y, "tests/test_map_interaction_region.gd: check 4"):
+        if not TestCheck.check(self, rect.end.y < viewport.y, "map interaction region ends above bottom HUD"):
             return
-                if not TestCheck.check(self, rect.has_point(Vector2(viewport.x * 0.5, (rect.position.y + rect.end.y) * 0.5)), "tests/test_map_interaction_region.gd: check 5"):
+        if not TestCheck.check(
+                self,
+                rect.has_point(Vector2(viewport.x * 0.5, (rect.position.y + rect.end.y) * 0.5)),
+                "map interaction region contains its center"
+        ):
             return
-                if not TestCheck.check(self, not rect.has_point(Vector2(viewport.x * 0.5, rect.position.y)), "tests/test_map_interaction_region.gd: check 6"):
+        if not TestCheck.check(
+                self,
+                not rect.has_point(Vector2(viewport.x * 0.5, rect.position.y)),
+                "map interaction region excludes top boundary"
+        ):
             return
-                if not TestCheck.check(self, not rect.has_point(Vector2(viewport.x * 0.5, rect.end.y)), "tests/test_map_interaction_region.gd: check 7"):
+        if not TestCheck.check(
+                self,
+                not rect.has_point(Vector2(viewport.x * 0.5, rect.end.y)),
+                "map interaction region excludes bottom boundary"
+        ):
             return
     print("OK: map gesture region excludes top and bottom HUD areas")
     quit()
