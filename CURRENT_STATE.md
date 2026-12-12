@@ -37,3 +37,5 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 ## Document map
 - Scope: `GAME_FEATURES.md`. Plan: `ROADMAP.md`. Stack and rules: `TECH_STACK.md`, `MASTER_PROJECT_RULES.md`, `AI_SESSION_PROTOCOL.md`.
 - Data/licensing: `ASSET_SOURCES.md`, `COUNTRY_PROVINCE_SCHEMA.md`. Research: `RESEARCH_SOURCES.md`. History: `PROGRESS.md`, `SESSION_SUMMARY.md`, `CONTINUE_HERE.md`.
+- Advisory GDScript lint workflow added with user approval: `.github/workflows/gdscript-lint.yml`; installs pinned `gdtoolkit==4.5.0` with Python only and runs `gdlint scripts tests`. Job uses `continue-on-error: true`; no Godot install, `gdformat`, auto-format, or game-code changes. Existing `.gdlintrc` sets `max-line-length: 120`.
+- Workflow commit: `1e2380c054fc18cb9a062de41cec0d769db30432`. First workflow run has not yet been verified; do not claim lint passed until it completes.
