@@ -343,3 +343,10 @@ This is the compact continuity note for the recent development conversation. The
 - No renderer code change is justified by this check: generic hole fill/selection paths already exist, while the target feature is absent from the active dataset. Do not introduce Admin-1 geometry or change map scope without the existing validation/approval gate.
 - Current verified state: map renderer supports holes in principle; active world map is country-level only; Admin-1 work remains research/review only. Device-specific full-screen/touch verification still requires an Android run and is not proven by source inspection or headless CI.
 - Next exact task: continue validating the country-level map foundation and phone layout using current scene/project settings; separately prepare the approved Milestone 2 UI design-system specification (palette, typography, panels, touch targets) in docs before implementation. Do not claim the finished UI exists yet.
+
+
+## 2026-12-12 — spatial picking validation verified
+- Live main branch latest commit: `5ff554a63fd2836c848700d5d5ce930c40fe46b6`.
+- GitHub Actions run `48948852226` completed successfully; Godot 4.4.1 headless project/script import, landscape configuration, country data validation including spatial-grid vertex coverage, and JSON checks all passed.
+- This is CI validation only. Latest Android landscape/touch behavior, interior-point coverage, antimeridian visual correctness, and performance remain unverified.
+- Next exact task: audit longitude-wrap and antimeridian edge cases in the active country GeoJSON/renderer; add a regression check only for a reproducible issue. No province import or gameplay-scope change.
