@@ -3,6 +3,7 @@ extends Node2D
 const WORLD_DATA_PATH := "res://data/world_countries.geojson"
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UI_LAYOUT = preload("res://scripts/ui_layout.gd")
+const COUNTRY_INFO_PANEL = preload("res://scripts/country_info_panel.gd")
 const MAP_FILL: Color = UI_THEME.MAP_FILL
 const MAP_SELECTED: Color = UI_THEME.MAP_SELECTED
 const MAP_BORDER: Color = UI_THEME.MAP_BORDER
@@ -32,15 +33,25 @@ var mouse_dragging := false
 var mouse_press_position := Vector2.ZERO
 var panel_style: StyleBoxFlat
 var control_style: StyleBoxFlat
+var country_info_panel: PanelContainer
 
 func _ready() -> void:
     _create_ui_styles()
+    _create_country_info_panel()
     _load_world_data()
     queue_redraw()
 
 func _create_ui_styles() -> void:
     panel_style = UI_THEME.make_panel_style()
     control_style = UI_THEME.make_control_style()
+
+func _create_country_info_panel() -> void:
+    var overlay := CanvasLayer.new()
+    overlay.layer = 1
+    add_child(overlay)
+    country_info_panel = COUNTRY_INFO_PANEL.new()
+    overlay.add_child(country_info_panel)
+
 
 func _load_world_data() -> void:
     if not FileAccess.file_exists(WORLD_DATA_PATH):
@@ -275,66 +286,9 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
         draw_string(ThemeDB.fallback_font, Vector2(viewport.x - right_margin - 190.0 * s, top_margin + 34.0 * s),
             "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(15.0 * s), TEXT_ACCENT)
 
-    # Country information: label, divider, country name, then existing metadata.
-    var info_panel := Rect2(left_margin, bottom_y, usable_width, float(layout["bottom_height"]))
-    draw_style_box(panel_style, info_panel)
-    draw_rect(Rect2(info_panel.position, Vector2(3.0 * s, info_panel.size.y)), TEXT_ACCENT, true)
+    if is_instance_valid(country_info_panel):
+        country_info_panel.update_panel(selected_country, selected_country_iso3, selected_country_continent, viewport, layout)
 
-    var content_left := info_panel.position.x + 14.0 * s
-    var content_width := maxf(100.0 * s, info_panel.size.x - 28.0 * s)
-    draw_string(ThemeDB.fallback_font, Vector2(content_left, bottom_y + 22.0 * s),
-        "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, content_width, int(10.0 * s), TEXT_ACCENT)
-    draw_line(Vector2(content_left, bottom_y + 32.0 * s),
-        Vector2(info_panel.end.x - 14.0 * s, bottom_y + 32.0 * s), PANEL_EDGE, maxf(1.0, s))
-
-    var country_label := "Ülke seçilmedi"
-    var iso_label := ""
-    var continent_label := ""
-    if not selected_country.is_empty():
-        country_label = selected_country
-        iso_label = "ISO3: " + selected_country_iso3
-        if not selected_country_continent.is_empty():
-            continent_label = "Kıta: " + selected_country_continent
-
-    var country_layout: Dictionary = UI_LAYOUT.country_info_layout(content_width, s)
-    var country_text_width: float = country_layout["name_width"]
-    if country_layout["wide"]:
-        var meta_x := content_left + float(country_layout["metadata_x"])
-        var meta_width: float = country_layout["metadata_width"]
-        var divider_x := content_left + float(country_layout["divider_x"])
-        draw_line(Vector2(divider_x, bottom_y + 43.0 * s),
-            Vector2(divider_x, bottom_y + 91.0 * s), PANEL_EDGE, maxf(1.0, s))
-        if not iso_label.is_empty():
-            var iso_font_size := UI_LAYOUT.fit_text_font_size(
-                ThemeDB.fallback_font, iso_label, meta_width, int(12.0 * s), int(9.0 * s))
-            draw_string(ThemeDB.fallback_font, Vector2(meta_x, bottom_y + 62.0 * s),
-                iso_label, HORIZONTAL_ALIGNMENT_LEFT, meta_width, iso_font_size, TEXT_SECONDARY)
-        if not continent_label.is_empty():
-            var continent_font_size := UI_LAYOUT.fit_text_font_size(
-                ThemeDB.fallback_font, continent_label, meta_width, int(12.0 * s), int(9.0 * s))
-            draw_string(ThemeDB.fallback_font, Vector2(meta_x, bottom_y + 84.0 * s),
-                continent_label, HORIZONTAL_ALIGNMENT_LEFT, meta_width, continent_font_size, TEXT_SECONDARY)
-        if selected_country.is_empty():
-            draw_string(ThemeDB.fallback_font, Vector2(meta_x, bottom_y + 62.0 * s),
-                "Seçmek için haritaya dokun", HORIZONTAL_ALIGNMENT_LEFT,
-                meta_width, int(11.0 * s), TEXT_SECONDARY)
-    else:
-        var compact_detail := iso_label
-        if not continent_label.is_empty():
-            if not compact_detail.is_empty():
-                compact_detail += "   •   "
-            compact_detail += continent_label
-        if compact_detail.is_empty():
-            compact_detail = "Seçmek için haritaya dokun"
-        var detail_font_size := UI_LAYOUT.fit_text_font_size(
-            ThemeDB.fallback_font, compact_detail, content_width, int(12.0 * s), int(9.0 * s))
-        draw_string(ThemeDB.fallback_font, Vector2(content_left, bottom_y + 88.0 * s),
-            compact_detail, HORIZONTAL_ALIGNMENT_LEFT, content_width, detail_font_size, TEXT_SECONDARY)
-
-    var country_font_size := UI_LAYOUT.fit_text_font_size(
-        ThemeDB.fallback_font, country_label, country_text_width, int(22.0 * s), int(14.0 * s))
-    draw_string(ThemeDB.fallback_font, Vector2(content_left, bottom_y + 63.0 * s),
-        country_label, HORIZONTAL_ALIGNMENT_LEFT, country_text_width, country_font_size, TEXT_MAIN)
     var zoom_in_rect: Rect2 = layout["zoom_in_rect"]
     var zoom_out_rect: Rect2 = layout["zoom_out_rect"]
     draw_style_box(control_style, zoom_in_rect)
