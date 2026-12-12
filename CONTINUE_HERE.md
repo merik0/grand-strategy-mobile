@@ -462,3 +462,12 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - This is consistent with a dateline closure in the source geometry; no proven defect was found, so no source geometry or renderer code was changed.
 - The current renderer still uses direct longitude/latitude screen mapping and the active data is country-level only. Antimeridian seam appearance and tap behavior have not been validated on Android.
 - Next exact task: add deterministic validation for rectangle maximum-edge / spatial-grid candidate behavior, without changing map rendering or importing Admin-1. Then proceed to the approved Milestone 2 design-system specification and country overview UI.
+
+
+## Latest update — inclusive country-picking bounds (2026-12-12)
+- Found and fixed a boundary-condition issue: Godot Rect2.has_point() excludes right/bottom edges, but GeoJSON-derived country bounds include their maximum vertices. scripts/main.gd now uses _bounds_contains_inclusive() for the bounds pre-check; polygon/hole tests remain the final geometry checks.
+- Added tests/test_country_bounds.gd for all four edges, interior/outside points, and the documented Rect2 edge behavior. GitHub Actions now runs this regression test.
+- Commits: code b93bb8fa1d775067648edeff33c957248f80f580; test f7b55de5b48af967097c36bc87008bd7c94ceb40; workflow 781684617c3ed9b496aa7ad54aac2ce25f5abc04.
+- CI runs for the latest commits were still running at handoff. Verify before claiming success.
+- Android/Godot 4.8 edge-tap behavior remains untested. No Admin-1 runtime import or gameplay-scope change.
+- Exact next task: verify latest CI, then draft the already-approved Milestone 2 UI design-system specification.
