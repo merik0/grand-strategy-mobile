@@ -296,14 +296,14 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
         if not selected_country_continent.is_empty():
             continent_label = "Kıta: " + selected_country_continent
 
-    var wide_info_layout := usable_width >= 900.0 * s
-    var country_text_width := content_width
-    if wide_info_layout:
-        country_text_width = content_width * 0.62
-        var meta_x := content_left + content_width * 0.68
-        var meta_width := content_width * 0.32
-        draw_line(Vector2(meta_x - 10.0 * s, bottom_y + 43.0 * s),
-            Vector2(meta_x - 10.0 * s, bottom_y + 91.0 * s), PANEL_EDGE, maxf(1.0, s))
+    var country_layout: Dictionary = UI_LAYOUT.country_info_layout(content_width, s)
+    var country_text_width: float = country_layout["name_width"]
+    if country_layout["wide"]:
+        var meta_x := content_left + float(country_layout["metadata_x"])
+        var meta_width: float = country_layout["metadata_width"]
+        var divider_x := content_left + float(country_layout["divider_x"])
+        draw_line(Vector2(divider_x, bottom_y + 43.0 * s),
+            Vector2(divider_x, bottom_y + 91.0 * s), PANEL_EDGE, maxf(1.0, s))
         if not iso_label.is_empty():
             draw_string(ThemeDB.fallback_font, Vector2(meta_x, bottom_y + 62.0 * s),
                 iso_label, HORIZONTAL_ALIGNMENT_LEFT, meta_width, int(12.0 * s), TEXT_SECONDARY)
