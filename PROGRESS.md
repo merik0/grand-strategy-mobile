@@ -643,3 +643,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Code commit: `12be6b16969f9bea9c8f13e919f29fea82727c5d`.
 - This is a focused layout correction; map rendering and touch input were not changed. No Godot runtime or Android test has been run for this commit. Actions runs for the preceding native-panel commits remain queued.
 - Next: obtain a meaningful CI run/result for the native panel, then inspect the panel at multiple landscape widths and verify map tap/drag/pinch behavior on device.
+
+
+## 2026-12-12 — Native title and zoom HUD controls
+- Added `scripts/mobile_hud_controls.gd` with native `PanelContainer`, `Label`, and `Button` controls for the top title strip and both zoom visuals. `scripts/main.gd` now creates this overlay and updates it from the existing responsive HUD layout; the former title/zoom drawing calls were removed.
+- Zoom buttons intentionally use `MOUSE_FILTER_IGNORE`; tap handling remains in `Main._input` using the same `zoom_in_rect`/`zoom_out_rect` geometry. Map selection, pan, pinch, and zoom calculations were not changed.
+- Commits: integration `99257b7a847c08d6496c92a46c72b5d84d016cd3`; native controls `4749a1013658457d6d43a4502f641ed41a0cf874`.
+- Validation: GitHub Actions run `48967761309` is queued; previous related runs also remain queued. No Godot runtime, CI pass, or Android visual/touch test is confirmed.
+- Next exact task: validate the complete native HUD scripts in Godot CI, then review visual spacing and touch interaction on Android. Keep Admin-1 validation gate unchanged.
