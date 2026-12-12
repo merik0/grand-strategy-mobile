@@ -481,3 +481,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Shortened the empty country-panel hint and simplified the selected-country metadata labels to reduce unnecessary clipping risk. No new country fields or gameplay features were introduced.
 - Code commit: `d97764507baee9f059f2c4482e2b400e4e6a813e`.
 - Godot 4.4.1 CI run 48948271675 was still in progress at the time of this note. Actual Android layout and text fit remain unverified.
+
+
+## 2026-12-12 — Android display safe-area-aware HUD layout
+- Added _safe_area_insets(viewport) using Godot DisplayServer screen size and display safe-area rectangle, converting screen-pixel insets into viewport coordinates.
+- Updated shared _hud_layout(viewport) to apply independent left, right, top, and bottom safe margins to the top strip, country panel, and zoom controls. The map interaction boundary now uses the updated top safe margin. Added the missing TEXT_SECONDARY color token used by the country metadata line.
+- Existing map rendering, country data, selection, pan/pinch and zoom behavior were not redesigned.
+- Code commit: f0e365e7abb6e2da93b8ec9b1609fd70457931f7.
+- Godot 4.4.1 CI run 48948393838 was still in progress when this note was written. Android safe-area behavior remains unverified on a physical device; CI is not a device test.
