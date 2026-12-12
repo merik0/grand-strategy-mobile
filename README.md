@@ -29,6 +29,8 @@ The project is currently in the **implementation-authorized** phase, limited to 
 4. Report the exact Godot version and any errors. Do not assume the prototype is verified until it has been run.
 
 ## Continuity
+Read `CURRENT_STATE.md` first; read the other documents only as needed for the task.
+
 Every AI session must first read and obey AI_SESSION_PROTOCOL.md, including its startup report, scope lock, source rules, test requirements, and session handoff. This is mandatory.
 
 Before making changes, every new contributor or AI session must read MASTER_PROJECT_RULES.md, PROGRESS.md, ROADMAP.md, GAME_FEATURES.md, TECH_STACK.md, and ASSET_SOURCES.md, then inspect the actual repository and diffs.
