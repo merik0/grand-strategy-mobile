@@ -573,3 +573,10 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Not tested: Godot import/parser, CI execution, Android gestures, device rotation, debugger warnings. Actions had queued runs at last inspection.
 - Left untouched: `draw_colored_polygon` triangulation approach and pinch zoom-center behavior; only documented as issues to observe during the requested test.
 - Next exact task: inspect Actions for the above commits. If successful, request one consolidated Android test: zoom button one tap = x1.2; 1:1 pan; jitter tap selects; pinch creates no extra pan; report exact Godot version and debugger warnings/errors including triangulation failures.
+
+
+## 2026-12-12 — orientation correction and current gate
+- Corrected a mismatch discovered during follow-up: actual `project.godot` had remained at orientation `6`; it is now verified as `window/handheld/orientation=4` (`SCREEN_SENSOR_LANDSCAPE`). Commit `5da5e8826951e662ab03c9a60f792b57178d3c54`.
+- Verified current source still contains touch mouse-emulation disable, scaled 12 px tap threshold, viewport `size_changed` redraw connection, and renamed map scale locals.
+- Actions run `48968864064` is queued; no CI pass. Android checks remain pending: one tap = x1.2, 1:1 pan, slight-jitter selection, pinch without extra pan, exact Godot version and debugger warnings/errors.
+- Next: wait/check Actions; then ask user for the single consolidated phone verification. Do not continue HUD polish or add features before this gate.
