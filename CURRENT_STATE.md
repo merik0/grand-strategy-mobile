@@ -24,6 +24,8 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - CI validation target is Godot 4.4.1. User editor was reported as 4.8.stable; do not change engine/CI versions without checking the exact editor version and approval.
 - Handheld orientation is currently configured as sensor landscape (`4`), not `6`.
 
+- Android screenshot received (2026-12-12): world map, HUD, country info panel and zoom +/- controls are visible; user reports zoom-in and zoom-out work. This verifies only the user's reported basic zoom functionality and visible layout in this screenshot. Exact x1.2-per-tap behavior, pan, country tap reliability, pinch behavior, Turkish glyph rendering, FPS/RAM and debugger output remain unverified.
+
 ## Next tasks
 1. Check the queued GitHub Actions runs and determine whether a run validates the current HEAD.
 2. User checks the native HUD and map layout on the Android phone; record results without treating CI as device testing.
