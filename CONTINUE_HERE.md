@@ -490,3 +490,12 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Latest Actions run `48950108975` was queued at handoff. Do not claim the new theme test or full CI is green until that run completes.
 - Android visual readability, Turkish text clipping, safe-area layout, tap target size, and touch interaction still require real-device validation. This change creates shared tokens/styles only; it does not convert the HUD to Control nodes or add gameplay features.
 - Next: verify Actions run `48950108975`; then continue the approved first-pass UI sequence by adding testable reusable UI controls/panel layout without altering map interaction semantics. Preserve the Admin-1 validation gate.
+
+
+## 2026-12-12 — Responsive HUD geometry extraction
+- Moved the existing HUD layout calculations into `scripts/ui_layout.gd`; `scripts/main.gd` now delegates to that helper. Drawing positions and the existing input hit regions continue to consume the same returned layout keys; map rendering, country selection, pan, and pinch logic were not intentionally changed.
+- Added `tests/test_ui_layout.gd` for landscape viewports (1280x720, 960x540, 800x360, 2340x1080), safe-area insets, panel bounds, and zoom-control placement/touch size. Wired it into GitHub Actions.
+- Commits: layout helper `11653b33cdd58b510986b51514f86f8bf18a52f2`; main integration `36bdc73f4b8369dc2f4a70f5a2a1ea554afb01e9`; test `abf4d5de35ae3f6c2b930d7749e191a77536b94c`; workflow `e7293482d02f89fc27cefde9dd125c5d2df2a362`.
+- The new workflow has been queued by the latest push; do not claim success until it completes. The existing previous workflow run was still in progress at the last check.
+- This is a layout refactor, not a visual HUD redesign. No new game systems, map data, external assets, or Admin-1 runtime data were added. Real Android layout and gesture testing remain outstanding.
+- Next: verify the newest CI run, then continue the country information panel's visual hierarchy/typography while keeping the map interaction layer unchanged. Full device testing can follow after the first UI pass, with incremental automated checks retained.
