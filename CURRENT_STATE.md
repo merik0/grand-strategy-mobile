@@ -21,6 +21,10 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Local Godot 4.4.1 reproduction is unverified: no Godot executable is installed in this working environment. No test run has been claimed as passed.
 - Latest inspected Actions runs for commit `278b8db9c8ecd0fb2b0f51b776fcf46ae52a68f3`: GDScript advisory lint run `48973321452` (run 19) and Godot validation run `48973321508` (run 428) are both `queued`; neither has a result yet. Do not infer queue cause. This confirms that timeout/concurrency changes do not, by themselves, prove the historic scheduling queue is fixed.
 
+
+- Follow-up after safe-area fix (2026-12-12): workflow runs for code commit `1b2fb176a9c6023b4c65d50628adcc99d8718475` are advisory lint `48973554059` (run 20) and Godot validation `48973554024` (run 429). Latest job inspection: `gdlint` and `validate` are both still queued; no result. A docs-only state commit does not trigger validation because Markdown paths are ignored.
+- Re-reviewed all seven test files and `tests/test_check.gd`: each test uses the helper, none retain `assert()`; helper emits `push_error` then `SceneTree.quit(1)`. Source review confirms map interaction rectangle begins at top HUD bottom and ends at bottom HUD top; `Rect2.has_point` includes its top edge and excludes its bottom edge. The prior map test's top-edge expectation was incorrect. The bottom HUD position is computed as `viewport.y - bottom_height - bottom_margin`, so the original test's strict floating-point equality was fragile; the updated approximate-equality assertion preserves the same boundary condition. These are source-level findings only; runtime reproduction remains unverified.
+
 ## Decisions in force
 - Scope is limited to `GAME_FEATURES.md`; implementation is authorized only within that approved scope.
 - Canonical country/province ID schema: `COUNTRY_PROVINCE_SCHEMA.md`; `docs/PROVINCE_DATA_SCHEMA.md` is superseded.
