@@ -243,3 +243,11 @@ This section clarifies the order and timing of visual design work within the exi
 - Commit: `f394130ff22e4350546d749bc77b5eb7056d0b1a`.
 - The latest GitHub Actions run must be checked before declaring validation complete. Android display, Turkish text clipping, and touch behavior remain unverified on a physical device.
 - Next: check CI and continue the approved first-pass country panel polish; keep map gestures and the Admin-1 data-validation gate intact.
+
+
+## 2026-12-12 — Responsive country information layout
+- Extracted country-panel column selection into `UI_LAYOUT.country_info_layout()` in `scripts/ui_layout.gd`; wide landscape panels use a separate metadata column, narrow panels keep metadata stacked below the country name.
+- `scripts/main.gd` now uses the helper. Added `tests/test_country_info_layout.gd` covering narrow/wide widths and scale changes, and wired it into GitHub Actions.
+- Commits: helper `503218f61406c2dc3201602e3111a8683de7c48a`; integration `9db2fe9fee753db882ae27e021e3a2a39335673b`; test `dbd273fc2f5f6851a01ac970d2d686b032a0dea0`; workflow `6ca6dfe90bf490912ad5b75b619d28e0fca97f71`.
+- Full UI and map regression checks are still awaiting the newest Actions result; physical Android verification is still required. This is presentation/layout only and does not add gameplay features or Admin-1 runtime data.
+- Next: verify Actions and continue first-pass country panel polish, preserving map selection, drag, pinch, and zoom behavior.
