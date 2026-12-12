@@ -651,3 +651,14 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Commits: integration `99257b7a847c08d6496c92a46c72b5d84d016cd3`; native controls `4749a1013658457d6d43a4502f641ed41a0cf874`.
 - Validation: GitHub Actions run `48967761309` is queued; previous related runs also remain queued. No Godot runtime, CI pass, or Android visual/touch test is confirmed.
 - Next exact task: validate the complete native HUD scripts in Godot CI, then review visual spacing and touch interaction on Android. Keep Admin-1 validation gate unchanged.
+
+
+## 2026-12-12 — user-reported input and touch fixes
+- Reviewed each reported issue against live `project.godot` and `scripts/main.gd` before editing. Confirmed the touch-to-mouse emulation setting was absent; `InputEventScreenTouch`/`InputEventScreenDrag` and mouse branches were both active; the one-finger touch drag set `touch_moved` on every drag; `touch_start_positions` was stored but not used for the tap threshold; viewport resize was not connected to redraw; `_world_to_screen`, `_screen_to_world`, and `_draw` used a local `scale` name.
+- Fixed by adding `[input_devices] pointing/emulate_mouse_from_touch=false`, replacing the misleading input comment, adding `TAP_MOVE_THRESHOLD := 12.0`, keeping per-event pan and redraw while setting `touch_moved` only beyond `12.0 * _ui_scale()`, connecting viewport `size_changed` to `queue_redraw`, and renaming the three local `_map_scale()` variables to `map_scale`.
+- Set `window/handheld/orientation=4` (`SCREEN_SENSOR_LANDSCAPE`) so both landscape orientations are allowed while portrait remains locked. This is the documented sensor-landscape value; `6` would allow portrait too. Official Godot 4.4 reference: https://docs.godotengine.org/en/4.4/classes/class_displayserver.html.
+- Updated CI config validation to require the touch-emulation setting and sensor-landscape value. Code/config commits: `a4fa315b3b48185152470cab5fee2db0cc30368f`, `f246203f7dc011da5e23faade8816e16fc9b6c13`; CI check commit: `c891ff1019f0db028d64c1089bdbfbd5ef5914cd`.
+- Static repository inspection only; no Godot executable was available in this session. Actions runs were queued at last inspection; no parse/test pass or Android behavior is claimed.
+- Explicitly not changed: polygon triangulation/render strategy and pinch zoom-center behavior. Recorded only as unverified follow-up observations, per user request.
+- Phone verification still required: one zoom-button tap = one x1.2 step; 1:1 pan; slight-finger-jitter tap selects; pinch does not cause extra pan; capture exact Godot version and debugger errors/warnings, especially `draw_colored_polygon` triangulation failures.
+- Next exact task: inspect the latest Actions result for these commits; if it passes, ask for one consolidated Android check using the list above. Do not resume UI expansion until these reported fixes are validated.
