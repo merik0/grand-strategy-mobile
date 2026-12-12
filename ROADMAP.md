@@ -207,3 +207,12 @@ This section clarifies the order and timing of visual design work within the exi
 - Country picking now treats all four geographic bounding-box edges as inclusive before the exact polygon/hole tests.
 - A deterministic GDScript regression test is included in CI. This closes the identified rectangle maximum-edge case at source/test level; Android validation remains pending.
 - After CI verification, proceed to the approved Milestone 2 UI design-system specification. Do not import Admin-1 geometry until its independent source/topology/crosswalk review is complete.
+
+
+## 2026-12-12 — Spatial grid edge regression coverage
+- Added `tests/test_country_spatial_grid.gd` to exercise exact 15-degree longitude/latitude cell edges, registration on both sides of maximum edges, world-extrema clamping, and out-of-world bounds clamping.
+- Added the headless test to `.github/workflows/godot-validation.yml`; the existing country-bounds regression test remains separate.
+- Test commit: `92477c843e4352a044c33f79de249f1a6f090cb7`; workflow commit: `53e875056398d8b8af701dfe2a34373f967f407e`.
+- Actions run `48949917036` is in progress. Do not mark either regression test or the full workflow green until the run completes.
+- No runtime map behavior, rendering, game features, or province data changed. Godot 4.8 Android behavior and real-device layout remain unverified.
+- Exact next task: verify run `48949917036`; if green, proceed to the approved UI design-system implementation sequence (theme tokens/styles first), preserving the Admin-1 validation gate.
