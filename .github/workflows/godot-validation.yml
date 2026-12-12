@@ -28,6 +28,8 @@ jobs:
         run: godot --headless --path . --script res://tests/test_ui_theme.gd
       - name: Test responsive HUD layout and safe areas
         run: godot --headless --path . --script res://tests/test_ui_layout.gd
+      - name: Test responsive country information panel layout
+        run: godot --headless --path . --script res://tests/test_country_info_layout.gd
       - name: Validate landscape display settings
         run: |
           python3 - <<'PY'
