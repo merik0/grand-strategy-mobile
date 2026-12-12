@@ -15,7 +15,7 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - `scripts/main.gd`: touch input is handled directly; tap-movement threshold is 12 px multiplied by UI scale; viewport resize is connected to redraw; map-scale locals use `map_scale` in the reviewed coordinate/draw functions.
 - User-reported: main scene opened in Godot 4.8.stable on 2026-12-11. Exact editor About-screen version string is unverified.
 - Remaining Android verification: exact zoom step, pan movement ratio, light-finger-jitter tap threshold, Turkish glyphs (İ Ş Ğ − •), FPS/RAM and debugger warnings. Basic pan, pinch and country selection are user-reported working.
-- CI recheck (2026-12-12): the 10 newest Actions runs are all `queued`; none is completed. Latest run `48968864064` (run 407) targets commit `5da5e8826951e662ab03c9a60f792b57178d3c54`, not current `main` HEAD `512614ac88ec3fe6960db07b4be9e280cf13ccd1`. Current HEAD is a state-documentation update; no passing CI result for current HEAD is available.
+- CI inspection (2026-12-12): `.github/workflows/godot-validation.yml` has no `concurrency` or `timeout-minutes`. Actions API returned 50/407 runs, all 50 queued; inspected `validate` job is queued. Queue cause is unknown; runner/capacity limits, service scheduling and push volume cannot be distinguished from available evidence. Do not claim a cause or apply concurrency without approval.
 
 ## Decisions in force
 - Scope is limited to `GAME_FEATURES.md`; implementation is authorized only within that approved scope.
@@ -25,6 +25,8 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Handheld orientation is currently configured as sensor landscape (`4`), not `6`.
 
 
+
+- Code-quality research note added to `RESEARCH_SOURCES.md` (2026-12-12). gdtoolkit 4.5.0, gdUnit4, GUT and gdmutant versions/licenses/compatibility are documented with unverified items called out. Another AI's local gdtoolkit parse/lint/format results are recorded as unverified, not reproduced here.
 
 ## Next tasks
 1. Check the queued GitHub Actions runs and determine whether a run validates the current HEAD.
