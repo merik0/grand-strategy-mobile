@@ -314,6 +314,10 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
                 ThemeDB.fallback_font, continent_label, meta_width, int(12.0 * s), int(9.0 * s))
             draw_string(ThemeDB.fallback_font, Vector2(meta_x, bottom_y + 84.0 * s),
                 continent_label, HORIZONTAL_ALIGNMENT_LEFT, meta_width, continent_font_size, TEXT_SECONDARY)
+        if selected_country.is_empty():
+            draw_string(ThemeDB.fallback_font, Vector2(meta_x, bottom_y + 62.0 * s),
+                "Seçmek için haritaya dokun", HORIZONTAL_ALIGNMENT_LEFT,
+                meta_width, int(11.0 * s), TEXT_SECONDARY)
     else:
         var compact_detail := iso_label
         if not continent_label.is_empty():
@@ -321,7 +325,7 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
                 compact_detail += "   •   "
             compact_detail += continent_label
         if compact_detail.is_empty():
-            compact_detail = "Ülke bilgileri burada görüntülenecek"
+            compact_detail = "Seçmek için haritaya dokun"
         var detail_font_size := UI_LAYOUT.fit_text_font_size(
             ThemeDB.fallback_font, compact_detail, content_width, int(12.0 * s), int(9.0 * s))
         draw_string(ThemeDB.fallback_font, Vector2(content_left, bottom_y + 88.0 * s),
