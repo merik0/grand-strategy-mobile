@@ -662,3 +662,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Explicitly not changed: polygon triangulation/render strategy and pinch zoom-center behavior. Recorded only as unverified follow-up observations, per user request.
 - Phone verification still required: one zoom-button tap = one x1.2 step; 1:1 pan; slight-finger-jitter tap selects; pinch does not cause extra pan; capture exact Godot version and debugger errors/warnings, especially `draw_colored_polygon` triangulation failures.
 - Next exact task: inspect the latest Actions result for these commits; if it passes, ask for one consolidated Android check using the list above. Do not resume UI expansion until these reported fixes are validated.
+
+
+## 2026-12-12 — orientation setting correction
+- Follow-up inspection found `project.godot` still contained `window/handheld/orientation=6` even though the prior session note and CI assertion said `4`. Corrected the actual project file to `window/handheld/orientation=4` (`SCREEN_SENSOR_LANDSCAPE`); verified the live file now contains `4` and still has `pointing/emulate_mouse_from_touch=false`. Commit: `5da5e8826951e662ab03c9a60f792b57178d3c54`.
+- Rechecked `scripts/main.gd`: 12 px scaled tap threshold exists, viewport resize redraw connection exists, and no `var scale := _map_scale()` shadow remains.
+- Latest Actions run `48968864064` for the correction is still `queued`; all five phone checks and debugger/version capture remain unverified. Do not resume feature/UI expansion until CI and the consolidated Android check are completed.
