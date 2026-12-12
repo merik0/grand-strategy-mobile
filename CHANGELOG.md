@@ -177,3 +177,10 @@
 - Fixed country hit-test prefiltering so maximum longitude/latitude edges are not discarded by Rect2.has_point() half-open semantics.
 - Added a headless regression test for rectangle edges and outside points, and added it to CI.
 - Commits: code b93bb8f, test f7b55de, workflow 7816846.
+
+
+## 2026-12-12 — native country info panel
+- Migrated the lower country information panel to a native `PanelContainer` with responsive labels, metadata columns, and existing shared theme styles. Kept map rendering and touch gesture handling in place.
+- Follow-up fix aligns the actual wide-panel HBox stretch ratios with the responsive text measurement widths.
+- Commits: `eab2909861f64b4c413b70c255d764a4d27f2df1`, `2f5bff7270001c8751f475d3cbb779f22e0641f8`, `12be6b16969f9bea9c8f13e919f29fea82727c5d`.
+- CI and Android runtime validation are pending; no test pass is claimed.
