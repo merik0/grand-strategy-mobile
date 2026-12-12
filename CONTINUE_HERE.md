@@ -471,3 +471,12 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - CI runs for the latest commits were still running at handoff. Verify before claiming success.
 - Android/Godot 4.8 edge-tap behavior remains untested. No Admin-1 runtime import or gameplay-scope change.
 - Exact next task: verify latest CI, then draft the already-approved Milestone 2 UI design-system specification.
+
+
+## 2026-12-12 — Spatial grid edge regression coverage
+- Added `tests/test_country_spatial_grid.gd` to exercise exact 15-degree longitude/latitude cell edges, registration on both sides of maximum edges, world-extrema clamping, and out-of-world bounds clamping.
+- Added the headless test to `.github/workflows/godot-validation.yml`; the existing country-bounds regression test remains separate.
+- Test commit: `92477c843e4352a044c33f79de249f1a6f090cb7`; workflow commit: `53e875056398d8b8af701dfe2a34373f967f407e`.
+- Actions run `48949917036` is in progress. Do not mark either regression test or the full workflow green until the run completes.
+- No runtime map behavior, rendering, game features, or province data changed. Godot 4.8 Android behavior and real-device layout remain unverified.
+- Exact next task: verify run `48949917036`; if green, proceed to the approved UI design-system implementation sequence (theme tokens/styles first), preserving the Admin-1 validation gate.
