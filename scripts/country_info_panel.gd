@@ -117,6 +117,9 @@ func update_panel(country: String, iso3: String, continent: String, viewport: Ve
 
     var name_width: float = float(responsive["name_width"])
     var metadata_width: float = float(responsive["metadata_width"])
+    # Match the actual HBox allocation to the responsive text-fitting widths.
+    name_column.size_flags_stretch_ratio = 0.66 if wide else 1.0
+    metadata_column.size_flags_stretch_ratio = 0.34
     country_label.add_theme_font_size_override("font_size", UI_LAYOUT.fit_text_font_size(
         ThemeDB.fallback_font, country_label.text, name_width, int(22.0 * scale), int(14.0 * scale)))
     compact_detail_label.add_theme_font_size_override("font_size", UI_LAYOUT.fit_text_font_size(
