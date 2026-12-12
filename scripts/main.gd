@@ -9,6 +9,7 @@ const PANEL := Color("#18232c")
 const PANEL_EDGE := Color("#35434d")
 const CONTROL_PANEL := Color("#202f39")
 const TEXT_MAIN := Color("#e8e4da")
+const TEXT_SECONDARY := Color("#aab4ba")
 const TEXT_ACCENT := Color("#c5a46a")
 
 var countries: Array = []
@@ -197,18 +198,43 @@ func _ui_scale() -> float:
 func _zoom_button_size() -> float:
     return 58.0 * _ui_scale()
 
+func _safe_area_insets(viewport: Vector2) -> Dictionary:
+    var screen_size := DisplayServer.screen_get_size(DisplayServer.SCREEN_OF_MAIN_WINDOW)
+    if screen_size.x <= 0 or screen_size.y <= 0:
+        return {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
+
+    var safe_rect := DisplayServer.get_display_safe_area(DisplayServer.SCREEN_OF_MAIN_WINDOW)
+    if safe_rect.size.x <= 0 or safe_rect.size.y <= 0:
+        return {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
+
+    var scale_x := viewport.x / float(screen_size.x)
+    var scale_y := viewport.y / float(screen_size.y)
+    return {
+        "left": float(safe_rect.position.x) * scale_x,
+        "top": float(safe_rect.position.y) * scale_y,
+        "right": float(screen_size.x - safe_rect.position.x - safe_rect.size.x) * scale_x,
+        "bottom": float(screen_size.y - safe_rect.position.y - safe_rect.size.y) * scale_y
+    }
+
 func _hud_layout(viewport: Vector2) -> Dictionary:
     var s := _ui_scale()
-    var margin := 16.0 * s
+    var safe := _safe_area_insets(viewport)
+    var left_margin := maxf(16.0 * s, float(safe["left"]) + 8.0 * s)
+    var right_margin := maxf(16.0 * s, float(safe["right"]) + 8.0 * s)
+    var top_margin := maxf(16.0 * s, float(safe["top"]) + 8.0 * s)
+    var bottom_margin := maxf(16.0 * s, float(safe["bottom"]) + 8.0 * s)
     var top_height := 60.0 * s
     var bottom_height := 112.0 * s
-    var bottom_y := viewport.y - bottom_height - margin
+    var bottom_y := viewport.y - bottom_height - bottom_margin
     var button_size := _zoom_button_size()
-    var button_x := viewport.x - margin - button_size - 12.0 * s
+    var button_x := viewport.x - right_margin - button_size
     var button_y := bottom_y - button_size - 10.0 * s
     return {
         "scale": s,
-        "margin": margin,
+        "left_margin": left_margin,
+        "right_margin": right_margin,
+        "top_margin": top_margin,
+        "bottom_margin": bottom_margin,
         "top_height": top_height,
         "bottom_height": bottom_height,
         "bottom_y": bottom_y,
@@ -219,28 +245,32 @@ func _hud_layout(viewport: Vector2) -> Dictionary:
 func _draw_mobile_hud(viewport: Vector2) -> void:
     var layout := _hud_layout(viewport)
     var s: float = layout["scale"]
-    var margin: float = layout["margin"]
+    var left_margin: float = layout["left_margin"]
+    var right_margin: float = layout["right_margin"]
+    var top_margin: float = layout["top_margin"]
     var top_height: float = layout["top_height"]
     var bottom_y: float = layout["bottom_y"]
-    draw_style_box(panel_style, Rect2(margin, margin, viewport.x - margin * 2.0, top_height))
-    var compact_header := viewport.x < 900.0 * s
-    var header_text_width := viewport.x - 48.0 * s
+    var usable_width := viewport.x - left_margin - right_margin
+
+    draw_style_box(panel_style, Rect2(left_margin, top_margin, usable_width, top_height))
+    var compact_header := usable_width < 900.0 * s
+    var header_text_width := usable_width - 16.0 * s
     var header_font_size := int((18.0 if compact_header else 20.0) * s)
-    draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, margin + 33.0 * s),
+    draw_string(ThemeDB.fallback_font, Vector2(left_margin + 8.0 * s, top_margin + 33.0 * s),
         "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT,
         header_text_width if compact_header else header_text_width * 0.55,
         header_font_size, TEXT_MAIN)
     if not compact_header:
-        draw_string(ThemeDB.fallback_font, Vector2(viewport.x - margin - 190.0 * s, margin + 32.0 * s),
+        draw_string(ThemeDB.fallback_font, Vector2(viewport.x - right_margin - 190.0 * s, top_margin + 32.0 * s),
             "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(16.0 * s), TEXT_ACCENT)
 
-    var info_panel := Rect2(margin, bottom_y, viewport.x - margin * 2.0, float(layout["bottom_height"]))
+    var info_panel := Rect2(left_margin, bottom_y, usable_width, float(layout["bottom_height"]))
     draw_style_box(panel_style, info_panel)
     var accent_bar := Rect2(info_panel.position + Vector2(0.0, 14.0 * s),
         Vector2(3.0 * s, info_panel.size.y - 28.0 * s))
     draw_rect(accent_bar, TEXT_ACCENT, true)
 
-    draw_string(ThemeDB.fallback_font, Vector2(26.0 * s, bottom_y + 25.0 * s),
+    draw_string(ThemeDB.fallback_font, Vector2(info_panel.position.x + 10.0 * s, bottom_y + 25.0 * s),
         "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, -1, int(11.0 * s), TEXT_ACCENT)
 
     var country_label := "Haritadan bir ülke seç"
@@ -252,9 +282,9 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
             detail_label += "   •   Kıta: " + selected_country_continent
 
     var info_text_width := maxf(100.0 * s, info_panel.size.x - 52.0 * s)
-    draw_string(ThemeDB.fallback_font, Vector2(26.0 * s, bottom_y + 57.0 * s),
+    draw_string(ThemeDB.fallback_font, Vector2(info_panel.position.x + 10.0 * s, bottom_y + 57.0 * s),
         country_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(20.0 * s), TEXT_MAIN)
-    draw_string(ThemeDB.fallback_font, Vector2(26.0 * s, bottom_y + 84.0 * s),
+    draw_string(ThemeDB.fallback_font, Vector2(info_panel.position.x + 10.0 * s, bottom_y + 84.0 * s),
         detail_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(12.0 * s), TEXT_SECONDARY)
 
     var zoom_in_rect: Rect2 = layout["zoom_in_rect"]
@@ -343,7 +373,7 @@ func _current_pinch_distance() -> float:
 func _is_map_area(point: Vector2) -> bool:
     var size := get_viewport_rect().size
     var layout := _hud_layout(size)
-    var top_limit: float = float(layout["margin"]) + float(layout["top_height"])
+    var top_limit: float = float(layout["top_margin"]) + float(layout["top_height"])
     var bottom_limit: float = float(layout["bottom_y"])
     return point.y > top_limit and point.y < bottom_limit
 
