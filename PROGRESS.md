@@ -582,3 +582,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - This is the first visual hierarchy pass only; no new gameplay data or mechanics were added. Turkish glyph coverage and actual clipping/readability still need Android device review.
 - The prior Actions run `48953315868` was queued when last checked; the new HUD commit triggers another run. Do not mark CI green until the latest run completes.
 - Next: verify CI for the latest commit, then review panel fit and interaction exclusion on narrow landscape layouts; continue the planned country panel polish without importing Admin-1 data.
+
+
+## 2026-12-12 — Adaptive country metadata layout
+- Updated the existing country information panel so wide landscape screens place ISO3 and continent metadata in a separate right-hand column, divided from the country name; narrower screens retain a stacked metadata line.
+- The country name still scales down only to the defined minimum when needed. This is presentation-only; no new country data, game mechanics, or map interaction changes.
+- Commit: `f394130ff22e4350546d749bc77b5eb7056d0b1a`.
+- The latest GitHub Actions run must be checked before declaring validation complete. Android display, Turkish text clipping, and touch behavior remain unverified on a physical device.
+- Next: check CI and continue the approved first-pass country panel polish; keep map gestures and the Admin-1 data-validation gate intact.
