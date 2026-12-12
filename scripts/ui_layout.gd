@@ -1,0 +1,25 @@
+extends RefCounted
+## Shared responsive geometry for the drawn map HUD and its touch hit regions.
+
+static func calculate(viewport: Vector2, safe: Dictionary, scale: float, button_size: float) -> Dictionary:
+    var left_margin := maxf(16.0 * scale, float(safe["left"]) + 8.0 * scale)
+    var right_margin := maxf(16.0 * scale, float(safe["right"]) + 8.0 * scale)
+    var top_margin := maxf(16.0 * scale, float(safe["top"]) + 8.0 * scale)
+    var bottom_margin := maxf(16.0 * scale, float(safe["bottom"]) + 8.0 * scale)
+    var top_height := 60.0 * scale
+    var bottom_height := 112.0 * scale
+    var bottom_y := viewport.y - bottom_height - bottom_margin
+    var button_x := viewport.x - right_margin - button_size
+    var button_y := bottom_y - button_size - 10.0 * scale
+    return {
+        "scale": scale,
+        "left_margin": left_margin,
+        "right_margin": right_margin,
+        "top_margin": top_margin,
+        "bottom_margin": bottom_margin,
+        "top_height": top_height,
+        "bottom_height": bottom_height,
+        "bottom_y": bottom_y,
+        "zoom_in_rect": Rect2(button_x, button_y, button_size, button_size),
+        "zoom_out_rect": Rect2(button_x, button_y - button_size - 8.0 * scale, button_size, button_size)
+    }
