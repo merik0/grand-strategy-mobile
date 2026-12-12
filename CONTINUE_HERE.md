@@ -532,3 +532,12 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Commits: layout helper `ea05bdd601f37711f73f983da1f1d52b9f5fd943`; input integration `a16db9725de66765fa3616e9d9a483b96939fda7`; test `4be25f0e025dafbac26c347233f1129b9a4bc772`; workflow `c0fc4658cc9220b9392491b5e04fa32eaf9f1179`.
 - This protects intended gesture ownership; physical-device drag/pinch and tap tests are still required. No gameplay features or province/state runtime data were added.
 - Next: verify the newest Actions run, then continue the approved country panel polish and Android first-pass review. Preserve Admin-1 validation gate.
+
+
+## 2026-12-12 — Responsive country panel text sizing
+- Added `UI_LAYOUT.fit_text_font_size()` and applied it to the country name and ISO3/continent metadata in `scripts/main.gd`. Text is reduced only to the configured minimum; this does not guarantee all strings fit, so physical-device and font-coverage checks remain necessary.
+- Added `tests/test_panel_text_sizing.gd` and wired it into GitHub Actions.
+- Commits: helper `2f29a6d8fdbc5bf6a6922fb947acdd5fecdd6b82`; main integration `3e750f41e5437441eba2af9de83cce48ec797156`; test `1bfe94084d7f50ed308fed1a81c83ecdc0828354`; workflow `4f690cd77b8544a9b863ef425e3c141c41df5875`.
+- Earlier Actions run `48957439488` was queued at last inspection; the latest push has triggered a new run. Do not claim the full suite passes until its conclusion is successful.
+- No gameplay scope, country data, province data, external assets, or map gesture behavior was intentionally changed. Android runtime, Turkish font glyphs, and narrow-device readability remain unverified.
+- Exact next task: verify the newest Actions run; then complete the first-pass HUD review and only request a single meaningful Android device check when the CI baseline is available.
