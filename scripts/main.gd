@@ -4,6 +4,7 @@ const WORLD_DATA_PATH := "res://data/world_countries.geojson"
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UI_LAYOUT = preload("res://scripts/ui_layout.gd")
 const COUNTRY_INFO_PANEL = preload("res://scripts/country_info_panel.gd")
+const MOBILE_HUD_CONTROLS = preload("res://scripts/mobile_hud_controls.gd")
 const MAP_FILL: Color = UI_THEME.MAP_FILL
 const MAP_SELECTED: Color = UI_THEME.MAP_SELECTED
 const MAP_BORDER: Color = UI_THEME.MAP_BORDER
@@ -34,10 +35,12 @@ var mouse_press_position := Vector2.ZERO
 var panel_style: StyleBoxFlat
 var control_style: StyleBoxFlat
 var country_info_panel: PanelContainer
+var mobile_hud_controls: Control
 
 func _ready() -> void:
     _create_ui_styles()
     _create_country_info_panel()
+    _create_mobile_hud_controls()
     _load_world_data()
     queue_redraw()
 
@@ -51,6 +54,13 @@ func _create_country_info_panel() -> void:
     add_child(overlay)
     country_info_panel = COUNTRY_INFO_PANEL.new()
     overlay.add_child(country_info_panel)
+
+func _create_mobile_hud_controls() -> void:
+    var overlay := CanvasLayer.new()
+    overlay.layer = 2
+    add_child(overlay)
+    mobile_hud_controls = MOBILE_HUD_CONTROLS.new()
+    overlay.add_child(mobile_hud_controls)
 
 
 func _load_world_data() -> void:
@@ -271,32 +281,10 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     var bottom_y: float = layout["bottom_y"]
     var usable_width := viewport.x - left_margin - right_margin
 
-    # Compact title strip: keep the map as the dominant surface.
-    var header_rect := Rect2(left_margin, top_margin, usable_width, top_height)
-    draw_style_box(panel_style, header_rect)
-    var compact_header := usable_width < 900.0 * s
-    var header_text_width := usable_width - 24.0 * s
-    var header_font_size := int((18.0 if compact_header else 20.0) * s)
-    draw_rect(Rect2(left_margin, top_margin + 13.0 * s, 3.0 * s, 34.0 * s), TEXT_ACCENT, true)
-    draw_string(ThemeDB.fallback_font, Vector2(left_margin + 13.0 * s, top_margin + 36.0 * s),
-        "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT,
-        header_text_width if compact_header else header_text_width * 0.55,
-        header_font_size, TEXT_MAIN)
-    if not compact_header:
-        draw_string(ThemeDB.fallback_font, Vector2(viewport.x - right_margin - 190.0 * s, top_margin + 34.0 * s),
-            "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(15.0 * s), TEXT_ACCENT)
-
     if is_instance_valid(country_info_panel):
         country_info_panel.update_panel(selected_country, selected_country_iso3, selected_country_continent, viewport, layout)
-
-    var zoom_in_rect: Rect2 = layout["zoom_in_rect"]
-    var zoom_out_rect: Rect2 = layout["zoom_out_rect"]
-    draw_style_box(control_style, zoom_in_rect)
-    draw_string(ThemeDB.fallback_font, zoom_in_rect.position + Vector2(14.0 * s, 31.0 * s),
-        "+", HORIZONTAL_ALIGNMENT_LEFT, -1, int(27.0 * s), TEXT_MAIN)
-    draw_style_box(control_style, zoom_out_rect)
-    draw_string(ThemeDB.fallback_font, zoom_out_rect.position + Vector2(16.0 * s, 31.0 * s),
-        "−", HORIZONTAL_ALIGNMENT_LEFT, -1, int(27.0 * s), TEXT_MAIN)
+    if is_instance_valid(mobile_hud_controls):
+        mobile_hud_controls.update_layout(viewport, layout)
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
