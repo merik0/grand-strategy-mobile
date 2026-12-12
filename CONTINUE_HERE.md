@@ -410,3 +410,9 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - A shared `_zoom_button_size()` now drives the visible control size and both zoom hit-test rectangles. This fixes the 58 px / 52 px mismatch found in the previous HUD pass.
 - Godot 4.4.1 headless CI passed (run 48947508346). Android device behavior is still unverified.
 - Next exact task: inspect viewport layout math across narrow and extra-wide landscape ratios; only make a narrowly scoped responsive adjustment if justified.
+
+
+## Latest layout refactor — shared HUD geometry (2026-12-12)
+- Code commit: `c3db71c300250119d754d71b1320c0b4d1fcc50a`.
+- `_hud_layout(viewport)` now provides shared panel/map/button rectangles to both HUD drawing and touch hit-testing.
+- Check the corresponding Godot CI result before treating the code as validated. Android safe-area and actual touch behavior remain unverified.
