@@ -513,3 +513,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Existing exact bounds, point-in-polygon, and hole tests remain the final selection checks. No geometry or country data was changed.
 - Code commit: `385b9a96490680e174e999554ae77ef23ccb2599`.
 - Godot CI run 48948726575 was queued when recorded; check final result. Antimeridian-specific geometry correctness and Android tap behavior still need dedicated verification.
+
+
+## 2026-12-12 — Automated spatial-picking grid coverage check
+- Extended `tools/validate_world_data.py` to mirror the runtime 15-degree grid registration and verify every exterior-ring vertex is present in the cell that a tap at that vertex would query, including exact cell-edge coordinates and clamped world-edge cells.
+- This checks index candidate coverage for source vertices; it does not prove all polygon-interior taps, antimeridian topology, visual hit-testing, or Android touch behavior.
+- Validator commit: `eec1d827ac29763b659b7575ef8387228d137023`.
+- Godot CI run 48948827073 was queued at the time of handoff; await its result.
