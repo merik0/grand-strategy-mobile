@@ -563,3 +563,13 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Commits: `99257b7a847c08d6496c92a46c72b5d84d016cd3`, `4749a1013658457d6d43a4502f641ed41a0cf874`.
 - Actions run `48967761309` (latest) and prior native panel runs remain queued. No CI success or Android runtime check is confirmed.
 - Next exact task: verify native HUD parsing/layout through a successful Godot validation run; then do one meaningful Android check of panel spacing, title/subtitle, zoom taps, map tap, drag, and pinch.
+
+
+## 2026-12-12 — touch-input fixes handoff
+- User supplied a Claude review list and explicitly limited scope to those fixes. Read `AI_SESSION_PROTOCOL.md` and project rules before editing.
+- Implemented: disable touch-to-mouse emulation; correct the misleading `[input]` comment; add a 12 logical-pixel tap-movement threshold scaled by `_ui_scale()` while preserving pan updates; redraw on viewport size changes; rename local `_map_scale()` values from `scale` to `map_scale`.
+- Optional orientation was enabled as `4` = `SCREEN_SENSOR_LANDSCAPE` (supports normal and reverse landscape, not portrait). Godot 4.4 official reference: https://docs.godotengine.org/en/4.4/classes/class_displayserver.html.
+- Updated CI config assertion to expect `pointing/emulate_mouse_from_touch=false` and orientation `4`. Commits: `a4fa315b3b48185152470cab5fee2db0cc30368f`, `f246203f7dc011da5e23faade8816e16fc9b6c13`, `c891ff1019f0db028d64c1089bdbfbd5ef5914cd`.
+- Not tested: Godot import/parser, CI execution, Android gestures, device rotation, debugger warnings. Actions had queued runs at last inspection.
+- Left untouched: `draw_colored_polygon` triangulation approach and pinch zoom-center behavior; only documented as issues to observe during the requested test.
+- Next exact task: inspect Actions for the above commits. If successful, request one consolidated Android test: zoom button one tap = x1.2; 1:1 pan; jitter tap selects; pinch creates no extra pan; report exact Godot version and debugger warnings/errors including triangulation failures.
