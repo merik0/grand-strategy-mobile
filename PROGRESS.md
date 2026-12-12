@@ -535,3 +535,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Fiji and Russia have widely separated multipart geometry, but their individual polygon parts do not contain a longitude jump greater than 180 degrees. The only such segment found is Antarctica polygon 7's intentional seam closure from longitude +180 to -180 at latitude -84.71338; the remaining ring follows the Antarctic coastline and returns to +180.
 - No reproducible source-data defect was established, so no geometry or runtime code was changed. This audit does not prove the rendered seam or Antarctic point-picking is visually correct on device.
 - Exact next task: finish Milestone 1's map foundation with deterministic tests for bounds/grid edge behavior (including the half-open edge semantics of rectangle containment), then move to the already approved Milestone 2 UI design-system specification and country overview panel. Keep province geometry out of runtime until its separate data gates pass.
+
+
+## 2026-12-12 — Inclusive country-picking bounds regression
+- Source review identified a concrete edge case: Godot Rect2.has_point() excludes the right and bottom edges, while country bounds are calculated from inclusive GeoJSON minimum/maximum vertices. A tap exactly on a maximum edge could therefore be rejected before point-in-polygon testing.
+- Added _bounds_contains_inclusive() in scripts/main.gd and used it for the country bounds pre-check. The helper includes all four rectangle edges; the existing exact polygon and hole checks remain unchanged.
+- Added tests/test_country_bounds.gd covering all four edges, interior points, points just outside each edge, and the engine's half-open Rect2.has_point() behavior. Added the test to GitHub Actions.
+- Code commit: b93bb8fa1d775067648edeff33c957248f80f580; regression-test commit: f7b55de5b48af967097c36bc87008bd7c94ceb40; CI workflow commit: 781684617c3ed9b496aa7ad54aac2ce25f5abc04.
+- Latest Actions runs for the code/test and workflow commits were still in progress at handoff; do not mark the test passed until their results are checked.
+- Not tested: Godot 4.8 runtime, Android edge taps, map visual layout, frame time. No province geometry or gameplay feature was added.
+- Exact next task: verify the two latest CI runs; if green, proceed to the approved Milestone 2 UI design-system specification, while preserving the separate Admin-1 validation gate.
