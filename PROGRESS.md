@@ -474,3 +474,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Kept the same existing data fields (country name, ISO3, continent); no new gameplay or country data was introduced. Panel dimensions, shared HUD geometry, map selection, pan/pinch, and zoom hit-testing remain unchanged.
 - Code commit: `2d5c7a25169bcd3c3b5a9c2a14722e67f698a425`.
 - Godot 4.4.1 headless CI passed for this code commit (run 48948062761, conclusion success). Actual Android typography/clipping and safe-area behavior still require an on-device landscape run.
+
+
+## 2026-12-12 — Narrow landscape header adaptation
+- Updated the existing HUD header to use a compact mode below a 900-scaled-pixel viewport width: the secondary "DÜNYA HARİTASI" label is hidden and the title receives the available width, preventing the two labels from colliding on narrower landscape screens.
+- Shortened the empty country-panel hint and simplified the selected-country metadata labels to reduce unnecessary clipping risk. No new country fields or gameplay features were introduced.
+- Code commit: `d97764507baee9f059f2c4482e2b400e4e6a813e`.
+- Godot 4.4.1 CI run 48948271675 was still in progress at the time of this note. Actual Android layout and text fit remain unverified.
