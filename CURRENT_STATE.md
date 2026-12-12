@@ -14,7 +14,7 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - `scripts/main.gd`: touch input is handled directly; tap-movement threshold is 12 px multiplied by UI scale; viewport resize is connected to redraw; map-scale locals use `map_scale` in the reviewed coordinate/draw functions.
 - User-reported: main scene opened in Godot 4.8.stable on 2026-12-11. Exact editor About-screen version string is unverified.
 - Android device verification remains unverified: layout, native HUD, Turkish glyphs (İ Ş Ğ − •), tap reliability, pinch behavior, FPS/RAM.
-- Latest observed Actions run: `48968864064` is `queued` (commit `5da5e8826951e662ab03c9a60f792b57178d3c54`). It is not a passing result; CI status for current HEAD is unverified.
+- CI recheck (2026-12-12): the 50 newest Actions runs are all `queued`; none is completed. Latest inspected run `48968864064` is queued for commit `5da5e8826951e662ab03c9a60f792b57178d3c54`. It is not a passing result; current `main` HEAD `fe7e4a6f77808550f7f8b9e6e25864fcee20cca0` is documentation-only and has no completed CI result.
 
 ## Decisions in force
 - Scope is limited to `GAME_FEATURES.md`; implementation is authorized only within that approved scope.
