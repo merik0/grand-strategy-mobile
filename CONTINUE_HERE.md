@@ -440,3 +440,9 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Code commit: `cfb1b3f675965bc10fd2786aa5c9c28de3c19e3a`.
 - Exterior and interior ring closed-outline arrays are now built once during country-shape loading, then reused by `_draw()`; no map geometry or interaction behavior was intentionally changed.
 - Check CI for this commit. Real Android frame-time/memory profiling remains outstanding; do not claim a measured speedup.
+
+
+## Latest map selection fix — spatial grid edges (2026-12-12)
+- Code commit: `385b9a96490680e174e999554ae77ef23ccb2599`.
+- Spatial index cell coordinates are clamped to valid world-grid bounds; max-boundary registration is inclusive; empty-cell taps fall back to the full shape list so panning outside the world grid does not silently disable selection.
+- CI run 48948726575 was queued at handoff; verify its result. Antimeridian edge cases and real Android interaction remain unverified.
