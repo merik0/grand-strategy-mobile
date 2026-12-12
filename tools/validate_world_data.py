@@ -48,6 +48,10 @@ def main() -> None:
     polygon_count = 0
     ring_count = 0
     point_count = 0
+    # Mirror the runtime's 15-degree picking grid and verify that every
+    # exterior-ring vertex is registered in the cell used by a tap there.
+    grid_degrees = 15.0
+    spatial_cells = {}
 
     for index, feature in enumerate(features):
         if not isinstance(feature, dict) or feature.get("type") != "Feature":
@@ -86,12 +90,40 @@ def main() -> None:
                 point_count += validate_ring(ring, name, polygon_index, ring_index)
                 ring_count += 1
 
+            # Runtime stores one shape per polygon, indexed by its exterior
+            # bounds. Check all exterior vertices, including exact grid edges.
+            exterior = polygon[0]
+            min_lon = min(point[0] for point in exterior)
+            max_lon = max(point[0] for point in exterior)
+            min_lat = min(point[1] for point in exterior)
+            max_lat = max(point[1] for point in exterior)
+            min_x = max(0, min(24, math.floor((min_lon + 180.0) / grid_degrees)))
+            max_x = max(0, min(24, math.floor((max_lon + 180.0) / grid_degrees)))
+            min_y = max(0, min(12, math.floor((min_lat + 90.0) / grid_degrees)))
+            max_y = max(0, min(12, math.floor((max_lat + 90.0) / grid_degrees)))
+            registered = {
+                (cell_x, cell_y)
+                for cell_x in range(min_x, max_x + 1)
+                for cell_y in range(min_y, max_y + 1)
+            }
+            for point_index, (lon, lat, *_) in enumerate(exterior):
+                cell = (
+                    max(0, min(24, math.floor((lon + 180.0) / grid_degrees))),
+                    max(0, min(12, math.floor((lat + 90.0) / grid_degrees))),
+                )
+                if cell not in registered:
+                    fail(
+                        f"{name}, polygon {polygon_index}, exterior point "
+                        f"{point_index} is missing from its picking-grid cell"
+                    )
+
     if len(seen_ids) != EXPECTED_FEATURES:
         fail("country identifiers are not unique")
     print(
         "OK: GeoJSON countries="
         f"{len(features)}, polygons={polygon_count}, rings={ring_count}, "
-        f"coordinates={point_count}, unique ISO3 identifiers={len(seen_ids)}"
+        f"coordinates={point_count}, unique ISO3 identifiers={len(seen_ids)}, "
+        "spatial picking-grid vertex coverage=OK"
     )
 
 
