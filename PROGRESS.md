@@ -458,4 +458,4 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Found a mismatch after the HUD styling pass: the visible zoom controls used a 58 px scaled size, zoom-in hit testing used 58 px, but zoom-out hit testing still used 52 px.
 - Added one shared `_zoom_button_size()` helper and used it for drawing and both zoom hit-test rectangles. This removes the size mismatch without changing pan, pinch, country selection, or zoom behavior.
 - Code commit: `2588866776bdfd792b7adabd555b3126d056139f`.
-- Pending validation: inspect the Godot 4.4.1 CI result for this commit. Actual Android touch accuracy remains unverified until a device run.
+- Godot 4.4.1 headless CI for the code commit passed (run 48947508346, conclusion success). Actual Android touch accuracy remains unverified until a device run.
