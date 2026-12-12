@@ -1,16 +1,17 @@
 extends Node2D
 
 const WORLD_DATA_PATH := "res://data/world_countries.geojson"
-const MAP_FILL := Color("#293640")
-const MAP_SELECTED := Color("#9a7845")
-const MAP_BORDER := Color("#71808a")
-const MAP_BACKGROUND := Color("#101820")
-const PANEL := Color("#18232c")
-const PANEL_EDGE := Color("#35434d")
-const CONTROL_PANEL := Color("#202f39")
-const TEXT_MAIN := Color("#e8e4da")
-const TEXT_SECONDARY := Color("#aab4ba")
-const TEXT_ACCENT := Color("#c5a46a")
+const UI_THEME = preload("res://scripts/ui_theme.gd")
+const MAP_FILL: Color = UI_THEME.MAP_FILL
+const MAP_SELECTED: Color = UI_THEME.MAP_SELECTED
+const MAP_BORDER: Color = UI_THEME.MAP_BORDER
+const MAP_BACKGROUND: Color = UI_THEME.MAP_BACKGROUND
+const PANEL: Color = UI_THEME.PANEL
+const PANEL_EDGE: Color = UI_THEME.PANEL_EDGE
+const CONTROL_PANEL: Color = UI_THEME.CONTROL_PANEL
+const TEXT_MAIN: Color = UI_THEME.TEXT_MAIN
+const TEXT_SECONDARY: Color = UI_THEME.TEXT_SECONDARY
+const TEXT_ACCENT: Color = UI_THEME.TEXT_ACCENT
 
 var countries: Array = []
 var country_shapes: Array[Dictionary] = []
@@ -37,17 +38,8 @@ func _ready() -> void:
     queue_redraw()
 
 func _create_ui_styles() -> void:
-    panel_style = StyleBoxFlat.new()
-    panel_style.bg_color = PANEL
-    panel_style.border_color = PANEL_EDGE
-    panel_style.set_border_width_all(1)
-    panel_style.set_corner_radius_all(12)
-
-    control_style = StyleBoxFlat.new()
-    control_style.bg_color = CONTROL_PANEL
-    control_style.border_color = PANEL_EDGE
-    control_style.set_border_width_all(1)
-    control_style.set_corner_radius_all(10)
+    panel_style = UI_THEME.make_panel_style()
+    control_style = UI_THEME.make_control_style()
 
 func _load_world_data() -> void:
     if not FileAccess.file_exists(WORLD_DATA_PATH):
