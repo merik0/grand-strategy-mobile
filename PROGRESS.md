@@ -520,3 +520,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - This checks index candidate coverage for source vertices; it does not prove all polygon-interior taps, antimeridian topology, visual hit-testing, or Android touch behavior.
 - Validator commit: `eec1d827ac29763b659b7575ef8387228d137023`.
 - Godot CI run 48948827073 was queued at the time of handoff; await its result.
+
+
+## 2026-12-12 — Spatial picking validation result
+- Latest code change under review: `eec1d827ac29763b659b7575ef8387228d137023` (grid-cell coverage validator).
+- Follow-up handoff commit: `5ff554a63fd2836c848700d5d5ce930c40fe46b6`.
+- GitHub Actions run `48948852226` completed successfully. Verified steps: Godot 4.4.1 headless editor/project import, GDScript parse/import, landscape display settings, country-map schema validator including spatial-grid vertex coverage, and JSON data validation.
+- This confirms the CI checks only. It does not verify all interior tap locations, antimeridian visual behavior, Android touch response, or frame time.
+- Exact next task: perform a focused source/data audit of the map's longitude-wrap and country-picking edge cases, then add only a reproducible regression check for a demonstrated defect. Do not start province import or new gameplay systems.
