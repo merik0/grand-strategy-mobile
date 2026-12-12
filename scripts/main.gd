@@ -197,11 +197,31 @@ func _ui_scale() -> float:
 func _zoom_button_size() -> float:
     return 58.0 * _ui_scale()
 
-func _draw_mobile_hud(viewport: Vector2) -> void:
+func _hud_layout(viewport: Vector2) -> Dictionary:
     var s := _ui_scale()
     var margin := 16.0 * s
     var top_height := 60.0 * s
     var bottom_height := 112.0 * s
+    var bottom_y := viewport.y - bottom_height - margin
+    var button_size := _zoom_button_size()
+    var button_x := viewport.x - margin - button_size - 12.0 * s
+    var button_y := bottom_y - button_size - 10.0 * s
+    return {
+        "scale": s,
+        "margin": margin,
+        "top_height": top_height,
+        "bottom_height": bottom_height,
+        "bottom_y": bottom_y,
+        "zoom_in_rect": Rect2(button_x, button_y, button_size, button_size),
+        "zoom_out_rect": Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size)
+    }
+
+func _draw_mobile_hud(viewport: Vector2) -> void:
+    var layout := _hud_layout(viewport)
+    var s: float = layout["scale"]
+    var margin: float = layout["margin"]
+    var top_height: float = layout["top_height"]
+    var bottom_y: float = layout["bottom_y"]
     draw_style_box(panel_style, Rect2(margin, margin, viewport.x - margin * 2.0, top_height))
     var header_text_width := maxf(120.0 * s, viewport.x - 260.0 * s)
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, margin + 33.0 * s),
@@ -209,8 +229,7 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     draw_string(ThemeDB.fallback_font, Vector2(viewport.x - margin - 190.0 * s, margin + 32.0 * s),
         "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(16.0 * s), TEXT_ACCENT)
 
-    var bottom_y := viewport.y - bottom_height - margin
-    draw_style_box(panel_style, Rect2(margin, bottom_y, viewport.x - margin * 2.0, bottom_height))
+    draw_style_box(panel_style, Rect2(margin, bottom_y, viewport.x - margin * 2.0, float(layout["bottom_height"])))
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 25.0 * s),
         "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, -1, int(12.0 * s), TEXT_ACCENT)
     var country_label := "Haritadan bir ülke seç"
@@ -226,14 +245,13 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 83.0 * s),
         detail_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(13.0 * s), TEXT_ACCENT)
 
-    var button_size := _zoom_button_size()
-    var button_x := viewport.x - margin - button_size - 12.0 * s
-    var button_y := bottom_y - button_size - 10.0 * s
-    draw_style_box(control_style, Rect2(button_x, button_y, button_size, button_size))
-    draw_string(ThemeDB.fallback_font, Vector2(button_x + 14.0 * s, button_y + 31.0 * s),
+    var zoom_in_rect: Rect2 = layout["zoom_in_rect"]
+    var zoom_out_rect: Rect2 = layout["zoom_out_rect"]
+    draw_style_box(control_style, zoom_in_rect)
+    draw_string(ThemeDB.fallback_font, zoom_in_rect.position + Vector2(14.0 * s, 31.0 * s),
         "+", HORIZONTAL_ALIGNMENT_LEFT, -1, int(27.0 * s), TEXT_MAIN)
-    draw_style_box(control_style, Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size))
-    draw_string(ThemeDB.fallback_font, Vector2(button_x + 16.0 * s, button_y - 13.0 * s),
+    draw_style_box(control_style, zoom_out_rect)
+    draw_string(ThemeDB.fallback_font, zoom_out_rect.position + Vector2(16.0 * s, 31.0 * s),
         "−", HORIZONTAL_ALIGNMENT_LEFT, -1, int(27.0 * s), TEXT_MAIN)
 
 func _input(event: InputEvent) -> void:
@@ -312,30 +330,20 @@ func _current_pinch_distance() -> float:
 
 func _is_map_area(point: Vector2) -> bool:
     var size := get_viewport_rect().size
-    var margin := 12.0 * _ui_scale()
-    var top_limit := margin + 60.0 * _ui_scale()
-    var bottom_limit := size.y - 128.0 * _ui_scale()
+    var layout := _hud_layout(size)
+    var top_limit: float = float(layout["margin"]) + float(layout["top_height"])
+    var bottom_limit: float = float(layout["bottom_y"])
     return point.y > top_limit and point.y < bottom_limit
 
 func _is_zoom_in_button(point: Vector2) -> bool:
-    var size := get_viewport_rect().size
-    var s := _ui_scale()
-    var margin := 16.0 * s
-    var button_size := _zoom_button_size()
-    var bottom_y := size.y - 112.0 * s - margin
-    var button_x := size.x - margin - button_size - 12.0 * s
-    var button_y := bottom_y - button_size - 10.0 * s
-    return Rect2(button_x, button_y, button_size, button_size).has_point(point)
+    var layout := _hud_layout(get_viewport_rect().size)
+    var button_rect: Rect2 = layout["zoom_in_rect"]
+    return button_rect.has_point(point)
 
 func _is_zoom_out_button(point: Vector2) -> bool:
-    var size := get_viewport_rect().size
-    var s := _ui_scale()
-    var margin := 16.0 * s
-    var button_size := _zoom_button_size()
-    var bottom_y := size.y - 112.0 * s - margin
-    var button_x := size.x - margin - button_size - 12.0 * s
-    var button_y := bottom_y - button_size - 10.0 * s
-    return Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size).has_point(point)
+    var layout := _hud_layout(get_viewport_rect().size)
+    var button_rect: Rect2 = layout["zoom_out_rect"]
+    return button_rect.has_point(point)
 
 func _select_country_at(screen_position: Vector2) -> void:
     var world := _screen_to_world(screen_position)
