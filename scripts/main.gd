@@ -425,6 +425,16 @@ func _is_zoom_out_button(point: Vector2) -> bool:
     var button_rect: Rect2 = layout["zoom_out_rect"]
     return button_rect.has_point(point)
 
+func _bounds_contains_inclusive(bounds: Rect2, point: Vector2) -> bool:
+    # Rect2.has_point() excludes its right and bottom edges. GeoJSON bounds
+    # are built from inclusive min/max vertices, so include all four edges.
+    return (
+        point.x >= bounds.position.x
+        and point.y >= bounds.position.y
+        and point.x <= bounds.end.x
+        and point.y <= bounds.end.y
+    )
+
 func _select_country_at(screen_position: Vector2) -> void:
     var world := _screen_to_world(screen_position)
     var cell_x := floori((world.x + 180.0) / PICK_GRID_DEGREES)
@@ -437,7 +447,7 @@ func _select_country_at(screen_position: Vector2) -> void:
     for shape_index in candidates:
         var shape: Dictionary = country_shapes[shape_index]
         var bounds: Rect2 = shape["bounds"]
-        if not bounds.has_point(world):
+        if not _bounds_contains_inclusive(bounds, world):
             continue
         var ring: PackedVector2Array = shape["ring"]
         if ring.size() < 3 or not Geometry2D.is_point_in_polygon(world, ring):
