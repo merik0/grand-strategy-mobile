@@ -1,13 +1,15 @@
 extends Node2D
 
 const WORLD_DATA_PATH := "res://data/world_countries.geojson"
-const MAP_FILL := Color("#526d78")
-const MAP_SELECTED := Color("#c39b58")
-const MAP_BORDER := Color("#17252c")
-const MAP_BACKGROUND := Color("#101a21")
-const PANEL := Color("#192832")
-const TEXT_MAIN := Color("#f0e6d2")
-const TEXT_ACCENT := Color("#e4c27a")
+const MAP_FILL := Color("#293640")
+const MAP_SELECTED := Color("#9a7845")
+const MAP_BORDER := Color("#71808a")
+const MAP_BACKGROUND := Color("#101820")
+const PANEL := Color("#18232c")
+const PANEL_EDGE := Color("#35434d")
+const CONTROL_PANEL := Color("#202f39")
+const TEXT_MAIN := Color("#e8e4da")
+const TEXT_ACCENT := Color("#c5a46a")
 
 var countries: Array = []
 var country_shapes: Array[Dictionary] = []
@@ -23,10 +25,26 @@ var touch_moved := false
 var multi_touch_gesture := false
 var mouse_dragging := false
 var mouse_press_position := Vector2.ZERO
+var panel_style: StyleBoxFlat
+var control_style: StyleBoxFlat
 
 func _ready() -> void:
+    _create_ui_styles()
     _load_world_data()
     queue_redraw()
+
+func _create_ui_styles() -> void:
+    panel_style = StyleBoxFlat.new()
+    panel_style.bg_color = PANEL
+    panel_style.border_color = PANEL_EDGE
+    panel_style.set_border_width_all(1)
+    panel_style.set_corner_radius_all(12)
+
+    control_style = StyleBoxFlat.new()
+    control_style.bg_color = CONTROL_PANEL
+    control_style.border_color = PANEL_EDGE
+    control_style.set_border_width_all(1)
+    control_style.set_corner_radius_all(10)
 
 func _load_world_data() -> void:
     if not FileAccess.file_exists(WORLD_DATA_PATH):
@@ -181,7 +199,7 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     var margin := 16.0 * s
     var top_height := 60.0 * s
     var bottom_height := 112.0 * s
-    draw_rect(Rect2(margin, margin, viewport.x - margin * 2.0, top_height), PANEL)
+    draw_style_box(panel_style, Rect2(margin, margin, viewport.x - margin * 2.0, top_height))
     var header_text_width := maxf(120.0 * s, viewport.x - 260.0 * s)
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, margin + 33.0 * s),
         "GRAND STRATEGY", HORIZONTAL_ALIGNMENT_LEFT, header_text_width * 0.55, int(20.0 * s), TEXT_MAIN)
@@ -189,7 +207,7 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
         "DÜNYA HARİTASI", HORIZONTAL_ALIGNMENT_RIGHT, 190.0 * s, int(16.0 * s), TEXT_ACCENT)
 
     var bottom_y := viewport.y - bottom_height - margin
-    draw_rect(Rect2(margin, bottom_y, viewport.x - margin * 2.0, bottom_height), PANEL)
+    draw_style_box(panel_style, Rect2(margin, bottom_y, viewport.x - margin * 2.0, bottom_height))
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 25.0 * s),
         "ÜLKE BİLGİSİ", HORIZONTAL_ALIGNMENT_LEFT, -1, int(12.0 * s), TEXT_ACCENT)
     var country_label := "Haritadan bir ülke seç"
@@ -205,13 +223,13 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     draw_string(ThemeDB.fallback_font, Vector2(24.0 * s, bottom_y + 83.0 * s),
         detail_label, HORIZONTAL_ALIGNMENT_LEFT, info_text_width, int(13.0 * s), TEXT_ACCENT)
 
-    var button_size := 52.0 * s
+    var button_size := 58.0 * s
     var button_x := viewport.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
-    draw_rect(Rect2(button_x, button_y, button_size, button_size), PANEL)
+    draw_style_box(control_style, Rect2(button_x, button_y, button_size, button_size))
     draw_string(ThemeDB.fallback_font, Vector2(button_x + 14.0 * s, button_y + 31.0 * s),
         "+", HORIZONTAL_ALIGNMENT_LEFT, -1, int(27.0 * s), TEXT_MAIN)
-    draw_rect(Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size), PANEL)
+    draw_style_box(control_style, Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size))
     draw_string(ThemeDB.fallback_font, Vector2(button_x + 16.0 * s, button_y - 13.0 * s),
         "−", HORIZONTAL_ALIGNMENT_LEFT, -1, int(27.0 * s), TEXT_MAIN)
 
@@ -300,7 +318,7 @@ func _is_zoom_in_button(point: Vector2) -> bool:
     var size := get_viewport_rect().size
     var s := _ui_scale()
     var margin := 16.0 * s
-    var button_size := 52.0 * s
+    var button_size := 58.0 * s
     var bottom_y := size.y - 112.0 * s - margin
     var button_x := size.x - margin - button_size - 12.0 * s
     var button_y := bottom_y - button_size - 10.0 * s
