@@ -446,3 +446,12 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Code commit: `385b9a96490680e174e999554ae77ef23ccb2599`.
 - Spatial index cell coordinates are clamped to valid world-grid bounds; max-boundary registration is inclusive; empty-cell taps fall back to the full shape list so panning outside the world grid does not silently disable selection.
 - CI run 48948726575 was queued at handoff; verify its result. Antimeridian edge cases and real Android interaction remain unverified.
+
+
+## Latest continuation — spatial picking CI verified (2026-12-12)
+- Live default branch: `main`; latest commit at verification: `5ff554a63fd2836c848700d5d5ce930c40fe46b6`.
+- Spatial picking implementation: `0897c8eba6df752d7028abad1570495a4d38ca03`; grid-edge hardening: `385b9a96490680e174e999554ae77ef23ccb2599`; automated vertex coverage validator: `eec1d827ac29763b659b7575ef8387228d137023`.
+- Actions run `48948852226` completed successfully. Its job confirms Godot 4.4.1 headless project/script import, landscape settings, world-data validation (including grid vertex coverage), and JSON checks all passed.
+- Current code has a 15-degree geographic candidate grid; exact bounds, point-in-polygon, and hole tests remain the final selection checks. Empty-cell taps outside the indexed world range fall back to a full shape scan.
+- Limits: no Android test for the latest spatial-index changes; no measured FPS/tap-latency improvement; validator vertex coverage is not a proof of all polygon-interior taps or antimeridian visual correctness.
+- Exact next task: audit the source GeoJSON and renderer for longitude-wrap / antimeridian edge cases, write a deterministic regression test only if a concrete defect is demonstrated, then re-run CI. Keep Admin-1 geometry out of runtime until its separate validation/review gate is complete.
