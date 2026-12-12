@@ -257,7 +257,7 @@ func _safe_area_insets(viewport: Vector2) -> Dictionary:
     if screen_size.x <= 0 or screen_size.y <= 0:
         return {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
 
-    var safe_rect := DisplayServer.get_display_safe_area(DisplayServer.SCREEN_OF_MAIN_WINDOW)
+    var safe_rect := DisplayServer.get_display_safe_area()
     if safe_rect.size.x <= 0 or safe_rect.size.y <= 0:
         return {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
 
