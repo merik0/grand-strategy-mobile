@@ -4,6 +4,7 @@
 
 ## 1. Source of truth and startup
 At the beginning of every new chat, the AI must:
+0. Read `CURRENT_STATE.md` first; read the other documents only as needed for the task.
 1. Open the live repository `merik0/grand-strategy-mobile` and inspect its current default branch and latest commit.
 2. Read, in this order: `MASTER_PROJECT_RULES.md`, this file, `CONTINUE_HERE.md`, `README.md`, `GAME_FEATURES.md`, `TECH_STACK.md`, `ASSET_SOURCES.md`, `ROADMAP.md`, and `PROGRESS.md`.
 3. Inspect the actual files related to the next task, not just their descriptions.
@@ -95,6 +96,7 @@ Do not claim a write succeeded unless GitHub confirms the commit.
 - Do not ask the user to repeat information already documented in this repository.
 
 ## 10. Mandatory end-of-session handoff
+- Update `CURRENT_STATE.md` at the end of every session; keep it concise and verified.
 Before ending a work session, update the repository handoff with:
 - Completed this session.
 - Files changed.
