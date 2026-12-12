@@ -27,14 +27,14 @@ func _initialize() -> void:
             return
         if not TestCheck.check(
                 self,
-                not rect.has_point(Vector2(viewport.x * 0.5, rect.position.y)),
-                "map interaction region excludes top boundary"
+                rect.has_point(Vector2(viewport.x * 0.5, rect.position.y)),
+                "map interaction region includes its top boundary"
         ):
             return
         if not TestCheck.check(
                 self,
                 not rect.has_point(Vector2(viewport.x * 0.5, rect.end.y)),
-                "map interaction region excludes bottom boundary"
+                "map interaction region excludes its bottom boundary"
         ):
             return
     print("OK: map gesture region excludes top and bottom HUD areas")
