@@ -395,3 +395,11 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - No renderer code change is justified by this check: generic hole fill/selection paths already exist, while the target feature is absent from the active dataset. Do not introduce Admin-1 geometry or change map scope without the existing validation/approval gate.
 - Current verified state: map renderer supports holes in principle; active world map is country-level only; Admin-1 work remains research/review only. Device-specific full-screen/touch verification still requires an Android run and is not proven by source inspection or headless CI.
 - Next exact task: continue validating the country-level map foundation and phone layout using current scene/project settings; separately prepare the approved Milestone 2 UI design-system specification (palette, typography, panels, touch targets) in docs before implementation. Do not claim the finished UI exists yet.
+
+
+## Latest implementation — first in-game HUD visual pass (2026-12-12)
+- Code commit: `d5db6546e06eaffba56b0da4f810eefc4a22522b`.
+- `scripts/main.gd` applies the documented dark palette and reusable rounded StyleBoxFlat panels to the top strip, country information panel, and zoom controls. Existing map drawing and input flow remain in place.
+- Progress record follows in `PROGRESS.md`; verify its latest commit and the Godot CI result before claiming validation.
+- Not yet verified on Android/Godot 4.8; no device screenshot has been received for the current landscape build.
+- Exact next task: inspect the CI result for the code commit, then continue a narrow viewport/layout review without changing map architecture or gameplay scope.
