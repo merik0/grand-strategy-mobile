@@ -428,3 +428,9 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Code commit: `d97764507baee9f059f2c4482e2b400e4e6a813e`.
 - Narrow landscape widths now use a compact header without the secondary right-side label; country hint/metadata wording is shorter to reduce clipping risk.
 - CI run 48948271675 was in progress when recorded; verify its final result. Real Android viewport, safe-area, and typography tests remain outstanding.
+
+
+## Latest Android layout pass — safe-area-aware HUD (2026-12-12)
+- Code commit: f0e365e7abb6e2da93b8ec9b1609fd70457931f7.
+- _safe_area_insets(viewport) reads the display safe rectangle and converts its margins to viewport coordinates. Shared HUD layout applies safe margins independently on all four sides; map tap area respects the top inset.
+- CI run 48948393838 was still running at handoff. Verify its final result. Physical Android testing is still required to confirm actual notch/system-bar behavior.
