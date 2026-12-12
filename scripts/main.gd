@@ -415,9 +415,8 @@ func _current_pinch_distance() -> float:
 func _is_map_area(point: Vector2) -> bool:
     var size := get_viewport_rect().size
     var layout := _hud_layout(size)
-    var top_limit: float = float(layout["top_margin"]) + float(layout["top_height"])
-    var bottom_limit: float = float(layout["bottom_y"])
-    return point.y > top_limit and point.y < bottom_limit
+    var map_rect: Rect2 = UI_LAYOUT.map_interaction_rect(size, layout)
+    return map_rect.has_point(point)
 
 func _is_zoom_in_button(point: Vector2) -> bool:
     var layout := _hud_layout(get_viewport_rect().size)
