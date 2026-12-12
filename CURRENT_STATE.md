@@ -27,14 +27,13 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Admin-1 province data remains a research/validation gate; no province geometry has been imported.
 - CI validation target is Godot 4.4.1. User editor was reported as 4.8.stable, but exact version is unverified. Do not change engine/CI versions without user approval.
 - Handheld orientation is currently configured as sensor landscape (`4`), not `6`.
-- No change has been made to `scripts/main.gd` or `project.godot` for the safe-area API issue.
+- `project.godot` and CI engine version remain unchanged; safe-area API call is now parameterless.
 
 ## Next tasks
-1. Await user decision on safe-area compatibility: (A) change the call to parameterless `DisplayServer.get_display_safe_area()` to retain Godot 4.4.1 CI, or (B) change CI engine version after confirming target editor/runtime compatibility. Do not implement either without approval.
-2. Once approved, update `scripts/main.gd` or CI version in a separate small commit, then run the workflow.
-3. Check the two current queued Actions runs and any new run; report actual result only after completion.
-4. Reproduce tests with exact Godot 4.4.1. Until then, all local engine results remain unverified.
-5. Profile FPS/RAM on Android, then continue Admin-1 validation gates only in approved roadmap order.
+1. Check new Actions runs triggered by the safe-area API fix and report only completed results.
+2. Reproduce tests with exact Godot 4.4.1. Until then, all local engine results remain unverified.
+3. Check whether earlier queued Actions runs were canceled by same-ref concurrency; do not claim the historical scheduling queue cause is fixed without evidence.
+4. Profile FPS/RAM on Android, then continue Admin-1 validation gates only in approved roadmap order.
 
 ## Document map
 - Scope: `GAME_FEATURES.md`. Plan: `ROADMAP.md`. Stack and rules: `TECH_STACK.md`, `MASTER_PROJECT_RULES.md`, `AI_SESSION_PROTOCOL.md`.
