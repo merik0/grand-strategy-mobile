@@ -9,12 +9,12 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - This is not yet a playable strategy game: province map, simulation, AI, diplomacy, economy, and save/load are not implemented.
 
 ## Verified vs unverified
-- Android screenshot supplied 2026-12-12: world map and country information panel are visible; Turkey is highlighted/selected; on-screen zoom controls are visible. User confirms zoom-in and zoom-out work. Exact one-tap x1.2 step, pan 1:1, jitter-tap selection, pinch behavior, FPS/RAM, and debugger warnings remain unverified.
+- Android checks reported by user (2026-12-12): screenshot confirms world map, selected Turkey and country info panel; user confirms zoom-in/out work, one-finger map dragging works, two-finger pinch zoom works, and tapping another country updates selection/info. Exact one-tap x1.2 step, 1:1 pan ratio, jitter-tap threshold behavior, Turkish glyph rendering, FPS/RAM and debugger warnings remain unverified.
 - Repository verification: GeoJSON parses as a FeatureCollection with 177 features.
 - `project.godot`: landscape sensor orientation is set to `4`; `emulate_mouse_from_touch=false`.
 - `scripts/main.gd`: touch input is handled directly; tap-movement threshold is 12 px multiplied by UI scale; viewport resize is connected to redraw; map-scale locals use `map_scale` in the reviewed coordinate/draw functions.
 - User-reported: main scene opened in Godot 4.8.stable on 2026-12-11. Exact editor About-screen version string is unverified.
-- Android device verification remains unverified: layout, native HUD, Turkish glyphs (İ Ş Ğ − •), tap reliability, pinch behavior, FPS/RAM.
+- Remaining Android verification: exact zoom step, pan movement ratio, light-finger-jitter tap threshold, Turkish glyphs (İ Ş Ğ − •), FPS/RAM and debugger warnings. Basic pan, pinch and country selection are user-reported working.
 - CI recheck (2026-12-12): the 10 newest Actions runs are all `queued`; none is completed. Latest run `48968864064` (run 407) targets commit `5da5e8826951e662ab03c9a60f792b57178d3c54`, not current `main` HEAD `512614ac88ec3fe6960db07b4be9e280cf13ccd1`. Current HEAD is a state-documentation update; no passing CI result for current HEAD is available.
 
 ## Decisions in force
@@ -24,7 +24,7 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - CI validation target is Godot 4.4.1. User editor was reported as 4.8.stable; do not change engine/CI versions without checking the exact editor version and approval.
 - Handheld orientation is currently configured as sensor landscape (`4`), not `6`.
 
-- Android screenshot received (2026-12-12): world map, HUD, country info panel and zoom +/- controls are visible; user reports zoom-in and zoom-out work. This verifies only the user's reported basic zoom functionality and visible layout in this screenshot. Exact x1.2-per-tap behavior, pan, country tap reliability, pinch behavior, Turkish glyph rendering, FPS/RAM and debugger output remain unverified.
+
 
 ## Next tasks
 1. Check the queued GitHub Actions runs and determine whether a run validates the current HEAD.
