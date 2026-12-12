@@ -408,4 +408,5 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 ## Latest control fix — zoom hitbox alignment (2026-12-12)
 - Code commit: `2588866776bdfd792b7adabd555b3126d056139f`.
 - A shared `_zoom_button_size()` now drives the visible control size and both zoom hit-test rectangles. This fixes the 58 px / 52 px mismatch found in the previous HUD pass.
-- See `PROGRESS.md` for validation status. Check the CI run before further implementation; Android device behavior is still unverified.
+- Godot 4.4.1 headless CI passed (run 48947508346). Android device behavior is still unverified.
+- Next exact task: inspect viewport layout math across narrow and extra-wide landscape ratios; only make a narrowly scoped responsive adjustment if justified.
