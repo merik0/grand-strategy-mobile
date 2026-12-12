@@ -20,6 +20,7 @@ var countries: Array = []
 var country_shapes: Array[Dictionary] = []
 var country_spatial_index: Dictionary = {}
 const PICK_GRID_DEGREES := 15.0
+const TAP_MOVE_THRESHOLD := 12.0
 var camera_offset := Vector2.ZERO
 var zoom_level := 0.95
 var selected_country := ""
@@ -42,6 +43,7 @@ func _ready() -> void:
     _create_country_info_panel()
     _create_mobile_hud_controls()
     _load_world_data()
+    get_viewport().size_changed.connect(queue_redraw)
     queue_redraw()
 
 func _create_ui_styles() -> void:
@@ -171,14 +173,14 @@ func _map_scale() -> float:
     return minf(size.x / 360.0, size.y / 180.0) * 0.92 * zoom_level
 
 func _world_to_screen(lon: float, lat: float) -> Vector2:
-    var scale := _map_scale()
+    var map_scale := _map_scale()
     var center := get_viewport_rect().size * 0.5 + camera_offset
-    return center + Vector2(lon * scale, -lat * scale)
+    return center + Vector2(lon * map_scale, -lat * map_scale)
 
 func _screen_to_world(point: Vector2) -> Vector2:
-    var scale := _map_scale()
+    var map_scale := _map_scale()
     var center := get_viewport_rect().size * 0.5 + camera_offset
-    var local := (point - center) / scale
+    var local := (point - center) / map_scale
     return Vector2(local.x, -local.y)
 
 func _polygon_points(ring: Array) -> PackedVector2Array:
@@ -193,11 +195,11 @@ func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, viewport), MAP_BACKGROUND, true)
 
     var viewport_bounds := Rect2(Vector2.ZERO, viewport)
-    var scale := _map_scale()
+    var map_scale := _map_scale()
     for shape in country_shapes:
         var bounds: Rect2 = shape["bounds"]
         var screen_top_left := _world_to_screen(bounds.position.x, bounds.position.y + bounds.size.y)
-        var screen_bounds := Rect2(screen_top_left, Vector2(bounds.size.x * scale, bounds.size.y * scale))
+        var screen_bounds := Rect2(screen_top_left, Vector2(bounds.size.x * map_scale, bounds.size.y * map_scale))
         if not screen_bounds.intersects(viewport_bounds):
             continue
 
@@ -328,7 +330,9 @@ func _input(event: InputEvent) -> void:
                 # Once a gesture has involved multiple fingers, do not turn
                 # the remaining finger into a one-finger pan after pinch release.
                 camera_offset += event.relative
-                touch_moved = true
+                var start: Vector2 = touch_start_positions.get(drag_index, event.position)
+                if event.position.distance_to(start) > TAP_MOVE_THRESHOLD * _ui_scale():
+                    touch_moved = true
                 queue_redraw()
 
     elif event is InputEventMouseButton:
