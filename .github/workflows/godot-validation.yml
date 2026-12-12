@@ -42,7 +42,7 @@ jobs:
         run: godot --headless --path . --script res://tests/test_map_interaction_region.gd
       - name: Test responsive country panel text sizing
         run: godot --headless --path . --script res://tests/test_panel_text_sizing.gd
-      - name: Validate landscape display settings
+      - name: Validate landscape display and touch input settings
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -52,12 +52,13 @@ jobs:
               "window/size/viewport_height=720",
               "window/size/window_width_override=1280",
               "window/size/window_height_override=720",
-              'window/handheld/orientation=0',
+              'window/handheld/orientation=4',
+              'pointing/emulate_mouse_from_touch=false',
               'window/stretch/aspect="expand"',
           ]
           for setting in required:
               assert setting in config, f"Missing landscape setting: {setting}"
-          print("OK: landscape viewport, orientation, and expand stretch")
+          print("OK: landscape viewport, sensor-landscape orientation, touch mouse emulation, and expand stretch")
           PY
       - name: Validate country map data schema
         run: python3 tools/validate_world_data.py
