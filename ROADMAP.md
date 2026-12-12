@@ -201,3 +201,9 @@ This section clarifies the order and timing of visual design work within the exi
 - This is a diagnostic candidate, not an approved production repair. It was not exported, committed as geometry, or imported into the game. Original Natural Earth bytes remain unchanged. A final visual review is still required before any derived geometry is approved.
 - No code, gameplay, runtime data, architecture, dependency, asset, or project setting changed. No CI run required for this source-only geometry analysis.
 - Next exact task: inspect the project's actual map rendering of the DF enclave/cutout and confirm the current renderer correctly paints the hole; if not, propose a minimal rendering-only fix with a test plan. Do not integrate the derived Admin-1 province geometry.
+
+
+## 2026-12-12 — Milestone 1 boundary test update
+- Country picking now treats all four geographic bounding-box edges as inclusive before the exact polygon/hole tests.
+- A deterministic GDScript regression test is included in CI. This closes the identified rectangle maximum-edge case at source/test level; Android validation remains pending.
+- After CI verification, proceed to the approved Milestone 2 UI design-system specification. Do not import Admin-1 geometry until its independent source/topology/crosswalk review is complete.
