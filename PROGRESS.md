@@ -528,3 +528,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - GitHub Actions run `48948852226` completed successfully. Verified steps: Godot 4.4.1 headless editor/project import, GDScript parse/import, landscape display settings, country-map schema validator including spatial-grid vertex coverage, and JSON data validation.
 - This confirms the CI checks only. It does not verify all interior tap locations, antimeridian visual behavior, Android touch response, or frame time.
 - Exact next task: perform a focused source/data audit of the map's longitude-wrap and country-picking edge cases, then add only a reproducible regression check for a demonstrated defect. Do not start province import or new gameplay systems.
+
+
+## 2026-12-12 — Longitude-wrap source audit
+- Audited the active 177-feature country GeoJSON at polygon/ring level against the 15-degree runtime picking grid.
+- Fiji and Russia have widely separated multipart geometry, but their individual polygon parts do not contain a longitude jump greater than 180 degrees. The only such segment found is Antarctica polygon 7's intentional seam closure from longitude +180 to -180 at latitude -84.71338; the remaining ring follows the Antarctic coastline and returns to +180.
+- No reproducible source-data defect was established, so no geometry or runtime code was changed. This audit does not prove the rendered seam or Antarctic point-picking is visually correct on device.
+- Exact next task: finish Milestone 1's map foundation with deterministic tests for bounds/grid edge behavior (including the half-open edge semantics of rectangle containment), then move to the already approved Milestone 2 UI design-system specification and country overview panel. Keep province geometry out of runtime until its separate data gates pass.
