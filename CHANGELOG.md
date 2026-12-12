@@ -184,3 +184,10 @@
 - Follow-up fix aligns the actual wide-panel HBox stretch ratios with the responsive text measurement widths.
 - Commits: `eab2909861f64b4c413b70c255d764a4d27f2df1`, `2f5bff7270001c8751f475d3cbb779f22e0641f8`, `12be6b16969f9bea9c8f13e919f29fea82727c5d`.
 - CI and Android runtime validation are pending; no test pass is claimed.
+
+
+## 2026-12-12 — native title and zoom HUD
+- Replaced drawn title-strip and zoom-button visuals with native responsive Godot Controls in `scripts/mobile_hud_controls.gd`; connected them from `scripts/main.gd`.
+- Kept zoom actions in existing Main input hit-testing so touch handling and map gestures retain their prior ownership.
+- Commits: `99257b7a847c08d6496c92a46c72b5d84d016cd3`, `4749a1013658457d6d43a4502f641ed41a0cf874`.
+- CI run `48967761309` is queued; Godot and Android validation remain pending.
