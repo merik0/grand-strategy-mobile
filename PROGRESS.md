@@ -505,3 +505,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Selection identity, GeoJSON geometry, rendering, pan/pinch/zoom and HUD behavior are unchanged. This reduces candidate scans for typical taps; no measured speedup is claimed.
 - Code commit: `0897c8eba6df752d7028abad1570495a4d38ca03`.
 - Validate with Godot CI and review antimeridian / grid-edge cases before calling it complete. Android tap latency is not device-profiled.
+
+
+## 2026-12-12 — Spatial picking grid-edge hardening
+- Clamped spatial grid registration to the supported longitude/latitude cell range (x 0–24, y 0–12). Inclusive maximum-bound registration intentionally keeps shapes available on both sides of exact cell boundaries.
+- Added a full country-shape candidate fallback when the tapped cell has no indexed candidates, preserving selection behavior when the user pans outside the indexed world grid.
+- Existing exact bounds, point-in-polygon, and hole tests remain the final selection checks. No geometry or country data was changed.
+- Code commit: `385b9a96490680e174e999554ae77ef23ccb2599`.
+- Godot CI run 48948726575 was queued when recorded; check final result. Antimeridian-specific geometry correctness and Android tap behavior still need dedicated verification.
