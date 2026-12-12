@@ -416,3 +416,9 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Code commit: `c3db71c300250119d754d71b1320c0b4d1fcc50a`.
 - `_hud_layout(viewport)` now provides shared panel/map/button rectangles to both HUD drawing and touch hit-testing.
 - Check the corresponding Godot CI result before treating the code as validated. Android safe-area and actual touch behavior remain unverified.
+
+
+## Latest UI pass — country information panel hierarchy (2026-12-12)
+- Code commit: `2d5c7a25169bcd3c3b5a9c2a14722e67f698a425`.
+- The existing country panel now has a subtle gold side accent and clearer title / country / metadata hierarchy, using only existing country name, ISO3 and continent fields.
+- Verify CI for this commit before treating it as validated. Device-specific text fit and safe areas remain unverified.
