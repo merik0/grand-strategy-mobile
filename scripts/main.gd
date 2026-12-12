@@ -130,10 +130,13 @@ func _build_country_spatial_index() -> void:
     country_spatial_index.clear()
     for shape_index in range(country_shapes.size()):
         var bounds: Rect2 = country_shapes[shape_index]["bounds"]
-        var min_x := floori((bounds.position.x + 180.0) / PICK_GRID_DEGREES)
-        var max_x := floori((bounds.position.x + bounds.size.x + 180.0) / PICK_GRID_DEGREES)
-        var min_y := floori((bounds.position.y + 90.0) / PICK_GRID_DEGREES)
-        var max_y := floori((bounds.position.y + bounds.size.y + 90.0) / PICK_GRID_DEGREES)
+        # Clamp grid coordinates to the valid longitude/latitude domain.
+        # Inclusive maximum bounds intentionally register a shape on both sides
+        # of a cell edge, so taps exactly on that edge retain their candidates.
+        var min_x := clampi(floori((bounds.position.x + 180.0) / PICK_GRID_DEGREES), 0, 24)
+        var max_x := clampi(floori((bounds.position.x + bounds.size.x + 180.0) / PICK_GRID_DEGREES), 0, 24)
+        var min_y := clampi(floori((bounds.position.y + 90.0) / PICK_GRID_DEGREES), 0, 12)
+        var max_y := clampi(floori((bounds.position.y + bounds.size.y + 90.0) / PICK_GRID_DEGREES), 0, 12)
         for cell_x in range(min_x, max_x + 1):
             for cell_y in range(min_y, max_y + 1):
                 var key := _spatial_cell_key(cell_x, cell_y)
@@ -427,6 +430,10 @@ func _select_country_at(screen_position: Vector2) -> void:
     var cell_x := floori((world.x + 180.0) / PICK_GRID_DEGREES)
     var cell_y := floori((world.y + 90.0) / PICK_GRID_DEGREES)
     var candidates: Array = country_spatial_index.get(_spatial_cell_key(cell_x, cell_y), [])
+    # Keep selection reliable if a tap lands outside the indexed world grid
+    # (for example after panning beyond the map bounds).
+    if candidates.is_empty():
+        candidates = range(country_shapes.size())
     for shape_index in candidates:
         var shape: Dictionary = country_shapes[shape_index]
         var bounds: Rect2 = shape["bounds"]
