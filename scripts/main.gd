@@ -2,6 +2,7 @@ extends Node2D
 
 const WORLD_DATA_PATH := "res://data/world_countries.geojson"
 const UI_THEME = preload("res://scripts/ui_theme.gd")
+const UI_LAYOUT = preload("res://scripts/ui_layout.gd")
 const MAP_FILL: Color = UI_THEME.MAP_FILL
 const MAP_SELECTED: Color = UI_THEME.MAP_SELECTED
 const MAP_BORDER: Color = UI_THEME.MAP_BORDER
@@ -247,30 +248,7 @@ func _safe_area_insets(viewport: Vector2) -> Dictionary:
     }
 
 func _hud_layout(viewport: Vector2) -> Dictionary:
-    var s := _ui_scale()
-    var safe := _safe_area_insets(viewport)
-    var left_margin := maxf(16.0 * s, float(safe["left"]) + 8.0 * s)
-    var right_margin := maxf(16.0 * s, float(safe["right"]) + 8.0 * s)
-    var top_margin := maxf(16.0 * s, float(safe["top"]) + 8.0 * s)
-    var bottom_margin := maxf(16.0 * s, float(safe["bottom"]) + 8.0 * s)
-    var top_height := 60.0 * s
-    var bottom_height := 112.0 * s
-    var bottom_y := viewport.y - bottom_height - bottom_margin
-    var button_size := _zoom_button_size()
-    var button_x := viewport.x - right_margin - button_size
-    var button_y := bottom_y - button_size - 10.0 * s
-    return {
-        "scale": s,
-        "left_margin": left_margin,
-        "right_margin": right_margin,
-        "top_margin": top_margin,
-        "bottom_margin": bottom_margin,
-        "top_height": top_height,
-        "bottom_height": bottom_height,
-        "bottom_y": bottom_y,
-        "zoom_in_rect": Rect2(button_x, button_y, button_size, button_size),
-        "zoom_out_rect": Rect2(button_x, button_y - button_size - 8.0 * s, button_size, button_size)
-    }
+    return UI_LAYOUT.calculate(viewport, _safe_area_insets(viewport), _ui_scale(), _zoom_button_size())
 
 func _draw_mobile_hud(viewport: Vector2) -> void:
     var layout := _hud_layout(viewport)
