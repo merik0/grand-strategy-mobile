@@ -489,3 +489,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Existing map rendering, country data, selection, pan/pinch and zoom behavior were not redesigned.
 - Code commit: f0e365e7abb6e2da93b8ec9b1609fd70457931f7.
 - Godot 4.4.1 CI run 48948393838 was still in progress when this note was written. Android safe-area behavior remains unverified on a physical device; CI is not a device test.
+
+
+## 2026-12-12 — Cache closed GeoJSON boundary rings
+- During map drawing review, found that country exterior and interior ring outlines were being closed by duplicating the first vertex on every redraw.
+- Now each exterior ring and hole outline is closed once while building country shapes during data load; `_draw()` transforms and draws the cached outlines instead of rebuilding the closed arrays each frame.
+- Fill polygons, viewport culling, source GeoJSON coordinates, country selection and pan/pinch/zoom behavior remain unchanged. This is a narrow allocation/repeated-work reduction; no performance percentage is claimed.
+- Code commit: `cfb1b3f675965bc10fd2786aa5c9c28de3c19e3a`.
+- Verify Godot CI for this commit. Android frame-time and memory effects have not been profiled on device.
