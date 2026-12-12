@@ -30,6 +30,8 @@ jobs:
         run: godot --headless --path . --script res://tests/test_ui_layout.gd
       - name: Test responsive country information panel layout
         run: godot --headless --path . --script res://tests/test_country_info_layout.gd
+      - name: Test map interaction region against HUD
+        run: godot --headless --path . --script res://tests/test_map_interaction_region.gd
       - name: Validate landscape display settings
         run: |
           python3 - <<'PY'
