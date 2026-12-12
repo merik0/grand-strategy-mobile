@@ -14,6 +14,8 @@ const TEXT_ACCENT := Color("#c5a46a")
 
 var countries: Array = []
 var country_shapes: Array[Dictionary] = []
+var country_spatial_index: Dictionary = {}
+const PICK_GRID_DEGREES := 15.0
 var camera_offset := Vector2.ZERO
 var zoom_level := 0.95
 var selected_country := ""
@@ -119,6 +121,25 @@ func _build_country_shapes() -> void:
                     Vector2(max_lon - min_lon, max_lat - min_lat)
                 )
             })
+    _build_country_spatial_index()
+
+func _spatial_cell_key(x: int, y: int) -> String:
+    return str(x) + ":" + str(y)
+
+func _build_country_spatial_index() -> void:
+    country_spatial_index.clear()
+    for shape_index in range(country_shapes.size()):
+        var bounds: Rect2 = country_shapes[shape_index]["bounds"]
+        var min_x := floori((bounds.position.x + 180.0) / PICK_GRID_DEGREES)
+        var max_x := floori((bounds.position.x + bounds.size.x + 180.0) / PICK_GRID_DEGREES)
+        var min_y := floori((bounds.position.y + 90.0) / PICK_GRID_DEGREES)
+        var max_y := floori((bounds.position.y + bounds.size.y + 90.0) / PICK_GRID_DEGREES)
+        for cell_x in range(min_x, max_x + 1):
+            for cell_y in range(min_y, max_y + 1):
+                var key := _spatial_cell_key(cell_x, cell_y)
+                if not country_spatial_index.has(key):
+                    country_spatial_index[key] = []
+                country_spatial_index[key].append(shape_index)
 
 func _build_geo_ring(coordinates: Array) -> PackedVector2Array:
     var ring := PackedVector2Array()
@@ -403,7 +424,11 @@ func _is_zoom_out_button(point: Vector2) -> bool:
 
 func _select_country_at(screen_position: Vector2) -> void:
     var world := _screen_to_world(screen_position)
-    for shape in country_shapes:
+    var cell_x := floori((world.x + 180.0) / PICK_GRID_DEGREES)
+    var cell_y := floori((world.y + 90.0) / PICK_GRID_DEGREES)
+    var candidates: Array = country_spatial_index.get(_spatial_cell_key(cell_x, cell_y), [])
+    for shape_index in candidates:
+        var shape: Dictionary = country_shapes[shape_index]
         var bounds: Rect2 = shape["bounds"]
         if not bounds.has_point(world):
             continue
