@@ -47,3 +47,10 @@ static func map_interaction_rect(viewport: Vector2, layout: Dictionary) -> Rect2
     var top_limit := float(layout["top_margin"]) + float(layout["top_height"])
     var bottom_limit := float(layout["bottom_y"])
     return Rect2(Vector2(0.0, top_limit), Vector2(viewport.x, maxf(0.0, bottom_limit - top_limit)))
+
+static func fit_text_font_size(font: Font, text: String, max_width: float, preferred_size: int, minimum_size: int) -> int:
+    var font_size := maxi(minimum_size, preferred_size)
+    while font_size > minimum_size and font.get_string_size(
+            text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > max_width:
+        font_size -= 1
+    return font_size
