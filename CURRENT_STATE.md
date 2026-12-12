@@ -9,6 +9,7 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - This is not yet a playable strategy game: province map, simulation, AI, diplomacy, economy, and save/load are not implemented.
 
 ## Verified vs unverified
+- Android screenshot supplied 2026-12-12: world map and country information panel are visible; Turkey is highlighted/selected; on-screen zoom controls are visible. User confirms zoom-in and zoom-out work. Exact one-tap x1.2 step, pan 1:1, jitter-tap selection, pinch behavior, FPS/RAM, and debugger warnings remain unverified.
 - Repository verification: GeoJSON parses as a FeatureCollection with 177 features.
 - `project.godot`: landscape sensor orientation is set to `4`; `emulate_mouse_from_touch=false`.
 - `scripts/main.gd`: touch input is handled directly; tap-movement threshold is 12 px multiplied by UI scale; viewport resize is connected to redraw; map-scale locals use `map_scale` in the reviewed coordinate/draw functions.
