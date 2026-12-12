@@ -480,3 +480,13 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Actions run `48949917036` is in progress. Do not mark either regression test or the full workflow green until the run completes.
 - No runtime map behavior, rendering, game features, or province data changed. Godot 4.8 Android behavior and real-device layout remain unverified.
 - Exact next task: verify run `48949917036`; if green, proceed to the approved UI design-system implementation sequence (theme tokens/styles first), preserving the Admin-1 validation gate.
+
+
+## 2026-12-12 — Shared UI theme foundation
+- Added `scripts/ui_theme.gd` with centralized map, panel, control, text, accent, and warning color tokens plus reusable panel/control StyleBoxFlat factories.
+- Updated `scripts/main.gd` to consume those shared tokens and style factories; map drawing, HUD geometry, input handling, and country selection logic were not intentionally changed.
+- Added `tests/test_ui_theme.gd` and wired it into GitHub Actions.
+- Commits: theme `13c8da4042757e2658885b8adfde613d547b898a`; main integration `b60586a99b7c3f69f06558bafb2e0c9f2de5d4cf`; test `c3c5c2a8e408cb3950891bf5aedb3cd887b56eb9`; workflow `10b5c35f1e8e980ae133473c73af898804663110`.
+- Latest Actions run `48950108975` was queued at handoff. Do not claim the new theme test or full CI is green until that run completes.
+- Android visual readability, Turkish text clipping, safe-area layout, tap target size, and touch interaction still require real-device validation. This change creates shared tokens/styles only; it does not convert the HUD to Control nodes or add gameplay features.
+- Next: verify Actions run `48950108975`; then continue the approved first-pass UI sequence by adding testable reusable UI controls/panel layout without altering map interaction semantics. Preserve the Admin-1 validation gate.
