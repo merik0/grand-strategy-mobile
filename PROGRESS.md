@@ -452,3 +452,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - GitHub code commit: `d5db6546e06eaffba56b0da4f810eefc4a22522b`. Source was fetched again after write; the style helper and rounded panel styles are present.
 - Not yet verified: Godot parse/import after this change, visual result on Godot 4.8 Android, touch-target feel, and safe-area/full-screen behavior. Headless CI cannot replace phone testing.
 - Next exact task: verify the new commit's Godot CI result. If successful, continue a focused layout pass only after checking viewport math and safe-area limitations; request a phone screenshot only at the next meaningful visual checkpoint.
+
+
+## 2026-12-12 — Zoom control hitbox alignment
+- Found a mismatch after the HUD styling pass: the visible zoom controls used a 58 px scaled size, zoom-in hit testing used 58 px, but zoom-out hit testing still used 52 px.
+- Added one shared `_zoom_button_size()` helper and used it for drawing and both zoom hit-test rectangles. This removes the size mismatch without changing pan, pinch, country selection, or zoom behavior.
+- Code commit: `2588866776bdfd792b7adabd555b3126d056139f`.
+- Pending validation: inspect the Godot 4.4.1 CI result for this commit. Actual Android touch accuracy remains unverified until a device run.
