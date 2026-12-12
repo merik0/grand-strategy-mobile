@@ -450,3 +450,13 @@ This is the compact continuity note for the recent development conversation. The
 - The existing map renderer and map gesture/input path were retained; only the lower country info panel moved to native controls. No new gameplay systems or external assets were added.
 - Tests: no local Godot runtime available. GitHub Actions runs `48967316968` and `48967301078` were queued at inspection; no successful CI result or Android verification is claimed.
 - Next: verify CI, then review the whole HUD migration and test map interactions plus responsive panel display on the user's Android device at a meaningful milestone.
+
+
+## 2026-12-12 — user-reported touch fixes
+- Inspected the live input code and project settings; all five mandatory reported issues were present as described. Optional orientation support was also absent.
+- Applied the requested fixes to `project.godot` and `scripts/main.gd`: disable touch mouse emulation, add scaled 12 px tap movement threshold, keep camera pan/redraw on drag, redraw on viewport resize, and rename local map scale variables.
+- Enabled `SCREEN_SENSOR_LANDSCAPE` (`4`) rather than `SCREEN_SENSOR` (`6`) because the project remains landscape-only; verified the enum against the official Godot 4.4 DisplayServer docs.
+- Updated the workflow's settings assertion. Commits: `a4fa315b3b48185152470cab5fee2db0cc30368f`, `f246203f7dc011da5e23faade8816e16fc9b6c13`, `c891ff1019f0db028d64c1089bdbfbd5ef5914cd`.
+- No runtime or Android tests run. GitHub Actions was queued at the time of the last check. The five requested phone checks remain open.
+- Did not change polygon triangulation or pinch zoom-center logic; these are only listed for observation. No new gameplay features were added.
+- Next: verify Actions; then complete the single consolidated Android input/debugger check before resuming HUD polish.
