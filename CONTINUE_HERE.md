@@ -434,3 +434,9 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Code commit: f0e365e7abb6e2da93b8ec9b1609fd70457931f7.
 - _safe_area_insets(viewport) reads the display safe rectangle and converts its margins to viewport coordinates. Shared HUD layout applies safe margins independently on all four sides; map tap area respects the top inset.
 - CI run 48948393838 was still running at handoff. Verify its final result. Physical Android testing is still required to confirm actual notch/system-bar behavior.
+
+
+## Latest map performance pass — cached boundary outlines (2026-12-12)
+- Code commit: `cfb1b3f675965bc10fd2786aa5c9c28de3c19e3a`.
+- Exterior and interior ring closed-outline arrays are now built once during country-shape loading, then reused by `_draw()`; no map geometry or interaction behavior was intentionally changed.
+- Check CI for this commit. Real Android frame-time/memory profiling remains outstanding; do not claim a measured speedup.
