@@ -287,7 +287,7 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     draw_line(Vector2(content_left, bottom_y + 32.0 * s),
         Vector2(info_panel.end.x - 14.0 * s, bottom_y + 32.0 * s), PANEL_EDGE, maxf(1.0, s))
 
-    var country_label := "Haritadan bir ülke seç"
+    var country_label := "Ülke seçilmedi"
     var iso_label := ""
     var continent_label := ""
     if not selected_country.is_empty():
