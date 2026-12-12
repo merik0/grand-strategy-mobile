@@ -555,3 +555,11 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Follow-up fix `12be6b16969f9bea9c8f13e919f29fea82727c5d` sets actual HBox stretch ratios to match the 66/34 wide-layout text-width calculation.
 - CI runs `48967316968` and `48967301078` were queued at last check; no successful result is confirmed. No Godot runtime or Android test has been performed after the native Control migration.
 - Next exact task: verify CI on the native panel commits; then continue the approved first-pass HUD migration without changing map tap, drag, pinch, zoom, or Admin-1 validation gate.
+
+
+## 2026-12-12 — Native title and zoom controls handoff
+- The top title strip and two zoom-control visuals have now also moved from `_draw()` to native Controls in `scripts/mobile_hud_controls.gd`. The lower country panel remains native in `scripts/country_info_panel.gd`.
+- `scripts/main.gd` instantiates the overlay on CanvasLayer 2 and updates its layout from the existing `UI_LAYOUT` geometry. Zoom Buttons ignore GUI mouse handling by design; existing `_input()` tap hit-testing still owns zoom actions. Map rendering, country selection, pan, and pinch paths remain unchanged.
+- Commits: `99257b7a847c08d6496c92a46c72b5d84d016cd3`, `4749a1013658457d6d43a4502f641ed41a0cf874`.
+- Actions run `48967761309` (latest) and prior native panel runs remain queued. No CI success or Android runtime check is confirmed.
+- Next exact task: verify native HUD parsing/layout through a successful Godot validation run; then do one meaningful Android check of panel spacing, title/subtitle, zoom taps, map tap, drag, and pinch.
