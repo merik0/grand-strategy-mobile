@@ -622,3 +622,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Commit: `13cd495d08b50c0f47192e568a63c439e4b59045`.
 - This is a small usability copy change only; selection and gesture code are unchanged. Latest CI run `48957758119` was queued at last check, so validation is not yet confirmed.
 - Next: verify current Actions status and inspect the rendered HUD on Android after CI. Do not claim a visual/device pass based on headless tests alone.
+
+
+## 2026-12-12 — CI queue investigation and workflow noise reduction
+- Inspected Actions run `48957977087` and its job `validate`: both were still `queued`, not running or failed. The workflow is enabled and uses `ubuntu-latest`; the available run/job response does not expose a more specific runner-side cause, so this is reported as a GitHub Actions queue delay rather than a code failure.
+- Identified avoidable queue amplification: each separate Markdown progress-document commit triggers the same Godot validation workflow even though those commits do not change project code.
+- Updated `.github/workflows/godot-validation.yml` so push and pull-request events consisting only of Markdown/doc changes are ignored; manual `workflow_dispatch` remains available. Workflow commit: `bb278c87b8096fb6c4123c71c6b9e1a774cfb89c`.
+- This is a CI efficiency adjustment, not evidence that tests pass. Existing queued runs are not cancelled by this change; the next non-documentation code push or a manual run will provide a meaningful validation attempt.
+- No game code, features, map data, or UI behavior changed. Next: wait for/trigger one relevant code-validation run, inspect its actual job result, then resume the planned UI refactor.
