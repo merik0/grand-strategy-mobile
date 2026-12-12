@@ -11,12 +11,15 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=0
+window/handheld/orientation=6
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
 
+[input_devices]
+pointing/emulate_mouse_from_touch=false
+
 [input]
-# Android pinch-to-zoom gesture support is enabled below.
+# Touch input is handled directly; mouse emulation from touch is disabled above.
