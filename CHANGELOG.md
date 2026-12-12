@@ -171,3 +171,9 @@
 - Documented the user-confirmed timing for major UI design: begin the main visual system in Milestone 2, develop approved system panels alongside Milestone 3 systems, and complete mobile/accessibility/localization/performance polish in Milestone 4.
 - Clarified that the current country info card is a basic prototype, not final UI; Milestone 0/1 remains focused on map/HUD foundation and verification.
 - No gameplay scope, code, runtime data, assets, dependencies, or architecture changed.
+
+
+## 2026-12-12 — Inclusive country picking bounds
+- Fixed country hit-test prefiltering so maximum longitude/latitude edges are not discarded by Rect2.has_point() half-open semantics.
+- Added a headless regression test for rectangle edges and outside points, and added it to CI.
+- Commits: code b93bb8f, test f7b55de, workflow 7816846.
