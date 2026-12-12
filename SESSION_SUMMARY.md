@@ -442,3 +442,11 @@ This is the compact continuity note for the recent development conversation. The
 - Commit: `13cd495d08b50c0f47192e568a63c439e4b59045`.
 - This is a small usability copy change only; selection and gesture code are unchanged. Latest CI run `48957758119` was queued at last check, so validation is not yet confirmed.
 - Next: verify current Actions status and inspect the rendered HUD on Android after CI. Do not claim a visual/device pass based on headless tests alone.
+
+
+## 2026-12-12 — Native country panel implementation
+- Reviewed project rules, handoff, approved feature scope, UI theme/layout helpers, main scene, map renderer/input, and current CI workflow before continuing.
+- Added a native Control-based country info panel (commits `eab2909861f64b4c413b70c255d764a4d27f2df1` and `2f5bff7270001c8751f475d3cbb779f22e0641f8`) and corrected wide-panel column stretch ratios (`12be6b16969f9bea9c8f13e919f29fea82727c5d`).
+- The existing map renderer and map gesture/input path were retained; only the lower country info panel moved to native controls. No new gameplay systems or external assets were added.
+- Tests: no local Godot runtime available. GitHub Actions runs `48967316968` and `48967301078` were queued at inspection; no successful CI result or Android verification is claimed.
+- Next: verify CI, then review the whole HUD migration and test map interactions plus responsive panel display on the user's Android device at a meaningful milestone.
