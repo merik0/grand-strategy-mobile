@@ -393,3 +393,12 @@ This is the compact continuity note for the recent development conversation. The
 - The new workflow has been queued by the latest push; do not claim success until it completes. The existing previous workflow run was still in progress at the last check.
 - This is a layout refactor, not a visual HUD redesign. No new game systems, map data, external assets, or Admin-1 runtime data were added. Real Android layout and gesture testing remain outstanding.
 - Next: verify the newest CI run, then continue the country information panel's visual hierarchy/typography while keeping the map interaction layer unchanged. Full device testing can follow after the first UI pass, with incremental automated checks retained.
+
+
+## 2026-12-12 — Country information panel visual hierarchy
+- Refined the existing drawn HUD in `scripts/main.gd`: compact title strip with a restrained accent marker; country information panel now has a clear section label, divider, larger selected-country name, and supporting ISO3/continent metadata.
+- Added a width-aware country-name font-size reduction down to a readable floor to reduce clipping on narrow landscape viewports. Existing panel geometry, zoom hit regions, map rendering, and selection/pan/pinch input paths were not changed.
+- Commit: `64d6f2d8f062c5303946187493e4c66e14073e57`.
+- This is the first visual hierarchy pass only; no new gameplay data or mechanics were added. Turkish glyph coverage and actual clipping/readability still need Android device review.
+- The prior Actions run `48953315868` was queued when last checked; the new HUD commit triggers another run. Do not mark CI green until the latest run completes.
+- Next: verify CI for the latest commit, then review panel fit and interaction exclusion on narrow landscape layouts; continue the planned country panel polish without importing Admin-1 data.
