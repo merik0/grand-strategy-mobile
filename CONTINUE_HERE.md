@@ -422,3 +422,9 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Code commit: `2d5c7a25169bcd3c3b5a9c2a14722e67f698a425`.
 - The existing country panel now has a subtle gold side accent and clearer title / country / metadata hierarchy, using only existing country name, ISO3 and continent fields.
 - Godot 4.4.1 headless CI passed (run 48948062761). Device-specific text fit and safe areas remain unverified.
+
+
+## Latest responsive HUD pass — narrow landscape header (2026-12-12)
+- Code commit: `d97764507baee9f059f2c4482e2b400e4e6a813e`.
+- Narrow landscape widths now use a compact header without the secondary right-side label; country hint/metadata wording is shorter to reduce clipping risk.
+- CI run 48948271675 was in progress when recorded; verify its final result. Real Android viewport, safe-area, and typography tests remain outstanding.
