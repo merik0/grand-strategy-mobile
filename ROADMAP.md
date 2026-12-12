@@ -275,3 +275,10 @@ This section clarifies the order and timing of visual design work within the exi
 - Commit: `13cd495d08b50c0f47192e568a63c439e4b59045`.
 - This is a small usability copy change only; selection and gesture code are unchanged. Latest CI run `48957758119` was queued at last check, so validation is not yet confirmed.
 - Next: verify current Actions status and inspect the rendered HUD on Android after CI. Do not claim a visual/device pass based on headless tests alone.
+
+
+## 2026-12-12 — Native HUD migration progress
+- [x] Move the lower country information panel to native responsive Godot Controls (implementation present; CI/device validation pending).
+- [x] Move the top title strip and zoom-control visuals to native responsive Godot Controls (implementation present; CI/device validation pending).
+- [ ] Verify the complete native HUD in Godot CI and on Android; confirm title, panel, zoom taps, map selection, pan, and pinch.
+- These are implementation checkboxes only, not test-completion claims. Milestone 1 Android verification remains open.
