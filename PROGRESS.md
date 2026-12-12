@@ -636,3 +636,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Changed the default country-name line from `Haritadan bir ülke seç` to `Ülke seçilmedi`. The secondary hint remains `Seçmek için haritaya dokun`, avoiding two nearly identical instructions while keeping the next action explicit.
 - Code commit: `4c54940b3e41eeed6f8762d36b4522c57a7c68a9`.
 - This is a copy-only HUD adjustment. No map selection, camera, zoom, country data, or game rules changed. A code push has triggered a fresh GitHub Actions validation run; its result must be checked before calling the change validated.
+
+
+## 2026-12-12 — Native country panel column allocation fix
+- Added actual HBox stretch ratios to `scripts/country_info_panel.gd` so the wide panel's name/metadata columns use the same 66/34 allocation assumed by the responsive text-width calculation; narrow layouts retain a single expanding name column.
+- Code commit: `12be6b16969f9bea9c8f13e919f29fea82727c5d`.
+- This is a focused layout correction; map rendering and touch input were not changed. No Godot runtime or Android test has been run for this commit. Actions runs for the preceding native-panel commits remain queued.
+- Next: obtain a meaningful CI run/result for the native panel, then inspect the panel at multiple landscape widths and verify map tap/drag/pinch behavior on device.
