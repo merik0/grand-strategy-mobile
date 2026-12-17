@@ -165,3 +165,12 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - The run log confirms Godot loads `~/.config/godot/editor_settings-4.4.tres`, while the workflow had been writing `editor_settings-4.tres`. Therefore the configured Android SDK and Java paths were not being written to the file Godot actually loads. This is a concrete CI configuration mismatch, replacing the earlier unproven signing hypothesis.
 - Workflow fix committed as `8d940e3c078f0beeacc839fae42635fbb401bb16`: write the settings to `editor_settings-4.4.tres`, print that file for diagnostics, and print the effective `package/signed` field alongside the temporary debug-keystore fields. Only the runner's temporary preset is changed; the repository's project preset and game code are untouched.
 - Workflow remains manual-only (`workflow_dispatch`). A new manual run on this commit is required to verify the fix. Do not claim APK success until export, APK non-empty check, signature verification, and artifact upload all pass.
+
+
+## Android APK export follow-up #7 (2026-12-17)
+
+- Manual Android debug APK run #8: run `50128650429`, head commit `ec9ad2d5a9e00a9e04e1261ab8123cdd49afa302`, completed with failure. The log confirms Godot 4.4.1 successfully loaded `~/.config/godot/editor_settings-4.4.tres` (`EditorSettings: Load OK!`) and printed the expected Android SDK and Java paths. Temporary debug keystore fields were also injected. No artifact was uploaded.
+- Run #8 installed only platform-tools, Android platform 35, and build-tools 35.0.0. The official Godot 4.4 Android export guide lists additional SDK components: CMake 3.10.2.4988404 and NDK r23c (23.2.8568313), as well as platform-tools, build-tools, and an Android platform. This is the next concrete missing dependency to test; the run log itself did not print the individual validation error.
+- Workflow commit `8bfca85d0ab17584924eb5ffa531b28fe770cb03` adds those exact CMake and NDK packages and asserts their directories exist before export. It also keeps the temporary debug export signing enabled (reverts the prior unverified `package/signed=false` experiment). No game code or committed project export preset was changed.
+- Official reference: Godot 4.4 Android export setup https://docs.godotengine.org/en/4.4/tutorials/export/exporting_for_android.html.
+- Workflow remains manual-only. A new manual run is required to verify this change. Do not claim success until APK export, non-empty file check, apksigner verification, and artifact upload all pass.
