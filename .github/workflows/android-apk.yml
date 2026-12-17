@@ -48,7 +48,7 @@ jobs:
           cp -a /tmp/templates/templates/. "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
           godot --version
           mkdir -p "$HOME/.config/godot"
-          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          cat > "$HOME/.config/godot/editor_settings-4.4.tres" <<EOF
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
@@ -57,6 +57,8 @@ jobs:
           EOF
           echo "Godot Android SDK setting: $ANDROID_HOME"
           echo "Godot Java SDK setting: $JAVA_HOME"
+          echo "EditorSettings file contents:"
+          cat "$HOME/.config/godot/editor_settings-4.4.tres"
       - name: Configure temporary CI debug signing
         run: |
           mkdir -p "$HOME/.android"
@@ -81,7 +83,7 @@ jobs:
               s = s.replace(old, new, 1)
           p.write_text(s)
           PY
-          grep -E '^keystore/debug(_user|_password)?=' export_presets.cfg
+          grep -E '^(keystore/debug(_user|_password)?|package/signed)=' export_presets.cfg
       - name: Import project and export debug APK
         timeout-minutes: 10
         run: |
