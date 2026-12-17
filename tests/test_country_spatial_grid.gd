@@ -11,9 +11,9 @@ func _initialize() -> void:
         return
 
     var map = main_script.new()
-    map.country_shapes = [
+    map.country_shapes.assign([
         {"bounds": Rect2(Vector2(0.0, 0.0), Vector2(15.0, 15.0))}
-    ]
+    ])
     map._build_country_spatial_index()
     for cell_x in [12, 13]:
         for cell_y in [6, 7]:
@@ -27,9 +27,9 @@ func _initialize() -> void:
     if not TestCheck.check(self, not map.country_spatial_index.has("12:5"), "spatial grid excludes cell above bounds"):
         return
 
-    map.country_shapes = [
+    map.country_shapes.assign([
         {"bounds": Rect2(Vector2(-180.0, -90.0), Vector2(360.0, 180.0))}
-    ]
+    ])
     map._build_country_spatial_index()
     if not TestCheck.check(self, map.country_spatial_index.has("0:0"), "spatial grid includes first world cell"):
         return
@@ -40,9 +40,9 @@ func _initialize() -> void:
     if not TestCheck.check(self, map.country_spatial_index["24:12"].has(0), "last world cell references country"):
         return
 
-    map.country_shapes = [
+    map.country_shapes.assign([
         {"bounds": Rect2(Vector2(-220.0, -120.0), Vector2(440.0, 240.0))}
-    ]
+    ])
     map._build_country_spatial_index()
     if not TestCheck.check(self, map.country_spatial_index.has("0:0"), "out-of-world bounds clamp to first cell"):
         return

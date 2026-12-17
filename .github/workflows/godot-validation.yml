@@ -11,7 +11,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,19 +24,26 @@ jobs:
       - name: Validate project import and scripts
         run: godot --headless --editor --path . --quit
       - name: Test inclusive country picking bounds
-        run: godot --headless --path . --script res://tests/test_country_bounds.gd
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_country_bounds.gd
       - name: Test country spatial-grid edge coverage
-        run: godot --headless --path . --script res://tests/test_country_spatial_grid.gd
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_country_spatial_grid.gd
       - name: Test shared UI theme tokens and styles
-        run: godot --headless --path . --script res://tests/test_ui_theme.gd
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_ui_theme.gd
       - name: Test responsive HUD layout and safe areas
-        run: godot --headless --path . --script res://tests/test_ui_layout.gd
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_ui_layout.gd
       - name: Test responsive country information panel layout
-        run: godot --headless --path . --script res://tests/test_country_info_layout.gd
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_country_info_layout.gd
       - name: Test map interaction region against HUD
-        run: godot --headless --path . --script res://tests/test_map_interaction_region.gd
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_map_interaction_region.gd
       - name: Test responsive country panel text sizing
-        run: godot --headless --path . --script res://tests/test_panel_text_sizing.gd
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_panel_text_sizing.gd
       - name: Validate landscape display and touch input settings
         run: |
           python3 - <<'PY'
