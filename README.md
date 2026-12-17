@@ -36,4 +36,4 @@ Every AI session must first read and obey AI_SESSION_PROTOCOL.md, including its 
 Before making changes, every new contributor or AI session must read MASTER_PROJECT_RULES.md, PROGRESS.md, ROADMAP.md, GAME_FEATURES.md, TECH_STACK.md, and ASSET_SOURCES.md, then inspect the actual repository and diffs.
 
 ## Android test APK
-A manual-only GitHub Actions workflow named **Android debug APK** is available to build a debug-signed arm64 APK of the current world-map prototype. It is not a completed strategy game or Play Store release. The workflow has not yet been run; an APK is not available until the workflow finishes successfully and uploads its artifact.
+A manual-only GitHub Actions workflow named **Android debug APK** built and verified the arm64 debug APK in run [#12](https://github.com/merik0/grand-strategy-mobile/actions/runs/50135318464) on 2026-12-17. Artifact: `GrandStrategyMobile-debug-apk` (~25.5 MiB; 7-day retention). This is a test build of the current country-map prototype, not a completed strategy game or Play Store release. APK signature verification passed; installation and gameplay on a physical Android device remain unverified.
