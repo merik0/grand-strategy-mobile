@@ -142,3 +142,10 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - The run log confirms the temporary keystore fields were populated in `export_presets.cfg`, so the previous signing-field diagnosis was insufficient. The log also shows no configured Android SDK/Java SDK paths in the workflow's Godot EditorSettings setup. Godot 4.4 Android export requires both `export/android/android_sdk_path` and `export/android/java_sdk_path` in Editor Settings (official docs: https://docs.godotengine.org/en/4.4/tutorials/export/exporting_for_android.html).
 - Workflow fix committed as `19fa14efebeb8c1afbc3401cf58bd6e743b7020e`: create the Godot 4.4 editor settings resource in the runner's config directory with the installed Android SDK and Java 17 paths. This is a CI-only environment configuration; no project feature or game code was changed.
 - Next step: manually run the Android debug APK workflow again. Workflow remains `workflow_dispatch` only; no automatic triggers were enabled. Do not claim APK success until export, signature verification, and artifact upload all pass.
+
+
+## Android APK export follow-up #4 (2026-12-17)
+
+- Manual Android debug APK run #5: run `50126967338`, head commit `c76bad8ed67eea76dd08809b9a22dfe61c469ab2`, failed at the Godot Android export step. Android SDK, Java 17, Godot 4.4.1/templates, and temporary signing setup completed; export again reported generic preset configuration errors. No APK artifact was uploaded.
+- Workflow commit `fd1b71e6cd8b321a4b8d0377736f6df95b1e1a3d` corrects the Godot 4 editor settings filename from `editor_settings-4.4.tres` to `editor_settings-4.tres`, so the configured Android SDK and Java paths are loaded by Godot 4.4. This is a CI-only configuration change.
+- Workflow remains manual-only. Next step is one new manual run on the latest commit; do not claim success until export, apksigner verification, and artifact upload all pass.
