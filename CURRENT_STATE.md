@@ -127,3 +127,10 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - The new workflow commit has not yet been run. The available GitHub connection can read workflow runs and rerun failed jobs but does not expose workflow_dispatch. A new manual run is therefore required from Actions → Android debug APK → Run workflow.
 - Do not claim APK success until a new run completes successfully, the APK exists, signature verification succeeds, and the artifact is present.
 
+## Android APK export follow-up #2 (2026-12-17)
+
+- Manual Android debug APK run #3: run `50126245080`, commit `72524168d17fcd37b873787f1bc44a96a2928f8e`, failed during Godot export. SDK installation, Godot 4.4.1/templates, and temporary debug keystore generation all completed. Export still reported generic Android preset configuration errors; no APK artifact was produced.
+- Diagnosis: the prior workflow populated Godot EditorSettings and environment variables, but left the Android preset's own `keystore/debug`, `keystore/debug_user`, and `keystore/debug_password` fields empty. This is the leading cause, not yet independently confirmed.
+- Workflow commit `7511947b8096f78c4b5dfc93575a43b9d41a229c` now generates a temporary CI debug keystore and injects its path/alias/password directly into the checked-out `export_presets.cfg` during the job (not committed to the repository), then prints the configured preset fields before export.
+- Next: manually run Android debug APK workflow again. Only call it successful after APK exists, apksigner verification passes, and artifact upload succeeds. Workflow remains manual-only.
+
