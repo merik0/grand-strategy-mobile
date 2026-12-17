@@ -186,3 +186,13 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Next: manually run the Android debug APK workflow on the latest main commit. If it succeeds, confirm APK non-empty check, apksigner verification, and uploaded artifact before treating the APK as available. Until then, APK is still unverified and no successful export is claimed.
 
 - Workflow integrity follow-up: while adding the ETC2/ASTC preflight, a malformed shell line was detected during read-back before any new workflow run. The Android export step was rewritten cleanly and read back to verify the full command sequence and artifact-upload block. Repair commit: `143c2d08d07d01fab675d2dbae5bace9c0059704`. Latest main now includes both the project setting and the corrected preflight; no workflow has yet run against this commit.
+
+
+## Android debug APK export SUCCESS (2026-12-17)
+
+- Run #12 completed successfully: `50135318464`, commit `88bde8558395999b42af717ddf3cae691f22cf62`.
+- All workflow steps passed, including Android SDK/NDK/CMake setup, Godot 4.4.1 and Android templates, temporary debug signing, project import, Android debug export, APK non-empty check, signature verification, and artifact upload.
+- APK: `GrandStrategyMobile-debug-apk`, artifact ID `17155005581`, size 26,752,614 bytes (~25.5 MiB), SHA-256 `29a9e41701b30e62eb5223119bdb640c3373b5bc486d0ecf6541c2f10f0df43a`. Artifact expires 2026-12-24 19:14:16 UTC.
+- apksigner output: `Verifies`; v1, v2, and v3 signatures true; one signer. v3.1, v4 and SourceStamp false (not required for this debug APK).
+- Artifact is a CI debug APK, not a Play Store/release-signed build. It has not yet been installed or visually/gameplay tested on a device. APK generation and signature are verified; in-device launch and gameplay remain unverified.
+- Download through the run's Actions artifacts section: https://github.com/merik0/grand-strategy-mobile/actions/runs/50135318464 .
