@@ -474,7 +474,9 @@ This is the compact continuity note for the recent development conversation. The
 - Automatic push/PR triggers remain disabled. No Android runtime/export/performance verification has been performed.
 - Next: one consolidated Android device check, then continue Admin-1 source and geometry validation without importing unverified province data.
 
-## 2026-12-17 — Android APK pipeline prepared
-- Added an Android debug export preset and a manual GitHub Actions build workflow.
-- The workflow uses Godot 4.4.1 matching templates, Java 17, Android SDK, ephemeral debug signing, APK signature verification, and a 7-day artifact.
-- Not yet run; no APK is available or verified at this checkpoint.
+## 2026-12-17 — Android APK pipeline completed
+- Added an Android debug export preset and manual GitHub Actions build workflow.
+- Run #12 completed successfully: Godot 4.4.1/templates, Java 17, Android SDK/NDK/CMake, project import, debug APK export, non-empty check, apksigner verification, and artifact upload all passed.
+- Artifact `GrandStrategyMobile-debug-apk`, ID `17155005581`, ~25.5 MiB; SHA-256 `29a9e41701b30e62eb5223119bdb640c3373b5bc486d0ecf6541c2f10f0df43a`.
+- It is a debug test APK, not a release build. Physical Android installation, launch, touch/UI and performance checks remain open.
+- Next: one consolidated phone check, then resume Admin-1 validation without importing unverified province geometry.
