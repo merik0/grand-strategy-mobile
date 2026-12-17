@@ -174,3 +174,13 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Workflow commit `8bfca85d0ab17584924eb5ffa531b28fe770cb03` adds those exact CMake and NDK packages and asserts their directories exist before export. It also keeps the temporary debug export signing enabled (reverts the prior unverified `package/signed=false` experiment). No game code or committed project export preset was changed.
 - Official reference: Godot 4.4 Android export setup https://docs.godotengine.org/en/4.4/tutorials/export/exporting_for_android.html.
 - Workflow remains manual-only. A new manual run is required to verify this change. Do not claim success until APK export, non-empty file check, apksigner verification, and artifact upload all pass.
+
+
+## Android APK export diagnosis — ETC2/ASTC setting (2026-12-17)
+
+- Root cause of the repeated blank Android preset validation error is now identified in Godot 4.4.1 source: `EditorExportPlatformAndroid::has_valid_project_configuration()` rejects Android export when `ResourceImporterTextureSettings::should_import_etc2_astc()` is false. In headless command-line mode, this version does not append a useful explanatory message, which matches the blank error in run #9. The check is implemented in Godot 4.4.1 source files `platform/android/export/export_plugin.cpp` and `editor/import/resource_importer_texture_settings.cpp`.
+- The project was using the default host-dependent behavior; the Ubuntu CI runner does not prefer ETC2/ASTC, so the setting evaluated false. This explains why SDK, Java, NDK, CMake, templates, and signing setup all succeeded while the preset still failed.
+- Applied project setting in `project.godot`: `rendering/textures/vram_compression/import_etc2_astc=true`. This enables Android-compatible ETC2/ASTC texture import; it does not change gameplay logic or the game feature scope.
+- Added a workflow preflight check in `.github/workflows/android-apk.yml` to fail clearly if that setting is missing, before Godot export begins.
+- Commits: project setting `106f9dd1a2ecd1bec56c68c6965514b8dbeccbd5`; workflow preflight `e5ccf4f88927d3a196887cf1b4484cdf505be1c1`.
+- Next: manually run the Android debug APK workflow on the latest main commit. If it succeeds, confirm APK non-empty check, apksigner verification, and uploaded artifact before treating the APK as available. Until then, APK is still unverified and no successful export is claimed.
