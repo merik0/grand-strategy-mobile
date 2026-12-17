@@ -206,3 +206,9 @@
 
 ## 2026-12-17 — Android debug export preparation
 - Added Android debug export preset and manual-only APK build workflow.
+
+
+## 2026-12-17 — Android debug APK export verified
+- Resolved Godot 4.4.1 Android export validation by enabling ETC2/ASTC texture import for Android and adding a workflow preflight.
+- GitHub Actions run #12 completed successfully. APK non-empty check, apksigner verification (v1/v2/v3), and artifact upload passed.
+- Artifact: `GrandStrategyMobile-debug-apk`, ID `17155005581`, ~25.5 MiB, 7-day retention. Debug build only; physical-device runtime remains unverified.
