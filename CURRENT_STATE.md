@@ -98,3 +98,9 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Landscape/touch settings, country map schema, and JSON validation passed.
 - Automatic `push` and `pull_request` triggers remain disabled. Do not restore them without explicit approval.
 - Run URL: https://github.com/merik0/grand-strategy-mobile/actions/runs/49986703652
+
+## Manual validation checkpoint — 2026-12-17
+- GitHub Actions Godot Validation run #432 (`49986703652`) for commit `511f4417ecf8711a9f63b57954b80375e862f982` completed with conclusion `success`. The manually dispatched run completed all workflow steps, including Godot 4.4.1 import/script validation and all seven GDScript tests; spatial-grid edge coverage passed.
+- Both workflows remain manual-only (`workflow_dispatch`); automatic `push`/`pull_request` triggers have not been restored.
+- No Android APK export or current-device runtime/performance test has been completed. The next gate is one consolidated Android check of landscape HUD readability, zoom buttons, country tap selection, one-finger pan, two-finger pinch/release, and debugger errors/warnings. Record the exact installed Godot version. Do not ask for repeated small checks.
+- After the device gate, resume the first unfinished roadmap dependency: Admin-1 source/archive provenance and full topology/parent-code validation. Do not import province geometry until all data gates are satisfied.
