@@ -157,3 +157,11 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - The verbose export log still gives only Godot's generic preset configuration error; it does not enumerate the invalid setting. The committed preset has `package/signed=true` but no release keystore configured; only the debug keystore is populated by CI. Leading hypothesis: release signing is being required/validated for this debug job. This is not proven by the log.
 - Workflow commit `c13cdf868794a4473f0d339e1af000d0c3143a33` changes `package/signed=true` to `package/signed=false` only in the temporary runner copy of `export_presets.cfg`, leaving the repository's preset untouched. Debug export should use the debug keystore configured above. The workflow remains manual-only.
 - Next: manually run latest Android debug APK workflow. Do not claim success until export, APK non-empty check, apksigner verification, and artifact upload all pass.
+
+
+## Android APK export follow-up #6 (2026-12-17)
+
+- Manual Android debug APK run #7: run `50128137781`, head commit `679a1dfc07bd5134f960b47c7fded51e049b384c`, completed with failure. Java 17, Android SDK/platform 35/build-tools 35.0.0, Godot 4.4.1/templates, and temporary debug-keystore generation all succeeded. Godot's Android export preset validation still failed; APK export and artifact upload were skipped. No APK exists.
+- The run log confirms Godot loads `~/.config/godot/editor_settings-4.4.tres`, while the workflow had been writing `editor_settings-4.tres`. Therefore the configured Android SDK and Java paths were not being written to the file Godot actually loads. This is a concrete CI configuration mismatch, replacing the earlier unproven signing hypothesis.
+- Workflow fix committed as `8d940e3c078f0beeacc839fae42635fbb401bb16`: write the settings to `editor_settings-4.4.tres`, print that file for diagnostics, and print the effective `package/signed` field alongside the temporary debug-keystore fields. Only the runner's temporary preset is changed; the repository's project preset and game code are untouched.
+- Workflow remains manual-only (`workflow_dispatch`). A new manual run on this commit is required to verify the fix. Do not claim APK success until export, APK non-empty check, signature verification, and artifact upload all pass.
