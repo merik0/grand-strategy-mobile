@@ -291,3 +291,11 @@ This section clarifies the order and timing of visual design work within the exi
 - [x] Rename local map scale variables to avoid shadowing `Node2D.scale` (implementation present; validation pending).
 - [x] Enable sensor-based reverse landscape orientation while remaining landscape-only (implementation present; validation pending).
 - [ ] Verify CI and perform consolidated Android input/debugger checks. No test completion is implied by the implementation checkboxes.
+
+
+## 2026-12-17 — Android export milestone evidence
+- [x] Configure a manual-only Android arm64 debug APK export workflow.
+- [x] Build APK with Godot 4.4.1 and matching templates; verify non-empty APK and debug signature; upload artifact (Actions run #12, success).
+- [ ] Install and verify launch, landscape layout, map rendering, touch selection/pan/pinch, and zoom controls on a physical Android device.
+- [ ] Complete Admin-1 source provenance, topology, and parent-code review before any province geometry import.
+- Note: this APK is a debug test build of the existing map prototype. It is not a playable full grand-strategy game or Play Store release.
