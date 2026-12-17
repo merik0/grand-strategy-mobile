@@ -196,3 +196,14 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - apksigner output: `Verifies`; v1, v2, and v3 signatures true; one signer. v3.1, v4 and SourceStamp false (not required for this debug APK).
 - Artifact is a CI debug APK, not a Play Store/release-signed build. It has not yet been installed or visually/gameplay tested on a device. APK generation and signature are verified; in-device launch and gameplay remain unverified.
 - Download through the run's Actions artifacts section: https://github.com/merik0/grand-strategy-mobile/actions/runs/50135318464 .
+
+
+## Session handoff — 2026-12-17 22:17 +03
+
+- Confirmed latest successful Android debug APK: Actions run #12 `50135318464`, commit `88bde8558395999b42af717ddf3cae691f22cf62`; export, APK non-empty check, apksigner verification, and artifact upload all passed.
+- Artifact `GrandStrategyMobile-debug-apk`, ID `17155005581`, 26,752,614 bytes (~25.5 MiB), SHA-256 `29a9e41701b30e62eb5223119bdb640c3373b5bc486d0ecf6541c2f10f0df43a`; expires 2026-12-24 19:14:16 UTC. Debug-only arm64 APK, not Play Store/release signed.
+- Reconciled stale status in README, TECH_STACK, PROGRESS, ROADMAP, CHANGELOG, CONTINUE_HERE, and SESSION_SUMMARY. No game feature/code changes in this documentation pass.
+- Tests actually confirmed: Godot Validation #432 success (seven GDScript tests with Godot 4.4.1); Android export run #12 success including signature verification. Not tested: install/launch on device, map rendering, landscape layout, touch controls, performance, full game simulation.
+- Current phase: Milestone 0/1 map foundation. The repository is still an early country-map prototype, not yet a playable grand-strategy game.
+- Exact next task: install the APK on the Android phone and perform one consolidated launch/map/touch check. After that, continue the Admin-1 provenance/topology/parent-code validation gate; do not import province geometry before review.
+- No user decision required for the next verification step. Keep CI workflows manual-only; do not re-enable automatic triggers.
