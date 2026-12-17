@@ -466,3 +466,10 @@ This is the compact continuity note for the recent development conversation. The
 - Follow-up live-file verification caught that orientation had not actually been changed earlier despite documentation saying it was. Fixed `project.godot` to `window/handheld/orientation=4` and verified the saved file; commit `5da5e8826951e662ab03c9a60f792b57178d3c54`.
 - Rechecked touch emulation setting, scaled tap threshold, viewport resize redraw, and local map scale naming. Implementations are present, but not runtime-tested.
 - Actions run `48968864064` remains queued. No CI success or Android validation is claimed. The next step remains CI verification followed by the five requested phone checks; no new UI/features until then.
+
+## 2026-12-17 — manual Godot CI passes
+- User manually dispatched Godot Validation. Run #432 completed successfully: https://github.com/merik0/grand-strategy-mobile/actions/runs/49986703652
+- The spatial-grid runtime failure was fixed with typed-array `.assign()` at all three test sites. All seven GDScript test steps passed under CI Godot 4.4.1.
+- Added a fail-fast test runner with captured output, `SCRIPT ERROR` rejection, required `OK:` success marker, and a 120-second timeout; each test step also has a 2-minute CI timeout.
+- Automatic push/PR triggers remain disabled. No Android runtime/export/performance verification has been performed.
+- Next: one consolidated Android device check, then continue Admin-1 source and geometry validation without importing unverified province data.
