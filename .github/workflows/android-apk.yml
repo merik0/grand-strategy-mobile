@@ -62,13 +62,21 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           export/android/android_sdk_path = "$ANDROID_HOME"
           export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
           EOF
       - name: Import project and export debug APK
         timeout-minutes: 10
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /home/runner/.android/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p build
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -d "$ANDROID_HOME/platforms/android-35"
           godot --headless --editor --path . --quit
-          godot --headless --path . --export-debug "Android" build/GrandStrategyMobile-debug.apk
+          godot --headless --verbose --path . --export-debug "Android" build/GrandStrategyMobile-debug.apk
           test -s build/GrandStrategyMobile-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose build/GrandStrategyMobile-debug.apk
       - name: Upload debug APK
