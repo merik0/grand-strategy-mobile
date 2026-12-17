@@ -198,3 +198,8 @@
 - Updated CI assertions for touch emulation and orientation settings.
 - Commits: `a4fa315b3b48185152470cab5fee2db0cc30368f`, `f246203f7dc011da5e23faade8816e16fc9b6c13`, `c891ff1019f0db028d64c1089bdbfbd5ef5914cd`.
 - Static inspection only; Godot CI and Android verification remain pending. Polygon triangulation and pinch zoom-center behavior were deliberately left unchanged.
+
+## 2026-12-17 — spatial-grid test and CI hang protection
+- Fixed all three typed-array assignments in the spatial-grid test using `Array[Dictionary].assign()`.
+- Added a captured-output, 120-second timeout test runner that rejects `SCRIPT ERROR`, nonzero exit, and missing `OK:` marker; bounded all seven test steps and the overall validation job.
+- Manual Godot Validation #432 completed successfully on Godot 4.4.1. Automatic push/PR triggers remain disabled.
