@@ -35,7 +35,7 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
       - name: Install Godot 4.4.1 editor and Android export templates
         timeout-minutes: 5
         run: |
@@ -75,7 +75,7 @@ jobs:
               'keystore/debug=""': 'keystore/debug="/home/runner/.android/debug.keystore"',
               'keystore/debug_user=""': 'keystore/debug_user="androiddebugkey"',
               'keystore/debug_password=""': 'keystore/debug_password="android"',
-              'package/signed=true': 'package/signed=false',
+              'package/signed=true': 'package/signed=true',
           }
           for old, new in replacements.items():
               if old not in s:
@@ -90,6 +90,8 @@ jobs:
           mkdir -p build
           test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
           test -d "$ANDROID_HOME/platforms/android-35"
+          test -d "$ANDROID_HOME/cmake/3.10.2.4988404"
+          test -d "$ANDROID_HOME/ndk/23.2.8568313"
           godot --headless --editor --path . --quit
           godot --headless --verbose --path . --export-debug "Android" build/GrandStrategyMobile-debug.apk
           test -s build/GrandStrategyMobile-debug.apk
