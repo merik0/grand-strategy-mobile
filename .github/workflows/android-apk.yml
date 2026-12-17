@@ -73,6 +73,7 @@ jobs:
               'keystore/debug=""': 'keystore/debug="/home/runner/.android/debug.keystore"',
               'keystore/debug_user=""': 'keystore/debug_user="androiddebugkey"',
               'keystore/debug_password=""': 'keystore/debug_password="android"',
+              'package/signed=true': 'package/signed=false',
           }
           for old, new in replacements.items():
               if old not in s:
