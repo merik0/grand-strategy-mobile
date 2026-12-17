@@ -586,3 +586,10 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Latest workflow run `48968864064`, job `validate`, remains `queued`; no runner has started it. Public GitHub Status reports Actions operational, so the specific cause is unknown.
 - Reviewed zoom tap gating against `UI_LAYOUT.map_interaction_rect`: current zoom button rectangles are within the accepted vertical map band; no change needed.
 - Source fixes remain present and untested. Do not add features or continue HUD polish until CI and phone validation are completed.
+
+## 2026-12-17 — exact continuation point
+- The latest manual Godot Validation run #432 (`49986703652`) passed on commit `511f4417ecf8711a9f63b57954b80375e862f982`.
+- Spatial-grid typed-array assignment is fixed at all three sites with `.assign([...])`. CI test wrapper enforces output checks and 120-second timeout; all seven test steps passed.
+- Workflows are intentionally manual-only. Do not restore automatic triggers without the user's explicit approval and a clear queue.
+- Next user/device gate: one consolidated Android check for landscape HUD fit, zoom controls, country tap selection, one-finger pan, two-finger pinch/release, exact Godot version, and debugger warnings/errors. Android runtime and FPS/RAM are not proven by headless CI.
+- After the device check, continue the approved Admin-1 validation gate (official archive provenance, topology/self-intersection/overlap, unmatched parent-code review, reduced mobile-data sizing). Do not import province geometry early.
