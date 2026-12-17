@@ -675,3 +675,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Re-inspected `_input()` and `UI_LAYOUT.map_interaction_rect()` against zoom-button rectangles: zoom controls sit inside the map interaction vertical band, so the `_is_map_area()` guard does not exclude the zoom tap positions in the current layout. No additional code change was justified.
 - Current source checks remain present: touch-to-mouse emulation disabled, scaled 12 px tap threshold, viewport resize redraw, `map_scale` naming, sensor-landscape orientation `4`.
 - Next: wait for/obtain a started CI run, then complete Android touch/debugger checks. Do not resume HUD feature work before validation.
+
+## 2026-12-17 — Manual CI recovery and spatial-grid regression fix
+- Fixed the three typed-array assignments in `tests/test_country_spatial_grid.gd` using `map.country_shapes.assign([...])`; the user's local Godot 4.4.1 reproduction confirmed this resolves the runtime assignment error and lets the test print its `OK:` line and exit.
+- Scanned the other six current GDScript test files; no other `country_shapes` typed-property assignment pattern was found.
+- Added `tools/run_godot_test.sh`: captures output, applies a 120-second timeout, requires exit status 0 and an `OK:` line, and fails if `SCRIPT ERROR` appears. All seven test steps have `timeout-minutes: 2`; overall validation job timeout is 20 minutes. Test assertions were not weakened.
+- Manual Godot Validation run #432 (`49986703652`) on commit `511f4417ecf8711a9f63b57954b80375e862f982` completed `success`; all seven GDScript tests and the remaining validation steps passed under Godot 4.4.1.
+- Both workflows remain `workflow_dispatch` only. Automatic triggers stay disabled.
+- Not yet tested: current Android runtime/export, landscape HUD readability, debugger warnings, and on-device frame time/RAM.
+- Exact next task: request one consolidated Android device check; after that, resume Admin-1 source/archive provenance and topology/parent-code validation. No province geometry import before all gates pass.
