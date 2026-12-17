@@ -17,7 +17,7 @@ func _initialize() -> void:
     map._build_country_spatial_index()
     for cell_x in [12, 13]:
         for cell_y in [6, 7]:
-            var key := map._spatial_cell_key(cell_x, cell_y)
+            var key: String = map._spatial_cell_key(cell_x, cell_y)
             if not TestCheck.check(self, map.country_spatial_index.has(key), "spatial grid contains boundary cell"):
                 return
             if not TestCheck.check(self, map.country_spatial_index[key].has(0), "boundary cell references country"):
