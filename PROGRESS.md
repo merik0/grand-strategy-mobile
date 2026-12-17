@@ -692,3 +692,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - APK is a test build of the existing country-map prototype only; the full grand-strategy simulation remains unimplemented.
 - Existing Godot Validation #432 remains the last confirmed green code-validation run. Existing workflows remain manual-only.
 - Next: run the Android APK workflow manually; inspect failure logs if it fails. On success, install and check the APK on the user's Android device.
+
+
+## 2026-12-17 — Android debug APK built and verified
+- Run #12: https://github.com/merik0/grand-strategy-mobile/actions/runs/50135318464 — completed successfully on commit `88bde8558395999b42af717ddf3cae691f22cf62`.
+- Android SDK/NDK/CMake, Godot 4.4.1/templates, project import, debug export, APK non-empty check, apksigner verification, and artifact upload all passed.
+- Artifact `GrandStrategyMobile-debug-apk`, ID `17155005581`, 26,752,614 bytes (~25.5 MiB), SHA-256 `29a9e41701b30e62eb5223119bdb640c3373b5bc486d0ecf6541c2f10f0df43a`; expires 2026-12-24 19:14:16 UTC.
+- Build/signature verified; physical Android installation, launch, touch/layout, gameplay and performance are not yet tested. This remains a debug APK, not a release package.
+- Next exact task: install the artifact on the user's Android phone and perform one consolidated launch/map/touch check. After that, resume the Admin-1 data validation gate; do not import province geometry before provenance/topology/parent mapping review.
