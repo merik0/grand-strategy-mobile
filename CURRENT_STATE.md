@@ -87,3 +87,14 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Each GDScript test step now has `timeout-minutes: 2`; the overall validation job timeout is 20 minutes so all seven individually bounded test steps can finish even in a slow/failing run. Test assertions and coverage were not weakened.
 - Both Actions workflows remain manual-only (`workflow_dispatch`); automatic `push` and `pull_request` triggers have not been restored. Do not dispatch validation until the queue is clear; do not report success until a manually dispatched validation run completes green.
 - Prior run #431 was later observed as `cancelled`, not passed. The earlier stuck-step diagnosis is consistent with the user's local reproduction, but the old CI log was unavailable, so that run's precise failure cause is not independently proven.
+
+
+## Manual CI verification after spatial-grid fix (2026-12-17)
+
+- Manually dispatched Godot project validation run #432 on commit `511f4417ecf8711a9f63b57954b80375e862f982`.
+- Run completed with conclusion `success` (green). All 14 workflow steps completed successfully.
+- Godot 4.4.1 project import/script validation passed.
+- All seven GDScript test steps passed, including `Test country spatial-grid edge coverage`.
+- Landscape/touch settings, country map schema, and JSON validation passed.
+- Automatic `push` and `pull_request` triggers remain disabled. Do not restore them without explicit approval.
+- Run URL: https://github.com/merik0/grand-strategy-mobile/actions/runs/49986703652
