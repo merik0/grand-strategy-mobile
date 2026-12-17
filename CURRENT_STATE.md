@@ -149,3 +149,11 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Manual Android debug APK run #5: run `50126967338`, head commit `c76bad8ed67eea76dd08809b9a22dfe61c469ab2`, failed at the Godot Android export step. Android SDK, Java 17, Godot 4.4.1/templates, and temporary signing setup completed; export again reported generic preset configuration errors. No APK artifact was uploaded.
 - Workflow commit `fd1b71e6cd8b321a4b8d0377736f6df95b1e1a3d` corrects the Godot 4 editor settings filename from `editor_settings-4.4.tres` to `editor_settings-4.tres`, so the configured Android SDK and Java paths are loaded by Godot 4.4. This is a CI-only configuration change.
 - Workflow remains manual-only. Next step is one new manual run on the latest commit; do not claim success until export, apksigner verification, and artifact upload all pass.
+
+
+## Android APK export follow-up #5 (2026-12-17)
+
+- Manual Android debug APK run #6: run `50127606030`, head commit `d1b28203ef0a37d3269983bdd59531c1a384dbc2`, completed with failure. SDK, Java, Godot 4.4.1/templates, editor settings load, and temporary debug keystore all succeeded. No APK artifact was created.
+- The verbose export log still gives only Godot's generic preset configuration error; it does not enumerate the invalid setting. The committed preset has `package/signed=true` but no release keystore configured; only the debug keystore is populated by CI. Leading hypothesis: release signing is being required/validated for this debug job. This is not proven by the log.
+- Workflow commit `c13cdf868794a4473f0d339e1af000d0c3143a33` changes `package/signed=true` to `package/signed=false` only in the temporary runner copy of `export_presets.cfg`, leaving the repository's preset untouched. Debug export should use the debug keystore configured above. The workflow remains manual-only.
+- Next: manually run latest Android debug APK workflow. Do not claim success until export, APK non-empty check, apksigner verification, and artifact upload all pass.
