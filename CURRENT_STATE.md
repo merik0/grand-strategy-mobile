@@ -184,3 +184,5 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Added a workflow preflight check in `.github/workflows/android-apk.yml` to fail clearly if that setting is missing, before Godot export begins.
 - Commits: project setting `106f9dd1a2ecd1bec56c68c6965514b8dbeccbd5`; workflow preflight `e5ccf4f88927d3a196887cf1b4484cdf505be1c1`.
 - Next: manually run the Android debug APK workflow on the latest main commit. If it succeeds, confirm APK non-empty check, apksigner verification, and uploaded artifact before treating the APK as available. Until then, APK is still unverified and no successful export is claimed.
+
+- Workflow integrity follow-up: while adding the ETC2/ASTC preflight, a malformed shell line was detected during read-back before any new workflow run. The Android export step was rewritten cleanly and read back to verify the full command sequence and artifact-upload block. Repair commit: `143c2d08d07d01fab675d2dbae5bace9c0059704`. Latest main now includes both the project setting and the corrected preflight; no workflow has yet run against this commit.
