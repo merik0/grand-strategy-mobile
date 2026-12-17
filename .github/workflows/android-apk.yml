@@ -47,6 +47,16 @@ jobs:
           unzip -q /tmp/templates.tpz -d /tmp/templates
           cp -a /tmp/templates/templates/. "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
           godot --version
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOF
+          echo "Godot Android SDK setting: $ANDROID_HOME"
+          echo "Godot Java SDK setting: $JAVA_HOME"
       - name: Configure temporary CI debug signing
         run: |
           mkdir -p "$HOME/.android"
