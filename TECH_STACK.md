@@ -56,4 +56,4 @@ Research and preparation only. No implementation code, scenes, project settings,
 ## Android export
 - Added a repository Android debug export preset (`export_presets.cfg`), targeting arm64-v8a and package ID `org.grandstrategymobile.game`.
 - Added a manual-only Actions workflow (`.github/workflows/android-apk.yml`) using Godot 4.4.1 export templates, Java 17, Android SDK, and an ephemeral debug keystore. It verifies the APK signature and uploads a 7-day artifact.
-- Build pipeline status: configured, not executed. Do not infer APK success or device compatibility from the Godot headless test run.
+- Build pipeline status: verified successful in GitHub Actions run #12 (Godot 4.4.1, Java 17, Android SDK/NDK/CMake, matching export templates). APK non-empty check, apksigner verification, and artifact upload passed. Artifact `GrandStrategyMobile-debug-apk` is debug-signed arm64-v8a (~25.5 MiB), retained 7 days. Physical-device installation/runtime compatibility is still unverified.
