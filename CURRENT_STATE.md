@@ -119,3 +119,11 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Corrected `.github/workflows/android-apk.yml` in commit `9ae09dfbf8868f99a78f0ad35d54e5df4aa6d087`: removed the failing setup-android action and install Android command-line tools directly from Google's command-line tools archive, then install platform-tools, Android 35, and build-tools 35.0.0 with sdkmanager.
 - This correction is committed but has not yet been tested by another manual workflow run. APK is still unavailable/unverified.
 - Workflow remains manual-only (`workflow_dispatch`). Existing Godot Validation #432 remains green; do not confuse that code-validation run with Android APK export.
+
+## Android debug APK export follow-up (2026-12-17)
+
+- Manual Android debug APK run #2: GitHub Actions run `49988954916`, commit `76ad2f174a7fcdbaabf734f5378f8c97c4bebd7d`, failed during Godot Android export. Java 17, Android command-line tools, SDK platform 35, build-tools 35.0.0, Godot 4.4.1 and matching export templates all installed successfully. The failure was `Cannot export project with preset "Android" due to configuration errors`; APK upload was skipped. No APK was produced.
+- Follow-up workflow fix committed as `af9d4da6915e4d79d62f6dc0ac80ffbbdd94ce29`: explicitly configure the temporary CI debug keystore path, alias and password through Godot EditorSettings and the documented `GODOT_ANDROID_KEYSTORE_DEBUG_*` environment variables; enable verbose export logging and preflight-check SDK/build-tools paths.
+- The new workflow commit has not yet been run. The available GitHub connection can read workflow runs and rerun failed jobs but does not expose workflow_dispatch. A new manual run is therefore required from Actions → Android debug APK → Run workflow.
+- Do not claim APK success until a new run completes successfully, the APK exists, signature verification succeeds, and the artifact is present.
+
