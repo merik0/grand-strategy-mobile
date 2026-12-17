@@ -203,3 +203,6 @@
 - Fixed all three typed-array assignments in the spatial-grid test using `Array[Dictionary].assign()`.
 - Added a captured-output, 120-second timeout test runner that rejects `SCRIPT ERROR`, nonzero exit, and missing `OK:` marker; bounded all seven test steps and the overall validation job.
 - Manual Godot Validation #432 completed successfully on Godot 4.4.1. Automatic push/PR triggers remain disabled.
+
+## 2026-12-17 — Android debug export preparation
+- Added Android debug export preset and manual-only APK build workflow.

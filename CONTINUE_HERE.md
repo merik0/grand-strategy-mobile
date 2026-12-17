@@ -593,3 +593,10 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Workflows are intentionally manual-only. Do not restore automatic triggers without the user's explicit approval and a clear queue.
 - Next user/device gate: one consolidated Android check for landscape HUD fit, zoom controls, country tap selection, one-finger pan, two-finger pinch/release, exact Godot version, and debugger warnings/errors. Android runtime and FPS/RAM are not proven by headless CI.
 - After the device check, continue the approved Admin-1 validation gate (official archive provenance, topology/self-intersection/overlap, unmatched parent-code review, reduced mobile-data sizing). Do not import province geometry early.
+
+## 2026-12-17 — Android export handoff
+- Added Android debug preset and manual-only APK workflow; no APK has been built yet.
+- Trigger `Android debug APK` from GitHub Actions on `main`. Wait for completion; only a green run with the uploaded `GrandStrategyMobile-debug-apk` artifact counts as a successful build.
+- Artifact retention is 7 days. It is a debug-signed, arm64-v8a test APK, not a release/Play Store package.
+- No device installation/runtime test has occurred. After a successful build, install the artifact and run the single consolidated phone check.
+- Automatic push/PR triggers remain disabled for the existing workflows.

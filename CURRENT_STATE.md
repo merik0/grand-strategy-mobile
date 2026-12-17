@@ -104,3 +104,11 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Both workflows remain manual-only (`workflow_dispatch`); automatic `push`/`pull_request` triggers have not been restored.
 - No Android APK export or current-device runtime/performance test has been completed. The next gate is one consolidated Android check of landscape HUD readability, zoom buttons, country tap selection, one-finger pan, two-finger pinch/release, and debugger errors/warnings. Record the exact installed Godot version. Do not ask for repeated small checks.
 - After the device gate, resume the first unfinished roadmap dependency: Admin-1 source/archive provenance and full topology/parent-code validation. Do not import province geometry until all data gates are satisfied.
+
+## Android debug APK export preparation (2026-12-17)
+- Added a versioned Android debug export preset and a separate manual-only GitHub Actions workflow to build a debug APK with Godot 4.4.1, Java 17, Android SDK, and official Godot Android export templates.
+- The workflow creates an ephemeral CI-only debug keystore, verifies the APK signature, and uploads `GrandStrategyMobile-debug-apk` as a 7-day Actions artifact. No signing secret or keystore is committed.
+- This is an early world-map prototype APK, not a completed/playable grand-strategy game and not a Play Store release.
+- The Android workflow has not yet been run. APK existence, installability, and on-device runtime remain unverified until a manual workflow run completes successfully and the user installs/tests the artifact.
+- Automatic triggers remain disabled in both existing validation workflows. The new APK workflow is also `workflow_dispatch` only.
+- Next exact task: manually run the Android debug APK workflow and inspect its artifact/build logs. If successful, install the APK and perform one consolidated phone check; then resume the unfinished Admin-1 data validation gate.

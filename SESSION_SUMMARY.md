@@ -473,3 +473,8 @@ This is the compact continuity note for the recent development conversation. The
 - Added a fail-fast test runner with captured output, `SCRIPT ERROR` rejection, required `OK:` success marker, and a 120-second timeout; each test step also has a 2-minute CI timeout.
 - Automatic push/PR triggers remain disabled. No Android runtime/export/performance verification has been performed.
 - Next: one consolidated Android device check, then continue Admin-1 source and geometry validation without importing unverified province data.
+
+## 2026-12-17 — Android APK pipeline prepared
+- Added an Android debug export preset and a manual GitHub Actions build workflow.
+- The workflow uses Godot 4.4.1 matching templates, Java 17, Android SDK, ephemeral debug signing, APK signature verification, and a 7-day artifact.
+- Not yet run; no APK is available or verified at this checkpoint.

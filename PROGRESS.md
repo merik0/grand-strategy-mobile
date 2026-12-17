@@ -684,3 +684,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Both workflows remain `workflow_dispatch` only. Automatic triggers stay disabled.
 - Not yet tested: current Android runtime/export, landscape HUD readability, debugger warnings, and on-device frame time/RAM.
 - Exact next task: request one consolidated Android device check; after that, resume Admin-1 source/archive provenance and topology/parent-code validation. No province geometry import before all gates pass.
+
+## 2026-12-17 — Android debug APK export setup
+- Added `export_presets.cfg` with an Android debug APK preset, arm64-v8a only, package ID `org.grandstrategymobile.game`, and version 0.1.0. No release keystore or signing credentials are stored in the repository.
+- Added `.github/workflows/android-apk.yml`, manual-only. It installs Java 17, Android SDK packages, Godot 4.4.1 and matching official export templates; creates an ephemeral debug keystore; exports and verifies the APK; then uploads a 7-day artifact.
+- This workflow is configured but not yet executed. Do not claim an APK exists until a successful workflow run and artifact are confirmed.
+- APK is a test build of the existing country-map prototype only; the full grand-strategy simulation remains unimplemented.
+- Existing Godot Validation #432 remains the last confirmed green code-validation run. Existing workflows remain manual-only.
+- Next: run the Android APK workflow manually; inspect failure logs if it fails. On success, install and check the APK on the user's Android device.

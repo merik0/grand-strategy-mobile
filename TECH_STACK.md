@@ -52,3 +52,8 @@ Research and preparation only. No implementation code, scenes, project settings,
 - Current work remains Milestone 0/1 mobile map foundation. Landscape/touch appearance still needs phone validation.
 - CI Godot 4.4.1 checks must be distinguished from the user's reported Godot editor version and from Android device tests.
 - Read `COUNTRY_PROVINCE_SCHEMA.md` before preparing Admin-1 province data. No Admin-1 data or new runtime dependency has been integrated.
+
+## Android export
+- Added a repository Android debug export preset (`export_presets.cfg`), targeting arm64-v8a and package ID `org.grandstrategymobile.game`.
+- Added a manual-only Actions workflow (`.github/workflows/android-apk.yml`) using Godot 4.4.1 export templates, Java 17, Android SDK, and an ephemeral debug keystore. It verifies the APK signature and uploads a 7-day artifact.
+- Build pipeline status: configured, not executed. Do not infer APK success or device compatibility from the Godot headless test run.

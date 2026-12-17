@@ -34,3 +34,6 @@ Read `CURRENT_STATE.md` first; read the other documents only as needed for the t
 Every AI session must first read and obey AI_SESSION_PROTOCOL.md, including its startup report, scope lock, source rules, test requirements, and session handoff. This is mandatory.
 
 Before making changes, every new contributor or AI session must read MASTER_PROJECT_RULES.md, PROGRESS.md, ROADMAP.md, GAME_FEATURES.md, TECH_STACK.md, and ASSET_SOURCES.md, then inspect the actual repository and diffs.
+
+## Android test APK
+A manual-only GitHub Actions workflow named **Android debug APK** is available to build a debug-signed arm64 APK of the current world-map prototype. It is not a completed strategy game or Play Store release. The workflow has not yet been run; an APK is not available until the workflow finishes successfully and uploads its artifact.
