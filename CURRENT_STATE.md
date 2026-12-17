@@ -112,3 +112,10 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - The Android workflow has not yet been run. APK existence, installability, and on-device runtime remain unverified until a manual workflow run completes successfully and the user installs/tests the artifact.
 - Automatic triggers remain disabled in both existing validation workflows. The new APK workflow is also `workflow_dispatch` only.
 - Next exact task: manually run the Android debug APK workflow and inspect its artifact/build logs. If successful, install the APK and perform one consolidated phone check; then resume the unfinished Admin-1 data validation gate.
+
+
+## Android APK build attempt 1 and SDK installer correction (2026-12-17)
+- Manual Android APK workflow run `49988650666` failed in the `Set up Android SDK` action before Godot installation/export. Job log shows that the action invoked `sdkmanager tools`, which returned "Failed to find package 'tools'". No APK was exported or uploaded.
+- Corrected `.github/workflows/android-apk.yml` in commit `9ae09dfbf8868f99a78f0ad35d54e5df4aa6d087`: removed the failing setup-android action and install Android command-line tools directly from Google's command-line tools archive, then install platform-tools, Android 35, and build-tools 35.0.0 with sdkmanager.
+- This correction is committed but has not yet been tested by another manual workflow run. APK is still unavailable/unverified.
+- Workflow remains manual-only (`workflow_dispatch`). Existing Godot Validation #432 remains green; do not confuse that code-validation run with Android APK export.
