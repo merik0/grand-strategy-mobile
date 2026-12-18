@@ -104,3 +104,28 @@ Compared the 28 candidate source label points with the current 177-country 1:110
 - LIE (Liechtenstein) label point falls inside both current Austria and Switzerland geometries.
 
 This is a point-level overlap warning caused by differing source scales/generalization; it is not proof that the entire candidate polygons overlap those countries. It does show that the current coarse map cannot be assumed to provide accurate borders for all new microstates. Before import, compare actual candidate polygon areas against neighboring existing country polygons and decide whether affected border areas need coordinated geometry updates. Do not simply append these features and assume draw/tap behavior will be correct.
+
+
+## Polygon-level neighbor sampling: mixed-scale conflict confirmed
+
+A grid-sampling check was run for the four affected microstates against their current 1:110m neighbor polygons. It samples points inside each candidate polygon; it is an approximation, not a formal GIS overlay certification.
+
+| Candidate | Current 1:110m neighbor | Candidate interior samples inside neighbor |
+|---|---|---:|
+| VAT | ITA | 1,225 / 1,225 (100%) |
+| SMR | ITA | 1,090 / 1,090 (100%) |
+| AND | FRA | 680 / 1,145 (59.4%) |
+| LIE | CHE | 942 / 942 (100%) |
+| LIE | AUT | 429 / 942 (45.5%) |
+
+No other candidate country showed sampled interior overlap with the current 177-country map in the broader 30×30-per-polygon screening. The overlap is therefore concentrated in these four microstates and their neighbors.
+
+### Same-scale alternative tested
+
+Created `data/review/country_roster_4_neighbors_50m_candidates.geojson` with 1:50m geometry for Italy, France, Austria, and Switzerland (1,890 coordinate positions). Repeated 40×40 interior sampling of each microstate against its corresponding 1:50m neighbor found 0 sampled points inside the neighbor for all five pair checks (VAT–ITA, SMR–ITA, AND–FRA, LIE–AUT, LIE–CHE). This is consistent with the same-scale layers separating the country interiors correctly; shared border topology still needs a formal GIS validation.
+
+### Mobile data-size trade-off
+
+Current map: 4,729 coordinate positions. Current 1:110m geometry for ITA/FRA/AUT/CHE totals 109 points. Their 1:50m replacements total 1,890 points. Combining those four replacements with the 798 new-country points would result in an estimated 7,308 total positions, an increase of 2,579 points or about 54.5% over the current map. This is a geometry-size estimate only, not a measured FPS or memory result.
+
+Recommendation: do not append only the 28 microstates to the current 1:110m map. For these four microstates, evaluate a coordinated same-scale 1:50m update to their four neighbors as a separate review-only package. Then benchmark the full candidate on Android. If the +54.5% point increase is too costly, investigate a non-distorting small-country marker/list approach while keeping the current map geometry, but it will not by itself fix inaccurate country borders.
