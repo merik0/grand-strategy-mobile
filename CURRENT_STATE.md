@@ -207,3 +207,14 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Current phase: Milestone 0/1 map foundation. The repository is still an early country-map prototype, not yet a playable grand-strategy game.
 - Exact next task: install the APK on the Android phone and perform one consolidated launch/map/touch check. After that, continue the Admin-1 provenance/topology/parent-code validation gate; do not import province geometry before review.
 - No user decision required for the next verification step. Keep CI workflows manual-only; do not re-enable automatic triggers.
+
+
+## Session handoff — 2026-12-18 08:09 +03
+
+- User installed Android debug APK #12 and supplied a screenshot: HUD appears, but the world-map area is blank.
+- Source inspection found `data/world_countries.geojson` exists in the repository (177 features; 288 valid outer polygon rings), and `main.gd` loads it through `FileAccess.open()` using a path string.
+- Root cause identified in the Android export configuration: `export_presets.cfg` had `include_filter=""`. Godot's official export documentation says non-resource files require the non-resource include filter. GeoJSON is accessed as a file, so it was not guaranteed to be included in the APK.
+- Fix committed: `export_presets.cfg` now has `include_filter="*.geojson"`. Android workflow now inspects `assets/main.pck` and fails unless `res://data/world_countries.geojson` is present.
+- Commits: `44d163e0ac3ae8e35480b7256b1297af1da70dc2` (preset), `05378c38aee253ab8ee435fb91f05c387f7f6cd` (workflow).
+- Tests: source-level GeoJSON parse/count verified via repository data; no new Android export has run yet. Physical-device fix remains unverified until a new APK is built and installed.
+- Exact next task: manually dispatch **Android debug APK** workflow; confirm the new PCK content check and signature pass; then install that artifact and verify map rendering on the phone. Keep workflows manual-only.
