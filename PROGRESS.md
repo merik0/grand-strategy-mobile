@@ -915,3 +915,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Changed `scripts/main.gd` to aggregate all outline line segments and draw them in one `draw_multiline` call. Fills, selection, map data, and architecture are unchanged. Godot 4.4 docs confirm `draw_multiline` is intended for many disconnected lines and is faster than individual line calls.
 - Added `tests/test_map_outline_batching.gd` plus a manual-only workflow step. Commits: `1185714008d8b554ade5cf69fec9339f643a5368`, `573e6eedccb1397469c2d3cafc65d85f6544b311`, `44f0cc55cc015242cc356a425980816798676bb2`.
 - Validation and device performance comparison are pending. Next: manually run Godot validation; if green, build a new debug APK and compare FPS at zoom 4.00 and 1.13 using the same phone and view.
+
+## 2026-12-18 — Pan-time redraw cost investigation
+- User confirmed the latest APK improved wide-zoom idle FPS; the remaining visible slowdown occurs while dragging/panning the map. Latest screenshots show 55 FPS at zoom 4.00 and 36 FPS at zoom 0.65, but the user clarifies that the noticeable drop is during map movement; treat screenshots as indicative, not controlled benchmarks.
+- Inspected `scripts/main.gd`: every redraw recomputed `_map_scale()` and `get_viewport_rect()` indirectly inside `_world_to_screen()` for every polygon vertex, hole vertex, outline vertex, and bounds corner. During panning, `camera_offset` changes and `queue_redraw()` triggers this path repeatedly.
+- Committed a low-risk optimization: calculate `map_scale` and `map_center` once per `_draw()` and use `_world_to_screen_cached()` for all map vertices/bounds in that draw. No geometry, country data, selection logic, pan input, or visual styling changed.
+- Commit: `10e7ad1a8ad1f71a0c7c91323cd1fd396f05e55d`.
+- Pending: Godot validation and new APK; do not claim a measured FPS improvement until user compares pan movement on device. Next action: run manual Godot validation; if green, build debug APK and ask only for one short pan test.
