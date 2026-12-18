@@ -37,11 +37,15 @@ var panel_style: StyleBoxFlat
 var control_style: StyleBoxFlat
 var country_info_panel: PanelContainer
 var mobile_hud_controls: Control
+var performance_overlay: Label
+var performance_update_elapsed := 0.0
+const PERFORMANCE_UPDATE_INTERVAL := 0.5
 
 func _ready() -> void:
     _create_ui_styles()
     _create_country_info_panel()
     _create_mobile_hud_controls()
+    _create_performance_overlay()
     _load_world_data()
     get_viewport().size_changed.connect(queue_redraw)
     queue_redraw()
@@ -63,6 +67,52 @@ func _create_mobile_hud_controls() -> void:
     add_child(overlay)
     mobile_hud_controls = MOBILE_HUD_CONTROLS.new()
     overlay.add_child(mobile_hud_controls)
+
+
+func _create_performance_overlay() -> void:
+    # Keep diagnostics out of release builds and normal gameplay.
+    if not OS.is_debug_build():
+        return
+
+    var overlay := CanvasLayer.new()
+    overlay.name = "PerformanceOverlayLayer"
+    overlay.layer = 10
+    add_child(overlay)
+
+    performance_overlay = Label.new()
+    performance_overlay.name = "PerformanceOverlay"
+    performance_overlay.position = Vector2(12.0, 66.0)
+    performance_overlay.size = Vector2(250.0, 86.0)
+    performance_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    performance_overlay.add_theme_color_override("font_color", TEXT_MAIN)
+    performance_overlay.add_theme_font_size_override("font_size", 12)
+    performance_overlay.add_theme_stylebox_override("normal", UI_THEME.make_control_style())
+    overlay.add_child(performance_overlay)
+    _update_performance_overlay()
+
+
+func _process(delta: float) -> void:
+    if not is_instance_valid(performance_overlay):
+        return
+
+    performance_update_elapsed += delta
+    if performance_update_elapsed < PERFORMANCE_UPDATE_INTERVAL:
+        return
+
+    performance_update_elapsed = 0.0
+    _update_performance_overlay()
+
+
+func _update_performance_overlay() -> void:
+    if not is_instance_valid(performance_overlay):
+        return
+
+    var godot_memory_mb := float(Performance.get_monitor(Performance.MEMORY_STATIC)) / 1048576.0
+    var object_count := int(Performance.get_monitor(Performance.OBJECT_COUNT))
+    performance_overlay.text = (
+        "FPS: %d\nGodot bellek: %.1f MB\nNesneler: %d\nÜlkeler: %d | Zoom: %.2f"
+        % [Engine.get_frames_per_second(), godot_memory_mb, object_count, countries.size(), zoom_level]
+    )
 
 
 func _load_world_data() -> void:
