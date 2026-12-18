@@ -717,3 +717,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Reviewed official Godot Android/export/Asset Library/license docs, GitHub Actions and Codespaces docs, Natural Earth terms, OpenStreetMap ODbL, and Android API levels. Findings and links recorded in RESEARCH_SOURCES.md and ASSET_SOURCES.md.
 - Key cautions: Asset Library entries have varying licenses; OSM is ODbL and is not equivalent to Natural Earth's public domain data; Codespaces Free quota is limited and excess use can be billed if billing is enabled; Android 10 is API 29 and still requires real-device checks.
 - No tool or dependency was added. This was documentation/research only; no runtime tests were run.
+
+
+## 2026-12-18 — APK run #13 verification failure and CI check repair
+- Run #13 (50230395776) reached Android export and APK signing, but failed after export because the PCK check assumed the archive was at `assets/main.pck`. The log confirms `include_filter: *.geojson` was active; the project icon warning was non-fatal.
+- Replaced the brittle fixed-path check with Python ZIP inspection that locates `.pck` entries and checks for `world_countries.geojson`; this changes only the build verification, not game code. Commit 0843f4824a8b300eee369a7e3321725ccc62f9c2.
+- Not yet verified: new APK run, successful archive inspection, artifact upload, and phone map rendering. Run #13 did not provide a downloadable artifact.
