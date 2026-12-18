@@ -80,3 +80,8 @@ Mapshaper is already documented in `RESEARCH_SOURCES.md` as an offline-only cand
 ## Approval boundary
 
 This is a feasibility audit only. No runtime GeoJSON, GDScript, UI, gameplay systems, project dependencies, or CI workflows were changed. The existing 177-country map remains the runtime source. All 28-country and four-neighbor data remain review-only.
+
+
+## Next-step QA checklist
+
+See `COUNTRY_ROSTER_SIMPLIFICATION_ACCEPTANCE_CHECKLIST.md`. Official Mapshaper documentation was reviewed. Important: exact coordinate matching is required for shared-arc detection; automatic cleaning can alter gaps/overlaps; simplification may introduce intersections; `keep-shapes` does not guarantee every multipart island part survives. Any experiment must process all 205 countries together, preserve the original source, validate all island parts and shared borders, and be benchmarked on Android. No simplification has been run.
