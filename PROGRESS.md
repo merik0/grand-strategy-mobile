@@ -731,3 +731,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Replaced the PCK assumption with a ZIP inspection that looks for the exported `world_countries.geojson` asset inside the APK and verifies its content resembles a GeoJSON FeatureCollection. Workflow-only commit a5cfb8ce8943299f4598b44054f0d34757bfbd6f.
 - No game source, scene, map logic, dependencies, or features changed. The missing project icon warning remains non-fatal.
 - Next: manually run the Android debug APK workflow at the new commit; if successful, install that artifact and confirm map rendering on the phone. Run #14 produced no artifact.
+
+## 2026-12-18 — Android APK #15 verified on user's phone
+- Android workflow run #15 (`50299674482`) completed successfully on commit `0720097fd916f37833e4826e632ef8f1e59f2040`: Godot 4.4.1 setup, Android export, APK asset verification, and artifact upload all passed.
+- APK artifact: `GrandStrategyMobile-debug-apk`, artifact ID `17227147513`, 26,800,182 bytes (~25.6 MiB), SHA-256 `0a1410cff60116b4fe994fd83b81d1c4b3cc0206af0e1670e2c9e93a58c57061`; expires 2026-12-25 12:57:01 UTC.
+- APK verification found `world_countries.geojson` in the Android package and validated its GeoJSON FeatureCollection content.
+- User installed and launched this new APK on their Android phone and explicitly confirmed: “açıldı hersey çalışıyor” (it opened; everything works). This verifies the blank-map packaging fix on the user's device. Do not ask them to repeat this check.
+- This was a debug APK, not a release/Play Store build. No game features or gameplay source were changed in this packaging fix; automatic workflow triggers remain manual-only.
+- Next: resume the approved roadmap at the next pending task. Preserve the Admin-1 source/geometry/parent-code validation gate; do not import unverified province geometry. Performance profiling (FPS/RAM) remains a separate unverified task.
