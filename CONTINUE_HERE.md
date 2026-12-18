@@ -744,3 +744,11 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Added review-only same-scale neighbor data: `data/review/country_roster_4_neighbors_50m_candidates.geojson` (ITA/FRA/AUT/CHE, 1,890 points). Against same-scale neighbors, all five pair checks returned zero sampled candidate-interior points inside the neighbor.
 - A coordinated 1:50m replacement of these four neighbors plus the 28 new countries estimates 7,308 points total vs 4,729 current (+54.5%). Geometry size only; no FPS/RAM data yet.
 - Next: formal topology/shared-boundary validation of the 32-feature candidate package and assess whether the 54.5% point increase is acceptable via Android profiling. Do not import or change runtime.
+
+
+## 2026-12-18 — Full-map 1:50m feasibility result
+- Read `data/review/COUNTRY_ROSTER_205_FULL_50M_FEASIBILITY.md` before resuming this line of work.
+- Natural Earth 1:50m pinned source has all 205 requested IDs (current 177 + target 28); 98,705 positions / 1,535 polygons / 1,547 rings. Structural validation passed.
+- Current runtime map has 4,729 positions. Raw full 50m roster is 20.87× points and estimated compact normalized JSON 17.6× current file size. Do not integrate raw 50m.
+- Mixing only four 50m neighbors with remaining 1:110m map still has sampled overlap with DEU/BEL/LUX/BRA/SVN/CZE. Globally consistent map requires coordinated all-country treatment.
+- Next: prepare simplification acceptance criteria and inspect offline Mapshaper workflow. No tool installation, runtime code/data changes, or dependencies without approval.
