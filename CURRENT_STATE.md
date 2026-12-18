@@ -108,3 +108,10 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Raw polygon tap selection is therefore not reliable for several microstates. Future solution should avoid distorting geometry and consider zoom-aware inset/marker selection or a searchable country list; requires UI design approval.
 - Found data integration mismatch: current loader expects properties `name`, `iso3`, `continent`; Natural Earth 1:50m candidate provides `ADMIN`, `ADM0_A3`, `CONTINENT`. Direct load would result in fallback/empty identifiers. A deliberate field-normalization step is required before integration.
 - Candidate remains review-only; no runtime or UI changes. Next: document a safe normalization/selection design proposal and verify it with tests before requesting implementation approval.
+
+
+## 2026-12-18 — Normalization and small-country selection proposal
+- Created `data/review/COUNTRY_ROSTER_NORMALIZATION_AND_SELECTION_PROPOSAL.md`. It defines required field mapping (`ADMIN → name`, `ADM0_A3 → iso3`, `CONTINENT → continent`), data/interaction/Android test gates, and a non-distorting small-country access approach.
+- Verified all 28 source label coordinates exist, but only 25 are inside their corresponding geometry; VAT, STP, VCT label points are outside. Do not blindly use source label coordinates as hit markers.
+- Proposed future approach: preserve true polygon geometry, provide searchable country access and consider separated zoom-aware markers/insets; ambiguous nearby microstates must require a clear choice. No UI/code change is approved or made.
+- Next: review cross-feature geometry overlaps and dateline edge cases; then update final import/test checklist. Keep all candidate files review-only.
