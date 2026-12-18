@@ -115,3 +115,10 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Verified all 28 source label coordinates exist, but only 25 are inside their corresponding geometry; VAT, STP, VCT label points are outside. Do not blindly use source label coordinates as hit markers.
 - Proposed future approach: preserve true polygon geometry, provide searchable country access and consider separated zoom-aware markers/insets; ambiguous nearby microstates must require a clear choice. No UI/code change is approved or made.
 - Next: review cross-feature geometry overlaps and dateline edge cases; then update final import/test checklist. Keep all candidate files review-only.
+
+
+## 2026-12-18 — Existing-map neighbor compatibility warning
+- Compared all 28 Natural Earth label points against current 177-country polygons. VAT and SMR label points fall inside current Italy; AND inside current France; LIE inside both current Austria and Switzerland.
+- This is a point-level scale/generalization warning, not proof of full polygon overlap. It means the 1:50m microstate polygons cannot safely be appended without checking neighbor borders.
+- Existing selection iterates country shapes in dataset order, so if current coarse neighbor geometry covers a new microstate, it may select the old neighbor first. Future integration must test border geometry and selection order.
+- Next: perform polygon-level overlap/border analysis around these four countries and neighbors. Keep candidate review-only; no runtime edits.
