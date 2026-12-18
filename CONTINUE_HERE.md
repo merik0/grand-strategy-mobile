@@ -737,3 +737,10 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Source label points for VAT and SMR fall inside current Italy geometry; AND falls inside current France; LIE falls inside both current Austria and Switzerland. This is a point-level warning, not a full polygon overlap result.
 - Current country selection checks existing shapes in dataset order. If coarse neighbor geometry covers a new microstate, the old neighbor may be selected first. Do not append candidates without polygon-level neighbor-border checks and selection-order tests.
 - Next exact task: analyze candidate polygons against neighboring current map polygons for VAT, SMR, AND, LIE; keep all data review-only.
+
+
+## 2026-12-18 — Mixed-scale neighbor analysis result
+- Quantified current 1:110m overlaps with 1:50m microstates (40×40 interior sampling): VAT–ITA 100%, SMR–ITA 100%, AND–FRA 59.4%, LIE–CHE 100%, LIE–AUT 45.5%. No other new country had sampled overlap in the broader 30×30 screening.
+- Added review-only same-scale neighbor data: `data/review/country_roster_4_neighbors_50m_candidates.geojson` (ITA/FRA/AUT/CHE, 1,890 points). Against same-scale neighbors, all five pair checks returned zero sampled candidate-interior points inside the neighbor.
+- A coordinated 1:50m replacement of these four neighbors plus the 28 new countries estimates 7,308 points total vs 4,729 current (+54.5%). Geometry size only; no FPS/RAM data yet.
+- Next: formal topology/shared-boundary validation of the 32-feature candidate package and assess whether the 54.5% point increase is acceptable via Android profiling. Do not import or change runtime.
