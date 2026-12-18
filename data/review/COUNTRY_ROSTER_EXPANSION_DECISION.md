@@ -75,3 +75,16 @@ A second geometry pass on the 28-feature candidate completed:
 - Smallest geographic extents include Vatican (0.012° longitude × 0.009° latitude), Monaco (0.061° × 0.039°), Nauru (0.051° × 0.061°), San Marino (0.118° × 0.096°), and Liechtenstein (0.131° × 0.213°). These are likely difficult to see or tap at far zoom; a future visual design may need zoom-aware visibility or a non-distorting marker/inset policy.
 
 This remains a bounded geometry check, not a complete GIS topology certification. Cross-feature overlaps, visual appearance in Godot, tap-target behavior, and Android performance remain untested. Keep the candidate review-only.
+
+
+## Mobile map legibility and loader-compatibility audit
+
+Inspected the existing map renderer and selection path in `scripts/main.gd` without changing it:
+- Map scale is `min(viewport_width / 360, viewport_height / 180) * 0.92 * zoom_level`; zoom is clamped to 0.65–4.0.
+- The renderer draws actual country polygons and culls by their screen bounds.
+- Country selection converts the tap back to world coordinates and uses polygon containment. There is no minimum hit target or nearest-country assist.
+- At an 846×411 viewport (the current phone viewport used for this estimate), scale is about 2.10 pixels/degree at zoom 1.0. At current initial zoom 0.95 it is about 2.0 pixels/degree; at maximum zoom 4.0 it is about 8.4 pixels/degree.
+- Approximate largest single-polygon bounds at max zoom: Vatican 0.10×0.07 px; Tuvalu 0.18×0.58 px; Monaco 0.51×0.33 px; Nauru 0.43×0.52 px; San Marino 0.99×0.80 px; Liechtenstein 1.10×1.79 px. These are bounding-box estimates from the candidate geometry, not rendered screenshots. At normal zoom they are smaller still.
+- Therefore several microstates cannot be reliably tapped through their raw polygon, even at maximum zoom. Increasing geometry detail alone will not solve this. Recommendation for a future approved UI design: retain undistorted geography and add a zoom-aware small-country selection aid (for example, a clearly marked inset/marker and/or searchable country list), with hit targets separated from neighboring countries. No such UI has been implemented.
+- Important integration issue: the 1:50m source properties use `ADMIN`, `ADM0_A3`, and `CONTINENT`; the current game loader reads `name`, `iso3`, and `continent`. Directly loading this review file would therefore produce fallback names and empty ISO3 identifiers. A controlled field-normalization step is mandatory before any future integration.
+- The candidate remains review-only and outside runtime paths. No code, gameplay, map data, or UI changed.
