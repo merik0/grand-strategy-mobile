@@ -158,3 +158,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Reviewed current Mapshaper official docs: shared topology is detected from exactly matching coordinates; `-clean` can snap/repair gaps and overlaps but must not be blindly applied to political borders; simplification may introduce intersections; `keep-shapes` does not guarantee every multipart island survives (it retains the part with the largest original bounding box).
 - Checklist requires three review-only simplification levels (50%, 25%, 10% retention) only after separate approval, with all 205 countries processed together, original source preserved, all island parts checked, independent geometry/topology validation, and Android profiling.
 - No Mapshaper processing, install, code, data, UI, gameplay, CI, or dependency changes performed. Next: hold at research checkpoint; any actual simplification run needs explicit approval because it modifies source-derived geometry.
+
+
+## 2026-12-18 — Android map profiling plan prepared
+- Inspected the live project map renderer and all three GitHub Actions workflows. The renderer currently loads only `data/world_countries.geojson`; `scripts/main.gd` has no FPS/memory monitor or performance logging.
+- All three workflows (`android-apk.yml`, `gdscript-lint.yml`, `godot-validation.yml`) are manual-only via `workflow_dispatch`; no trigger or workflow change was made. Latest user-confirmed APK remains run #15 / commit `0720097fd916f37833e4826e632ef8f1e59f2040`; it is not a baseline benchmark.
+- Added `data/review/ANDROID_MAP_PERFORMANCE_PROFILE_PLAN.md` describing repeatable baseline/candidate measurements for launch time, FPS, memory, pan, zoom, selection, and five-minute sustained use on the same Android device.
+- Measuring an exported APK accurately will require a temporary debug-only in-game readout; this is a code change and has not been made. The candidate APK also requires a separate approved runtime integration step.
+- Next: wait for explicit approval before adding temporary instrumentation or integrating the review-only 32-feature map package. Until then, preserve the working 177-country runtime map.
