@@ -577,3 +577,9 @@ This is the compact continuity note for the recent development conversation. The
 - Corrected the test in `9a28d7a43cacbaea80b4aa52f190cff47c0384e8` to inspect that direct reference. No runtime/map changes. Revised test still needs CI validation.
 - Run #434 did not emit invalid polygon triangulation errors during the isolated overlay test. This is not yet proof of in-game rendering correctness.
 - Next: one manual Godot validation run, then APK build only if green.
+
+## 2026-12-18 — Wide-map FPS optimization attempt
+- Device screenshots show 60 FPS at zoom 4.00 and 43 FPS at zoom 1.13, with ~27.1 MB Godot memory. This suggests the wide view's map drawing cost is the leading suspect; no controlled benchmark yet.
+- Source inspection counted 177 GeoJSON features, 288 polygon parts, and 4,717 outer-ring points. Renderer made individual border draw calls per polygon/hole.
+- Batched outline segments into a single `draw_multiline` call; country fills, selection, and map data untouched. Added regression test and manual workflow step. Commits: `1185714008d8b554ade5cf69fec9339f643a5368`, `573e6eedccb1397469c2d3cafc65d85f6544b311`, `44f0cc55cc015242cc356a425980816798676bb2`.
+- Pending: manual validation, new APK, same-device FPS comparison. No performance gain claimed yet.
