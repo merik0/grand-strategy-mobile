@@ -86,3 +86,13 @@ This document proposes a safe path only. It does not authorize:
 - adding libraries, plugins, or dependencies.
 
 The candidate remains at `data/review/country_roster_28_candidates_50m.geojson`, outside runtime paths. Implementation requires a separate explicit approval after the review and test plan are accepted.
+
+
+## 7. Existing 1:110m neighbor geometry compatibility warning
+
+A point-in-polygon comparison of source label locations against the current 177-country map found:
+- Vatican and San Marino label locations inside the current Italy geometry.
+- Andorra label location inside the current France geometry.
+- Liechtenstein label location inside both current Austria and Switzerland geometries.
+
+This is a point-level warning, not a full polygon-overlap calculation. It reflects the mismatch between current 1:110m geometry and proposed 1:50m geometry. Before any integration, perform polygon-level overlap/border checks for these four countries and their neighbors. If the coarse neighbor polygons cover the new countries, an isolated append may render on top but selection may still resolve to the existing country first because current selection iterates the existing shapes. A future approved integration may need coordinated border geometry for affected neighbors or a carefully tested selection-priority rule. Do not implement either without approval.
