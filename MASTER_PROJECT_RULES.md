@@ -34,6 +34,15 @@ A new chat must not assume permission to make changes. It should inspect and rep
 A feature is complete only when its implementation exists, relevant checks pass, and its status/test evidence is recorded. A placeholder, mockup, plan, or unverified script is not a completed feature.
 
 
+## User technical-experience and plain-language rule (user-approved 2026-12-18)
+- The user has explicitly said they do not know software development. Never assume they understand programming, Git, CI, APIs, dependencies, licenses, build errors, or developer terminology.
+- Explain decisions in clear everyday Turkish. If a technical term is necessary, define it briefly the first time and explain why it matters to this game.
+- Do not ask the user to edit code, run terminal commands, inspect logs, resolve merge conflicts, or make desktop-only changes when the assistant can do the repository work directly.
+- When user action is unavoidable, provide the shortest possible phone-friendly steps, one action at a time, and say exactly what screen/button/result to look for.
+- Before recommending any tool, plugin, library, service, or workflow change, explain what it is, what it does here, practical benefit, free limits/costs, Godot/Android/project compatibility, risks, simpler alternatives, and whether it is recommended. Clearly separate recommendation from installation/adoption.
+- Never make the user responsible for technical decisions they are not equipped to evaluate. Give a clear recommendation and explain the trade-off; ask for approval only where the user's authorization is required.
+- Do not overwhelm the user with raw logs or unexplained code. Summarize the result, evidence, remaining uncertainty, and next action.
+
 ## Open-source-first development rule (user-approved)
 - Do not develop the game in isolation or assume that every system must be invented from scratch. For every substantial task, actively search GitHub and the web for relevant open-source Godot projects, reusable libraries/addons, technical examples, and official documentation.
 - Prefer studying mature, relevant repositories and their real source code before designing a new implementation. Compare multiple candidates when useful; inspect architecture, data formats, algorithms, UI/input patterns, tests, performance constraints, maintenance activity, Godot version, and Android suitability.
