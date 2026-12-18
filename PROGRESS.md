@@ -935,3 +935,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Added `tests/test_map_geometry_cache.gd` (commit `21a7e0e552873b83bc5ed32df1a61da026e5c4cb`) covering projected rings, positive projected bounds, hole projection, cached border segment count, pan independence, and scale rebuild.
 - Added the test to `.github/workflows/godot-validation.yml` (commit `67c99be4d456ad35127babce8dd13946689a749c`). Workflow remains manual-only. No Godot runtime is available in this chat and GitHub tools expose no workflow-dispatch action, so the new code/test have NOT been executed yet. Do not build APK or claim FPS improvement until validation succeeds.
 - Next: user manually starts `Godot project validation` once. Inspect its result and fix any parse/runtime/test failure. Only after green validation should Android debug APK be built; then request one comparable pan test. Do not repeat the earlier per-draw transform-hoisting optimization.
+
+
+## 2026-12-18 — Map geometry cache validation passed
+- Validation run #439 (50338659752) succeeded on commit 8e08628f5eb76902eaf3594903f45f855e57e938.
+- Run #438's only failure was a wrong test fixture expectation: cached outline points should total 14, not 12. Updated the assertion in the test; no runtime renderer change was needed for this correction.
+- All 16 validation/test steps passed, including project import/scripts, map geometry cache, batched outlines, touch/landscape settings, country data schema, and JSON validation.
+- This is CI validation only; it does not establish FPS improvement on Android. Next: manually run the Android debug APK workflow on current main, inspect artifact, then compare far-zoom pan FPS on the user's phone against APK #18 (~26 FPS observed at zoom 0.85 while moving). No performance claim until measured.
