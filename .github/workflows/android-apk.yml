@@ -101,20 +101,33 @@ jobs:
           import zipfile
           from pathlib import Path
           apk = Path("build/GrandStrategyMobile-debug.apk")
+          target = "world_countries.geojson"
           with zipfile.ZipFile(apk) as archive:
-              pck_names = [name for name in archive.namelist() if name.lower().endswith(".pck")]
-              if not pck_names:
-                  raise SystemExit("APK contains no .pck game-data archive. APK entries: " + ", ".join(archive.namelist()[:80]))
-              found = False
-              for name in pck_names:
+              matches = [
+                  name for name in archive.namelist()
+                  if name.lower().endswith("/" + target)
+                  or name.lower() == "assets/" + target
+              ]
+              if not matches:
+                  raise SystemExit(
+                      "Android APK does not contain the exported GeoJSON asset. "
+                      "Matching APK entries: " + ", ".join(
+                          name for name in archive.namelist()
+                          if name.lower().endswith(".geojson")
+                      )
+                  )
+              valid = False
+              for name in matches:
                   data = archive.read(name)
-                  Path("build/main.pck").write_bytes(data)
-                  if b"world_countries.geojson" in data:
-                      print(f"Verified world-country data inside APK: {name}")
-                      found = True
+                  if b'"type"' in data and b'"FeatureCollection"' in data and b'"features"' in data:
+                      print(f"Verified world-country GeoJSON asset inside APK: {name} ({len(data)} bytes)")
+                      valid = True
                       break
-              if not found:
-                  raise SystemExit("A PCK archive exists, but world_countries.geojson was not found in it. PCK files: " + ", ".join(pck_names))
+              if not valid:
+                  raise SystemExit(
+                      "GeoJSON asset exists in APK but does not look like a FeatureCollection: "
+                      + ", ".join(matches)
+                  )
           PY
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose build/GrandStrategyMobile-debug.apk
       - name: Upload debug APK
