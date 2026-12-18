@@ -819,3 +819,10 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Committed a low-risk optimization: calculate `map_scale` and `map_center` once per `_draw()` and use `_world_to_screen_cached()` for all map vertices/bounds in that draw. No geometry, country data, selection logic, pan input, or visual styling changed.
 - Commit: `10e7ad1a8ad1f71a0c7c91323cd1fd396f05e55d`.
 - Pending: Godot validation and new APK; do not claim a measured FPS improvement until user compares pan movement on device. Next action: run manual Godot validation; if green, build debug APK and ask only for one short pan test.
+
+## Latest handoff — 2026-12-18 APK #18 pan test
+- Latest verified CI: validation #437 (`50336444128`) success; Android debug APK #18 (`50336608590`) success; commit `fd9bfac35b083515cd9a411ba6135654192472c3`.
+- User installed APK #18. Observed screenshots: close zoom 4.00 = 60 FPS; world zoom 0.85 while moving = 26 FPS. User says dragging/panning is the main trigger.
+- Previous change only hoisted map scale/center calculations out of per-vertex conversion; it did not sufficiently solve the issue. Do not repeat it.
+- Inspect `scripts/main.gd::_draw`: every redraw still allocates screen-space point arrays for rings, holes, outlines, and a combined border-segment array. Next approved in-scope task is a draw-ready geometry cache invalidated on zoom/viewport change, with camera pan applied as a translation. Preserve polygon draw order, selected fill, holes, borders, culling, hit testing, and HUD. Verify Godot 4.4.1 CI and consider user's Godot 4.8 runtime. Avoid negative-scale polygon transform unless winding/triangulation is proven safe.
+- No geometry-cache code or new APK exists yet. Implement carefully, run validation, then build APK and ask for one pan FPS test. Do not state a performance gain before the user's device test.
