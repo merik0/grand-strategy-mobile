@@ -700,3 +700,11 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Research result at pinned Natural Earth mirror commit `ca96624a56bd078437bca8184e78163e5039ad19`: current 1:110m layer has none of the 28; 1:50m contains all 28 at 798 coordinate points; 1:10m contains all 28 at 5,024 points. Current 177 map has 4,729 points. These are static geometry comparisons, not runtime benchmarks.
 - Preferred research candidate is the 1:50m subset, kept separate and review-only. Do not switch the current map source, copy geometry into runtime data, or add a plugin/dependency.
 - Exact next task: extract a review-only 28-feature 1:50m candidate subset and mechanically validate all codes, geometry structures/rings, and point counts. Then document Android benchmark criteria. Do not implement until a separate approval.
+
+
+## 2026-12-18 — Review-only 28-country candidate is ready for deeper validation
+- Candidate: `data/review/country_roster_28_candidates_50m.geojson` (outside runtime paths; not loaded by the game).
+- Mechanical checks: 28/28 unique target codes, zero overlap with current 177-country ISO3 set, 73 closed rings, 798 valid finite coordinates within geographic bounds.
+- Not yet checked: self-intersections/topological validity, small-island visual legibility, or Android performance.
+- Current `scripts/main.gd` loads only `data/world_countries.geojson`, caches shapes, and culls draw calls by screen bounds. Do not alter that runtime path for this review.
+- Next exact task: deeper geometry/topology validation and zoom-legibility review of the 28 candidate features. Do not integrate or alter gameplay without a separate approval.
