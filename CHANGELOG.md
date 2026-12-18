@@ -243,3 +243,7 @@
 
 ## 2026-12-18 — Overlay test assertion correction
 - Corrected the overlay test to inspect the Label reference owned by the main script instead of assuming a node path. Runtime code and map data unchanged; CI verification pending.
+
+## 2026-12-18 — Batch map border rendering
+- Changed world-map border drawing to batch disconnected outline segments into one `draw_multiline` call. Country fills and selection behavior are unchanged.
+- Added a regression test for segment order/closure and registered it in the manual Godot validation workflow. Awaiting CI and Android device verification.
