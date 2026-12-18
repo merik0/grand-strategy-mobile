@@ -983,3 +983,8 @@ This section records research only. No dependency was installed and no workflow 
 ## 2026-12-18 — Normalization and selection proposal evidence
 - Added `data/review/COUNTRY_ROSTER_NORMALIZATION_AND_SELECTION_PROPOSAL.md` to capture the loader schema mapping, selection design options, and test/benchmark gates.
 - Candidate Natural Earth `LABEL_X/Y` coordinates: all 28 present; 25 inside their own geometry; VAT, STP, VCT outside. These are not automatically suitable hit points.
+
+
+## 2026-12-18 — Cross-scale neighbor point check
+- Candidate label locations compared with current game map: Vatican/San Marino inside current Italy; Andorra inside current France; Liechtenstein inside current Austria and Switzerland. This is a point-level warning only, not a polygon overlay certification.
+- Full polygon-level overlap/border validation is required before integrating the 1:50m candidate with the existing 1:110m roster.
