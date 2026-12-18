@@ -63,3 +63,15 @@ Mechanical checks passed:
 Not yet checked: polygon self-intersections, ring winding/topology validity, visual fit at game zoom levels, and Android runtime performance. The candidate file is not loaded by the game. Current `scripts/main.gd` reads only `data/world_countries.geojson`, builds cached shapes once, and culls drawing by screen bounds. The new review file has no runtime effect.
 
 Next: run deeper geometry/topology checks on the 28 candidates and compare their small-island visibility at the game's zoom levels. Do not change the runtime data path or import these features without separate approval.
+
+
+## Deeper ring and polygon checks
+
+A second geometry pass on the 28-feature candidate completed:
+- No self-intersection was detected within any of the 73 rings.
+- No polygon hole exists in this subset; all 73 rings are exterior rings.
+- All exterior rings are clockwise. This matches the dominant winding in the current map (288 clockwise rings and one counter-clockwise ring), so no winding conversion is proposed.
+- A point-in-ring check found no hole-containment issue (there are no holes to attach).
+- Smallest geographic extents include Vatican (0.012° longitude × 0.009° latitude), Monaco (0.061° × 0.039°), Nauru (0.051° × 0.061°), San Marino (0.118° × 0.096°), and Liechtenstein (0.131° × 0.213°). These are likely difficult to see or tap at far zoom; a future visual design may need zoom-aware visibility or a non-distorting marker/inset policy.
+
+This remains a bounded geometry check, not a complete GIS topology certification. Cross-feature overlaps, visual appearance in Godot, tap-target behavior, and Android performance remain untested. Keep the candidate review-only.
