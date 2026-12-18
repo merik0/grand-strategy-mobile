@@ -786,3 +786,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - The 43 candidate associations are split by source TYPE: 28 `Dependency`, 9 `Country`, 2 `Disputed`, 2 `Geo unit`, and 2 `Lease`. These TYPE labels are source classifications, not approved game ownership rules.
 - Mechanical totals were checked against `admin1_unmatched_parent_candidates.csv`: 74 unique codes, 458 features total; 43 / 137 in `SPECIAL_POLICY_REVIEW`, 31 / 321 in `NO_CLEAR_PARENT`. All rows remain review-only; no geometry was attached or imported.
 - Next: review the proposed treatment choices for the 43 special-policy rows and decide whether the current game map should omit or later add the 28 sovereign-country entries missing from the 177-country map. Do not alter game data or import geometry until the user explicitly approves the policy decisions.
+
+
+## 2026-12-18 — Admin-1 source-TYPE decision matrix added
+- Expanded `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` with a decision matrix grouped by the exact Natural Earth `TYPE` values in the candidate CSV: Country (9 codes / 36 features), Dependency (28 / 87), Disputed (2 / 2), Geo unit (3 / 18), Lease (2 / 2), Sovereign country (28 / 311), and Indeterminate (2 / 2).
+- Added exact code lists for each TYPE and a consistency rule: any future parent attachment must have an explicit, version-controlled approval mapping; source sovereign association alone is not approval.
+- This is still research/documentation only. No rows were approved, no game design policy was selected, no geometry/runtime data/scripts/dependencies changed.
+- Next: obtain the project owner's policy decisions for the categories/codes, then create an approved mapping only from those explicit decisions. Keep all unresolved entries review-only; do not start geometry import yet.
