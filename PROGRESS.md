@@ -922,3 +922,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Committed a low-risk optimization: calculate `map_scale` and `map_center` once per `_draw()` and use `_world_to_screen_cached()` for all map vertices/bounds in that draw. No geometry, country data, selection logic, pan input, or visual styling changed.
 - Commit: `10e7ad1a8ad1f71a0c7c91323cd1fd396f05e55d`.
 - Pending: Godot validation and new APK; do not claim a measured FPS improvement until user compares pan movement on device. Next action: run manual Godot validation; if green, build debug APK and ask only for one short pan test.
+
+## 2026-12-18 — APK #18 pan-performance result
+- Validation #437 (`50336444128`) and Android debug APK #18 (`50336608590`) succeeded at commit `fd9bfac35b083515cd9a411ba6135654192472c3`.
+- User tested APK #18: screenshot readings include 60 FPS at zoom 4.00 and 26 FPS at zoom 0.85 while moving the full-world map. User confirms the main remaining slowdown is during map movement, not simply zooming out.
+- The prior per-redraw transform reuse optimization was not sufficient. Current `_draw()` still constructs transformed point arrays for every visible ring/hole/outline and rebuilds border segments every redraw.
+- Next task: introduce draw-geometry caching keyed by zoom/viewport and translate cached geometry during pan. Preserve render order, hole cutouts, selection, borders, culling, input, and HUD. Validate Godot compatibility and tests before APK. No cache code has been written yet; no measured improvement may be claimed.
