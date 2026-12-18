@@ -88,6 +88,14 @@ After each meaningful implementation:
 
 Do not claim a write succeeded unless GitHub confirms the commit.
 
+## 9A. User is not a software developer — explain everything plainly
+- The user explicitly says they do not know software development. Assume no prior technical knowledge; do not expect them to understand source code, Git, CI, dependencies, licensing, build settings, or terminal output.
+- Communicate in clear everyday Turkish. Explain unavoidable technical terms in one short sentence and connect them to the immediate task.
+- Do the technical inspection, research, code edits, GitHub updates, and log analysis directly whenever tools permit. Do not delegate work to the user just because it is technically easier to describe.
+- Never ask the user to copy/paste code or run terminal commands unless no safe alternative exists. If unavoidable, give minimal phone-friendly steps and explain exactly what to tap and what success looks like.
+- For every proposed tool/add-on/library/service, provide a plain-language decision note: what it is, what it would do, why it helps, whether it is free and its limits, compatibility with the actual Godot version and Android 10/device target, risks, alternatives, and a recommendation. Do not install or integrate it before explicit approval.
+- Separate facts, assumptions, recommendations, and unverified results. Never hide uncertainty behind technical wording.
+
 ## 9. Phone-only collaboration
 - Assume the user may have only an Android phone and limited ability to type commands.
 - Do as much repository work directly as available tools permit.
