@@ -88,3 +88,8 @@ Inspected the existing map renderer and selection path in `scripts/main.gd` with
 - Therefore several microstates cannot be reliably tapped through their raw polygon, even at maximum zoom. Increasing geometry detail alone will not solve this. Recommendation for a future approved UI design: retain undistorted geography and add a zoom-aware small-country selection aid (for example, a clearly marked inset/marker and/or searchable country list), with hit targets separated from neighboring countries. No such UI has been implemented.
 - Important integration issue: the 1:50m source properties use `ADMIN`, `ADM0_A3`, and `CONTINENT`; the current game loader reads `name`, `iso3`, and `continent`. Directly loading this review file would therefore produce fallback names and empty ISO3 identifiers. A controlled field-normalization step is mandatory before any future integration.
 - The candidate remains review-only and outside runtime paths. No code, gameplay, map data, or UI changed.
+
+
+## Normalization and selection proposal
+
+See `COUNTRY_ROSTER_NORMALIZATION_AND_SELECTION_PROPOSAL.md` for the required field mapping, validation gates, mobile small-country selection approach, and Android benchmark plan. This remains a proposal only; no implementation is approved. Source label points are outside their own geometry for VAT, STP, and VCT, so they must not be used blindly as hit markers.
