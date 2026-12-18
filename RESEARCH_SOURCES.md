@@ -978,3 +978,8 @@ This section records research only. No dependency was installed and no workflow 
 - Reviewed project renderer and selection implementation in `scripts/main.gd` (project source, not an external source): zoom clamp 0.65–4.0; point-in-polygon selection; no minimum hit target.
 - 1:50m Natural Earth source schema uses `ADMIN`, `ADM0_A3`, `CONTINENT`, whereas project loader expects `name`, `iso3`, `continent`. Direct load is incompatible without normalization.
 - Pixel-size estimates are based on the pinned candidate geometry and current map-scale formula; not device-rendered measurements or performance benchmarks. See `COUNTRY_ROSTER_EXPANSION_DECISION.md` for values and recommendation.
+
+
+## 2026-12-18 — Normalization and selection proposal evidence
+- Added `data/review/COUNTRY_ROSTER_NORMALIZATION_AND_SELECTION_PROPOSAL.md` to capture the loader schema mapping, selection design options, and test/benchmark gates.
+- Candidate Natural Earth `LABEL_X/Y` coordinates: all 28 present; 25 inside their own geometry; VAT, STP, VCT outside. These are not automatically suitable hit points.
