@@ -72,6 +72,7 @@ func _create_mobile_hud_controls() -> void:
 func _create_performance_overlay() -> void:
     # Keep diagnostics out of release builds and normal gameplay.
     if not OS.is_debug_build():
+        set_process(false)
         return
 
     var overlay := CanvasLayer.new()
@@ -79,15 +80,28 @@ func _create_performance_overlay() -> void:
     overlay.layer = 10
     add_child(overlay)
 
+    var panel := PanelContainer.new()
+    panel.name = "PerformanceOverlayPanel"
+    panel.position = Vector2(12.0, 66.0)
+    panel.size = Vector2(250.0, 86.0)
+    panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    panel.add_theme_stylebox_override("panel", UI_THEME.make_control_style())
+    overlay.add_child(panel)
+
+    var margin := MarginContainer.new()
+    margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    margin.add_theme_constant_override("margin_left", 9)
+    margin.add_theme_constant_override("margin_right", 9)
+    margin.add_theme_constant_override("margin_top", 5)
+    margin.add_theme_constant_override("margin_bottom", 5)
+    panel.add_child(margin)
+
     performance_overlay = Label.new()
     performance_overlay.name = "PerformanceOverlay"
-    performance_overlay.position = Vector2(12.0, 66.0)
-    performance_overlay.size = Vector2(250.0, 86.0)
     performance_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
     performance_overlay.add_theme_color_override("font_color", TEXT_MAIN)
     performance_overlay.add_theme_font_size_override("font_size", 12)
-    performance_overlay.add_theme_stylebox_override("normal", UI_THEME.make_control_style())
-    overlay.add_child(performance_overlay)
+    margin.add_child(performance_overlay)
     _update_performance_overlay()
 
 
