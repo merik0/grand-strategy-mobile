@@ -487,3 +487,9 @@ This is the compact continuity note for the recent development conversation. The
 - Source inspection: GeoJSON is present in the repo and valid (177 features; 288 valid polygon outer rings). `main.gd` loads it via `FileAccess` path, while Android export preset had no non-resource include filter.
 - Set `include_filter="*.geojson"` in `export_presets.cfg` and added an APK PCK-content assertion to the manual Android workflow. Commits: `44d163e0ac3ae8e35480b7256b1297af1da70dc2`, `05378c38aee253ab8ee435fb91f05c387f7f6cd`.
 - New APK and physical-device map rendering are not yet verified. Next: manually run Android debug APK workflow, then install the new artifact and confirm map display. Keep automatic triggers disabled.
+
+
+## 2026-12-18 — APK run #13 check repair
+- Run #13 reached APK export/signing but failed because CI expected the PCK at `assets/main.pck`; no artifact uploaded. GeoJSON include filter was active. Missing project icon warning was non-fatal.
+- CI check fixed to discover `.pck` entries inside APK and search for `world_countries.geojson` (commit 0843f4824a8b300eee369a7e3321725ccc62f9c2). No game code rewritten.
+- Next: rerun manual APK workflow, then install and verify map on device.
