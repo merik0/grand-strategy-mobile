@@ -83,3 +83,12 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Recommendation: retain the current 1:110m map as baseline and evaluate a separate review-only 1:50m subset for the 28 countries; do not replace the whole map or import anything yet. Validate geometry, IDs, topology, then profile FPS/load time/memory on Android before implementation.
 - No geometry, runtime data, scripts, dependencies, or gameplay systems changed. The 28-country future goal is approved; actual data integration still requires a separate approval.
 - Exact next task: create and validate a review-only 1:50m candidate subset for the 28 codes, outside runtime paths. Do not import it into the game.
+
+
+## 2026-12-18 — 1:50m candidate subset prepared (review-only)
+- Created `data/review/country_roster_28_candidates_50m.geojson` from the pinned Natural Earth 1:50m Admin-0 Countries source. The file is outside runtime paths and marked review-only.
+- Mechanical validation passed: 28 features, 28 unique target codes, no missing/duplicate codes, no overlap with the existing 177 ISO3 values; 73 closed rings; all 798 coordinate positions finite and within longitude/latitude bounds.
+- Candidate file is 215,128 characters pretty-printed. Polygon self-intersection/topology, visual quality, and Android performance remain unverified.
+- Inspected `scripts/main.gd`: current runtime loads only `data/world_countries.geojson`, precomputes cached country shapes, and culls drawing by screen bounds. The new candidate file is not loaded and has no effect on the game.
+- No runtime code/data, geometry import, dependencies, or gameplay changed.
+- Exact next task: deeper topology/geometry validation of the 28 review candidates, then assess visual legibility at zoom levels. Keep candidate review-only; no runtime integration without separate approval.
