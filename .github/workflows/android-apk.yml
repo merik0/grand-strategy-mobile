@@ -97,6 +97,10 @@ jobs:
           godot --headless --editor --path . --quit
           godot --headless --verbose --path . --export-debug "Android" build/GrandStrategyMobile-debug.apk
           test -s build/GrandStrategyMobile-debug.apk
+          unzip -l build/GrandStrategyMobile-debug.apk | grep -F "assets/main.pck"
+          unzip -p build/GrandStrategyMobile-debug.apk assets/main.pck > build/main.pck
+          strings build/main.pck | grep -Fq "res://data/world_countries.geojson"
+          echo "Android APK contains the world-country GeoJSON data file."
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose build/GrandStrategyMobile-debug.apk
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
