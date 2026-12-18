@@ -237,3 +237,12 @@ Last updated: 2026-12-18 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Corrected the workflow to locate `world_countries.geojson` in the APK assets and verify FeatureCollection content. Workflow-only commit a5cfb8ce8943299f4598b44054f0d34757bfbd6f.
 - No new APK artifact is available yet. The map fix is not confirmed until a new APK passes, is installed, and the map is visible on the phone.
 - Next: manually run the Android debug APK workflow at latest main; then install and perform one consolidated map/touch check. Keep workflows manual-only.
+
+## 2026-12-18 — Admin-1 unmatched crosswalk review-table integrity check
+- Located the existing review-only file `data/review/admin1_unmatched_parent_crosswalk_review.csv`; no need to recreate it.
+- Independently checked its CSV rows: 74 data rows, 74 unique `adm0_a3_unmatched` codes, feature_count sum 458, all feature counts positive integers, and every row remains `REVIEW_REQUIRED`.
+- Largest feature groups in the current table: MLT 68, SYC 26, CPV 22, MDV 21, HKG 18, MUS 16, PLW 16, AIA 15. These are counts only, not parent-country decisions.
+- Important limitation: `data/countries.json` is still an example placeholder, not the authoritative 177-country code list; therefore this session did not claim a fresh exact crosswalk against that file and did not assign any parent mappings.
+- The current CSV contains source attributes `admin`, `geonunit`, `sov_a3`, and `gu_a3`; these support manual review but do not alone settle sovereignty, game-country representation, or territory policy.
+- No source geometry was imported, no province data or game code changed, and no ambiguous row was promoted out of `REVIEW_REQUIRED`.
+- Next gate: compare the 74 rows against the actual `properties.iso3` values in `data/world_countries.geojson` and the approved game-country identity list; only propose a mapping when the parent relationship is explicit and the game's country model represents it. Keep territories, dependencies, disputed/special units, and absent microstates separately flagged for user policy decisions.
