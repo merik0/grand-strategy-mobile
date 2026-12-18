@@ -902,3 +902,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - The three invalid-polygon renderer messages appeared during the old test because it instantiated the map scene; whether any independent map geometry issue exists remains unverified.
 - No gameplay code, map data, workflow triggers, or dependencies changed. Revised test not yet run.
 - Next: one manual Godot validation run; if it passes, proceed to debug APK build. If polygon errors remain in a map-rendering test, investigate separately.
+
+## 2026-12-18 — Run #434 overlay test assertion correction
+- Run #434 completed with failure at step 12 only; project import and steps 1–11 passed. The test attempted to find the label by node path even though it can directly inspect the owning script's `performance_overlay` reference.
+- Changed only `tests/test_performance_overlay.gd` in commit `9a28d7a43cacbaea80b4aa52f190cff47c0384e8` to assert the direct label reference and its text. The test does not instantiate the map scene.
+- No gameplay/runtime code, map data, workflow triggers, or dependencies changed. Not yet CI-verified.
+- Next: manual Godot validation once; APK workflow only after validation passes.
