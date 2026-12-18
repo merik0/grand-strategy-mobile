@@ -134,3 +134,13 @@ Recommendation: do not append only the 28 microstates to the current 1:110m map.
 ## Full-map 1:50m alternative: performance warning
 
 See `COUNTRY_ROSTER_205_FULL_50M_FEASIBILITY.md`. All 205 IDs are available in the pinned 1:50m source, but the full selected roster has 98,705 coordinate positions versus 4,729 in the current map (20.87×). Estimated compact normalized JSON is 17.6× the current file. Four-neighbor replacement alone still produces mixed-scale overlap samples with other existing neighbors. Recommendation: do not integrate raw 1:50m or the four-neighbor-only patch; investigate whole-world topology-aware simplification and Android profiling first.
+
+
+## 2026-12-18 — 32-feature coordinated 1:50m package validated (review-only)
+- Revalidated the 28 new-country candidate and 4 same-scale neighbor replacement candidate files against the current 177-feature runtime roster.
+- The 28 new-country features have 28 unique codes and names, with no collision against current runtime ISO3 values. The four replacement features are exactly CHE/ITA/FRA/AUT, all already present in the current map.
+- Across all 32 features: Polygon/MultiPolygon only; 95 rings, all closed; all coordinate positions finite and within longitude/latitude bounds; no empty geometries or missing names/codes. Coordinate total: 2,688 (798 new-country + 1,890 neighbor replacement).
+- Exact shared edge segments found for targeted pairs: VAT–ITA 5, SMR–ITA 6, AND–FRA 8, LIE–AUT 9, LIE–CHE 5. This supports compatibility for these specific shared borders but is not full GIS topology certification.
+- Created normalized review-only package: data/review/country_roster_32_candidates_50m_review_only.geojson. It contains 32 features with name/iso3/continent, candidate role, source scale, and REVIEW_ONLY_NOT_RUNTIME_DATA status.
+- Runtime map, scripts, UI, gameplay, dependencies, and workflows remain unchanged. No Android performance benchmark has been run. Estimated coordinated map geometry is 7,308 points (+54.5% versus 4,729), not an FPS/RAM measurement.
+- Next: prepare a repeatable Android baseline-versus-candidate profiling checklist and inspect the existing manual build workflow. Do not import or switch runtime geometry without separate explicit approval.
