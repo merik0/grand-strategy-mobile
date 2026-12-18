@@ -972,3 +972,9 @@ This section records research only. No dependency was installed and no workflow 
 - All 73 rings across the 28 target features passed ring closure and within-ring self-intersection screening; all are exterior rings, clockwise. Current 177-country geometry is predominantly clockwise (288 CW, 1 CCW).
 - No cross-feature overlap, full GIS topology certification, Godot visual/tap test, or Android performance benchmark has been performed.
 - Tiny-country extent/selection risk flagged for Vatican, Monaco, Nauru, San Marino, and Liechtenstein.
+
+
+## 2026-12-18 — Runtime compatibility and map legibility review
+- Reviewed project renderer and selection implementation in `scripts/main.gd` (project source, not an external source): zoom clamp 0.65–4.0; point-in-polygon selection; no minimum hit target.
+- 1:50m Natural Earth source schema uses `ADMIN`, `ADM0_A3`, `CONTINENT`, whereas project loader expects `name`, `iso3`, `continent`. Direct load is incompatible without normalization.
+- Pixel-size estimates are based on the pinned candidate geometry and current map-scale formula; not device-rendered measurements or performance benchmarks. See `COUNTRY_ROSTER_EXPANSION_DECISION.md` for values and recommendation.
