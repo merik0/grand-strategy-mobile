@@ -619,3 +619,10 @@ The user does not know software development. Explain in plain Turkish, define te
 - APK workflow run #13 exported and signed the APK but failed at the verification step because it assumed a fixed PCK path (`assets/main.pck`). The GeoJSON include filter was active. No artifact was uploaded.
 - CI-only repair committed as 0843f4824a8b300eee369a7e3321725ccc62f9c2: find the actual `.pck` entry in the APK and check for `world_countries.geojson`.
 - Continue by manually running the Android debug APK workflow; then inspect artifact and test it on the user's Android 10 phone. Do not rewrite the existing game or add features.
+
+
+## 2026-12-18 — Latest Android APK workflow diagnosis
+- Run #14 (50232332185) completed as failed after APK export and debug signing succeeded. The only failing step was our CI check, which incorrectly expected a standalone `.pck` file.
+- Godot Android exports project files individually into the APK's `assets` directory. Corrected the workflow to locate `world_countries.geojson` there and validate FeatureCollection content. Commit: a5cfb8ce8943299f4598b44054f0d34757bfbd6f.
+- No game code or dependencies changed. No APK artifact exists from run #14.
+- **Next exact task:** manually dispatch the Android debug APK workflow at the latest main commit; inspect asset check, signature and artifact upload; then install and visually verify the map on the phone. Keep automatic triggers disabled.
