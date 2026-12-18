@@ -480,3 +480,10 @@ This is the compact continuity note for the recent development conversation. The
 - Artifact `GrandStrategyMobile-debug-apk`, ID `17155005581`, ~25.5 MiB; SHA-256 `29a9e41701b30e62eb5223119bdb640c3373b5bc486d0ecf6541c2f10f0df43a`.
 - It is a debug test APK, not a release build. Physical Android installation, launch, touch/UI and performance checks remain open.
 - Next: one consolidated phone check, then resume Admin-1 validation without importing unverified province geometry.
+
+
+## 2026-12-18 — Android blank-map fix
+- User's installed APK #12 showed the HUD but no country map.
+- Source inspection: GeoJSON is present in the repo and valid (177 features; 288 valid polygon outer rings). `main.gd` loads it via `FileAccess` path, while Android export preset had no non-resource include filter.
+- Set `include_filter="*.geojson"` in `export_presets.cfg` and added an APK PCK-content assertion to the manual Android workflow. Commits: `44d163e0ac3ae8e35480b7256b1297af1da70dc2`, `05378c38aee253ab8ee435fb91f05c387f7f6cd`.
+- New APK and physical-device map rendering are not yet verified. Next: manually run Android debug APK workflow, then install the new artifact and confirm map display. Keep automatic triggers disabled.
