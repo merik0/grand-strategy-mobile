@@ -66,6 +66,13 @@ func _initialize() -> void:
     ):
         return
 
+    if not TestCheck.check(
+            self,
+            main.draw_border_segments.size() == cached_borders.size(),
+            "combined border buffer is aggregated once when geometry cache is rebuilt"
+    ):
+        return
+
     var cached_first_point: Vector2 = cached_ring[1]
     main.camera_offset = Vector2(120.0, -45.0)
     if not TestCheck.check(
