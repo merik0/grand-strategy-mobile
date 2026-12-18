@@ -129,3 +129,8 @@ Created `data/review/country_roster_4_neighbors_50m_candidates.geojson` with 1:5
 Current map: 4,729 coordinate positions. Current 1:110m geometry for ITA/FRA/AUT/CHE totals 109 points. Their 1:50m replacements total 1,890 points. Combining those four replacements with the 798 new-country points would result in an estimated 7,308 total positions, an increase of 2,579 points or about 54.5% over the current map. This is a geometry-size estimate only, not a measured FPS or memory result.
 
 Recommendation: do not append only the 28 microstates to the current 1:110m map. For these four microstates, evaluate a coordinated same-scale 1:50m update to their four neighbors as a separate review-only package. Then benchmark the full candidate on Android. If the +54.5% point increase is too costly, investigate a non-distorting small-country marker/list approach while keeping the current map geometry, but it will not by itself fix inaccurate country borders.
+
+
+## Full-map 1:50m alternative: performance warning
+
+See `COUNTRY_ROSTER_205_FULL_50M_FEASIBILITY.md`. All 205 IDs are available in the pinned 1:50m source, but the full selected roster has 98,705 coordinate positions versus 4,729 in the current map (20.87×). Estimated compact normalized JSON is 17.6× the current file. Four-neighbor replacement alone still produces mixed-scale overlap samples with other existing neighbors. Recommendation: do not integrate raw 1:50m or the four-neighbor-only patch; investigate whole-world topology-aware simplification and Android profiling first.
