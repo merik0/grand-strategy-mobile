@@ -37,3 +37,7 @@ Before making changes, every new contributor or AI session must read MASTER_PROJ
 
 ## Android test APK
 A manual-only GitHub Actions workflow named **Android debug APK** built and verified the arm64 debug APK in run [#12](https://github.com/merik0/grand-strategy-mobile/actions/runs/50135318464) on 2026-12-17. Artifact: `GrandStrategyMobile-debug-apk` (~25.5 MiB; 7-day retention). This is a test build of the current country-map prototype, not a completed strategy game or Play Store release. APK signature verification passed; installation and gameplay on a physical Android device remain unverified.
+
+
+### Blank-map APK fix (2026-12-18)
+The first installed debug APK showed the HUD but not the world map. The Android export preset now explicitly includes `*.geojson` non-resource files, and the manual APK workflow checks that `res://data/world_countries.geojson` is present in the packaged PCK. This fix still requires a new successful APK build and phone verification.
