@@ -685,3 +685,10 @@ The user does not know software development. Explain in plain Turkish, define te
 
 ## Resume here
 Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/admin1_unmatched_parent_candidates.csv` to review the 43 special-policy rows and 31 no-clear-parent rows. Do not repeat the 74-code source join, direct ISO3 comparison, or CSV mechanical validation. No game changes or geometry import without explicit approval.
+
+
+## 2026-12-18 — Admin-1 source-TYPE decision matrix added
+- Expanded `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` with a decision matrix grouped by the exact Natural Earth `TYPE` values in the candidate CSV: Country (9 codes / 36 features), Dependency (28 / 87), Disputed (2 / 2), Geo unit (3 / 18), Lease (2 / 2), Sovereign country (28 / 311), and Indeterminate (2 / 2).
+- Added exact code lists for each TYPE and a consistency rule: any future parent attachment must have an explicit, version-controlled approval mapping; source sovereign association alone is not approval.
+- This is still research/documentation only. No rows were approved, no game design policy was selected, no geometry/runtime data/scripts/dependencies changed.
+- Next: obtain the project owner's policy decisions for the categories/codes, then create an approved mapping only from those explicit decisions. Keep all unresolved entries review-only; do not start geometry import yet.
