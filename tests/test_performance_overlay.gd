@@ -12,17 +12,31 @@ func _initialize() -> void:
     if OS.is_debug_build():
         if not TestCheck.check(self, overlay_layer != null, "debug build creates performance overlay layer"):
             return
-        var label := main.get_node_or_null("PerformanceOverlayLayer/PerformanceOverlayPanel/MarginContainer/PerformanceOverlay") as Label
+        var label := main.get_node_or_null(
+            "PerformanceOverlayLayer/PerformanceOverlayPanel/MarginContainer/PerformanceOverlay"
+        ) as Label
         if not TestCheck.check(self, label != null, "debug build creates performance overlay label"):
             return
         if not TestCheck.check(self, label.text.contains("FPS:"), "performance overlay displays FPS"):
             return
-        if not TestCheck.check(self, label.text.contains("Godot bellek:"), "performance overlay labels Godot memory"):
+        if not TestCheck.check(
+                self,
+                label.text.contains("Godot bellek:"),
+                "performance overlay labels Godot memory"
+        ):
             return
-        if not TestCheck.check(self, label.text.contains("Nesneler:"), "performance overlay displays object count"):
+        if not TestCheck.check(
+                self,
+                label.text.contains("Nesneler:"),
+                "performance overlay displays object count"
+        ):
             return
     else:
-        if not TestCheck.check(self, overlay_layer == null, "release build does not create performance overlay"):
+        if not TestCheck.check(
+                self,
+                overlay_layer == null,
+                "release build does not create performance overlay"
+        ):
             return
 
     main.free()
