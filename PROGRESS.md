@@ -801,3 +801,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Pinned Natural Earth comparison: 1:110m has 0/28 target countries; 1:50m has 28/28 and 798 coordinate points; 1:10m has 28/28 and 5,024 points. Current game map has 4,729 points. The 1:50m subset is approximately +16.9% raw points vs current map; 1:10m is +106.2%. Not a device performance benchmark.
 - Recommendation: preserve current 1:110m baseline and validate a separate 1:50m review-only subset first. No runtime geometry, code, dependencies, or gameplay changed.
 - Next: prepare and validate that 28-feature review-only subset, outside runtime paths; afterward define an Android before/after FPS, memory, and load-time benchmark.
+
+
+## 2026-12-18 — 1:50m 28-country candidate subset mechanically validated
+- Added `data/review/country_roster_28_candidates_50m.geojson` from the pinned Natural Earth 1:50m source, kept outside runtime paths and marked review-only.
+- Validation: 28 features / 28 unique target codes; no missing or duplicate codes; no overlap with the current 177 map ISO3 values; 73 rings all closed; 798 coordinates finite and within geographic bounds. Candidate file is 215,128 characters pretty-printed.
+- This is not a complete topology validation: self-intersections, ring winding, and visual rendering have not yet been checked.
+- Inspected `scripts/main.gd`: runtime currently loads only `data/world_countries.geojson`, builds cached shapes once, and screen-bounds-culls drawing. The candidate file is not loaded; no gameplay/runtime behavior changed.
+- Next: perform deeper topology checks and assess island visibility at intended zoom levels. Do not import or modify runtime data without separate approval.
