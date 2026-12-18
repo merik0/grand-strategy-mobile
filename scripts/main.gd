@@ -125,7 +125,13 @@ func _update_performance_overlay() -> void:
     var object_count := int(Performance.get_monitor(Performance.OBJECT_COUNT))
     performance_overlay.text = (
         "FPS: %d\nGodot bellek: %.1f MB\nNesneler: %d\nÜlkeler: %d | Zoom: %.2f"
-        % [Engine.get_frames_per_second(), godot_memory_mb, object_count, countries.size(), zoom_level]
+        % [
+            Engine.get_frames_per_second(),
+            godot_memory_mb,
+            object_count,
+            countries.size(),
+            zoom_level,
+        ]
     )
 
 
