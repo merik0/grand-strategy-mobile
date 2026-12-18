@@ -613,3 +613,9 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 
 ## User communication rule (2026-12-18)
 The user does not know software development. Explain in plain Turkish, define technical words, do technical repository work directly whenever possible, and give only short phone-friendly actions when the user must do something. For any new tool/add-on/library/service, explain purpose, benefit, free limits/cost, Godot/Android/project compatibility, risks, alternatives and recommendation; do not install or integrate before explicit approval. Research and inventory findings are recorded in RESEARCH_SOURCES.md and ASSET_SOURCES.md.
+
+
+## Latest APK build status — 2026-12-18
+- APK workflow run #13 exported and signed the APK but failed at the verification step because it assumed a fixed PCK path (`assets/main.pck`). The GeoJSON include filter was active. No artifact was uploaded.
+- CI-only repair committed as 0843f4824a8b300eee369a7e3321725ccc62f9c2: find the actual `.pck` entry in the APK and check for `world_countries.geojson`.
+- Continue by manually running the Android debug APK workflow; then inspect artifact and test it on the user's Android 10 phone. Do not rewrite the existing game or add features.
