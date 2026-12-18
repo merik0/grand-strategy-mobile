@@ -517,3 +517,11 @@ This is the compact continuity note for the recent development conversation. The
 - The current CSV contains source attributes `admin`, `geonunit`, `sov_a3`, and `gu_a3`; these support manual review but do not alone settle sovereignty, game-country representation, or territory policy.
 - No source geometry was imported, no province data or game code changed, and no ambiguous row was promoted out of `REVIEW_REQUIRED`.
 - Next gate: compare the 74 rows against the actual `properties.iso3` values in `data/world_countries.geojson` and the approved game-country identity list; only propose a mapping when the parent relationship is explicit and the game's country model represents it. Keep territories, dependencies, disputed/special units, and absent microstates separately flagged for user policy decisions.
+
+
+## 2026-12-18 — Admin-1 crosswalk vs current map ISO3 codes
+- Parsed the current tracked `data/world_countries.geojson`: 177 features and 177 unique `properties.iso3` values.
+- Compared all 74 `adm0_a3_unmatched` values in `data/review/admin1_unmatched_parent_crosswalk_review.csv` against those 177 ISO3 values: **0 direct code matches**; all 74 are absent from the current map's ISO3 set. This confirms they cannot be attached by a simple exact-code join.
+- Also checked the review CSV's `sov_a3` and `gu_a3` fields against the same ISO3 set: neither field produced a direct match. The source uses alternate Natural Earth codes (for example GB1, FR1, NL1, US1) and multiple special-unit codes; these must not be silently treated as ISO3.
+- Therefore no parent-country assignments are justified by the current repository data alone. All 74 rows remain `REVIEW_REQUIRED`; feature counts and source fields remain unchanged. This is a validation result, not a failed import.
+- Next evidence gate: obtain a versioned, authoritative Natural Earth Admin-0 code crosswalk (or the matching Admin-0 source attributes containing the relevant sovereign-code mapping), validate its provenance/version, then map only explicit sovereign relationships to the project's ISO3 values. Keep special/disputed/neutral units separate for policy review. No game code, runtime data, province geometry, or dependencies changed.
