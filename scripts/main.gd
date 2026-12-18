@@ -41,6 +41,7 @@ var performance_overlay: Label
 var performance_update_elapsed := 0.0
 const PERFORMANCE_UPDATE_INTERVAL := 0.5
 var draw_geometry_cache: Array[Dictionary] = []
+var draw_border_segments := PackedVector2Array()
 var cached_draw_scale := -1.0
 var cached_draw_viewport := Vector2.ZERO
 
@@ -269,6 +270,7 @@ func _world_to_screen_cached(lon: float, lat: float, center: Vector2, scale: flo
 
 func _rebuild_draw_geometry_cache(map_scale: float, viewport: Vector2) -> void:
     draw_geometry_cache.clear()
+    draw_border_segments.clear()
     cached_draw_scale = map_scale
     cached_draw_viewport = viewport
 
@@ -298,6 +300,7 @@ func _rebuild_draw_geometry_cache(map_scale: float, viewport: Vector2) -> void:
         for coordinate in shape["ring_outline"]:
             cached_outline.append(Vector2(coordinate.x * map_scale, -coordinate.y * map_scale))
         _append_outline_segments(cached_border_segments, cached_outline)
+        draw_border_segments.append_array(cached_border_segments)
 
         var bounds: Rect2 = shape["bounds"]
         var projected_bounds := Rect2(
@@ -325,7 +328,6 @@ func _draw() -> void:
 
     var map_center := viewport * 0.5 + camera_offset
     var viewport_bounds := Rect2(Vector2.ZERO, viewport)
-    var border_segments := PackedVector2Array()
 
     # Cached geometry is map-local. Only the CanvasItem translation changes while panning.
     draw_set_transform(map_center, 0.0, Vector2.ONE)
@@ -354,11 +356,10 @@ func _draw() -> void:
             if hole_points.size() >= 3:
                 draw_colored_polygon(hole_points, MAP_BACKGROUND)
 
-        var shape_border_segments: PackedVector2Array = cached_shape["border_segments"]
-        border_segments.append_array(shape_border_segments)
-
-    if not border_segments.is_empty():
-        draw_multiline(border_segments, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
+    # The complete border buffer is built with the geometry cache, not copied on every pan frame.
+    # CanvasItem clipping handles segments outside the viewport.
+    if not draw_border_segments.is_empty():
+        draw_multiline(draw_border_segments, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
 
     draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
     _draw_mobile_hud(viewport)
