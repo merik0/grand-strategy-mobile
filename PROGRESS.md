@@ -950,3 +950,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Artifact: `GrandStrategyMobile-debug-apk`, artifact ID `17264382571`, 26,905,329 bytes (~25.7 MiB), SHA-256 `a5ce6e2d2cd1002986f3e8045bddffb37167325e644fcf0f97f62e5d063b1776`; expires 2026-12-25 20:35 UTC. Download it from the run page's Artifacts section.
 - This APK contains the map-local geometry cache at validated commit ccebaea. CI export success is not a phone rendering/performance result.
 - Exact next task: user installs APK #19 and checks that the map opens, then pans the full-world map at zoom about 0.85 and reports the FPS shown by the debug overlay. Compare with APK #18's prior observed ~26 FPS while panning at zoom 0.85. Also confirm no missing map, holes, borders, or touch issues. Do not claim improvement until this device test is reported.
+
+
+## 2026-12-18 — APK #19 on-device recording reviewed
+- User supplied a 26.5-second Android screen recording after installing APK #19. Map loads and remains visible; 177 countries are reported by the debug overlay. Country highlighting/selection and zoom interaction appear to work; no obvious missing-map or broken-border artifact is visible in the sampled frames.
+- Debug overlay memory stayed around 33.9–34.0 MB; object count around 1,354–1,376.
+- FPS samples in the recording varied widely: about 59 at the opening, 34–55 through early interactions, 35 around 11–13 s, then 23 at 13.5–14 s and 19 at 14.5–15 s, 21 at 17–17.5 s, rising again to 40–60 later. The overlay at 14.5 s showed zoom 0.65 and 19 FPS. These are instantaneous samples, not a controlled average; recording shows map movement/zoom but the exact gesture intervals are not isolated.
+- Prior APK #18 reference was about 26 FPS while panning at zoom 0.85. APK #19's lowest observed far-zoom interaction sample (19–23 FPS at zoom 0.65) does not demonstrate an improvement and may be worse, but this is not a fair apples-to-apples benchmark because zoom and gesture duration differ.
+- Next: do not make another optimization blindly. Ask user to confirm whether the 19–23 FPS segment was while continuously dragging the map. If yes, plan a controlled same-zoom/same-motion comparison or inspect draw/cache invalidation and rendering path before further code changes. Preserve current working build; no regressions reported so far.
