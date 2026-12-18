@@ -264,6 +264,10 @@ func _draw() -> void:
     var viewport := get_viewport_rect().size
     draw_rect(Rect2(Vector2.ZERO, viewport), MAP_BACKGROUND, true)
 
+    # Batch all country-border segments into one CanvasItem draw call.
+    # The country fills remain separate so selection colors and polygon order
+    # are preserved; borders are drawn once on top after all fills.
+    var border_segments := PackedVector2Array()
     var viewport_bounds := Rect2(Vector2.ZERO, viewport)
     var map_scale := _map_scale()
     for shape in country_shapes:
@@ -303,15 +307,26 @@ func _draw() -> void:
                     var source_hole_outline: PackedVector2Array = hole_outlines[hole_index]
                     for coordinate in source_hole_outline:
                         hole_outline_points.append(_world_to_screen(coordinate.x, coordinate.y))
-                    draw_polyline(hole_outline_points, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
+                    _append_outline_segments(border_segments, hole_outline_points)
 
             var source_outline: PackedVector2Array = shape["ring_outline"]
             var outline_points := PackedVector2Array()
             for coordinate in source_outline:
                 outline_points.append(_world_to_screen(coordinate.x, coordinate.y))
-            draw_polyline(outline_points, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
+            _append_outline_segments(border_segments, outline_points)
+
+    if not border_segments.is_empty():
+        draw_multiline(border_segments, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
 
     _draw_mobile_hud(viewport)
+
+
+func _append_outline_segments(target: PackedVector2Array, line_points: PackedVector2Array) -> void:
+    if line_points.size() < 2:
+        return
+    for point_index in range(line_points.size() - 1):
+        target.append(line_points[point_index])
+        target.append(line_points[point_index + 1])
 
 func _ui_scale() -> float:
     var size := get_viewport_rect().size
