@@ -66,3 +66,10 @@ Last updated: 2026-12-18. Read this file first at the start of each session.
 
 ## Immediate next step
 Current project state updated: the Admin-1 candidate CSV has been validated and the review guide is now committed. Continue with the 43 special-policy rows and the 31 no-clear-parent rows using the guide; no mappings are approved.
+
+
+## 2026-12-18 — Admin-1 source-TYPE decision matrix added
+- Expanded `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` with a decision matrix grouped by the exact Natural Earth `TYPE` values in the candidate CSV: Country (9 codes / 36 features), Dependency (28 / 87), Disputed (2 / 2), Geo unit (3 / 18), Lease (2 / 2), Sovereign country (28 / 311), and Indeterminate (2 / 2).
+- Added exact code lists for each TYPE and a consistency rule: any future parent attachment must have an explicit, version-controlled approval mapping; source sovereign association alone is not approval.
+- This is still research/documentation only. No rows were approved, no game design policy was selected, no geometry/runtime data/scripts/dependencies changed.
+- Next: obtain the project owner's policy decisions for the categories/codes, then create an approved mapping only from those explicit decisions. Keep all unresolved entries review-only; do not start geometry import yet.
