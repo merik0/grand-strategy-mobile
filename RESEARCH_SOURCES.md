@@ -959,3 +959,10 @@ This section records research only. No dependency was installed and no workflow 
 - Pinned 1:50m file: https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_admin_0_countries.geojson
 - Pinned 1:10m comparison: https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries.geojson
 - Research recommendation: test a separate 1:50m subset before considering 1:10m; geometry-point totals are not FPS/RAM benchmarks. Keep the existing map unchanged until explicit implementation approval.
+
+
+## 2026-12-18 — 1:50m country candidate subset validation
+- Created review-only file `data/review/country_roster_28_candidates_50m.geojson` from the pinned Natural Earth 1:50m Admin-0 Countries source.
+- Mechanical validation passed for 28 unique codes, 73 closed rings, and 798 finite in-range coordinate positions. No target code overlaps the existing 177-country map.
+- The subset remains outside runtime paths. Topological validity and Android performance are not yet established.
+- Current runtime loader/draw path inspected in `scripts/main.gd`: it reads only `data/world_countries.geojson`, caches shapes, and culls by screen bounds.
