@@ -908,3 +908,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Changed only `tests/test_performance_overlay.gd` in commit `9a28d7a43cacbaea80b4aa52f190cff47c0384e8` to assert the direct label reference and its text. The test does not instantiate the map scene.
 - No gameplay/runtime code, map data, workflow triggers, or dependencies changed. Not yet CI-verified.
 - Next: manual Godot validation once; APK workflow only after validation passes.
+
+## 2026-12-18 — Wide-map FPS optimization: batch border segments
+- User-device evidence: zoom 4.00 measured 60 FPS; zoom 1.13 measured 43 FPS. Godot memory stayed about 27.1 MB and object count about 1,350. Treat as an initial observation, not controlled profiling.
+- Source inspection: 177 country features expand to 288 drawable polygon parts and 4,717 outer-ring vertices. The previous `_draw()` issued a separate `draw_polyline` call for every outer/hole outline.
+- Changed `scripts/main.gd` to aggregate all outline line segments and draw them in one `draw_multiline` call. Fills, selection, map data, and architecture are unchanged. Godot 4.4 docs confirm `draw_multiline` is intended for many disconnected lines and is faster than individual line calls.
+- Added `tests/test_map_outline_batching.gd` plus a manual-only workflow step. Commits: `1185714008d8b554ade5cf69fec9339f643a5368`, `573e6eedccb1397469c2d3cafc65d85f6544b311`, `44f0cc55cc015242cc356a425980816798676bb2`.
+- Validation and device performance comparison are pending. Next: manually run Godot validation; if green, build a new debug APK and compare FPS at zoom 4.00 and 1.13 using the same phone and view.
