@@ -1012,3 +1012,12 @@ This section records research only. No dependency was installed and no workflow 
 - Created normalized review-only package: data/review/country_roster_32_candidates_50m_review_only.geojson. It contains 32 features with name/iso3/continent, candidate role, source scale, and REVIEW_ONLY_NOT_RUNTIME_DATA status.
 - Runtime map, scripts, UI, gameplay, dependencies, and workflows remain unchanged. No Android performance benchmark has been run. Estimated coordinated map geometry is 7,308 points (+54.5% versus 4,729), not an FPS/RAM measurement.
 - Next: prepare a repeatable Android baseline-versus-candidate profiling checklist and inspect the existing manual build workflow. Do not import or switch runtime geometry without separate explicit approval.
+
+
+## 2026-12-18 — Mapshaper simplification and topology documentation review
+- Official Mapshaper docs reviewed:
+  - Simplification: https://mapshaper.org/docs/guides/simplification.html
+  - Topology/cleaning: https://mapshaper.org/docs/guides/topology.html
+  - Command reference: https://mapshaper.org/docs/reference.html
+- Docs confirm exact-coordinate topology detection, possible near-matching border misalignment, cleaning behavior, simplification intersection rollback, and `keep-shapes` multipart caveat.
+- See `data/review/COUNTRY_ROSTER_SIMPLIFICATION_ACCEPTANCE_CHECKLIST.md` for QA gates. Mapshaper remains offline-only research; no install or runtime dependency.
