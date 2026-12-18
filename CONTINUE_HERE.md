@@ -723,3 +723,11 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Future UI should keep geography undistorted and consider a zoom-aware inset/marker or searchable country list. Do not implement UI changes without approval.
 - Schema compatibility issue: current loader reads `name`, `iso3`, `continent`, while candidate source properties are `ADMIN`, `ADM0_A3`, `CONTINENT`. A normalized review-only schema/mapping is required before integration.
 - Candidate still not loaded by the game; no code/UI/data runtime changes. Next: prepare a normalization and small-country selection design proposal with explicit test cases, still review-only.
+
+
+## 2026-12-18 — Normalization and small-country design proposal
+- Read `data/review/COUNTRY_ROSTER_NORMALIZATION_AND_SELECTION_PROPOSAL.md` before any future implementation.
+- Required schema mapping for an eventual normalized dataset: Natural Earth `ADMIN` → project `name`; `ADM0_A3` → `iso3`; `CONTINENT` → `continent`. Do not load raw candidate directly.
+- 25/28 source label points fall inside their geometry; VAT, STP, and VCT do not. Do not use raw label points as hit markers without manual verification.
+- Small-country UI direction: preserve actual geometry, provide searchable country access, and consider zoom-aware separated markers/insets. Never silently choose between nearby countries.
+- No runtime code/data/UI change. Next: review cross-feature overlaps and antimeridian cases; keep candidate review-only.
