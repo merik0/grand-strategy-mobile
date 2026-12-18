@@ -1,5 +1,5 @@
 # Current State (read this first)
-Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it at the end of every session. History stays in PROGRESS.md, SESSION_SUMMARY.md, ROADMAP.md and RESEARCH_SOURCES.md; those are logs, not instructions.
+Last updated: 2026-12-18 by ChatGPT. Keep this file under ~100 lines. Update it at the end of every session. History stays in PROGRESS.md, SESSION_SUMMARY.md, ROADMAP.md and RESEARCH_SOURCES.md; those are logs, not instructions.
 
 ## What exists
 - Godot 4.x / GDScript, Android-first landscape 2D world-country map prototype.
@@ -9,7 +9,7 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - This is not yet a playable strategy game: province map, simulation, AI, diplomacy, economy, and save/load are not implemented.
 
 ## Verified vs unverified
-- Android checks reported by user (2026-12-12): latest screenshot visibly confirms world map, selected Turkey, top title bar, zoom controls and country information panel. User confirms zoom-in/out work, one-finger map dragging works, two-finger pinch zoom works, and tapping another country updates selection/info. FPS/RAM and debugger warnings remain unverified.
+- Android device verification (2026-12-18): user installed and launched APK #15; explicitly confirmed the app opened and everything works. The blank-map packaging issue is resolved on the user's device. APK #15's workflow also verified `world_countries.geojson` inside the APK. Earlier 2026-12-12 checks confirmed map interactions. User confirms zoom-in/out work, one-finger map dragging works, two-finger pinch zoom works, and tapping another country updates selection/info. FPS/RAM and debugger warnings remain unverified.
 - Repository verification: GeoJSON parses as a FeatureCollection with 177 features.
 - `project.godot`: landscape sensor orientation is set to `4`; `emulate_mouse_from_touch=false`.
 - User-reported: main scene opened in Godot 4.8.stable on 2026-12-11. Exact editor About-screen version string is unverified.
@@ -34,10 +34,9 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - `project.godot` and CI engine version remain unchanged; safe-area API call is now parameterless.
 
 ## Next tasks
-1. Check new Actions runs triggered by the safe-area API fix and report only completed results.
-2. Reproduce tests with exact Godot 4.4.1. Until then, all local engine results remain unverified.
-3. Check whether earlier queued Actions runs were canceled by same-ref concurrency; do not claim the historical scheduling queue cause is fixed without evidence.
-4. Profile FPS/RAM on Android, then continue Admin-1 validation gates only in approved roadmap order.
+1. Resume the next pending task in the approved roadmap; preserve the Admin-1 validation gate and do not import unverified province geometry.
+2. Profile FPS/RAM on the Android device when appropriate; current device performance benchmark remains unverified.
+3. Keep Android and Godot validation workflows manual-only; do not restore automatic triggers without explicit approval.
 
 ## Document map
 - Scope: `GAME_FEATURES.md`. Plan: `ROADMAP.md`. Stack and rules: `TECH_STACK.md`, `MASTER_PROJECT_RULES.md`, `AI_SESSION_PROTOCOL.md`.
