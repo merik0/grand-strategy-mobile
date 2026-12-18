@@ -122,3 +122,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - This is a point-level scale/generalization warning, not proof of full polygon overlap. It means the 1:50m microstate polygons cannot safely be appended without checking neighbor borders.
 - Existing selection iterates country shapes in dataset order, so if current coarse neighbor geometry covers a new microstate, it may select the old neighbor first. Future integration must test border geometry and selection order.
 - Next: perform polygon-level overlap/border analysis around these four countries and neighbors. Keep candidate review-only; no runtime edits.
+
+
+## 2026-12-18 — Polygon-level mixed-scale overlap check
+- Current 1:110m neighbor geometry contains sampled portions of the new 1:50m microstate polygons: VAT inside ITA 100%; SMR inside ITA 100%; AND inside FRA 59.4%; LIE inside CHE 100% and AUT 45.5% (40×40 interior sampling). Other 24 candidate countries had no sampled overlap in the broader 30×30-per-polygon scan.
+- Added review-only same-scale neighbor candidate file `data/review/country_roster_4_neighbors_50m_candidates.geojson`: ITA/FRA/AUT/CHE, 1,890 coordinate positions. Sampling candidate interiors against 1:50m neighbors found 0 interior points inside each neighbor for all five affected pairs.
+- Same-scale 50m neighbor borders appear more compatible, but formal GIS topology and shared-boundary validation remain outstanding.
+- Replacing the four 1:110m neighbor geometries (109 points) with 1:50m equivalents (1,890 points), plus 798 new country points, yields estimated total 7,308 vs current 4,729 (+54.5%). This is not an FPS/RAM benchmark.
+- Recommendation: do not append the 28 alone; test a coordinated same-scale neighbor update as review-only, then benchmark Android. No runtime changes.
