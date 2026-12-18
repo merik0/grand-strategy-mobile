@@ -224,3 +224,9 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - User says they do not know software development. Explain all technical matters in plain Turkish, define jargon, perform repository work directly where possible, and give only short phone-friendly actions when user input is unavoidable.
 - Before any new tool/addon/library/service, explain purpose, benefit, cost/free limits, compatibility, risks, alternatives and recommendation; wait for explicit approval before adding it.
 - Source-site review and tracked repository inventory recorded in MASTER_PROJECT_RULES.md, AI_SESSION_PROTOCOL.md, RESEARCH_SOURCES.md and ASSET_SOURCES.md. No new tools/dependencies installed.
+
+
+## Android APK run #13 result and follow-up — 2026-12-18
+- User triggered Android APK workflow run #13 (run ID 50230395776) at commit 20226f65. Godot exported and signed the APK, but the workflow ended in failure at the added PCK verification step. Log confirms include filter `*.geojson` was active. The old verification assumed a fixed archive path `assets/main.pck`; that assumption failed before upload. The log also contains a non-fatal warning that no project icon is specified.
+- Updated only the CI verification logic (not game code) to locate any `.pck` entry inside the APK and verify that its bytes contain `world_countries.geojson`; diagnostic errors now list PCK entries if verification fails. Commit: 0843f4824a8b300eee369a7e3321725ccc62f9c2.
+- Next: manually run Android debug APK workflow again; verify map-data assertion, signature, and artifact upload. Then install new APK and confirm map display on device. No fresh APK is available from run #13.
