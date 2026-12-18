@@ -571,3 +571,9 @@ This is the compact continuity note for the recent development conversation. The
 - Isolated the test in commit 7be5cd0de14b429e2448b2c6bd29afc7306b1b5e: deferred the test body and call the overlay factory directly on an unattached main node. No runtime/gameplay/map data changed.
 - Three invalid-polygon renderer errors were emitted while the old test instantiated/drew the map. Their status outside that test is not yet known.
 - Revised test is not yet verified by CI. Next action: one manual Godot validation run; APK build remains blocked until it passes.
+
+## 2026-12-18 — Godot validation run #434
+- Project import and tests 1–11 passed; test 12 failed due to an incorrect test lookup path for the overlay label on an unattached node. The overlay factory stores the Label in `main.performance_overlay`.
+- Corrected the test in `9a28d7a43cacbaea80b4aa52f190cff47c0384e8` to inspect that direct reference. No runtime/map changes. Revised test still needs CI validation.
+- Run #434 did not emit invalid polygon triangulation errors during the isolated overlay test. This is not yet proof of in-game rendering correctness.
+- Next: one manual Godot validation run, then APK build only if green.
