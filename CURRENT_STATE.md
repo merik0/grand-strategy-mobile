@@ -226,3 +226,12 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Added `tests/test_map_geometry_cache.gd` (commit `21a7e0e552873b83bc5ed32df1a61da026e5c4cb`) covering projected rings, positive projected bounds, hole projection, cached border segment count, pan independence, and scale rebuild.
 - Added the test to `.github/workflows/godot-validation.yml` (commit `67c99be4d456ad35127babce8dd13946689a749c`). Workflow remains manual-only. No Godot runtime is available in this chat and GitHub tools expose no workflow-dispatch action, so the new code/test have NOT been executed yet. Do not build APK or claim FPS improvement until validation succeeds.
 - Next: user manually starts `Godot project validation` once. Inspect its result and fix any parse/runtime/test failure. Only after green validation should Android debug APK be built; then request one comparable pan test. Do not repeat the earlier per-draw transform-hoisting optimization.
+
+
+## Latest verified state — map geometry cache validation passed (2026-12-18)
+- Godot project validation run #439 (50338659752) completed successfully on commit 8e08628f5eb76902eaf3594903f45f855e57e938.
+- Run #438 failed only because the new geometry-cache test expected 12 outline points; the fixture actually produces 14. Corrected the test expectation in commit 8e08628f5eb76902eaf3594903f45f855e57e938; run #439 passed.
+- All 16 validation/test steps passed, including Godot 4.4.1 import/scripts, country picking, spatial grid, UI/layout, map interaction, performance overlay, batched outlines, cached projected geometry, landscape/touch settings, country map schema, and JSON validation.
+- The map-local geometry cache is now CI-validated. This does NOT prove improved Android FPS or guarantee visual correctness on the user's device. No new APK has yet been built from this commit.
+- Exact next task: start the manual Android debug APK workflow for current main (android-apk.yml), inspect its result/artifact, then ask the user to install and do one comparable far-zoom pan test. Compare with APK #18's observed ~26 FPS while moving at zoom 0.85. Do not claim a gain before device measurement.
+- Keep workflows manual-only; do not change triggers. Preserve the existing 177-country runtime map and all gameplay. No new features or map-data integration.
