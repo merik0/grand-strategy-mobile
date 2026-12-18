@@ -40,6 +40,9 @@ var mobile_hud_controls: Control
 var performance_overlay: Label
 var performance_update_elapsed := 0.0
 const PERFORMANCE_UPDATE_INTERVAL := 0.5
+var draw_geometry_cache: Array[Dictionary] = []
+var cached_draw_scale := -1.0
+var cached_draw_viewport := Vector2.ZERO
 
 func _ready() -> void:
     _create_ui_styles()
@@ -264,68 +267,100 @@ func _world_to_screen_cached(lon: float, lat: float, center: Vector2, scale: flo
     return center + Vector2(lon * scale, -lat * scale)
 
 
+func _rebuild_draw_geometry_cache(map_scale: float, viewport: Vector2) -> void:
+    draw_geometry_cache.clear()
+    cached_draw_scale = map_scale
+    cached_draw_viewport = viewport
+
+    for shape in country_shapes:
+        var source_ring: PackedVector2Array = shape["ring"]
+        var cached_ring := PackedVector2Array()
+        for coordinate in source_ring:
+            cached_ring.append(Vector2(coordinate.x * map_scale, -coordinate.y * map_scale))
+
+        var cached_holes: Array = []
+        for source_hole in shape.get("holes", []):
+            var cached_hole := PackedVector2Array()
+            for coordinate in source_hole:
+                cached_hole.append(Vector2(coordinate.x * map_scale, -coordinate.y * map_scale))
+            cached_holes.append(cached_hole)
+
+        var cached_hole_outlines: Array = []
+        var cached_border_segments := PackedVector2Array()
+        for source_hole_outline in shape.get("hole_outlines", []):
+            var cached_hole_outline := PackedVector2Array()
+            for coordinate in source_hole_outline:
+                cached_hole_outline.append(Vector2(coordinate.x * map_scale, -coordinate.y * map_scale))
+            cached_hole_outlines.append(cached_hole_outline)
+            _append_outline_segments(cached_border_segments, cached_hole_outline)
+
+        var cached_outline := PackedVector2Array()
+        for coordinate in shape["ring_outline"]:
+            cached_outline.append(Vector2(coordinate.x * map_scale, -coordinate.y * map_scale))
+        _append_outline_segments(cached_border_segments, cached_outline)
+
+        var bounds: Rect2 = shape["bounds"]
+        var projected_bounds := Rect2(
+            Vector2(bounds.position.x * map_scale, -(bounds.position.y + bounds.size.y) * map_scale),
+            Vector2(bounds.size.x * map_scale, bounds.size.y * map_scale)
+        )
+        draw_geometry_cache.append({
+            "name": shape["name"],
+            "iso3": shape["iso3"],
+            "ring": cached_ring,
+            "holes": cached_holes,
+            "hole_outlines": cached_hole_outlines,
+            "bounds": projected_bounds,
+            "border_segments": cached_border_segments
+        })
+
+
 func _draw() -> void:
     var viewport := get_viewport_rect().size
     draw_rect(Rect2(Vector2.ZERO, viewport), MAP_BACKGROUND, true)
 
-    # Batch all country-border segments into one CanvasItem draw call.
-    # The country fills remain separate so selection colors and polygon order
-    # are preserved; borders are drawn once on top after all fills.
-    var border_segments := PackedVector2Array()
-    var viewport_bounds := Rect2(Vector2.ZERO, viewport)
-    # Reuse the map transform for every vertex in this redraw.
     var map_scale := _map_scale()
+    if not is_equal_approx(cached_draw_scale, map_scale) or cached_draw_viewport != viewport:
+        _rebuild_draw_geometry_cache(map_scale, viewport)
+
     var map_center := viewport * 0.5 + camera_offset
-    for shape in country_shapes:
-        var bounds: Rect2 = shape["bounds"]
-        var screen_top_left := _world_to_screen_cached(
-            bounds.position.x, bounds.position.y + bounds.size.y, map_center, map_scale
-        )
-        var screen_bounds := Rect2(screen_top_left, Vector2(bounds.size.x * map_scale, bounds.size.y * map_scale))
+    var viewport_bounds := Rect2(Vector2.ZERO, viewport)
+    var border_segments := PackedVector2Array()
+
+    # Cached geometry is map-local. Only the CanvasItem translation changes while panning.
+    draw_set_transform(map_center, 0.0, Vector2.ONE)
+    for cached_shape in draw_geometry_cache:
+        var local_bounds: Rect2 = cached_shape["bounds"]
+        var screen_bounds := Rect2(local_bounds.position + map_center, local_bounds.size)
         if not screen_bounds.intersects(viewport_bounds):
             continue
 
-        var country_name := str(shape["name"])
-        var country_iso3 := str(shape["iso3"])
-        var ring: PackedVector2Array = shape["ring"]
-        var points := PackedVector2Array()
-        for coordinate in ring:
-            points.append(_world_to_screen_cached(coordinate.x, coordinate.y, map_center, map_scale))
+        var country_name := str(cached_shape["name"])
+        var country_iso3 := str(cached_shape["iso3"])
+        var is_selected := false
+        if not selected_country_iso3.is_empty() and not country_iso3.is_empty():
+            is_selected = country_iso3 == selected_country_iso3
+        else:
+            is_selected = country_name == selected_country
+        var fill := MAP_SELECTED if is_selected else MAP_FILL
+
+        var points: PackedVector2Array = cached_shape["ring"]
         if points.size() >= 3:
-            var is_selected := false
-            if not selected_country_iso3.is_empty() and not country_iso3.is_empty():
-                is_selected = country_iso3 == selected_country_iso3
-            else:
-                is_selected = country_name == selected_country
-            var fill := MAP_SELECTED if is_selected else MAP_FILL
             draw_colored_polygon(points, fill)
 
-            # GeoJSON interior rings are water cutouts. Draw the cutout first;
-            # any country feature contained inside it is drawn later in dataset order.
-            var holes: Array = shape.get("holes", [])
-            var hole_outlines: Array = shape.get("hole_outlines", [])
-            for hole_index in range(holes.size()):
-                var hole: PackedVector2Array = holes[hole_index]
-                var hole_points := PackedVector2Array()
-                for coordinate in hole:
-                    hole_points.append(_world_to_screen_cached(coordinate.x, coordinate.y, map_center, map_scale))
-                if hole_points.size() >= 3:
-                    draw_colored_polygon(hole_points, MAP_BACKGROUND)
-                    var hole_outline_points: PackedVector2Array = []
-                    var source_hole_outline: PackedVector2Array = hole_outlines[hole_index]
-                    for coordinate in source_hole_outline:
-                        hole_outline_points.append(_world_to_screen_cached(coordinate.x, coordinate.y, map_center, map_scale))
-                    _append_outline_segments(border_segments, hole_outline_points)
+        var holes: Array = cached_shape["holes"]
+        for hole in holes:
+            var hole_points: PackedVector2Array = hole
+            if hole_points.size() >= 3:
+                draw_colored_polygon(hole_points, MAP_BACKGROUND)
 
-            var source_outline: PackedVector2Array = shape["ring_outline"]
-            var outline_points := PackedVector2Array()
-            for coordinate in source_outline:
-                outline_points.append(_world_to_screen_cached(coordinate.x, coordinate.y, map_center, map_scale))
-            _append_outline_segments(border_segments, outline_points)
+        var shape_border_segments: PackedVector2Array = cached_shape["border_segments"]
+        border_segments.append_array(shape_border_segments)
 
     if not border_segments.is_empty():
         draw_multiline(border_segments, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
 
+    draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
     _draw_mobile_hud(viewport)
 
 
