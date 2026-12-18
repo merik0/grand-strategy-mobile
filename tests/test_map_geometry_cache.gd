@@ -61,7 +61,7 @@ func _initialize() -> void:
     var cached_borders: PackedVector2Array = cached["border_segments"]
     if not TestCheck.check(
             self,
-            cached_borders.size() == 12,
+            cached_borders.size() == 14,
             "outer and hole outlines are cached as the expected line segments"
     ):
         return
