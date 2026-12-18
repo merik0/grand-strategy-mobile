@@ -14,25 +14,15 @@ func _run_test() -> void:
     var main := MainScript.new()
     main._create_performance_overlay()
 
-    var overlay_layer := main.get_node_or_null("PerformanceOverlayLayer")
     if OS.is_debug_build():
         if not TestCheck.check(
                 self,
-                overlay_layer != null,
-                "debug build creates performance overlay layer"
-        ):
-            main.free()
-            return
-        var label := main.get_node_or_null(
-            "PerformanceOverlayLayer/PerformanceOverlayPanel/MarginContainer/PerformanceOverlay"
-        ) as Label
-        if not TestCheck.check(
-                self,
-                label != null,
+                main.performance_overlay != null,
                 "debug build creates performance overlay label"
         ):
             main.free()
             return
+        var label: Label = main.performance_overlay
         if not TestCheck.check(
                 self,
                 label.text.contains("FPS:"),
@@ -57,7 +47,7 @@ func _run_test() -> void:
     else:
         if not TestCheck.check(
                 self,
-                overlay_layer == null,
+                main.performance_overlay == null,
                 "release build does not create performance overlay"
         ):
             main.free()
