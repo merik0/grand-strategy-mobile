@@ -609,3 +609,7 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - `export_presets.cfg` now sets `include_filter="*.geojson"` (commit `44d163e0ac3ae8e35480b7256b1297af1da70dc2`). Android workflow now asserts that the APK's `assets/main.pck` contains `res://data/world_countries.geojson` (commit `05378c38aee253ab8ee435fb91f05c387f7f6cd`).
 - Existing APK #12 is old and does not contain this fix. No new APK build has run yet.
 - **Exact next task:** manually dispatch Android debug APK workflow; verify PCK data assertion and apksigner; then install the new artifact and confirm map display. Keep workflows manual-only.
+
+
+## User communication rule (2026-12-18)
+The user does not know software development. Explain in plain Turkish, define technical words, do technical repository work directly whenever possible, and give only short phone-friendly actions when the user must do something. For any new tool/add-on/library/service, explain purpose, benefit, free limits/cost, Godot/Android/project compatibility, risks, alternatives and recommendation; do not install or integrate before explicit approval. Research and inventory findings are recorded in RESEARCH_SOURCES.md and ASSET_SOURCES.md.
