@@ -988,3 +988,10 @@ This section records research only. No dependency was installed and no workflow 
 ## 2026-12-18 — Cross-scale neighbor point check
 - Candidate label locations compared with current game map: Vatican/San Marino inside current Italy; Andorra inside current France; Liechtenstein inside current Austria and Switzerland. This is a point-level warning only, not a polygon overlay certification.
 - Full polygon-level overlap/border validation is required before integrating the 1:50m candidate with the existing 1:110m roster.
+
+
+## 2026-12-18 — Same-scale 50m neighbor geometry comparison
+- Pinned Natural Earth 1:50m source commit remains `ca96624a56bd078437bca8184e78163e5039ad19`.
+- Created review-only 1:50m neighbor subset `data/review/country_roster_4_neighbors_50m_candidates.geojson` for ITA/FRA/AUT/CHE (1,890 coordinate positions).
+- Current 1:110m map had sampled interior overlap with VAT/SMR/AND/LIE candidates; same-scale 1:50m neighbor sampling showed zero candidate interior samples inside those neighbors. See `COUNTRY_ROSTER_EXPANSION_DECISION.md` for sample counts and estimated point-count trade-off.
+- Sampling is not formal GIS topology validation; do not treat it as final geometry approval.
