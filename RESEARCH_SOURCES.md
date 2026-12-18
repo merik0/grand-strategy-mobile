@@ -966,3 +966,9 @@ This section records research only. No dependency was installed and no workflow 
 - Mechanical validation passed for 28 unique codes, 73 closed rings, and 798 finite in-range coordinate positions. No target code overlaps the existing 177-country map.
 - The subset remains outside runtime paths. Topological validity and Android performance are not yet established.
 - Current runtime loader/draw path inspected in `scripts/main.gd`: it reads only `data/world_countries.geojson`, caches shapes, and culls by screen bounds.
+
+
+## 2026-12-18 — Additional 1:50m candidate geometry screening
+- All 73 rings across the 28 target features passed ring closure and within-ring self-intersection screening; all are exterior rings, clockwise. Current 177-country geometry is predominantly clockwise (288 CW, 1 CCW).
+- No cross-feature overlap, full GIS topology certification, Godot visual/tap test, or Android performance benchmark has been performed.
+- Tiny-country extent/selection risk flagged for Vatican, Monaco, Nauru, San Marino, and Liechtenstein.
