@@ -831,3 +831,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Confirmed candidate source label points: 25/28 inside their own geometry; VAT, STP, VCT outside. Source label points are not automatically safe hit markers.
 - Proposed preserving true polygons and using searchable country access plus optional separated zoom-aware markers/insets, with disambiguation for nearby states. Not implemented.
 - Next: cross-feature overlap and antimeridian review. No runtime code, map data, UI, or gameplay changed.
+
+
+## 2026-12-18 — Neighbor-border compatibility warning
+- Point-in-polygon check found four microstate label locations inside current 1:110m neighbor polygons: VAT and SMR in Italy, AND in France, LIE in both Austria and Switzerland.
+- This is not a full overlap calculation, but warns that mixing 1:50m microstates with 1:110m neighbors may create visual/selection conflicts. Existing selection checks shapes in dataset order, so an old neighbor may win first.
+- Next: polygon-level border/overlap analysis for these four microstates and neighbors. No runtime changes.
