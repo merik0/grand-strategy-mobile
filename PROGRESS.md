@@ -739,3 +739,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - User installed and launched this new APK on their Android phone and explicitly confirmed: “açıldı hersey çalışıyor” (it opened; everything works). This verifies the blank-map packaging fix on the user's device. Do not ask them to repeat this check.
 - This was a debug APK, not a release/Play Store build. No game features or gameplay source were changed in this packaging fix; automatic workflow triggers remain manual-only.
 - Next: resume the approved roadmap at the next pending task. Preserve the Admin-1 source/geometry/parent-code validation gate; do not import unverified province geometry. Performance profiling (FPS/RAM) remains a separate unverified task.
+
+
+## 2026-12-18 — Admin-1 unmatched crosswalk review-table integrity check
+- Located the existing review-only file `data/review/admin1_unmatched_parent_crosswalk_review.csv`; no need to recreate it.
+- Independently checked its CSV rows: 74 data rows, 74 unique `adm0_a3_unmatched` codes, feature_count sum 458, all feature counts positive integers, and every row remains `REVIEW_REQUIRED`.
+- Largest feature groups in the current table: MLT 68, SYC 26, CPV 22, MDV 21, HKG 18, MUS 16, PLW 16, AIA 15. These are counts only, not parent-country decisions.
+- Important limitation: `data/countries.json` is still an example placeholder, not the authoritative 177-country code list; therefore this session did not claim a fresh exact crosswalk against that file and did not assign any parent mappings.
+- The current CSV contains source attributes `admin`, `geonunit`, `sov_a3`, and `gu_a3`; these support manual review but do not alone settle sovereignty, game-country representation, or territory policy.
+- No source geometry was imported, no province data or game code changed, and no ambiguous row was promoted out of `REVIEW_REQUIRED`.
+- Next gate: compare the 74 rows against the actual `properties.iso3` values in `data/world_countries.geojson` and the approved game-country identity list; only propose a mapping when the parent relationship is explicit and the game's country model represents it. Keep territories, dependencies, disputed/special units, and absent microstates separately flagged for user policy decisions.
