@@ -1,0 +1,49 @@
+# Future country-roster expansion — approved direction, not an import approval
+
+Date: 2026-12-18
+
+## Project-owner decision
+
+The project owner approved the **future goal of including the 28 sovereign-country entries** currently absent from the 177-feature world map. This is a scope direction for future planning and research.
+
+This decision does **not** authorize immediate geometry import, runtime-data edits, code changes, or gameplay changes. The 28 countries remain review-only until a separate implementation step is proposed and approved.
+
+Codes: AND, BHR, BRB, COM, CPV, DMA, FSM, GRD, KIR, KNA, LCA, LIE, MCO, MDV, MHL, MLT, MUS, NRU, PLW, SGP, SMR, STP, SYC, TON, TUV, VAT, VCT, WSM.
+
+## Geometry availability audit
+
+All source files below are from the Natural Earth Vector mirror pinned at commit `ca96624a56bd078437bca8184e78163e5039ad19`.
+
+| Dataset | Source features | Target 28 found | Target geometry points | Target subset serialized size |
+|---|---:|---:|---:|---:|
+| Natural Earth 1:110m Admin-0 Countries | 177 | 0 / 28 | 0 | — |
+| Natural Earth 1:50m Admin-0 Countries | 242 | 28 / 28 | 798 | 111,266 characters |
+| Natural Earth 1:10m Admin-0 Countries | 258 | 28 / 28 | 5,024 | 204,991 characters |
+
+Current game map baseline: 177 features, 4,729 coordinate points, 128,258 characters in `data/world_countries.geojson`.
+
+The 1:50m subset adds about 16.9% to the current map's raw coordinate-point count (798 / 4,729), before any simplification or runtime overhead. The 1:10m subset would add about 106.2% (5,024 / 4,729). These are geometry-size comparisons, **not FPS or memory benchmarks**.
+
+## Recommendation for mobile performance
+
+1. Keep the existing 1:110m country map as the current baseline; do not replace it wholesale.
+2. For a future approved expansion, prefer testing the 28 target geometries from the 1:50m layer first. It contains all 28 with substantially fewer points than the 1:10m layer.
+3. Keep the added countries in a separately versioned data layer or file during validation. Do not mix them into runtime data until stable IDs, feature validity, and rendering behavior are checked.
+4. Consider zoom-aware detail and geometry simplification only after measuring the existing renderer. Avoid drawing unnecessarily detailed island geometry at far zoom.
+5. Benchmark on the target Android phone and compare startup/load time, FPS, and memory before and after. CI/import checks alone do not prove device performance.
+6. Do not introduce a new library, plugin, or map architecture for this task without a separate proposal and approval.
+
+## Source provenance
+
+- Current game baseline: `data/world_countries.geojson`, Natural Earth 1:110m Admin-0 Countries, Public Domain.
+- Natural Earth official Admin-0 Countries download page: https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/
+- 1:50m source file: https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_admin_0_countries.geojson
+- 1:10m comparison source file: https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries.geojson
+- Source mirror commit: `ca96624a56bd078437bca8184e78163e5039ad19`.
+
+## Status and next action
+
+- Decision status: future inclusion goal approved.
+- Geometry status: researched only; not imported.
+- Code/runtime status: unchanged.
+- Next: prepare a review-only 1:50m candidate subset and validate all 28 IDs, geometry types, rings, bounding boxes, and vertex counts against the existing map. Keep it outside runtime paths until separately approved. Then propose a controlled implementation and Android benchmark plan.
