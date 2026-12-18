@@ -260,6 +260,10 @@ func _polygon_points(ring: Array) -> PackedVector2Array:
             points.append(_world_to_screen(float(coordinate[0]), float(coordinate[1])))
     return points
 
+func _world_to_screen_cached(lon: float, lat: float, center: Vector2, scale: float) -> Vector2:
+    return center + Vector2(lon * scale, -lat * scale)
+
+
 func _draw() -> void:
     var viewport := get_viewport_rect().size
     draw_rect(Rect2(Vector2.ZERO, viewport), MAP_BACKGROUND, true)
@@ -269,10 +273,14 @@ func _draw() -> void:
     # are preserved; borders are drawn once on top after all fills.
     var border_segments := PackedVector2Array()
     var viewport_bounds := Rect2(Vector2.ZERO, viewport)
+    # Reuse the map transform for every vertex in this redraw.
     var map_scale := _map_scale()
+    var map_center := viewport * 0.5 + camera_offset
     for shape in country_shapes:
         var bounds: Rect2 = shape["bounds"]
-        var screen_top_left := _world_to_screen(bounds.position.x, bounds.position.y + bounds.size.y)
+        var screen_top_left := _world_to_screen_cached(
+            bounds.position.x, bounds.position.y + bounds.size.y, map_center, map_scale
+        )
         var screen_bounds := Rect2(screen_top_left, Vector2(bounds.size.x * map_scale, bounds.size.y * map_scale))
         if not screen_bounds.intersects(viewport_bounds):
             continue
@@ -282,7 +290,7 @@ func _draw() -> void:
         var ring: PackedVector2Array = shape["ring"]
         var points := PackedVector2Array()
         for coordinate in ring:
-            points.append(_world_to_screen(coordinate.x, coordinate.y))
+            points.append(_world_to_screen_cached(coordinate.x, coordinate.y, map_center, map_scale))
         if points.size() >= 3:
             var is_selected := false
             if not selected_country_iso3.is_empty() and not country_iso3.is_empty():
@@ -300,19 +308,19 @@ func _draw() -> void:
                 var hole: PackedVector2Array = holes[hole_index]
                 var hole_points := PackedVector2Array()
                 for coordinate in hole:
-                    hole_points.append(_world_to_screen(coordinate.x, coordinate.y))
+                    hole_points.append(_world_to_screen_cached(coordinate.x, coordinate.y, map_center, map_scale))
                 if hole_points.size() >= 3:
                     draw_colored_polygon(hole_points, MAP_BACKGROUND)
                     var hole_outline_points: PackedVector2Array = []
                     var source_hole_outline: PackedVector2Array = hole_outlines[hole_index]
                     for coordinate in source_hole_outline:
-                        hole_outline_points.append(_world_to_screen(coordinate.x, coordinate.y))
+                        hole_outline_points.append(_world_to_screen_cached(coordinate.x, coordinate.y, map_center, map_scale))
                     _append_outline_segments(border_segments, hole_outline_points)
 
             var source_outline: PackedVector2Array = shape["ring_outline"]
             var outline_points := PackedVector2Array()
             for coordinate in source_outline:
-                outline_points.append(_world_to_screen(coordinate.x, coordinate.y))
+                outline_points.append(_world_to_screen_cached(coordinate.x, coordinate.y, map_center, map_scale))
             _append_outline_segments(border_segments, outline_points)
 
     if not border_segments.is_empty():
