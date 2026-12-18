@@ -806,3 +806,9 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Run #434: project import and tests 1–11 passed; only performance overlay test step 12 failed. Root cause was the test's invalid node-path lookup on an unattached node; overlay factory assigns the Label to `main.performance_overlay`.
 - Corrected only `tests/test_performance_overlay.gd` in commit `9a28d7a43cacbaea80b4aa52f190cff47c0384e8` to check that direct reference and its text. No game/runtime/map/workflow trigger/dependency changes.
 - Corrected test has not been run. Next action: manually run Godot project validation once. If green, then run Android debug APK workflow. Do not build APK before validation passes.
+
+## Latest handoff — wide-map FPS investigation (2026-12-18)
+- User tested APK #16. Reported FPS drop when zooming out; screenshots show zoom 4.00 = 60 FPS, zoom 1.13 = 43 FPS, memory ~27.1 MB, objects ~1,350.
+- `scripts/main.gd` draws 288 polygon parts from 177 country features; old renderer submitted one `draw_polyline` call per outer/interior outline. Updated it to batch all outline segments into one `draw_multiline` call while preserving fills and selection logic. This is a targeted, reversible rendering optimization, not a new map architecture.
+- Added regression test `tests/test_map_outline_batching.gd` and manual-only workflow step. Code/test/workflow commits: `1185714008d8b554ade5cf69fec9339f643a5368`, `573e6eedccb1397469c2d3cafc65d85f6544b311`, `44f0cc55cc015242cc356a425980816798676bb2`.
+- Not yet CI-validated or phone-tested. Exact next action: user manually starts Godot project validation; inspect result. If successful, create a new debug APK and compare FPS at zoom 4.00 and 1.13. Do not claim improvement until measured. Keep APK #16 as known-good baseline.
