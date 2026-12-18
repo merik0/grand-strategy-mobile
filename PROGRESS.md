@@ -862,3 +862,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Created normalized review-only package: data/review/country_roster_32_candidates_50m_review_only.geojson. It contains 32 features with name/iso3/continent, candidate role, source scale, and REVIEW_ONLY_NOT_RUNTIME_DATA status.
 - Runtime map, scripts, UI, gameplay, dependencies, and workflows remain unchanged. No Android performance benchmark has been run. Estimated coordinated map geometry is 7,308 points (+54.5% versus 4,729), not an FPS/RAM measurement.
 - Next: prepare a repeatable Android baseline-versus-candidate profiling checklist and inspect the existing manual build workflow. Do not import or switch runtime geometry without separate explicit approval.
+
+
+## 2026-12-18 — Whole-map simplification QA gates
+- Added `data/review/COUNTRY_ROSTER_SIMPLIFICATION_ACCEPTANCE_CHECKLIST.md` with identity/schema, microstate/island, topology, runtime, and Android performance acceptance gates.
+- Mapshaper docs review: exact-coordinate shared-topology detection; `-clean` may alter gaps/overlaps; simplification may cause intersections; `keep-shapes` may retain only the largest multipart part. All parts require independent checks.
+- No simplification run, installation, dependency, runtime data, code, UI, gameplay, or CI change. Next: wait for explicit approval before any source-derived geometry processing.
