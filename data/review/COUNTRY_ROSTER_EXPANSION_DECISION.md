@@ -93,3 +93,14 @@ Inspected the existing map renderer and selection path in `scripts/main.gd` with
 ## Normalization and selection proposal
 
 See `COUNTRY_ROSTER_NORMALIZATION_AND_SELECTION_PROPOSAL.md` for the required field mapping, validation gates, mobile small-country selection approach, and Android benchmark plan. This remains a proposal only; no implementation is approved. Source label points are outside their own geometry for VAT, STP, and VCT, so they must not be used blindly as hit markers.
+
+
+## Existing-map overlap warning at representative label locations
+
+Compared the 28 candidate source label points with the current 177-country 1:110m polygons using point-in-polygon:
+- VAT (Vatican) label point falls inside current Italy geometry.
+- SMR (San Marino) label point falls inside current Italy geometry.
+- AND (Andorra) label point falls inside current France geometry.
+- LIE (Liechtenstein) label point falls inside both current Austria and Switzerland geometries.
+
+This is a point-level overlap warning caused by differing source scales/generalization; it is not proof that the entire candidate polygons overlap those countries. It does show that the current coarse map cannot be assumed to provide accurate borders for all new microstates. Before import, compare actual candidate polygon areas against neighboring existing country polygons and decide whether affected border areas need coordinated geometry updates. Do not simply append these features and assume draw/tap behavior will be correct.
