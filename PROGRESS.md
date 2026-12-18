@@ -824,3 +824,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Direct source integration is not schema-compatible: game loader expects `name`, `iso3`, `continent`; candidate has `ADMIN`, `ADM0_A3`, `CONTINENT`. A deliberate normalization step is needed.
 - Recommendation: do not distort polygons; propose zoom-aware inset/marker or searchable country list for tiny-country selection. No UI or runtime changes made.
 - Next: prepare a normalization and selection design proposal with test cases, still review-only.
+
+
+## 2026-12-18 — Country normalization and small-country access proposal
+- Added `data/review/COUNTRY_ROSTER_NORMALIZATION_AND_SELECTION_PROPOSAL.md` with schema mapping, validation gates, selection approach, Android benchmark plan, and explicit no-implementation boundary.
+- Confirmed candidate source label points: 25/28 inside their own geometry; VAT, STP, VCT outside. Source label points are not automatically safe hit markers.
+- Proposed preserving true polygons and using searchable country access plus optional separated zoom-aware markers/insets, with disambiguation for nearby states. Not implemented.
+- Next: cross-feature overlap and antimeridian review. No runtime code, map data, UI, or gameplay changed.
