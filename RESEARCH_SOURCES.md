@@ -947,3 +947,15 @@ This section records research only. No dependency was installed and no workflow 
 - Added exact code lists for each TYPE and a consistency rule: any future parent attachment must have an explicit, version-controlled approval mapping; source sovereign association alone is not approval.
 - This is still research/documentation only. No rows were approved, no game design policy was selected, no geometry/runtime data/scripts/dependencies changed.
 - Next: obtain the project owner's policy decisions for the categories/codes, then create an approved mapping only from those explicit decisions. Keep all unresolved entries review-only; do not start geometry import yet.
+
+
+## 2026-12-18 — Natural Earth 28-country expansion geometry audit
+- Pinned source commit: `ca96624a56bd078437bca8184e78163e5039ad19`.
+- 1:110m Admin-0 Countries: 177 features; none of the 28 target sovereign-country codes are present.
+- 1:50m Admin-0 Countries: 242 features; all 28 target codes present; selected subset totals 798 coordinate points and 111,266 serialized characters.
+- 1:10m Admin-0 Countries: 258 features; all 28 target codes present; selected subset totals 5,024 coordinate points and 204,991 serialized characters.
+- Current project map: 177 features, 4,729 coordinate points, 128,258 serialized characters.
+- Official Natural Earth page: https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/
+- Pinned 1:50m file: https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_admin_0_countries.geojson
+- Pinned 1:10m comparison: https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries.geojson
+- Research recommendation: test a separate 1:50m subset before considering 1:10m; geometry-point totals are not FPS/RAM benchmarks. Keep the existing map unchanged until explicit implementation approval.
