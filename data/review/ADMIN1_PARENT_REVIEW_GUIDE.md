@@ -34,17 +34,17 @@ The 43 candidate associations are evidence for review only. In particular, sourc
 
 ## 2. No clear parent in the current game map (31 codes / 321 features)
 
-### Source TYPE = Sovereign country (28 codes / 309 features)
+### Source TYPE = Sovereign country (28 codes / 311 features)
 
 AND Andorra; BHR Bahrain; BRB Barbados; COM Comoros; CPV Cape Verde; DMA Dominica; FSM Federated States of Micronesia; GRD Grenada; KIR Kiribati; KNA Saint Kitts and Nevis; LCA Saint Lucia; LIE Liechtenstein; MCO Monaco; MDV Maldives; MHL Marshall Islands; MLT Malta; MUS Mauritius; NRU Nauru; PLW Palau; SGP Singapore; SMR San Marino; STP Sao Tome and Principe; SYC Seychelles; TON Tonga; TUV Tuvalu; VAT Vatican; VCT Saint Vincent and the Grenadines; WSM Samoa.
 
 These are represented by Natural Earth as sovereign countries but are absent from the current 177-country map's candidate-parent matches. Do not assign them to a neighboring or otherwise unrelated game country. They need a separate decision about whether the game map should include them, omit them, or represent them through a later approved data expansion.
 
-### Other source TYPE values (3 codes / 12 features)
+### Other source TYPE values (3 codes / 10 features)
 
 - ATG — Antigua and Barbuda (Geo unit; 8 features): no exact current-map parent candidate was produced. Review the source identity and whether the current game country list intentionally omits it.
 - KAS — Siachen Glacier (Indeterminate; 1 feature): do not assign sovereignty or a parent country from this row.
-- PGA — Spratly Islands (Indeterminate; 3? see source CSV feature_count): do not assign sovereignty or a parent country from this row.
+- PGA — Spratly Islands (Indeterminate; 1 feature): do not assign sovereignty or a parent country from this row.
 
 ## 3. Required decision gate before geometry work
 
