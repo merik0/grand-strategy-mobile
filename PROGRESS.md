@@ -709,3 +709,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Fixed `export_presets.cfg` to `include_filter="*.geojson"` (commit `44d163e0ac3ae8e35480b7256b1297af1da70dc2`). Added workflow validation that extracts `assets/main.pck` from the APK and checks for `res://data/world_countries.geojson` before signature verification (commit `05378c38aee253ab8ee435fb91f05c387f7f6cd`).
 - Not yet tested: new APK export, PCK assertion, installation, and map rendering. Existing APK #12 predates this fix and will still show the old behavior.
 - Next exact task: manually run Android debug APK workflow and inspect the new artifact; after successful build, install it and confirm the world map appears.
+
+
+## 2026-12-18 — User-friendly development rule and source audit
+- User explicitly stated they do not know software development and asked for this to become a standing rule. Added plain-language, no-jargon, phone-first collaboration and explicit tool approval requirements to MASTER_PROJECT_RULES.md and AI_SESSION_PROTOCOL.md.
+- Audited live tracked repository: 43 files; three Actions workflows; eight GDScript tests; Python world-data validator; no addons directory/plugin.cfg/external runtime package manifest found. Existing GitHub, Actions, Godot and Natural Earth tools/data documented; no installation or code changes made.
+- Reviewed official Godot Android/export/Asset Library/license docs, GitHub Actions and Codespaces docs, Natural Earth terms, OpenStreetMap ODbL, and Android API levels. Findings and links recorded in RESEARCH_SOURCES.md and ASSET_SOURCES.md.
+- Key cautions: Asset Library entries have varying licenses; OSM is ODbL and is not equivalent to Natural Earth's public domain data; Codespaces Free quota is limited and excess use can be billed if billing is enabled; Android 10 is API 29 and still requires real-device checks.
+- No tool or dependency was added. This was documentation/research only; no runtime tests were run.
