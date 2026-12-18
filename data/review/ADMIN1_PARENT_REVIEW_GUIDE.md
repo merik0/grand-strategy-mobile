@@ -99,3 +99,8 @@ If the project later chooses to attach any subset to a parent country, record th
 The project owner approved the **future goal** of including the 28 sovereign-country entries absent from the current map. This does not approve immediate geometry import or automatic province-parent assignment. See `COUNTRY_ROSTER_EXPANSION_DECISION.md` for the separate decision record and source audit.
 
 The preferred next research candidate is a separate 1:50m Admin-0 country subset: all 28 target codes are available with 798 coordinate points. The 1:10m subset contains the same 28 but has 5,024 points. The existing 1:110m map has 4,729 points total. This supports evaluating 1:50m first, but does not prove device performance. Keep all 28 out of runtime data until geometry validation and a separate implementation approval.
+
+
+## 6. 28-country geometry candidate prepared
+
+The project-owner-approved future inclusion direction is now supported by a review-only candidate file: `country_roster_28_candidates_50m.geojson`. It contains all 28 target countries from the pinned Natural Earth 1:50m layer and remains outside runtime paths. Mechanical coordinate/ring checks passed (28 unique codes, 73 closed rings, 798 valid coordinate positions); topology and device performance remain unverified. See `COUNTRY_ROSTER_EXPANSION_DECISION.md`.
