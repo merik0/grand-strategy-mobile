@@ -844,3 +844,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Added review-only 1:50m neighbor geometry for ITA/FRA/AUT/CHE at `data/review/country_roster_4_neighbors_50m_candidates.geojson` (1,890 points). Against same-scale 1:50m neighbor polygons, no sampled interior points from the four microstates fell inside those neighbors.
 - Estimated coordinated update: current 4,729 points → 7,308 points after replacing four neighbor geometries and adding 28 new countries (+54.5%). This is not a runtime benchmark.
 - Recommendation: do not append only the 28; evaluate coordinated same-scale borders and benchmark on Android before any import. No runtime code/data changed.
+
+
+## 2026-12-18 — Full 205-country 1:50m map feasibility
+- Added `data/review/COUNTRY_ROSTER_205_FULL_50M_FEASIBILITY.md`.
+- All 205 target/current ISO3 IDs exist in pinned Natural Earth 1:50m source. Selected subset structural validation: 205 features, 1,535 polygons, 1,547 rings, 98,705 positions; no missing/duplicate IDs, malformed rings, or invalid coordinates.
+- Raw 1:50m map would be 20.87× current coordinate count (98,705 vs 4,729) and estimated compact normalized JSON 17.6× current file size. Too large to adopt without simplification and Android profiling.
+- Updating only four microstate neighbors does not solve all mixed-scale overlaps; other old-scale countries remain affected.
+- Next: define whole-world topology-preserving simplification acceptance criteria and inspect Mapshaper offline workflow. No runtime changes.
