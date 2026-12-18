@@ -240,3 +240,6 @@
 ## 2026-12-18 — Performance overlay test isolation
 - Adjusted the overlay test to exercise the overlay factory without starting the world map scene. No runtime gameplay or map data changed.
 - Validation run #433 exposed the test setup issue; the revised test still requires a new CI run.
+
+## 2026-12-18 — Overlay test assertion correction
+- Corrected the overlay test to inspect the Label reference owned by the main script instead of assuming a node path. Runtime code and map data unchanged; CI verification pending.
