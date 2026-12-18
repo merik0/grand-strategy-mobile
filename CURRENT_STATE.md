@@ -218,3 +218,9 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - Commits: `44d163e0ac3ae8e35480b7256b1297af1da70dc2` (preset), `05378c38aee253ab8ee435fb91f05c387f7f6cd` (workflow).
 - Tests: source-level GeoJSON parse/count verified via repository data; no new Android export has run yet. Physical-device fix remains unverified until a new APK is built and installed.
 - Exact next task: manually dispatch **Android debug APK** workflow; confirm the new PCK content check and signature pass; then install that artifact and verify map rendering on the phone. Keep workflows manual-only.
+
+
+## 2026-12-18 user workflow preference
+- User says they do not know software development. Explain all technical matters in plain Turkish, define jargon, perform repository work directly where possible, and give only short phone-friendly actions when user input is unavoidable.
+- Before any new tool/addon/library/service, explain purpose, benefit, cost/free limits, compatibility, risks, alternatives and recommendation; wait for explicit approval before adding it.
+- Source-site review and tracked repository inventory recorded in MASTER_PROJECT_RULES.md, AI_SESSION_PROTOCOL.md, RESEARCH_SOURCES.md and ASSET_SOURCES.md. No new tools/dependencies installed.
