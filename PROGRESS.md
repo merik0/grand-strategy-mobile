@@ -894,3 +894,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Reformatted newly added long lines in the test and metrics formatting to reduce lint noise.
 - Local environment check: no Godot/Godot4 executable, gdtoolkit, or gdlint is installed. The connected GitHub tools expose read-only workflow inspection but no workflow-dispatch action. Consequently, the new test has not executed and no APK has been built from the instrumentation commit. The most recent Actions run remains the earlier successful Android APK run #15, not this code.
 - Next: a manual run of `Godot project validation` and `Android debug APK` is still required. After installation, record at least three runs for idle, pan, zoom, selection, and five-minute combined use. Keep the 32-feature candidate outside runtime until those measurements and separate approval.
+
+## 2026-12-18 — Performance overlay test isolation fix
+- GitHub Actions Godot validation run #433 failed at the new overlay test; prior steps 1–11 passed.
+- Root cause in test setup: it inspected the overlay immediately after adding the main game node during SceneTree._initialize, before relying on the node's ready lifecycle. It also launched the full map loader/renderer unnecessarily.
+- Changed only tests/test_performance_overlay.gd (commit 7be5cd0de14b429e2448b2c6bd29afc7306b1b5e) to defer the test body and invoke the overlay factory on an unattached main node. This prevents the test from loading/rendering country geometry.
+- The three invalid-polygon renderer messages appeared during the old test because it instantiated the map scene; whether any independent map geometry issue exists remains unverified.
+- No gameplay code, map data, workflow triggers, or dependencies changed. Revised test not yet run.
+- Next: one manual Godot validation run; if it passes, proceed to debug APK build. If polygon errors remain in a map-rendering test, investigate separately.
