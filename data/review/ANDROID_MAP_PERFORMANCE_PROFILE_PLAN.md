@@ -1,6 +1,6 @@
 # Android map performance profile plan
 
-Status: measurement plan only — no runtime instrumentation or geometry import approved.
+Status: debug-only instrumentation implemented; validation and physical-device measurements pending. Candidate geometry remains review-only.
 Date: 2026-12-18
 
 ## Purpose
@@ -40,7 +40,7 @@ Record per run:
 - Country-selection correctness and responsiveness.
 - Any crash, freeze, missing geometry, border artifact, or touch issue.
 
-Use the same measurement source for both builds. Prefer a temporary debug-only in-game readout based on Godot's runtime performance monitors for exported APK measurements, and remove it after the profile. The current checked `scripts/main.gd` contains no FPS/memory monitor or performance logging. Godot editor remote-debugger counters are useful for editor runs but must not be presented as measurements from the exported APK. Adding an in-game monitor is a code change and requires explicit approval before implementation.
+Use the same measurement source for both builds. Prefer a temporary debug-only in-game readout based on Godot's runtime performance monitors for exported APK measurements, and remove it after the profile. The current checked `scripts/main.gd` contains no FPS/memory monitor or performance logging. Godot editor remote-debugger counters are useful for editor runs but must not be presented as measurements from the exported APK. The user approved a temporary debug-only in-game monitor on 2026-12-18. It now reports FPS, Godot static memory, object count, loaded country count, and zoom in debug builds only. Release builds skip creating the overlay and disable its update loop. The memory value is Godot's static-memory monitor, not total Android process RAM or GPU memory.
 
 ## Decision gates
 
@@ -62,3 +62,13 @@ Use the same measurement source for both builds. Prefer a temporary debug-only i
 ## Next action
 
 Before a candidate APK is built, request approval for a temporary debug-only performance readout and the controlled candidate build. Until then, keep all 32 features review-only and leave runtime files unchanged.
+
+
+## Instrumentation implementation checkpoint — 2026-12-18
+
+- Added a small, non-interactive overlay to `scripts/main.gd`. It updates twice per second and is guarded by `OS.is_debug_build()`; release builds do not create the overlay and disable the node's per-frame update processing.
+- Displayed values: FPS, Godot static memory in MB, object count, loaded country feature count, and zoom level. The overlay ignores pointer/touch input so it should not intercept map gestures.
+- Added `tests/test_performance_overlay.gd` and wired it into the existing manual-only Godot validation workflow.
+- Commits: overlay `c164dc4261c951238aabd1c005e855850e6108a8`; test `d5a4029615021859d2f2ea53dc8ec0f891462ffb`; workflow test step `2b8c23b0bf3dc7fcbac3a1ef618efa29fa460520`.
+- Validation status: static source inspection only. This environment has no Godot executable or gdtoolkit, and no workflow-dispatch action is available through the connected GitHub tools. The new test has not run in Godot 4.4.1 CI yet; no APK has been built for this instrumentation commit.
+- Next: run the manual Godot validation workflow when available, then manually export/install the debug APK and collect three repeat runs on the user's Android device. Do not integrate candidate country geometry as part of this step.
