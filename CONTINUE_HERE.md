@@ -777,3 +777,12 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Added `data/review/ANDROID_MAP_PERFORMANCE_PROFILE_PLAN.md` describing repeatable baseline/candidate measurements for launch time, FPS, memory, pan, zoom, selection, and five-minute sustained use on the same Android device.
 - Measuring an exported APK accurately will require a temporary debug-only in-game readout; this is a code change and has not been made. The candidate APK also requires a separate approved runtime integration step.
 - Next: wait for explicit approval before adding temporary instrumentation or integrating the review-only 32-feature map package. Until then, preserve the working 177-country runtime map.
+
+
+## 2026-12-18 — Temporary debug performance overlay implemented
+- Added a non-interactive overlay to `scripts/main.gd` for debug builds only. It updates every 0.5 seconds and displays FPS, Godot static memory (MB), object count, loaded country count, and zoom level. Release builds do not create the overlay and disable the update loop.
+- The memory value is Godot's static-memory monitor, not total Android process RAM or GPU memory. The overlay is set to ignore pointer/touch input to preserve map gestures.
+- Added `tests/test_performance_overlay.gd` and inserted it into the existing manual-only `godot-validation.yml` workflow. Workflow triggers remain `workflow_dispatch`; no automatic Actions trigger was enabled.
+- Commits: code `c164dc4261c951238aabd1c005e855850e6108a8`; test `d5a4029615021859d2f2ea53dc8ec0f891462ffb`; workflow step `2b8c23b0bf3dc7fcbac3a1ef618efa29fa460520`; profiling plan `a45c0385e83482a4e05a615bd8efb780c756a8cc`.
+- Validation: static source inspection only. No Godot executable/gdtoolkit is available in this environment and no workflow-dispatch action is exposed by the connected GitHub tools. The new test and APK have not yet been run/built. Do not claim CI/device validation.
+- Runtime country geometry remains the existing 177-country map; the 32-feature candidate remains review-only. Exact next task: execute Godot 4.4.1 manual validation, then build/install a debug APK and collect repeatable baseline metrics on the target Android phone. Do not import the candidate map in this task.
