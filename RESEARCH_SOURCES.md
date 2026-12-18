@@ -1021,3 +1021,11 @@ This section records research only. No dependency was installed and no workflow 
   - Command reference: https://mapshaper.org/docs/reference.html
 - Docs confirm exact-coordinate topology detection, possible near-matching border misalignment, cleaning behavior, simplification intersection rollback, and `keep-shapes` multipart caveat.
 - See `data/review/COUNTRY_ROSTER_SIMPLIFICATION_ACCEPTANCE_CHECKLIST.md` for QA gates. Mapshaper remains offline-only research; no install or runtime dependency.
+
+
+## 2026-12-18 — Android map profiling plan prepared
+- Inspected the live project map renderer and all three GitHub Actions workflows. The renderer currently loads only `data/world_countries.geojson`; `scripts/main.gd` has no FPS/memory monitor or performance logging.
+- All three workflows (`android-apk.yml`, `gdscript-lint.yml`, `godot-validation.yml`) are manual-only via `workflow_dispatch`; no trigger or workflow change was made. Latest user-confirmed APK remains run #15 / commit `0720097fd916f37833e4826e632ef8f1e59f2040`; it is not a baseline benchmark.
+- Added `data/review/ANDROID_MAP_PERFORMANCE_PROFILE_PLAN.md` describing repeatable baseline/candidate measurements for launch time, FPS, memory, pan, zoom, selection, and five-minute sustained use on the same Android device.
+- Measuring an exported APK accurately will require a temporary debug-only in-game readout; this is a code change and has not been made. The candidate APK also requires a separate approved runtime integration step.
+- Next: wait for explicit approval before adding temporary instrumentation or integrating the review-only 32-feature map package. Until then, preserve the working 177-country runtime map.
