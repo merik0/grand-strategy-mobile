@@ -96,3 +96,19 @@ A point-in-polygon comparison of source label locations against the current 177-
 - Liechtenstein label location inside both current Austria and Switzerland geometries.
 
 This is a point-level warning, not a full polygon-overlap calculation. It reflects the mismatch between current 1:110m geometry and proposed 1:50m geometry. Before any integration, perform polygon-level overlap/border checks for these four countries and their neighbors. If the coarse neighbor polygons cover the new countries, an isolated append may render on top but selection may still resolve to the existing country first because current selection iterates the existing shapes. A future approved integration may need coordinated border geometry for affected neighbors or a carefully tested selection-priority rule. Do not implement either without approval.
+
+
+## 8. Quantified mixed-scale border conflict and same-scale candidate
+
+A 40×40 interior grid sampling check against current 1:110m neighbors found candidate-country interior points inside:
+- VAT in ITA: 1,225/1,225 (100%)
+- SMR in ITA: 1,090/1,090 (100%)
+- AND in FRA: 680/1,145 (59.4%)
+- LIE in CHE: 942/942 (100%)
+- LIE in AUT: 429/942 (45.5%)
+
+A broader 30×30-per-polygon screening did not find sampled overlaps for the other 24 new countries.
+
+A review-only same-scale alternative was added at `country_roster_4_neighbors_50m_candidates.geojson` (ITA, FRA, AUT, CHE; 1,890 coordinate positions). Against these 1:50m neighbors, 40×40 interior sampling found zero candidate interior points inside the neighbor for all five pairs above. This is sampling evidence, not formal topology certification.
+
+Replacing the four current neighbor geometries (109 points total) with their 1:50m equivalents (1,890 points), together with the 798 new-country points, raises the estimated map point count from 4,729 to 7,308 (+54.5%). This is not an FPS/RAM benchmark. Keep both candidate files outside runtime paths until formal geometry checks and Android profiling are complete.
