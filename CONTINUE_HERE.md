@@ -715,3 +715,11 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Tiny-country visibility risk: Vatican, Monaco, Nauru, San Marino, and Liechtenstein have very small geographic extents and may require a future zoom-aware marker/inset policy to remain visible/selectable. Do not distort geometry or change UI without approval.
 - Not a full GIS certification: cross-feature overlap, Godot visual rendering/tap testing, and Android performance remain unverified.
 - Next exact task: review visual legibility and selection behavior at representative zoom levels, while keeping all candidate geometry outside runtime paths.
+
+
+## 2026-12-18 — Small-country visibility and candidate schema findings
+- Current map zoom is clamped to 0.65–4.0. Country taps require point-in-polygon; there is no minimum hit area or nearest-country assistance.
+- At 846×411 viewport, max-zoom polygon bounds for microstates remain subpixel: Vatican ~0.10×0.07 px; Tuvalu ~0.18×0.58 px; Monaco ~0.51×0.33 px; Nauru ~0.43×0.52 px; San Marino ~0.99×0.80 px; Liechtenstein ~1.10×1.79 px. These are geometry-bound estimates, not rendered measurements.
+- Future UI should keep geography undistorted and consider a zoom-aware inset/marker or searchable country list. Do not implement UI changes without approval.
+- Schema compatibility issue: current loader reads `name`, `iso3`, `continent`, while candidate source properties are `ADMIN`, `ADM0_A3`, `CONTINENT`. A normalized review-only schema/mapping is required before integration.
+- Candidate still not loaded by the game; no code/UI/data runtime changes. Next: prepare a normalization and small-country selection design proposal with explicit test cases, still review-only.
