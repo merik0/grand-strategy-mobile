@@ -942,3 +942,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Run #438's only failure was a wrong test fixture expectation: cached outline points should total 14, not 12. Updated the assertion in the test; no runtime renderer change was needed for this correction.
 - All 16 validation/test steps passed, including project import/scripts, map geometry cache, batched outlines, touch/landscape settings, country data schema, and JSON validation.
 - This is CI validation only; it does not establish FPS improvement on Android. Next: manually run the Android debug APK workflow on current main, inspect artifact, then compare far-zoom pan FPS on the user's phone against APK #18 (~26 FPS observed at zoom 0.85 while moving). No performance claim until measured.
+
+
+## 2026-12-18 — Android debug APK #19 built successfully; device pan test pending
+- Android debug APK workflow run #19 (`50382836147`) completed successfully on commit `ccebaea21c0b04d948943f98ec753ab452fe6f1b`.
+- Export job passed all steps: Java 17, Android SDK tools, Godot 4.4.1/export templates, project import/export, and artifact upload.
+- Artifact: `GrandStrategyMobile-debug-apk`, artifact ID `17264382571`, 26,905,329 bytes (~25.7 MiB), SHA-256 `a5ce6e2d2cd1002986f3e8045bddffb37167325e644fcf0f97f62e5d063b1776`; expires 2026-12-25 20:35 UTC. Download it from the run page's Artifacts section.
+- This APK contains the map-local geometry cache at validated commit ccebaea. CI export success is not a phone rendering/performance result.
+- Exact next task: user installs APK #19 and checks that the map opens, then pans the full-world map at zoom about 0.85 and reports the FPS shown by the debug overlay. Compare with APK #18's prior observed ~26 FPS while panning at zoom 0.85. Also confirm no missing map, holes, borders, or touch issues. Do not claim improvement until this device test is reported.
