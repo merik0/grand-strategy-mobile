@@ -995,3 +995,10 @@ This section records research only. No dependency was installed and no workflow 
 - Created review-only 1:50m neighbor subset `data/review/country_roster_4_neighbors_50m_candidates.geojson` for ITA/FRA/AUT/CHE (1,890 coordinate positions).
 - Current 1:110m map had sampled interior overlap with VAT/SMR/AND/LIE candidates; same-scale 1:50m neighbor sampling showed zero candidate interior samples inside those neighbors. See `COUNTRY_ROSTER_EXPANSION_DECISION.md` for sample counts and estimated point-count trade-off.
 - Sampling is not formal GIS topology validation; do not treat it as final geometry approval.
+
+
+## 2026-12-18 — Full-map 1:50m source size and structural check
+- Pinned Natural Earth 1:50m Admin-0 Countries source at `ca96624a56bd078437bca8184e78163e5039ad19`.
+- Selected 205 features (current 177 + target 28): 98,705 coordinate positions, 1,535 polygons, 1,547 rings. Structural checks passed.
+- Compared with current map: 4,729 positions / 128,258 text chars vs estimated compact 1:50m normalized 2,251,138 chars; 20.87× positions, 17.6× compact text.
+- Raw 1:50m is not approved for runtime. Whole-world topology-aware simplification and Android profiling are required. Mapshaper remains offline-only candidate; do not add as runtime dependency.
