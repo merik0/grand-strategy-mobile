@@ -837,3 +837,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Point-in-polygon check found four microstate label locations inside current 1:110m neighbor polygons: VAT and SMR in Italy, AND in France, LIE in both Austria and Switzerland.
 - This is not a full overlap calculation, but warns that mixing 1:50m microstates with 1:110m neighbors may create visual/selection conflicts. Existing selection checks shapes in dataset order, so an old neighbor may win first.
 - Next: polygon-level border/overlap analysis for these four microstates and neighbors. No runtime changes.
+
+
+## 2026-12-18 — Same-scale neighbor alternative prepared
+- Confirmed mixed-scale interior overlap via 40×40 sampling: VAT inside current ITA 100%; SMR inside ITA 100%; AND inside FRA 59.4%; LIE inside CHE 100% and AUT 45.5%.
+- Added review-only 1:50m neighbor geometry for ITA/FRA/AUT/CHE at `data/review/country_roster_4_neighbors_50m_candidates.geojson` (1,890 points). Against same-scale 1:50m neighbor polygons, no sampled interior points from the four microstates fell inside those neighbors.
+- Estimated coordinated update: current 4,729 points → 7,308 points after replacing four neighbor geometries and adding 28 new countries (+54.5%). This is not a runtime benchmark.
+- Recommendation: do not append only the 28; evaluate coordinated same-scale borders and benchmark on Android before any import. No runtime code/data changed.
