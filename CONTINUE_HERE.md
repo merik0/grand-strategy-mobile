@@ -731,3 +731,9 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - 25/28 source label points fall inside their geometry; VAT, STP, and VCT do not. Do not use raw label points as hit markers without manual verification.
 - Small-country UI direction: preserve actual geometry, provide searchable country access, and consider zoom-aware separated markers/insets. Never silently choose between nearby countries.
 - No runtime code/data/UI change. Next: review cross-feature overlaps and antimeridian cases; keep candidate review-only.
+
+
+## 2026-12-18 — Important 1:50m vs 1:110m border-scale warning
+- Source label points for VAT and SMR fall inside current Italy geometry; AND falls inside current France; LIE falls inside both current Austria and Switzerland. This is a point-level warning, not a full polygon overlap result.
+- Current country selection checks existing shapes in dataset order. If coarse neighbor geometry covers a new microstate, the old neighbor may be selected first. Do not append candidates without polygon-level neighbor-border checks and selection-order tests.
+- Next exact task: analyze candidate polygons against neighboring current map polygons for VAT, SMR, AND, LIE; keep all data review-only.
