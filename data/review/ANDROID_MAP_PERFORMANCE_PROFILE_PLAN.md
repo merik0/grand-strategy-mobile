@@ -1,0 +1,64 @@
+# Android map performance profile plan
+
+Status: measurement plan only — no runtime instrumentation or geometry import approved.
+Date: 2026-12-18
+
+## Purpose
+
+Determine whether a coordinated 1:50m map candidate (28 new countries plus 1:50m replacements for ITA/FRA/AUT/CHE) is acceptable on the target Android phone before any runtime integration.
+
+## Compared builds
+
+- Baseline: current approved runtime map, 177 features / 4,729 coordinate positions.
+- Candidate: only after separate approval, same project/code with 32-feature package applied as 28 additions + 4 geometry replacements. Expected map total: 7,308 coordinate positions (+54.5%). This is a geometry-size estimate, not a performance prediction.
+- Keep Godot version, renderer, export settings, screen orientation, and all non-map files identical. Record the exact Git commit and APK for each build.
+
+## Measurement conditions
+
+1. Use the same physical Android device and the same display resolution/orientation for both builds.
+2. Keep brightness, power mode, and background conditions consistent; close unrelated apps and allow the device to cool between runs.
+3. Run each build at least three times. Separate first-launch/import effects from subsequent warm launches.
+4. Do not compare builds if their code, renderer, Godot version, or export settings differ.
+5. Save the raw observations and build identifiers; do not report a single best run as the result.
+
+## Test sequence for each build
+
+- Launch: measure from tapping the app icon until the map is fully drawn and responsive.
+- Idle: leave the map untouched for 60 seconds.
+- Pan: perform a repeatable left/right/up/down map-drag sequence for 30 seconds.
+- Zoom: perform the same zoom-in/zoom-out sequence for 30 seconds.
+- Selection: select the same set of large countries and nearby small countries repeatedly; note missed or wrong selections.
+- Combined use: repeat pan, zoom, and selection for five minutes to detect progressive slowdown or memory growth.
+- Close and relaunch; repeat the warm-launch measurement.
+
+## Metrics and interpretation
+
+Record per run:
+- Startup-to-responsive time (seconds).
+- Average FPS and lowest sustained FPS during idle, pan, and zoom; note visible stutter separately.
+- Memory after load, peak memory during the five-minute sequence, and memory after returning to idle.
+- Country-selection correctness and responsiveness.
+- Any crash, freeze, missing geometry, border artifact, or touch issue.
+
+Use the same measurement source for both builds. Prefer a temporary debug-only in-game readout based on Godot's runtime performance monitors for exported APK measurements, and remove it after the profile. The current checked `scripts/main.gd` contains no FPS/memory monitor or performance logging. Godot editor remote-debugger counters are useful for editor runs but must not be presented as measurements from the exported APK. Adding an in-game monitor is a code change and requires explicit approval before implementation.
+
+## Decision gates
+
+- Do not integrate the candidate solely because its JSON/geometry checks pass.
+- First verify visual borders and tiny-country access at far, medium, and maximum zoom.
+- Compare repeated-run measurements, not theoretical vertex counts alone.
+- If candidate performance regresses materially or stutters become visible, stop and evaluate simplification or a lower-detail strategy before import. Do not distort country geometry to enlarge microstates.
+- A successful CI import/export is not proof of smooth gameplay on the phone.
+
+## Current evidence and limits
+
+- Current map: 177 features / 4,729 coordinate positions.
+- Review-only 32-feature package: 2,688 coordinate positions (798 new-country + 1,890 replacement-neighbor).
+- Estimated coordinated result: 7,308 positions, +54.5%.
+- The current three GitHub workflows are manual-only (`workflow_dispatch`). Do not enable push/PR triggers or run repeated exports for this profile without explicit approval.
+- Latest user-confirmed APK #15 (workflow run 15, commit `0720097fd916f37833e4826e632ef8f1e59f2040`) opened and worked on the user's phone. It is a baseline confirmation, not a benchmark.
+- No comparable baseline-versus-candidate Android FPS, memory, or startup benchmark has been performed.
+
+## Next action
+
+Before a candidate APK is built, request approval for a temporary debug-only performance readout and the controlled candidate build. Until then, keep all 32 features review-only and leave runtime files unchanged.
