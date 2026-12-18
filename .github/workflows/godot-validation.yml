@@ -50,6 +50,9 @@ jobs:
       - name: Test batched country map outline segments
         timeout-minutes: 2
         run: bash tools/run_godot_test.sh res://tests/test_map_outline_batching.gd
+      - name: Test cached projected map geometry
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_map_geometry_cache.gd
       - name: Validate landscape display and touch input settings
         run: |
           python3 - <<'PY'
