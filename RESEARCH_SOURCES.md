@@ -932,3 +932,11 @@ This section records research only. No dependency was installed and no workflow 
 - Original `data/review/admin1_unmatched_parent_crosswalk_review.csv` remains unchanged; no source geometry, game runtime data, scripts, or dependencies changed. No rows were approved or imported.
 - Source provenance: official Natural Earth 10m Admin-0 Details page https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-details/ ; pinned source files in https://github.com/nvkelso/natural-earth-vector/tree/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ .
 - Next: validate the new candidate CSV mechanically (74 unique codes, 458 summed features, every candidate has source evidence, only known statuses), then review special cases and prepare a short user decision summary. Do not repeat the source discovery, exact join, or direct ISO3 comparison. Do not import Admin-1 geometry without explicit validation and approval.
+
+
+## 2026-12-18 — Admin-1 parent review guide prepared
+- Added `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` as a review-only explanation of the 74 unmatched codes. It groups all 43 candidate associations (137 features) by current game-country candidate and all 31 no-clear-parent codes (321 features) by Natural Earth source TYPE.
+- The 31 no-clear-parent rows consist of 28 source `Sovereign country` entries (311 features) absent from the current 177-country candidate-parent set, one `Geo unit` (ATG, 8 features), and two `Indeterminate` entries (KAS and PGA, 2 features total). No sovereignty or parent assignment is inferred for the indeterminate entries.
+- The 43 candidate associations are split by source TYPE: 28 `Dependency`, 9 `Country`, 2 `Disputed`, 2 `Geo unit`, and 2 `Lease`. These TYPE labels are source classifications, not approved game ownership rules.
+- Mechanical totals were checked against `admin1_unmatched_parent_candidates.csv`: 74 unique codes, 458 features total; 43 / 137 in `SPECIAL_POLICY_REVIEW`, 31 / 321 in `NO_CLEAR_PARENT`. All rows remain review-only; no geometry was attached or imported.
+- Next: review the proposed treatment choices for the 43 special-policy rows and decide whether the current game map should omit or later add the 28 sovereign-country entries missing from the 177-country map. Do not alter game data or import geometry until the user explicitly approves the policy decisions.
