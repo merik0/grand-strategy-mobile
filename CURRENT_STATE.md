@@ -191,3 +191,9 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Updated tests/test_performance_overlay.gd in commit 7be5cd0de14b429e2448b2c6bd29afc7306b1b5e to defer its test body and call only _create_performance_overlay() on an unattached main node. This isolates overlay behavior from world-data loading and map rendering; no gameplay/runtime code or map data changed.
 - This is a source-level correction only. The revised test has NOT yet been rerun. Do not conclude that the polygon errors are resolved until the next run confirms they no longer appear; if they persist in a map-rendering test, investigate them separately.
 - Exact next task: rerun the manual-only Godot project validation once, inspect the new result, and only then decide whether any map polygon issue remains. Do not build an APK until validation passes.
+
+## 2026-12-18 — Overlay test assertion corrected after run #434
+- Run #434: project import and tests 1–11 passed; step 12 failed because the test searched for the Label by a node path on an unattached main node. The overlay factory assigns the created Label directly to `main.performance_overlay`; the failing lookup was an invalid test assumption, not evidence that the overlay failed to create.
+- Corrected `tests/test_performance_overlay.gd` to assert the script-owned `performance_overlay` reference and inspect its text. Commit: `9a28d7a43cacbaea80b4aa52f190cff47c0384e8`.
+- The test remains isolated from world map loading. No runtime/gameplay/map data/workflow trigger/dependency changes. Revised test not yet run.
+- Next: one manual Godot project validation run. Only if all steps pass, run Android debug APK workflow. Polygon errors were absent from run #434 logs for this isolated test; this does not yet constitute a full in-game map render validation.
