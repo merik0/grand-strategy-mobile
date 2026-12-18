@@ -47,3 +47,19 @@ The 1:50m subset adds about 16.9% to the current map's raw coordinate-point coun
 - Geometry status: researched only; not imported.
 - Code/runtime status: unchanged.
 - Next: prepare a review-only 1:50m candidate subset and validate all 28 IDs, geometry types, rings, bounding boxes, and vertex counts against the existing map. Keep it outside runtime paths until separately approved. Then propose a controlled implementation and Android benchmark plan.
+
+
+## Review-only candidate subset created and validated
+
+Created `data/review/country_roster_28_candidates_50m.geojson` from the pinned 1:50m source. It is outside the runtime data path and is explicitly marked `REVIEW_ONLY_NOT_RUNTIME_DATA`.
+
+Mechanical checks passed:
+- Exactly 28 features and 28 unique target ISO3/ADM0_A3 codes.
+- No missing target code, duplicate target code, or ISO3 overlap with the existing 177-country game map.
+- All geometries are Polygon or MultiPolygon; 73 rings checked; every ring has at least four coordinate positions and closes exactly.
+- All 798 coordinate positions are finite and within longitude/latitude bounds.
+- Candidate file is 215,128 characters when pretty-printed.
+
+Not yet checked: polygon self-intersections, ring winding/topology validity, visual fit at game zoom levels, and Android runtime performance. The candidate file is not loaded by the game. Current `scripts/main.gd` reads only `data/world_countries.geojson`, builds cached shapes once, and culls drawing by screen bounds. The new review file has no runtime effect.
+
+Next: run deeper geometry/topology checks on the 28 candidates and compare their small-island visibility at the game's zoom levels. Do not change the runtime data path or import these features without separate approval.
