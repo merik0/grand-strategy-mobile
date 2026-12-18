@@ -708,3 +708,10 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Not yet checked: self-intersections/topological validity, small-island visual legibility, or Android performance.
 - Current `scripts/main.gd` loads only `data/world_countries.geojson`, caches shapes, and culls draw calls by screen bounds. Do not alter that runtime path for this review.
 - Next exact task: deeper geometry/topology validation and zoom-legibility review of the 28 candidate features. Do not integrate or alter gameplay without a separate approval.
+
+
+## 2026-12-18 — Candidate geometry checks extended
+- The 28-feature 1:50m candidate has 73 closed exterior rings; no ring self-intersections were detected. No holes are present. All exterior rings are clockwise, consistent with the dominant winding in the current 177-country dataset.
+- Tiny-country visibility risk: Vatican, Monaco, Nauru, San Marino, and Liechtenstein have very small geographic extents and may require a future zoom-aware marker/inset policy to remain visible/selectable. Do not distort geometry or change UI without approval.
+- Not a full GIS certification: cross-feature overlap, Godot visual rendering/tap testing, and Android performance remain unverified.
+- Next exact task: review visual legibility and selection behavior at representative zoom levels, while keeping all candidate geometry outside runtime paths.
