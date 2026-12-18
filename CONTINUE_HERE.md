@@ -692,3 +692,11 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Added exact code lists for each TYPE and a consistency rule: any future parent attachment must have an explicit, version-controlled approval mapping; source sovereign association alone is not approval.
 - This is still research/documentation only. No rows were approved, no game design policy was selected, no geometry/runtime data/scripts/dependencies changed.
 - Next: obtain the project owner's policy decisions for the categories/codes, then create an approved mapping only from those explicit decisions. Keep all unresolved entries review-only; do not start geometry import yet.
+
+
+## Latest handoff — 2026-12-18: future 28-country expansion research
+- The project owner approved the future goal of including the 28 sovereign-country entries missing from the current 177-country map. This does not authorize geometry import, runtime edits, or gameplay changes.
+- Read `data/review/COUNTRY_ROSTER_EXPANSION_DECISION.md` for the decision and measured source comparison.
+- Research result at pinned Natural Earth mirror commit `ca96624a56bd078437bca8184e78163e5039ad19`: current 1:110m layer has none of the 28; 1:50m contains all 28 at 798 coordinate points; 1:10m contains all 28 at 5,024 points. Current 177 map has 4,729 points. These are static geometry comparisons, not runtime benchmarks.
+- Preferred research candidate is the 1:50m subset, kept separate and review-only. Do not switch the current map source, copy geometry into runtime data, or add a plugin/dependency.
+- Exact next task: extract a review-only 28-feature 1:50m candidate subset and mechanically validate all codes, geometry structures/rings, and point counts. Then document Android benchmark criteria. Do not implement until a separate approval.
