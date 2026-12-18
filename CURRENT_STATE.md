@@ -100,3 +100,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Small-country visibility risk recorded: Vatican, Monaco, Nauru, San Marino, and Liechtenstein have very small geographic extents and may be hard to see/tap at far zoom.
 - This is not full GIS certification: cross-feature overlap, Godot visual rendering, tap behavior, and Android FPS/RAM/load-time remain unverified.
 - Next: assess visual legibility/selection at representative zoom levels without changing runtime data; maintain review-only status.
+
+
+## 2026-12-18 — Small-country screen-size and loader-compatibility audit
+- Inspected existing `scripts/main.gd`: map zoom range is 0.65–4.0; rendering draws polygons; selection requires point-in-polygon and has no minimum hit radius/nearest-country assist.
+- At 846×411 viewport, approximate scale is 2.10 px/degree at zoom 1.0 and 8.4 px/degree at max zoom 4.0. Largest single polygon at max zoom remains tiny: Vatican ~0.10×0.07 px, Tuvalu ~0.18×0.58 px, Monaco ~0.51×0.33 px, Nauru ~0.43×0.52 px, San Marino ~0.99×0.80 px, Liechtenstein ~1.10×1.79 px. Estimates from geometry bounds, not rendered tests.
+- Raw polygon tap selection is therefore not reliable for several microstates. Future solution should avoid distorting geometry and consider zoom-aware inset/marker selection or a searchable country list; requires UI design approval.
+- Found data integration mismatch: current loader expects properties `name`, `iso3`, `continent`; Natural Earth 1:50m candidate provides `ADMIN`, `ADM0_A3`, `CONTINENT`. Direct load would result in fallback/empty identifiers. A deliberate field-normalization step is required before integration.
+- Candidate remains review-only; no runtime or UI changes. Next: document a safe normalization/selection design proposal and verify it with tests before requesting implementation approval.
