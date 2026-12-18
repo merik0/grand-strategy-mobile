@@ -16,6 +16,25 @@ For every substantial implementation task, the AI must:
 9. If license terms are missing, ambiguous, incompatible, or do not cover the needed files, treat the material as reference-only and do not integrate it.
 10. Cite sources in the session report and update this file when a new source materially informs an implementation decision.
 
+## Official tool and data-source references checked — 2026-12-18
+These are documentation/reference sites, not new project dependencies. Consult version-matched documentation; do not blindly follow latest-version instructions.
+- Godot Android export: https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html — CI currently uses Godot 4.4.1; pin instructions to that version for pipeline changes. The workflow already uses Java 17.
+- Godot export filters: https://docs.godotengine.org/en/4.6/tutorials/export/exporting_projects.html — non-resource files such as JSON/CSV/TXT need the export include filter. This informed the GeoJSON blank-map fix; Android preset now includes *.geojson.
+- Godot Asset Library: https://docs.godotengine.org/en/stable/community/asset_library/what_is_assetlib.html — assets are free to download but licenses vary; inspect each exact asset and included files.
+- Godot license compliance: https://docs.godotengine.org/en/stable/about/complying_with_licenses.html — retain third-party notices/attribution where required.
+- GitHub Actions workflow syntax/security: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax — use least-privilege token permissions; keep workflows manual-only unless user approves trigger changes.
+- GitHub Codespaces billing: https://docs.github.com/en/billing/concepts/product-billing/github-codespaces — personal Free accounts currently include 120 compute hours and 15 GB-month storage monthly; usage beyond quota may be billed if billing is enabled. Do not create/start one without checking billing controls and obtaining approval.
+- Natural Earth terms: https://www.naturalearthdata.com/about/terms-of-use/ — official terms state vector/raster data is public domain.
+- OpenStreetMap license: https://www.openstreetmap.org/copyright — ODbL requires attribution and may impose share-alike obligations on adapted databases. Not interchangeable with Natural Earth public-domain data; review before use.
+- Android API table: https://developer.android.com/guide/topics/manifest/uses-sdk-element — Android 10 is API level 29. Check min/target SDK and actual device behavior; a newer target alone does not prove compatibility.
+
+## Repository inventory audit — 2026-12-18
+- Live tree contains 43 tracked files: Godot/GDScript project; three GitHub Actions workflows (Android APK, GDScript lint, Godot validation); eight GDScript test files; one shell test runner; one Python world-data validator; GeoJSON and JSON game data.
+- No addons/ directory, plugin.cfg, or external runtime package manifest/dependency lockfile was found in the tracked tree.
+- Existing tools: GitHub version control; Actions CI/lint/Android debug APK workflows; Godot 4.4.1 headless validation target; Python world-data validator; test runner; Natural Earth country data. Do not recommend installing these again.
+- Codespaces, Colab, external Godot addons, and third-party runtime libraries are not currently part of the tracked project. Their absence is not a problem by itself; evaluate only when a concrete task needs them.
+- This is a tracked-file/configuration inventory, not a full historical security audit or physical-device compatibility certification.
+
 ## Initial public repositories reviewed
 
 ### 1. OpenGS — grand-strategy map in Godot
