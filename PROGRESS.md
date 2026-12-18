@@ -700,3 +700,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Artifact `GrandStrategyMobile-debug-apk`, ID `17155005581`, 26,752,614 bytes (~25.5 MiB), SHA-256 `29a9e41701b30e62eb5223119bdb640c3373b5bc486d0ecf6541c2f10f0df43a`; expires 2026-12-24 19:14:16 UTC.
 - Build/signature verified; physical Android installation, launch, touch/layout, gameplay and performance are not yet tested. This remains a debug APK, not a release package.
 - Next exact task: install the artifact on the user's Android phone and perform one consolidated launch/map/touch check. After that, resume the Admin-1 data validation gate; do not import province geometry before provenance/topology/parent mapping review.
+
+
+## 2026-12-18 — Blank Android map diagnosis and export fix
+- User installed APK #12 and supplied a screenshot showing the HUD but no country polygons.
+- Inspected `scripts/main.gd`, `data/world_countries.geojson`, `export_presets.cfg` and the Android workflow. The data file exists and parses as a FeatureCollection with 177 features, 29 MultiPolygon + 148 Polygon geometries, 288 valid outer rings.
+- Found Android preset `include_filter=""`. Godot official export docs explain that non-resource files need the non-resource include filter. Since the map opens GeoJSON via `FileAccess`, missing exported data explains the blank map.
+- Fixed `export_presets.cfg` to `include_filter="*.geojson"` (commit `44d163e0ac3ae8e35480b7256b1297af1da70dc2`). Added workflow validation that extracts `assets/main.pck` from the APK and checks for `res://data/world_countries.geojson` before signature verification (commit `05378c38aee253ab8ee435fb91f05c387f7f6cd`).
+- Not yet tested: new APK export, PCK assertion, installation, and map rendering. Existing APK #12 predates this fix and will still show the old behavior.
+- Next exact task: manually run Android debug APK workflow and inspect the new artifact; after successful build, install it and confirm the world map appears.
