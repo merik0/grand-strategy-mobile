@@ -230,3 +230,11 @@ Last updated: 2026-12-12 by ChatGPT. Keep this file under ~100 lines. Update it 
 - User triggered Android APK workflow run #13 (run ID 50230395776) at commit 20226f65. Godot exported and signed the APK, but the workflow ended in failure at the added PCK verification step. Log confirms include filter `*.geojson` was active. The old verification assumed a fixed archive path `assets/main.pck`; that assumption failed before upload. The log also contains a non-fatal warning that no project icon is specified.
 - Updated only the CI verification logic (not game code) to locate any `.pck` entry inside the APK and verify that its bytes contain `world_countries.geojson`; diagnostic errors now list PCK entries if verification fails. Commit: 0843f4824a8b300eee369a7e3321725ccc62f9c2.
 - Next: manually run Android debug APK workflow again; verify map-data assertion, signature, and artifact upload. Then install new APK and confirm map display on device. No fresh APK is available from run #13.
+
+
+## Latest Android APK status — 2026-12-18
+- APK #12 showed the HUD but a blank map. The Android preset now includes non-resource GeoJSON files via `include_filter="*.geojson"` (commit 44d163e0ac3ae8e35480b7256b1297af1da70dc2).
+- APK run #14 (50232332185) exported and signed successfully but failed at the CI content check. The check incorrectly assumed a standalone `.pck` file. Godot Android places project files in the APK's `assets` directory.
+- Corrected the workflow to locate `world_countries.geojson` in the APK assets and verify FeatureCollection content. Workflow-only commit a5cfb8ce8943299f4598b44054f0d34757bfbd6f.
+- No new APK artifact is available yet. The map fix is not confirmed until a new APK passes, is installed, and the map is visible on the phone.
+- Next: manually run the Android debug APK workflow at latest main; then install and perform one consolidated map/touch check. Keep workflows manual-only.
