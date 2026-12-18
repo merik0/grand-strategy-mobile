@@ -73,3 +73,13 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Added exact code lists for each TYPE and a consistency rule: any future parent attachment must have an explicit, version-controlled approval mapping; source sovereign association alone is not approval.
 - This is still research/documentation only. No rows were approved, no game design policy was selected, no geometry/runtime data/scripts/dependencies changed.
 - Next: obtain the project owner's policy decisions for the categories/codes, then create an approved mapping only from those explicit decisions. Keep all unresolved entries review-only; do not start geometry import yet.
+
+
+## 2026-12-18 — Future 28-country expansion direction and mobile geometry audit
+- User approved the future goal of including the 28 sovereign-country entries missing from the current 177-country map. This is a planning decision only, not permission to import geometry or change runtime/gameplay code.
+- Recorded the decision and evidence in `data/review/COUNTRY_ROSTER_EXPANSION_DECISION.md`.
+- Pinned Natural Earth source audit: 1:110m Admin-0 Countries has 177 features and none of the 28 target codes; 1:50m has all 28 with 798 coordinate points (selected subset 111,266 serialized characters); 1:10m has all 28 with 5,024 points (selected subset 204,991 characters).
+- Existing game map baseline: 177 features, 4,729 coordinate points, 128,258 characters. The 1:50m target subset is about +16.9% raw coordinate points; the 1:10m subset is about +106.2%. These are data-size comparisons, not FPS/RAM benchmarks.
+- Recommendation: retain the current 1:110m map as baseline and evaluate a separate review-only 1:50m subset for the 28 countries; do not replace the whole map or import anything yet. Validate geometry, IDs, topology, then profile FPS/load time/memory on Android before implementation.
+- No geometry, runtime data, scripts, dependencies, or gameplay systems changed. The 28-country future goal is approved; actual data integration still requires a separate approval.
+- Exact next task: create and validate a review-only 1:50m candidate subset for the 28 codes, outside runtime paths. Do not import it into the game.
