@@ -212,3 +212,9 @@
 - Resolved Godot 4.4.1 Android export validation by enabling ETC2/ASTC texture import for Android and adding a workflow preflight.
 - GitHub Actions run #12 completed successfully. APK non-empty check, apksigner verification (v1/v2/v3), and artifact upload passed.
 - Artifact: `GrandStrategyMobile-debug-apk`, ID `17155005581`, ~25.5 MiB, 7-day retention. Debug build only; physical-device runtime remains unverified.
+
+
+## 2026-12-18 — plain-language collaboration and research audit
+- Added a standing rule to explain technical work in everyday Turkish because the user is not a software developer; keep user actions minimal and phone-friendly.
+- Added explicit approval gate and plain-language evaluation checklist for all new tools, add-ons, libraries and services.
+- Audited tracked files and documented existing tools plus official source/licensing references. No dependencies or project runtime files were added.
