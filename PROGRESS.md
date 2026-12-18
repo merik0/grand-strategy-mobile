@@ -793,3 +793,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Added exact code lists for each TYPE and a consistency rule: any future parent attachment must have an explicit, version-controlled approval mapping; source sovereign association alone is not approval.
 - This is still research/documentation only. No rows were approved, no game design policy was selected, no geometry/runtime data/scripts/dependencies changed.
 - Next: obtain the project owner's policy decisions for the categories/codes, then create an approved mapping only from those explicit decisions. Keep all unresolved entries review-only; do not start geometry import yet.
+
+
+## 2026-12-18 — 28-country future scope and geometry-size comparison
+- User approved the future goal of adding the 28 sovereign-country entries absent from the current 177-country map; this is not approval to import data or change gameplay/code.
+- Added `data/review/COUNTRY_ROSTER_EXPANSION_DECISION.md` with source provenance, decision boundary, geometry counts, and a mobile-safe recommendation.
+- Pinned Natural Earth comparison: 1:110m has 0/28 target countries; 1:50m has 28/28 and 798 coordinate points; 1:10m has 28/28 and 5,024 points. Current game map has 4,729 points. The 1:50m subset is approximately +16.9% raw points vs current map; 1:10m is +106.2%. Not a device performance benchmark.
+- Recommendation: preserve current 1:110m baseline and validate a separate 1:50m review-only subset first. No runtime geometry, code, dependencies, or gameplay changed.
+- Next: prepare and validate that 28-feature review-only subset, outside runtime paths; afterward define an Android before/after FPS, memory, and load-time benchmark.
