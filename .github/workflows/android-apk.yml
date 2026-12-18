@@ -97,10 +97,25 @@ jobs:
           godot --headless --editor --path . --quit
           godot --headless --verbose --path . --export-debug "Android" build/GrandStrategyMobile-debug.apk
           test -s build/GrandStrategyMobile-debug.apk
-          unzip -l build/GrandStrategyMobile-debug.apk | grep -F "assets/main.pck"
-          unzip -p build/GrandStrategyMobile-debug.apk assets/main.pck > build/main.pck
-          strings build/main.pck | grep -Fq "res://data/world_countries.geojson"
-          echo "Android APK contains the world-country GeoJSON data file."
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          apk = Path("build/GrandStrategyMobile-debug.apk")
+          with zipfile.ZipFile(apk) as archive:
+              pck_names = [name for name in archive.namelist() if name.lower().endswith(".pck")]
+              if not pck_names:
+                  raise SystemExit("APK contains no .pck game-data archive. APK entries: " + ", ".join(archive.namelist()[:80]))
+              found = False
+              for name in pck_names:
+                  data = archive.read(name)
+                  Path("build/main.pck").write_bytes(data)
+                  if b"world_countries.geojson" in data:
+                      print(f"Verified world-country data inside APK: {name}")
+                      found = True
+                      break
+              if not found:
+                  raise SystemExit("A PCK archive exists, but world_countries.geojson was not found in it. PCK files: " + ", ".join(pck_names))
+          PY
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose build/GrandStrategyMobile-debug.apk
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
