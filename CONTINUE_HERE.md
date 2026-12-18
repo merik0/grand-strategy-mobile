@@ -762,3 +762,10 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Created normalized review-only package: data/review/country_roster_32_candidates_50m_review_only.geojson. It contains 32 features with name/iso3/continent, candidate role, source scale, and REVIEW_ONLY_NOT_RUNTIME_DATA status.
 - Runtime map, scripts, UI, gameplay, dependencies, and workflows remain unchanged. No Android performance benchmark has been run. Estimated coordinated map geometry is 7,308 points (+54.5% versus 4,729), not an FPS/RAM measurement.
 - Next: prepare a repeatable Android baseline-versus-candidate profiling checklist and inspect the existing manual build workflow. Do not import or switch runtime geometry without separate explicit approval.
+
+
+## 2026-12-18 — Simplification acceptance checklist
+- Read `data/review/COUNTRY_ROSTER_SIMPLIFICATION_ACCEPTANCE_CHECKLIST.md` before any map-data simplification work.
+- Official Mapshaper caveats: topology is detected from exact shared coordinates; cleaning may alter gaps/overlaps; simplification can introduce intersections; `keep-shapes` does not guarantee every multipart island survives.
+- If approved, process all 205 countries together into separate 50% / 25% / 10% retention review candidates; preserve source and test all island parts, borders, geometry validity, runtime selection, and Android performance.
+- No Mapshaper run or install, no data/code/runtime/CI changes. Do not run simplification without explicit approval.
