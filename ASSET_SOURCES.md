@@ -2,6 +2,11 @@
 
 Use free, legally reusable resources only unless the user explicitly approves otherwise. Verify the license of each individual asset and record the exact source, license, and attribution requirements.
 
+## External data licensing reference checked — 2026-12-18
+- Natural Earth terms: https://www.naturalearthdata.com/about/terms-of-use/ — official terms state vector/raster datasets are public domain.
+- OpenStreetMap license: https://www.openstreetmap.org/copyright — ODbL data requires attribution; adapted databases can carry share-alike obligations. OSM has not been integrated.
+- Always verify the exact downloaded file/version and record provenance before import.
+
 ## Integrated geographic data
 - **Natural Earth 1:110m Admin-0 country boundaries** — https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/
 - Source GeoJSON used: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson
