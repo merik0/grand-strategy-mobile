@@ -130,3 +130,14 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Same-scale 50m neighbor borders appear more compatible, but formal GIS topology and shared-boundary validation remain outstanding.
 - Replacing the four 1:110m neighbor geometries (109 points) with 1:50m equivalents (1,890 points), plus 798 new country points, yields estimated total 7,308 vs current 4,729 (+54.5%). This is not an FPS/RAM benchmark.
 - Recommendation: do not append the 28 alone; test a coordinated same-scale neighbor update as review-only, then benchmark Android. No runtime changes.
+
+
+## 2026-12-18 — Full 205-country 1:50m feasibility audit
+- Created `data/review/COUNTRY_ROSTER_205_FULL_50M_FEASIBILITY.md`.
+- Pinned Natural Earth 1:50m source contains all 177 current country IDs plus all 28 target IDs: 205 unique features, no missing IDs.
+- Selected 205-feature raw 1:50m subset: 98,705 coordinate positions, 1,535 polygons, 1,547 rings. Structural checks found no missing/duplicate IDs, unsupported geometries, short/unclosed rings, invalid coordinates, or empty polygons/rings.
+- Current live map: 4,729 coordinate positions. Full 205-country 1:50m selection is 20.87× the points; estimated compact normalized JSON 2,251,138 chars vs current file 128,258 chars (17.6×).
+- 1:110m source contains none of the 28 missing sovereign IDs, so adding them while keeping the old-scale roster creates mixed-scale border conflicts. Updating only four neighbors also leaves overlap samples against DEU/BEL/LUX/BRA/SVN/CZE.
+- Recommendation: do not load raw 1:50m. Investigate whole-world topology-aware simplification of all 205 countries, preserve microstates, then validate and benchmark on Android. Mapshaper remains offline-only research; no new runtime dependency.
+- No runtime data, scripts, UI, gameplay, project dependencies, or CI workflows changed. All candidates remain review-only.
+- Next: prepare a simplified-data acceptance checklist and review Mapshaper's documented topology/keep-shapes workflow; no installation or integration without approval.
