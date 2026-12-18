@@ -809,3 +809,10 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - This is not a complete topology validation: self-intersections, ring winding, and visual rendering have not yet been checked.
 - Inspected `scripts/main.gd`: runtime currently loads only `data/world_countries.geojson`, builds cached shapes once, and screen-bounds-culls drawing. The candidate file is not loaded; no gameplay/runtime behavior changed.
 - Next: perform deeper topology checks and assess island visibility at intended zoom levels. Do not import or modify runtime data without separate approval.
+
+
+## 2026-12-18 — 28-country candidate ring/topology screening
+- Checked all 73 rings in the 1:50m review-only candidate: no within-ring self-intersections detected; no holes; all rings closed and clockwise. Current map rings are predominantly clockwise (288 CW / 1 CCW), so no winding conversion is planned.
+- Tiny-country extent risk noted for Vatican, Monaco, Nauru, San Marino, and Liechtenstein; these may be invisible or difficult to tap at far zoom. Any marker/inset/zoom policy requires later design approval.
+- Cross-feature overlap, Godot rendering/tap behavior, and Android performance remain unverified. Candidate remains outside runtime paths.
+- Next: assess visual legibility and selection behavior at representative zoom levels without importing the data.
