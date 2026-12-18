@@ -236,3 +236,7 @@
 - Reformatted newly added long lines in the test and metrics formatting to reduce lint noise.
 - Local environment check: no Godot/Godot4 executable, gdtoolkit, or gdlint is installed. The connected GitHub tools expose read-only workflow inspection but no workflow-dispatch action. Consequently, the new test has not executed and no APK has been built from the instrumentation commit. The most recent Actions run remains the earlier successful Android APK run #15, not this code.
 - Next: a manual run of `Godot project validation` and `Android debug APK` is still required. After installation, record at least three runs for idle, pan, zoom, selection, and five-minute combined use. Keep the 32-feature candidate outside runtime until those measurements and separate approval.
+
+## 2026-12-18 — Performance overlay test isolation
+- Adjusted the overlay test to exercise the overlay factory without starting the world map scene. No runtime gameplay or map data changed.
+- Validation run #433 exposed the test setup issue; the revised test still requires a new CI run.
