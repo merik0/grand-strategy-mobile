@@ -601,3 +601,11 @@ Follow the explicit UI/design section in ROADMAP.md. In brief: Milestone 0/1 = f
 - Still unverified: installation, first launch, landscape layout, map display, touch selection/pan/pinch, zoom controls, memory and frame time on a physical Android device.
 - Exact next task: install the artifact and perform one consolidated device check; then continue Admin-1 source/topology/parent-code validation without importing province geometry early.
 - Automatic push/PR triggers remain disabled.
+
+
+## 2026-12-18 — Latest device finding and fix
+- User installed APK #12; screenshot shows HUD but a completely blank map.
+- Likely root cause verified from project settings: Android export preset had an empty non-resource `include_filter`. Official Godot docs state that non-resource files need this filter. `main.gd` reads `data/world_countries.geojson` through `FileAccess`, so it must be included explicitly.
+- `export_presets.cfg` now sets `include_filter="*.geojson"` (commit `44d163e0ac3ae8e35480b7256b1297af1da70dc2`). Android workflow now asserts that the APK's `assets/main.pck` contains `res://data/world_countries.geojson` (commit `05378c38aee253ab8ee435fb91f05c387f7f6cd`).
+- Existing APK #12 is old and does not contain this fix. No new APK build has run yet.
+- **Exact next task:** manually dispatch Android debug APK workflow; verify PCK data assertion and apksigner; then install the new artifact and confirm map display. Keep workflows manual-only.
