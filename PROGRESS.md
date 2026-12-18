@@ -868,3 +868,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Added `data/review/COUNTRY_ROSTER_SIMPLIFICATION_ACCEPTANCE_CHECKLIST.md` with identity/schema, microstate/island, topology, runtime, and Android performance acceptance gates.
 - Mapshaper docs review: exact-coordinate shared-topology detection; `-clean` may alter gaps/overlaps; simplification may cause intersections; `keep-shapes` may retain only the largest multipart part. All parts require independent checks.
 - No simplification run, installation, dependency, runtime data, code, UI, gameplay, or CI change. Next: wait for explicit approval before any source-derived geometry processing.
+
+
+## 2026-12-18 — Android map profiling plan prepared
+- Inspected the live project map renderer and all three GitHub Actions workflows. The renderer currently loads only `data/world_countries.geojson`; `scripts/main.gd` has no FPS/memory monitor or performance logging.
+- All three workflows (`android-apk.yml`, `gdscript-lint.yml`, `godot-validation.yml`) are manual-only via `workflow_dispatch`; no trigger or workflow change was made. Latest user-confirmed APK remains run #15 / commit `0720097fd916f37833e4826e632ef8f1e59f2040`; it is not a baseline benchmark.
+- Added `data/review/ANDROID_MAP_PERFORMANCE_PROFILE_PLAN.md` describing repeatable baseline/candidate measurements for launch time, FPS, memory, pan, zoom, selection, and five-minute sustained use on the same Android device.
+- Measuring an exported APK accurately will require a temporary debug-only in-game readout; this is a code change and has not been made. The candidate APK also requires a separate approved runtime integration step.
+- Next: wait for explicit approval before adding temporary instrumentation or integrating the review-only 32-feature map package. Until then, preserve the working 177-country runtime map.
