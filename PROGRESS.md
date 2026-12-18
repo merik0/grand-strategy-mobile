@@ -816,3 +816,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Tiny-country extent risk noted for Vatican, Monaco, Nauru, San Marino, and Liechtenstein; these may be invisible or difficult to tap at far zoom. Any marker/inset/zoom policy requires later design approval.
 - Cross-feature overlap, Godot rendering/tap behavior, and Android performance remain unverified. Candidate remains outside runtime paths.
 - Next: assess visual legibility and selection behavior at representative zoom levels without importing the data.
+
+
+## 2026-12-18 — Small-country visibility and source-schema audit
+- Renderer/selection inspection: zoom clamp 0.65–4.0; drawing uses polygon bounds; tap selection uses world-space point-in-polygon with no minimum hit area.
+- At 846×411, approximate max-zoom microstate bounds remain subpixel: Vatican 0.10×0.07 px, Tuvalu 0.18×0.58 px, Monaco 0.51×0.33 px, Nauru 0.43×0.52 px, San Marino 0.99×0.80 px, Liechtenstein 1.10×1.79 px. Geometry estimates only, not device screenshots.
+- Direct source integration is not schema-compatible: game loader expects `name`, `iso3`, `continent`; candidate has `ADMIN`, `ADM0_A3`, `CONTINENT`. A deliberate normalization step is needed.
+- Recommendation: do not distort polygons; propose zoom-aware inset/marker or searchable country list for tiny-country selection. No UI or runtime changes made.
+- Next: prepare a normalization and selection design proposal with test cases, still review-only.
