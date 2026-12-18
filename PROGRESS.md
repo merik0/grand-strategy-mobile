@@ -723,3 +723,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Run #13 (50230395776) reached Android export and APK signing, but failed after export because the PCK check assumed the archive was at `assets/main.pck`. The log confirms `include_filter: *.geojson` was active; the project icon warning was non-fatal.
 - Replaced the brittle fixed-path check with Python ZIP inspection that locates `.pck` entries and checks for `world_countries.geojson`; this changes only the build verification, not game code. Commit 0843f4824a8b300eee369a7e3321725ccc62f9c2.
 - Not yet verified: new APK run, successful archive inspection, artifact upload, and phone map rendering. Run #13 did not provide a downloadable artifact.
+
+
+## 2026-12-18 — Android APK run #14 diagnosis and corrected verification
+- Run #14 (50232332185, commit b29d4bb) completed with failure after Godot successfully exported and signed the APK. The failure was solely the CI assertion: it searched for a standalone `.pck` entry, but standard Godot Android exports place project files individually in the APK's `assets` directory.
+- Confirmed against official Godot Android documentation: project files are exported to the generated APK's `assets` directory. The prior PCK-only assertion was therefore incorrect for this export mode.
+- Replaced the PCK assumption with a ZIP inspection that looks for the exported `world_countries.geojson` asset inside the APK and verifies its content resembles a GeoJSON FeatureCollection. Workflow-only commit a5cfb8ce8943299f4598b44054f0d34757bfbd6f.
+- No game source, scene, map logic, dependencies, or features changed. The missing project icon warning remains non-fatal.
+- Next: manually run the Android debug APK workflow at the new commit; if successful, install that artifact and confirm map rendering on the phone. Run #14 produced no artifact.
