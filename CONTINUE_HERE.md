@@ -801,3 +801,8 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Diagnosis: test instantiated the full main map node and inspected its overlay during SceneTree initialization, before relying on the ready lifecycle. It also unnecessarily loaded and drew the map, which emitted three invalid-polygon renderer messages.
 - Test-only correction committed as `7be5cd0de14b429e2448b2c6bd29afc7306b1b5e`: defer test body and invoke `_create_performance_overlay()` on an unattached main node. No runtime code, map data, workflow triggers, or dependencies changed.
 - The corrected test has not been run yet. Exact next task: user manually starts one Godot project validation run. Inspect whether overlay test passes and whether polygon errors disappear. Do not build APK until validation passes; if polygon errors persist in a map-rendering test, investigate separately.
+
+## Latest handoff — run #434 follow-up
+- Run #434: project import and tests 1–11 passed; only performance overlay test step 12 failed. Root cause was the test's invalid node-path lookup on an unattached node; overlay factory assigns the Label to `main.performance_overlay`.
+- Corrected only `tests/test_performance_overlay.gd` in commit `9a28d7a43cacbaea80b4aa52f190cff47c0384e8` to check that direct reference and its text. No game/runtime/map/workflow trigger/dependency changes.
+- Corrected test has not been run. Next action: manually run Godot project validation once. If green, then run Android debug APK workflow. Do not build APK before validation passes.
