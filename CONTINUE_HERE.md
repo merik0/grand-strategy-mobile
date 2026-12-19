@@ -892,3 +892,12 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - FPS samples read from the video overlay at roughly one-second intervals varied substantially: approximately 17–58 FPS, with several movement/zoom interaction samples in the low 20s and several samples in the 40s–50s. These are instantaneous overlay readings, not a controlled average. The recording includes changing zoom and map movement, so it is not an apples-to-apples continuous pan benchmark.
 - Do not claim a stable 2× pan improvement from the 53 FPS still image. Current evidence suggests improved high-FPS moments but persistent frame-time drops during interaction.
 - Next: request one controlled test at zoom about 0.85: hold zoom constant, continuously drag the map for 8–10 seconds, then stop for 3–5 seconds. Capture FPS during both phases. Compare with APK #18 (~26 FPS while panning at zoom 0.85). Avoid another code optimization until this controlled result is available.
+
+
+## 2026-12-19 — APK #20 follow-up continuous interaction video
+- User supplied a second ~39.3-second screen recording and reports that the game feels better because it no longer freezes during map interaction.
+- Sampled frames show the map remains rendered and responsive while its position/zoom changes; no obvious full-screen hang or map disappearance is visible. The debug overlay continues updating.
+- FPS samples visible in the recording include about 58 at zoom 0.65 initially, around 20 during some interaction intervals, 30–48 at other points, and 53–54 near the end after interaction. Static memory remains about 34.1 MB and object count about 1,384–1,385.
+- Around the later continuous movement segment, zoom is approximately 0.83 and the overlay reads around 20 FPS for several seconds; the map nevertheless continues moving without an obvious freeze. This is a meaningful subjective responsiveness improvement reported by the user, but not a measured high-FPS pan result.
+- Conclusion: APK #20 appears functionally responsive and the user reports no more freezing; pan FPS can still fall to ~20 in the sampled segment. Do not claim that the pan optimization doubled FPS or that the slowdown is fully solved. Preserve APK #20 as the current tested build.
+- Next: no further rendering changes immediately. If continuing, inspect profiling opportunities only after preserving this working state; ask user before any broader changes.
