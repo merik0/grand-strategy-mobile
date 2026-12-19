@@ -363,3 +363,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Full game systems in GAME_FEATURES.md remain largely unimplemented: province ownership/control, time progression, AI country behavior, diplomacy, economy/industry, research, production, military/war/fronts, logistics, events, scenarios, save/load, and full localization/polish.
 - Latest checked Actions baseline: Android debug APK run #20 succeeded; Godot project validation run #440 succeeded. These confirm export and headless validation, not full gameplay completeness.
 - Recommended next milestone sequence: finish review-only 205-country geometry QA and simplification feasibility; close Android map foundation controls/performance checks; then begin a small playable strategic slice (time progression, selected-country state, province ownership/control, and a minimal AI turn) before expanding to diplomacy/economy/military. Keep every feature within GAME_FEATURES.md and preserve APK #20.
+
+
+## 2026-12-19 — Latest session handoff: GIS validator research
+- APK #20 remains the known-good user-tested Android baseline. Runtime map remains 177 countries; the 205-country 1:50m source and all 28 additions remain review-only.
+- Shapely 2.1.2 / GEOS 3.13.1 was evaluated as an offline validator; a synthetic API smoke test passed. Shapely is BSD-3-Clause and GEOS LGPL-2.1. No game dependency was added.
+- The exact pinned Natural Earth source was fetched through GitHub, but the local analysis container cannot receive connector-fetched bytes and has no outbound network. Consequently, no new full-world self-intersection, hole, overlap, gap, or coverage-validity result exists.
+- No code, runtime geometry, candidate geometry, dependency, workflow, or gameplay changed. Existing Actions workflows were not triggered or modified.
+- Exact next task: obtain approval for an isolated manual-only QA execution path (CI-only Python/Shapely dependency and Actions minutes) or another way to provide the pinned source to the analysis runtime; then run full 205-country validity/coverage checks before any simplification experiment.
