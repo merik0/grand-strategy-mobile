@@ -971,3 +971,12 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Full game systems in GAME_FEATURES.md remain largely unimplemented: province ownership/control, time progression, AI country behavior, diplomacy, economy/industry, research, production, military/war/fronts, logistics, events, scenarios, save/load, and full localization/polish.
 - Latest checked Actions baseline: Android debug APK run #20 succeeded; Godot project validation run #440 succeeded. These confirm export and headless validation, not full gameplay completeness.
 - Recommended next milestone sequence: finish review-only 205-country geometry QA and simplification feasibility; close Android map foundation controls/performance checks; then begin a small playable strategic slice (time progression, selected-country state, province ownership/control, and a minimal AI turn) before expanding to diplomacy/economy/military. Keep every feature within GAME_FEATURES.md and preserve APK #20.
+
+
+## Latest handoff — 2026-12-19 Shapely validator evaluated; dataset run still pending
+- Preserve APK #20 and the current 177-country runtime map. The 205-country 1:50m candidate remains review-only.
+- Latest full-source structural/exact-edge screen is still the previous evidence: 205 IDs selected, 98,705 coordinate positions, 1,547 rings, and 19,232 exact shared segments with no detected direction/duplication conflicts. This is **not** full GIS topology certification.
+- Shapely 2.1.2 / GEOS 3.13.1 is available in the assistant analysis environment and passed a synthetic API smoke test. Shapely is BSD-3-Clause; GEOS is LGPL-2.1. This is an offline QA candidate only, not a Godot dependency.
+- The pinned source file was readable through GitHub, but the local analysis container has no outbound network and cannot receive the connector-fetched file. Therefore the 205-country Shapely validity/coverage test has **not** run.
+- Mapshaper remains an MPL-2.0 offline simplification candidate; do not use `-clean` to automatically repair political borders, and do not simplify before full topology validation.
+- Exact next task: establish an approved way to run Shapely on the pinned source. A dedicated manual-only QA job would add a CI-only dependency and use Actions minutes; obtain user approval before changing workflows. No runtime/data integration or simplification is authorized by this handoff.
