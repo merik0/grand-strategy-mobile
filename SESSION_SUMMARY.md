@@ -594,3 +594,16 @@ This is the compact continuity note for the recent development conversation. The
 - Android evidence now confirms landscape presentation and basic map display/selection/pan/zoom interaction. Exact isolated checks for zoom-button taps, pinch-release edge cases, full-session stability, and controlled performance averages remain incomplete.
 - No province geometry has been imported. The 74 unmatched Admin-1 parent-code rows remain review-only; candidate mappings are not approved. The 28-country future roster goal is approved as a direction, but geometry integration still requires its separate validation/approval gate.
 - Next safe task: reconcile Milestone 1 device evidence in the roadmap and continue the existing Admin-1 review/validation gate without importing data or changing gameplay. The next playable-slice dependency remains province/ownership data; do not invent a scenario date, country stats, ownership, or policy for ambiguous territories.
+
+
+## 2026-12-19 — Admin-1 review crosswalk consistency audit; no runtime changes
+- Re-read the mandatory session protocol and live handoff. APK #20 remains the latest user-tested build; the user reports no obvious freezing during map interaction. Keep it as the known-good build.
+- Audited `data/review/admin1_unmatched_parent_candidates.csv` against `data/review/admin1_unmatched_parent_crosswalk_review.csv` programmatically:
+  - Candidate table: 74 rows, 74 unique unmatched parent codes, 458 total Admin-1 features.
+  - Candidate classifications: 43 `SPECIAL_POLICY_REVIEW` and 31 `NO_CLEAR_PARENT`.
+  - Review crosswalk: 74 rows, same 74-code set, every row still `REVIEW_REQUIRED`; no missing or extra codes.
+- The consistency check confirms the review table is complete and no row has been silently approved. It does not resolve sovereignty, ownership, or province-parent policy.
+- Reconciled device evidence: Android screenshot confirms landscape map, 177 countries, selection panel, zoom 0.86 and a 53 FPS idle sample. User videos show working map pan/zoom and country selection without an obvious full-app freeze. Interaction FPS still dips to around 20 in sampled intervals; this is not a controlled benchmark. Exact zoom-button and pinch-release edge cases remain unverified.
+- The 28-country 1:50m candidate and four-neighbor coordinated package remain review-only. The full 205-country 1:50m source has 98,705 positions (20.87x current 4,729); whole-world simplification and Android candidate profiling have not been performed. Do not import candidate geometry or alter runtime scripts.
+- No code, runtime map data, candidate mapping, workflow, or dependency changed in this audit.
+- Next exact task: continue review-only data QA by checking the 28-country + four-neighbor package's identity/geometry acceptance evidence against the documented checklist, then determine which full-world topology checks are still missing. Preserve APK #20; do not run simplification or integrate data without the separate approval required by the project docs.
