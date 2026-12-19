@@ -307,3 +307,20 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - The 28-country 1:50m candidate and four-neighbor coordinated package remain review-only. The full 205-country 1:50m source has 98,705 positions (20.87x current 4,729); whole-world simplification and Android candidate profiling have not been performed. Do not import candidate geometry or alter runtime scripts.
 - No code, runtime map data, candidate mapping, workflow, or dependency changed in this audit.
 - Next exact task: continue review-only data QA by checking the 28-country + four-neighbor package's identity/geometry acceptance evidence against the documented checklist, then determine which full-world topology checks are still missing. Preserve APK #20; do not run simplification or integrate data without the separate approval required by the project docs.
+
+
+## 2026-12-19 — 28+4 coordinated 1:50m package identity/geometry QA
+- Re-read the acceptance checklist, 205-country feasibility audit, and normalization/selection proposal before inspecting data. No simplification or runtime import was performed.
+- Recomputed structural metrics from `country_roster_28_candidates_50m.geojson`:
+  - 28 features / 28 unique IDs; no collisions with the current 177-country runtime roster.
+  - 15 Polygon + 13 MultiPolygon features; 73 polygon parts/rings and 798 coordinate positions.
+  - All coordinates finite and within longitude/latitude bounds; all rings closed and at least four positions.
+  - Kiribati (KIR) has 19 polygon parts. Its overall longitude span is ~349.32° because the country crosses the antimeridian; this is not treated as a single continuous polygon. Each part remains separately represented and must be retained/checked during any future simplification.
+- Compared the 28-country candidate and four-neighbor candidate against `country_roster_32_candidates_50m_review_only.geojson` by ISO3 and exact geometry JSON:
+  - Combined package: 32 features, 32 unique ISO3 IDs.
+  - All 28 new-country geometries match their source candidate exactly.
+  - All four coordinated neighbor geometries (CHE, ITA, FRA, AUT) match their source candidate exactly.
+  - No missing IDs or geometry mismatches in the combined review package.
+- This confirms package identity and source-copy consistency, not full topology certification. It does not yet prove all island parts survive simplification, shared borders are gap-free, or the package is Android-ready.
+- Important remaining gates: inspect multipart/island parts individually (especially KIR's 19 parts, FSM/MHL/CPV/PLW and Caribbean archipelagos); run topology-aware validation across the full coordinated package and all relevant adjacent borders; verify normalized schema/selection behavior; only then consider whole-world 205-country simplification experiments, which require separate approval.
+- No scripts, live map data, dependencies, workflows, or runtime features changed. APK #20 remains the known-good user-tested build.
