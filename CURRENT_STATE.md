@@ -1,6 +1,6 @@
 # CURRENT STATE — Grand Strategy Mobile
 
-Last updated: 2026-12-18. Read this file first at the start of each session.
+Last updated: 2026-12-19. Read this file first at the start of each session.
 
 ## Project identity and working rules
 - Active project: `merik0/grand-strategy-mobile` (Godot 4.x, Android; user's device Samsung Galaxy S9+, Android 10).
@@ -268,3 +268,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - The follow-up optimization (`eea55ee`) now builds a single combined border-segment buffer when the geometry cache rebuilds, instead of allocating/appending a large temporary border array on each pan redraw. Test assertion added in `657bcd9`.
 - CI success confirms parsing/import and test invariants only; Android rendering and FPS improvement remain unverified. Next: manually start Android debug APK workflow (`android-apk.yml`) for latest main, inspect artifact, then have user install and test continuous far-zoom panning at a comparable zoom around 0.85. Compare against APK #18 (~26 FPS at zoom 0.85) and APK #19 (19–23 FPS while panning at zoom 0.65). No performance claims until same-condition device measurement.
 - Preserve manual-only workflows and all existing gameplay/map data; no additional optimization until APK #20 is measured.
+
+
+## 2026-12-19 — Android debug APK #20 built successfully
+- Android debug APK workflow run #20 (`50469207026`) completed with `success` on commit `20361dc4322d27c3f730b708f9475f41b13ff82b`.
+- All export steps passed: Java 17, Android SDK tools, Godot 4.4.1 and Android export templates, temporary debug signing, project import/APK export, and artifact upload.
+- Artifact: `GrandStrategyMobile-debug-apk`, artifact ID `17302167840`, size 26,905,422 bytes (~25.7 MiB), expires 2026-12-26 09:12:47 UTC. Download from the workflow run page's Artifacts section: https://github.com/merik0/grand-strategy-mobile/actions/runs/50469207026
+- This confirms APK packaging/export only. No phone installation, rendering, or FPS improvement has yet been verified.
+- Next exact task: user installs APK #20 and performs one continuous far-zoom pan test around zoom 0.85, recording the FPS. Compare with APK #18 (~26 FPS at zoom 0.85 while moving) and APK #19 (19–23 FPS while moving at zoom 0.65; not directly comparable). Also check map visibility, borders/holes, selection, and touch. Do not claim a performance gain until device results are available.
