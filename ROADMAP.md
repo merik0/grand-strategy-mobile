@@ -18,14 +18,14 @@ The user authorized continuation of the existing approved roadmap on 2026-12-11.
 - [x] Set landscape-first 1280×720 reference viewport, expand scaling, and handheld landscape orientation.
 - [x] Add mobile HUD and on-screen zoom buttons.
 - [x] Add code for one-finger pan, tap selection, and two-finger pinch zoom.
-- [ ] Verify landscape orientation, map layout, and all map controls in Godot on the Android device.
+- [ ] Verify landscape orientation, map layout, and all map controls in Godot on the Android device. (Partially verified: landscape layout, map display, country selection, pan and zoom observed on APK #20; isolated zoom-button/pinch-release checks remain.)
 - [ ] Improve map projection, edge cases, and small-screen layout based on tests.
 - [x] Define stable country/province data schema.
 - [ ] Add province/state-level geometry suitable for gameplay.
 - [ ] Profile memory and frame time on target Android hardware.
 
 ## Milestone 2 — Playable strategic slice
-- [ ] Country selection and country overview panel.
+- [x] Basic country selection and identity panel (name, ISO3, continent) implemented and observed on Android; strategic gameplay stats are not yet present.
 - [ ] Pause and time progression.
 - [ ] Basic province ownership and AI turn/tick.
 - [ ] Minimal save/load.
@@ -299,3 +299,12 @@ This section clarifies the order and timing of visual design work within the exi
 - [ ] Install and verify launch, landscape layout, map rendering, touch selection/pan/pinch, and zoom controls on a physical Android device.
 - [ ] Complete Admin-1 source provenance, topology, and parent-code review before any province geometry import.
 - Note: this APK is a debug test build of the existing map prototype. It is not a playable full grand-strategy game or Play Store release.
+
+
+## 2026-12-19 — Android map foundation device evidence
+- APK #20 run #20 exported successfully; artifact ID `17302167840`. User installed it and provided a landscape screenshot plus two recordings.
+- Screenshot confirms landscape HUD/map composition at zoom 0.86. Overlay sample: 53 FPS static, 34.0 MB Godot static memory, 1,353 objects, 177 countries.
+- Recordings show country selection/highlighting and ongoing pan/zoom; user reports no more freezing. Movement FPS still fluctuates and can reach around 20, so this is not a completed stable-performance benchmark.
+- The basic country identity panel (name/ISO3/continent) is now device-observed. It is not a strategic overview with gameplay values.
+- Keep APK #20 as baseline. Do not mark all touch controls or performance profiling complete; isolated zoom-button/pinch-release and repeatable pan average remain open.
+- No Admin-1/province geometry imported. Next dependency for a playable province-ownership slice remains the existing Admin-1 source/topology/parent-policy gate.
