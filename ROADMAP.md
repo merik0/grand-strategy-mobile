@@ -374,3 +374,10 @@ This section clarifies the order and timing of visual design work within the exi
 - Full game systems in GAME_FEATURES.md remain largely unimplemented: province ownership/control, time progression, AI country behavior, diplomacy, economy/industry, research, production, military/war/fronts, logistics, events, scenarios, save/load, and full localization/polish.
 - Latest checked Actions baseline: Android debug APK run #20 succeeded; Godot project validation run #440 succeeded. These confirm export and headless validation, not full gameplay completeness.
 - Recommended next milestone sequence: finish review-only 205-country geometry QA and simplification feasibility; close Android map foundation controls/performance checks; then begin a small playable strategic slice (time progression, selected-country state, province ownership/control, and a minimal AI turn) before expanding to diplomacy/economy/military. Keep every feature within GAME_FEATURES.md and preserve APK #20.
+
+
+## 2026-12-19 — Full-world topology validation tool selection (research only)
+- Shapely 2.1.2 / GEOS 3.13.1 is a technically suitable independent offline validator candidate: individual geometry validity plus coverage overlap/shared-edge checks. License: Shapely BSD-3-Clause; GEOS LGPL-2.1.
+- A synthetic API smoke test passed in the available analysis runtime, but the pinned 205-country Natural Earth source could not be transferred from the GitHub connector into that runtime. Full-world self-intersection, hole, overlap, and gap checks remain **not run**.
+- Mapshaper remains an offline simplification candidate only (MPL-2.0); do not run automatic repairs or simplification before the source topology gate and approval.
+- No runtime, dependency, workflow, or gameplay changes. The 205-country geometry QA milestone remains open.
