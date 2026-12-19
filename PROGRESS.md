@@ -983,3 +983,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Artifact: `GrandStrategyMobile-debug-apk`, artifact ID `17302167840`, size 26,905,422 bytes (~25.7 MiB), expires 2026-12-26 09:12:47 UTC. Download from the workflow run page's Artifacts section: https://github.com/merik0/grand-strategy-mobile/actions/runs/50469207026
 - This confirms APK packaging/export only. No phone installation, rendering, or FPS improvement has yet been verified.
 - Next exact task: user installs APK #20 and performs one continuous far-zoom pan test around zoom 0.85, recording the FPS. Compare with APK #18 (~26 FPS at zoom 0.85 while moving) and APK #19 (19–23 FPS while moving at zoom 0.65; not directly comparable). Also check map visibility, borders/holes, selection, and touch. Do not claim a performance gain until device results are available.
+
+
+## 2026-12-19 — APK #20 first on-device video reviewed
+- User installed/tested APK #20 and supplied a ~37.9-second screen recording.
+- Map loads and remains visible; 177 countries are shown. Country selection/highlighting visibly works in the recording (Niger and Brazil selected); no obvious missing-map or major border-rendering regression is visible in sampled frames.
+- The prior still screenshot at zoom 0.86 showed 53 FPS, ~34.0 MB Godot static memory, 1,353 objects, and 177 countries.
+- FPS samples read from the video overlay at roughly one-second intervals varied substantially: approximately 17–58 FPS, with several movement/zoom interaction samples in the low 20s and several samples in the 40s–50s. These are instantaneous overlay readings, not a controlled average. The recording includes changing zoom and map movement, so it is not an apples-to-apples continuous pan benchmark.
+- Do not claim a stable 2× pan improvement from the 53 FPS still image. Current evidence suggests improved high-FPS moments but persistent frame-time drops during interaction.
+- Next: request one controlled test at zoom about 0.85: hold zoom constant, continuously drag the map for 8–10 seconds, then stop for 3–5 seconds. Capture FPS during both phases. Compare with APK #18 (~26 FPS while panning at zoom 0.85). Avoid another code optimization until this controlled result is available.
