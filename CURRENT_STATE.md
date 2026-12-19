@@ -339,3 +339,19 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Every shared segment is represented in opposite directions on the two country features (274/274); no same-direction shared-segment conflict and no repeated segment within a single feature was found.
 - This is positive evidence that shared boundaries are coordinate-identical for the 11 detected pairs. It is not a complete adjacency/topology certification: the review package intentionally contains only 32 features, so borders to omitted countries (e.g. DEU, BEL, LUX, SVN, CZE and others) cannot be checked in this package. Exact segment matching also does not detect all near-miss gaps, overlaps, self-intersections, or holes.
 - Required next data QA before any full-world experiment: run a single-source 205-feature adjacency/topology validation against the complete pinned 1:50m roster, including all shared boundaries and multipart islands; preserve disputed-boundary review status. No Mapshaper simplification, runtime import, or code change performed.
+
+
+## 2026-12-19 — Full 205-country 1:50m source structural/shared-edge audit
+- Retrieved the pinned Natural Earth source directly from `nvkelso/natural-earth-vector`, commit `ca96624a56bd078437bca8184e78163e5039ad19`, file `geojson/ne_50m_admin_0_countries.geojson`. No newer source was substituted.
+- Rebuilt the selected roster in memory from the current 177 runtime ISO3 IDs plus the 28 review-only additions. Result: 205 requested IDs, 205 selected features, 205 unique IDs; no missing or duplicate IDs.
+- Structural validation across the selected full-world subset:
+  - 101 Polygon + 104 MultiPolygon features.
+  - 1,535 polygon parts; 1,547 rings; 98,705 coordinate positions.
+  - Zero invalid/non-finite/out-of-range coordinates.
+  - Zero short or unclosed rings.
+- Exact shared-edge screen across the selected 205 features:
+  - 77,926 unique undirected edge keys; 19,232 exact shared edge segments detected.
+  - Zero detected shared-edge direction/duplication conflicts (no segment represented by more than two country features; no same-direction pair; no repeated same-feature segment in the shared-edge set).
+- This is a strong structural and exact-edge consistency screen, but not a complete GIS topology certification. It does not detect every near-miss gap, polygon overlap, self-intersection, invalid hole containment, or cartographic/political boundary issue. The Natural Earth source itself is a generalized world dataset, not an authoritative legal boundary record.
+- No simplification, runtime data replacement, GDScript, workflow, dependency, or gameplay changes. APK #20 remains the known-good user-tested build. Full 205-country data remains in-memory/review only.
+- Next: run a robust topology validation (self-intersection, hole containment, overlaps/gaps using a GIS engine) on the pinned full 205-feature subset, then evaluate candidate simplification only after all topology checks and user-approved scope gates. Do not integrate raw 1:50m geometry.
