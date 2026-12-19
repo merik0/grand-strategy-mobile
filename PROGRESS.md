@@ -967,3 +967,11 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Runtime code commit: `eea55eea756ae80c913d008e1f3b2be67822cc3b`. Added a test assertion that the combined border buffer is aggregated to the expected size when the geometry cache rebuilds; test commit: `657bcd95b46e04647476b27f92f5856d896a8ab4`.
 - This change is not yet Godot-validated or device-tested. Do not build another APK until the manual Godot validation workflow passes. Next exact action: user manually starts `.github/workflows/godot-validation.yml` once; inspect result. If green, manually run Android APK workflow and compare pan FPS at the same zoom (~0.85) against APK #18 (~26 FPS) and APK #19 (19–23 FPS at zoom 0.65 during pan). Do not claim improvement until measured.
 - Keep workflows manual-only; no new features or map-data changes.
+
+
+## 2026-12-19 — Pan-time border-buffer optimization validation passed
+- Godot validation run #440 (`50469113113`) completed with `success` on main at `bebff54561b2276df9e0bd0cebc01cd5f46397f4`.
+- All 16 validation/test steps passed, including Godot 4.4.1 project import/scripts, map outline batching, cached projected geometry, and the new combined border-buffer cache assertion.
+- The follow-up optimization (`eea55ee`) now builds a single combined border-segment buffer when the geometry cache rebuilds, instead of allocating/appending a large temporary border array on each pan redraw. Test assertion added in `657bcd9`.
+- CI success confirms parsing/import and test invariants only; Android rendering and FPS improvement remain unverified. Next: manually start Android debug APK workflow (`android-apk.yml`) for latest main, inspect artifact, then have user install and test continuous far-zoom panning at a comparable zoom around 0.85. Compare against APK #18 (~26 FPS at zoom 0.85) and APK #19 (19–23 FPS while panning at zoom 0.65). No performance claims until same-condition device measurement.
+- Preserve manual-only workflows and all existing gameplay/map data; no additional optimization until APK #20 is measured.
