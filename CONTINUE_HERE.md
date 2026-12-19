@@ -27,13 +27,13 @@ For every substantial task:
 5. External repositories must not expand approved game scope or override `GAME_FEATURES.md`.
 
 ## Current verified repository state
-- Early world-country map prototype; **not yet a playable grand-strategy game**.
-- Reduced Natural Earth 1:110m GeoJSON with 177 country-level features; these are not strategic provinces.
-- Main renderer is GDScript polygon drawing; basic country selection, touch pan/pinch code, and zoom buttons exist.
-- Landscape configuration is 1280×720 reference viewport, handheld landscape, canvas_items stretch with expand, Compatibility renderer.
-- User successfully launched the earlier main scene in Godot 4.8.stable before the landscape change. The landscape result has not yet been confirmed by a new phone screenshot.
-- No province/state-level map, strategic simulation, economy, diplomacy, military systems, save/load, localization, or Android release yet.
-- CI headless import and data checks are not Android runtime or touch tests.
+- APK #20 is the current user-tested Android debug build; workflow run #20 succeeded and artifact ID is `17302167840`.
+- User screenshot confirms landscape map layout. Two recordings show visible map, country selection, pan and zoom interaction; user reports no more freezing.
+- Device FPS is variable: static sample 53 FPS at zoom 0.86; movement samples can fall to around 20 FPS. This is not a controlled average or proof of a stable 2x pan improvement.
+- Runtime map is still the 177-country Natural Earth 1:110m dataset. Country panel currently shows only name, ISO3 and continent.
+- Godot validation #440 passed all 16 steps; Android APK #20 export succeeded. User device test confirms basic display and interaction. Isolated button/pinch edge-case and sustained-session checks remain open.
+- No province geometry has been imported. The Admin-1 crosswalk candidates remain review-only; no ambiguous parent assignments are approved. The future 28-country goal is approved, but runtime data integration still requires validation and separate approval.
+- This is still a map prototype, not a playable grand-strategy game.
 
 ## Research shortlist in RESEARCH_SOURCES.md
 - Map/provinces: OpenGS, gs-map-editor, Province Map Builder.
@@ -46,11 +46,12 @@ For every substantial task:
 - These are research candidates, **not dependencies already integrated**. No code or art from the new UI candidates has been copied.
 
 ## Exact next task — IMPLEMENTATION
-1. Continue Milestone 0/1: inspect and validate the current country-map foundation; address only a verified defect or next approved foundation task.
-2. Keep cached polygons as the baseline. Do not switch map architecture or import plugins without approval.
-3. CI Godot 4.4.1 and the user's Godot 4.8.stable are different test contexts. Landscape Android appearance and touch still need phone validation.
-4. Prefer inspected, license-compatible open-source components; write only missing glue/logic when needed.
-5. After meaningful work, update PROGRESS.md, CONTINUE_HERE.md, SESSION_SUMMARY.md, ROADMAP.md, and CHANGELOG.md as relevant, then verify saved files and Actions.
+1. Preserve APK #20 as the known-good device-tested baseline; do not repeat map-cache optimizations without profiling evidence.
+2. Continue the existing Admin-1 review/validation gate. Keep ambiguous 74-code parent associations review-only; do not import geometry or guess ownership.
+3. Complete geometry/topology and mobile-size/performance checks before any province runtime integration.
+4. Once the province/ownership foundation is validated, start the smallest playable strategic slice within GAME_FEATURES.md. The current country panel is identity-only (name/ISO3/continent); strategic stats, simulation clock, province ownership/AI tick and save/load are not implemented.
+5. Keep workflows manual-only; distinguish CI Godot 4.4.1 checks from the user's Godot 4.8 editor and Android device evidence.
+6. After meaningful work, update PROGRESS.md, CONTINUE_HERE.md, SESSION_SUMMARY.md, ROADMAP.md and CURRENT_STATE.md as relevant, then verify saved files and Actions.
 
 ## Authorization
 Implementation is authorized only within GAME_FEATURES.md and the existing roadmap. Ask before scope expansion, major architecture changes, paid resources, or unverified dependencies.
