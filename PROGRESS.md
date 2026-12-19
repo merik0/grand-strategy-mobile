@@ -1048,3 +1048,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Enumerated every Polygon part in all 13 MultiPolygon countries in the 28-country candidate: 55 parts total (including Kiribati's 19).
 - Every enumerated part's exterior ring is closed and has at least four positions; no individual part has a longitude span remotely near 180°. Kiribati's ~349° aggregate span comes from separated island groups, not one part spanning the dateline.
 - This is a preservation baseline inventory only. It does not prove cartographic completeness against the original Natural Earth source or guarantee survival after future simplification. Every one of these 55 parts must be compared against any future candidate.
+
+
+## 2026-12-19 — Exact shared-edge topology screen of 32-feature review package
+- Ran a coordinate-exact shared-segment screen across all exterior and interior rings in `country_roster_32_candidates_50m_review_only.geojson`.
+- Screened 2,319 unique undirected segments. Found 274 exact shared segments across 11 feature pairs:
+  - CHE–ITA 74; CHE–FRA 60; FRA–ITA 52; AUT–ITA 34; AUT–CHE 16; AUT–LIE 9; AND–FRA 8; ITA–SMR 6; ITA–VAT 5; FRA–MCO 5; CHE–LIE 5.
+- Every shared segment is represented in opposite directions on the two country features (274/274); no same-direction shared-segment conflict and no repeated segment within a single feature was found.
+- This is positive evidence that shared boundaries are coordinate-identical for the 11 detected pairs. It is not a complete adjacency/topology certification: the review package intentionally contains only 32 features, so borders to omitted countries (e.g. DEU, BEL, LUX, SVN, CZE and others) cannot be checked in this package. Exact segment matching also does not detect all near-miss gaps, overlaps, self-intersections, or holes.
+- Required next data QA before any full-world experiment: run a single-source 205-feature adjacency/topology validation against the complete pinned 1:50m roster, including all shared boundaries and multipart islands; preserve disputed-boundary review status. No Mapshaper simplification, runtime import, or code change performed.
