@@ -583,3 +583,14 @@ This is the compact continuity note for the recent development conversation. The
 - Source inspection counted 177 GeoJSON features, 288 polygon parts, and 4,717 outer-ring points. Renderer made individual border draw calls per polygon/hole.
 - Batched outline segments into a single `draw_multiline` call; country fills, selection, and map data untouched. Added regression test and manual workflow step. Commits: `1185714008d8b554ade5cf69fec9339f643a5368`, `573e6eedccb1397469c2d3cafc65d85f6544b311`, `44f0cc55cc015242cc356a425980816798676bb2`.
 - Pending: manual validation, new APK, same-device FPS comparison. No performance gain claimed yet.
+
+
+## 2026-12-19 — APK #20 device verification and next milestone handoff
+- Latest Android debug build is APK #20, workflow run #20 / ID `50469207026`, successful export on commit `20361dc4322d27c3f730b708f9475f41b13ff82b`. Artifact `GrandStrategyMobile-debug-apk`, ID `17302167840`, 26,905,422 bytes; expires 2026-12-26 09:12:47 UTC.
+- User supplied a landscape screenshot at zoom 0.86: 177 countries, 53 FPS while static, Godot static memory 34.0 MB, 1,353 objects. This is one instantaneous static sample, not a pan benchmark.
+- User supplied two screen recordings. Map remained visible; country selection/highlighting (including Niger and Brazil) worked; pan/zoom interaction continued without an obvious full app freeze. User explicitly reports the game feels better and no longer freezes.
+- Interaction FPS still fluctuates and reached roughly 20 FPS in sampled far-zoom movement; other samples were higher. No controlled average or proof of a stable 2x pan FPS gain. Do not make further renderer changes blindly; preserve APK #20 as the current device-tested build.
+- The country identity panel is implemented and visibly shows selected country name, ISO3 and continent. It is not yet a full strategic overview with gameplay stats.
+- Android evidence now confirms landscape presentation and basic map display/selection/pan/zoom interaction. Exact isolated checks for zoom-button taps, pinch-release edge cases, full-session stability, and controlled performance averages remain incomplete.
+- No province geometry has been imported. The 74 unmatched Admin-1 parent-code rows remain review-only; candidate mappings are not approved. The 28-country future roster goal is approved as a direction, but geometry integration still requires its separate validation/approval gate.
+- Next safe task: reconcile Milestone 1 device evidence in the roadmap and continue the existing Admin-1 review/validation gate without importing data or changing gameplay. The next playable-slice dependency remains province/ownership data; do not invent a scenario date, country stats, ownership, or policy for ambiguous territories.
