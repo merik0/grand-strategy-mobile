@@ -341,3 +341,12 @@ This section clarifies the order and timing of visual design work within the exi
 - This confirms package identity and source-copy consistency, not full topology certification. It does not yet prove all island parts survive simplification, shared borders are gap-free, or the package is Android-ready.
 - Important remaining gates: inspect multipart/island parts individually (especially KIR's 19 parts, FSM/MHL/CPV/PLW and Caribbean archipelagos); run topology-aware validation across the full coordinated package and all relevant adjacent borders; verify normalized schema/selection behavior; only then consider whole-world 205-country simplification experiments, which require separate approval.
 - No scripts, live map data, dependencies, workflows, or runtime features changed. APK #20 remains the known-good user-tested build.
+
+
+## 2026-12-19 — Exact shared-edge topology screen of 32-feature review package
+- Ran a coordinate-exact shared-segment screen across all exterior and interior rings in `country_roster_32_candidates_50m_review_only.geojson`.
+- Screened 2,319 unique undirected segments. Found 274 exact shared segments across 11 feature pairs:
+  - CHE–ITA 74; CHE–FRA 60; FRA–ITA 52; AUT–ITA 34; AUT–CHE 16; AUT–LIE 9; AND–FRA 8; ITA–SMR 6; ITA–VAT 5; FRA–MCO 5; CHE–LIE 5.
+- Every shared segment is represented in opposite directions on the two country features (274/274); no same-direction shared-segment conflict and no repeated segment within a single feature was found.
+- This is positive evidence that shared boundaries are coordinate-identical for the 11 detected pairs. It is not a complete adjacency/topology certification: the review package intentionally contains only 32 features, so borders to omitted countries (e.g. DEU, BEL, LUX, SVN, CZE and others) cannot be checked in this package. Exact segment matching also does not detect all near-miss gaps, overlaps, self-intersections, or holes.
+- Required next data QA before any full-world experiment: run a single-source 205-feature adjacency/topology validation against the complete pinned 1:50m roster, including all shared boundaries and multipart islands; preserve disputed-boundary review status. No Mapshaper simplification, runtime import, or code change performed.
