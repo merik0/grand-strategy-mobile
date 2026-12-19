@@ -1029,3 +1029,11 @@ This section records research only. No dependency was installed and no workflow 
 - Added `data/review/ANDROID_MAP_PERFORMANCE_PROFILE_PLAN.md` describing repeatable baseline/candidate measurements for launch time, FPS, memory, pan, zoom, selection, and five-minute sustained use on the same Android device.
 - Measuring an exported APK accurately will require a temporary debug-only in-game readout; this is a code change and has not been made. The candidate APK also requires a separate approved runtime integration step.
 - Next: wait for explicit approval before adding temporary instrumentation or integrating the review-only 32-feature map package. Until then, preserve the working 177-country runtime map.
+
+
+## 2026-12-19 — Independent geometry validation reference: Shapely / GEOS
+- Shapely: https://github.com/shapely/shapely — BSD 3-Clause. Official API reference: https://shapely.readthedocs.io/en/2.1.2/reference/shapely.coverage_is_valid.html and https://shapely.readthedocs.io/en/2.1.2/reference/shapely.coverage_simplify.html .
+- GEOS engine: LGPL 2.1 (license link: https://libgeos.org). Shapely 2.1 coverage validation/simplification APIs require GEOS 3.12.0 or newer.
+- Intended use: offline/review-only validation of the pinned 205-country Natural Earth 1:50m subset. Use individual `is_valid` / `is_valid_reason` checks and coverage checks for overlaps/shared-edge matching; interpret gap-width checks carefully because longitude/latitude degrees are not uniform physical distances. Do not add Shapely or GEOS to the Godot/Android runtime.
+- Session environment check: Shapely 2.1.2 + GEOS 3.13.1 available; a synthetic adjacent-polygon smoke test passed. The pinned Natural Earth dataset itself was not tested in this session because the local analysis container had no outbound network and could not receive the GitHub connector's fetched file bytes.
+- Mapshaper remains the existing MPL-2.0 offline candidate for topology-aware simplification, not a validator substitute. Its automatic `-clean` repair can change boundaries and must not be run blindly.
