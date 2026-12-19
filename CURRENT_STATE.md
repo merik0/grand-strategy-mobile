@@ -13,28 +13,28 @@ Last updated: 2026-12-19. Read this file first at the start of each session.
 - Update this file at session end. Keep history in PROGRESS.md and SESSION_SUMMARY.md; do not repeat completed research.
 
 ## Verified current state
-- Latest user-confirmed Android debug APK: workflow run #15, ID `50299674482`, commit `0720097fd916f37833e4826e632ef8f1e59f2040`.
-- User installed and opened APK #15 and explicitly confirmed the app opens and everything works. Blank-map packaging issue is resolved on the user's phone. Do not ask for this test again unless a later change affects packaging/map rendering.
-- APK #15's CI check confirmed `world_countries.geojson` is inside the APK and has GeoJSON FeatureCollection structure. This was a debug APK, not a release build.
-- Current map source `data/world_countries.geojson`: 177 features and 177 unique `properties.iso3` values.
-- Existing review table: `data/review/admin1_unmatched_parent_crosswalk_review.csv`; 74 unique unmatched Admin-1 parent codes, 458 total features. All 74 rows are still `REVIEW_REQUIRED`.
-- Direct comparison of the 74 unmatched codes against current map ISO3 produced 0 matches. `sov_a3` and `gu_a3` also do not directly match current ISO3 because Natural Earth uses alternate identifiers such as GB1, FR1, NL1, US1.
-- Natural Earth official Admin-0 Details 5.1.1 explains the hierarchy: sovereign state → country → map unit → map sub-unit. The official listing provides explicit parent names, but a parent relationship does not decide the game's policy on whether a territory is separately playable or merged.
-- No province geometry has been imported; no gameplay code or dependencies were changed during this data review.
+- Latest user-tested Android debug APK: #20, workflow run ID `50469207026`, successful export; artifact `GrandStrategyMobile-debug-apk` (ID `17302167840`).
+- APK #20 is installed and tested on the user's Android phone. User reports the game no longer freezes during map interaction.
+- Device screenshot: landscape layout, 177 countries visible, zoom 0.86, 53 FPS while static, Godot static memory 34.0 MB, 1,353 objects. Static FPS is not a pan benchmark.
+- Two device recordings show the map remains visible, country selection/highlighting works, and pan/zoom interaction continues. Sampled movement FPS still fluctuates and can reach around 20; no controlled average or stable 2x improvement is established.
+- Existing runtime map remains `data/world_countries.geojson` with 177 country features. The country information panel currently shows name, ISO3, and continent only; no strategic country stats are implemented.
+- The renderer optimization and tests are in place; Godot validation run #440 passed all 16 checks. APK #20 export succeeded. Android interaction is user-tested, but exact isolated zoom-button/pinch-release and sustained-session tests remain incomplete.
+- No province geometry has been imported. The 74 unmatched Admin-1 parent-code rows and all candidate associations remain review-only; no parent mappings are approved. The future 28-country roster goal is approved, but runtime geometry integration still requires its separate validation/approval gate.
+- CI uses Godot 4.4.1; user has previously reported Godot 4.8.stable in their editor. Keep these contexts distinct.
 
 ## Exact point where work stopped
-- A review-only candidate crosswalk now exists at `data/review/admin1_unmatched_parent_candidates.csv`.
-- It joins all 74 unmatched codes to the pinned Natural Earth 10m Admin-0 Map Units 5.1.1 source (298 map units; 209 sovereignty records), with 43 `SPECIAL_POLICY_REVIEW` and 31 `NO_CLEAR_PARENT` rows.
-- Parent candidates are explicit source sovereign names matched to existing map countries; these are NOT approved mappings. No province geometry or game code has been changed.
-- Next task: mechanically validate the new CSV (74 unique codes, 458 total features, source evidence on every row, allowed status values), then prepare the remaining game-design policy questions. Do not repeat the source search, 74-row join, or exact ISO3 direct-join test.
+- APK #20 is the current device-tested build; preserve it as the known-good baseline and do not make another renderer optimization without profiling evidence.
+- The map foundation is visibly working in landscape: world map, country selection, country identity panel, pan and zoom interaction.
+- Next task: reconcile the new Android evidence in ROADMAP.md and continue the existing Admin-1 data review/validation gate. Keep all candidate geometry outside runtime paths until source/topology/parent decisions and a separate integration approval are complete.
+- Do not repeat the 74-code source join, candidate CSV validation, map-local geometry cache work, or APK #20 build/test.
 
-## Other remaining work (separate from current task)
-1. Continue the Admin-1 parent crosswalk review described above.
-2. Later, validate Admin-1 geometry topology, repeated points, feature validity, and parent attachment only after parent identities are approved.
-3. Later, resume the approved roadmap's next gameplay/UI task; consult ROADMAP.md and PROGRESS.md to avoid duplicate work.
-4. Android performance profiling (FPS/RAM on device) remains unverified and is separate from the current data task.
-5. Keep Android export/test workflows manual-only. Do not re-open the resolved blank-map packaging issue without new evidence.
-
+## Remaining work
+1. Complete explicit Admin-1 parent/territory policy review; no ambiguous mapping may be guessed.
+2. Complete province geometry topology and mobile-size/performance validation before any runtime import.
+3. After a validated province/ownership foundation exists, begin the smallest playable strategic slice: country overview, simulation time, province ownership/AI tick, and save/load, staying within GAME_FEATURES.md.
+4. Continue Android profiling only with repeatable, comparable measurements; preserve APK #20.
+5. Keep all GitHub Actions workflows manual-only.
+ 
 ## Key continuity documents
 - `AI_SESSION_PROTOCOL.md`
 - `MASTER_PROJECT_RULES.md`
