@@ -84,3 +84,12 @@ Measure current live map and each review candidate on the same Android device an
 ## Approval boundary
 
 No simplification was run and no candidate geometry was changed in this step. No new dependency, addon, CI step, runtime data, script, UI, or gameplay system was added. Running Mapshaper or importing any output requires separate approval.
+
+
+## 2026-12-19 — Independent GIS validator evaluation (research only)
+- Evaluated Shapely as an independent offline validator for the pinned 205-country source. The available analysis runtime has Shapely 2.1.2 with GEOS 3.13.1; a synthetic adjacent-polygon smoke check confirmed that individual geometry validity and the coverage-validity API are available. This was only an API smoke test, not a test of the Natural Earth dataset.
+- Shapely's `is_valid` / `is_valid_reason` can check individual Polygon/MultiPolygon validity (including ring/self-intersection and hole structure). `coverage_is_valid` checks polygon coverages for overlaps and exactly matching shared edges; optional gap-width detection requires careful treatment of geographic units. `coverage_simplify` can preserve shared-edge consistency, but assumes a valid polygon coverage.
+- Shapely is BSD-3-Clause; its GEOS engine is LGPL-2.1. This would be an offline QA tool only, not a Godot/Android runtime dependency. The coverage APIs used here require GEOS 3.12 or newer; the available environment's GEOS 3.13.1 meets that technical requirement.
+- Mapshaper remains the previously researched MPL-2.0 offline candidate-generation tool. Its `-clean` command can alter gaps, overlaps, and boundaries, so it must not be applied automatically to disputed or politically sensitive borders. Simplification output still needs independent validation and per-island preservation checks.
+- **Dataset validation was not run:** the GitHub connector could read the pinned source file (3,048,728 characters), but this session's local analysis container has no outbound network access and cannot receive/mount the connector-fetched bytes. Therefore there are no new self-intersection, hole, overlap, gap, or coverage-validity results for the 205 countries.
+- Next: establish an approved way to run the validator against the exact pinned source. A manual-only isolated QA job would require a CI-only Python/Shapely dependency and consume Actions minutes; do not add it or alter workflows without explicit user approval. Do not simplify or integrate any geometry before the full topology gate passes.
