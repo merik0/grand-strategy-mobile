@@ -902,3 +902,16 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Around the later continuous movement segment, zoom is approximately 0.83 and the overlay reads around 20 FPS for several seconds; the map nevertheless continues moving without an obvious freeze. This is a meaningful subjective responsiveness improvement reported by the user, but not a measured high-FPS pan result.
 - Conclusion: APK #20 appears functionally responsive and the user reports no more freezing; pan FPS can still fall to ~20 in the sampled segment. Do not claim that the pan optimization doubled FPS or that the slowdown is fully solved. Preserve APK #20 as the current tested build.
 - Next: no further rendering changes immediately. If continuing, inspect profiling opportunities only after preserving this working state; ask user before any broader changes.
+
+
+## 2026-12-19 — Admin-1 review crosswalk consistency audit; no runtime changes
+- Re-read the mandatory session protocol and live handoff. APK #20 remains the latest user-tested build; the user reports no obvious freezing during map interaction. Keep it as the known-good build.
+- Audited `data/review/admin1_unmatched_parent_candidates.csv` against `data/review/admin1_unmatched_parent_crosswalk_review.csv` programmatically:
+  - Candidate table: 74 rows, 74 unique unmatched parent codes, 458 total Admin-1 features.
+  - Candidate classifications: 43 `SPECIAL_POLICY_REVIEW` and 31 `NO_CLEAR_PARENT`.
+  - Review crosswalk: 74 rows, same 74-code set, every row still `REVIEW_REQUIRED`; no missing or extra codes.
+- The consistency check confirms the review table is complete and no row has been silently approved. It does not resolve sovereignty, ownership, or province-parent policy.
+- Reconciled device evidence: Android screenshot confirms landscape map, 177 countries, selection panel, zoom 0.86 and a 53 FPS idle sample. User videos show working map pan/zoom and country selection without an obvious full-app freeze. Interaction FPS still dips to around 20 in sampled intervals; this is not a controlled benchmark. Exact zoom-button and pinch-release edge cases remain unverified.
+- The 28-country 1:50m candidate and four-neighbor coordinated package remain review-only. The full 205-country 1:50m source has 98,705 positions (20.87x current 4,729); whole-world simplification and Android candidate profiling have not been performed. Do not import candidate geometry or alter runtime scripts.
+- No code, runtime map data, candidate mapping, workflow, or dependency changed in this audit.
+- Next exact task: continue review-only data QA by checking the 28-country + four-neighbor package's identity/geometry acceptance evidence against the documented checklist, then determine which full-world topology checks are still missing. Preserve APK #20; do not run simplification or integrate data without the separate approval required by the project docs.
