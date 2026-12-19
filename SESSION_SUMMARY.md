@@ -655,3 +655,10 @@ This is the compact continuity note for the recent development conversation. The
 - This is a strong structural and exact-edge consistency screen, but not a complete GIS topology certification. It does not detect every near-miss gap, polygon overlap, self-intersection, invalid hole containment, or cartographic/political boundary issue. The Natural Earth source itself is a generalized world dataset, not an authoritative legal boundary record.
 - No simplification, runtime data replacement, GDScript, workflow, dependency, or gameplay changes. APK #20 remains the known-good user-tested build. Full 205-country data remains in-memory/review only.
 - Next: run a robust topology validation (self-intersection, hole containment, overlaps/gaps using a GIS engine) on the pinned full 205-feature subset, then evaluate candidate simplification only after all topology checks and user-approved scope gates. Do not integrate raw 1:50m geometry.
+
+
+## 2026-12-19 — GIS validator research; 205-country dataset not yet tested
+- Checked Shapely 2.1.2 / GEOS 3.13.1 availability and confirmed its individual-geometry and polygon-coverage APIs with a synthetic adjacent-polygon smoke test.
+- License notes: Shapely BSD-3-Clause; GEOS LGPL-2.1. Mapshaper remains MPL-2.0 and is only an offline simplification candidate; automatic cleaning can alter boundaries.
+- The pinned 205-country Natural Earth source was fetched through the GitHub connector but could not be transferred into the local analysis container because outbound network access is unavailable. No target dataset GIS validity/coverage test was performed.
+- No code, runtime data, dependency, workflow, or gameplay changes. APK #20 remains preserved. Next: obtain approval for an isolated manual-only QA execution path if the source cannot otherwise be made available to the analysis runtime.
