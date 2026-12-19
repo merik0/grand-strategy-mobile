@@ -624,3 +624,9 @@ This is the compact continuity note for the recent development conversation. The
 - This confirms package identity and source-copy consistency, not full topology certification. It does not yet prove all island parts survive simplification, shared borders are gap-free, or the package is Android-ready.
 - Important remaining gates: inspect multipart/island parts individually (especially KIR's 19 parts, FSM/MHL/CPV/PLW and Caribbean archipelagos); run topology-aware validation across the full coordinated package and all relevant adjacent borders; verify normalized schema/selection behavior; only then consider whole-world 205-country simplification experiments, which require separate approval.
 - No scripts, live map data, dependencies, workflows, or runtime features changed. APK #20 remains the known-good user-tested build.
+
+
+### Multipart island-part audit addendum (2026-12-19)
+- Enumerated every Polygon part in all 13 MultiPolygon countries in the 28-country candidate: 55 parts total (including Kiribati's 19).
+- Every enumerated part's exterior ring is closed and has at least four positions; no individual part has a longitude span remotely near 180°. Kiribati's ~349° aggregate span comes from separated island groups, not one part spanning the dateline.
+- This is a preservation baseline inventory only. It does not prove cartographic completeness against the original Natural Earth source or guarantee survival after future simplification. Every one of these 55 parts must be compared against any future candidate.
