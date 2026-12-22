@@ -398,4 +398,5 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Tools: `tools/import_provinces.py` (deterministic, checksum-verified), `tools/validate_provinces.py` (3,589 checks), `tools/measure_provinces.gd` (performance probe).
 - Measured locally (Godot 4.4.1 headless): index 1.1 ms, Turkey load+bake 21.6 ms, Netherlands 3.4 ms, Switzerland 5.2 ms, memory +1.6 MB, province draw 0.74 ms/frame for 81 provinces. Android numbers are still unknown.
 - Tests: 15/15 SceneTree tests pass. `godot-validation.yml` gained four test steps and a province data assertion; triggers unchanged; no new dependency.
+- CI on the branch: validation run #443, APK run #22 and lint run #23 all succeeded. The APK artifact was inspected and contains the province index plus the three country files, and no review data (27,169,210 B).
 - Not done: P8 (Android FPS/memory/touch measurements) and P9 (all 177 countries) are blocked until the user tests the APK.

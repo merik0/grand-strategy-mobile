@@ -1128,3 +1128,9 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Tests: 15 SceneTree tests pass headless on Godot 4.4.1 (new: `test_province_data`, `test_province_layer`, `test_province_selection`, `test_game_state`). The province layer test picks all 122 provinces at interior points and runs the real draw path on a canvas node.
 - Packaging: `export_presets.cfg` include filter is now `*.geojson,*.json`, so `data/provinces/index.json` cannot be left out of an APK.
 - Not verified yet: nothing has run on the phone. P8 (Android FPS/memory/touch at province zoom) and P9 (scaling to all 177 countries) are blocked until the user tests the prototype APK.
+
+## 2026-12-22 — Province prototype CI and APK verified
+- Godot validation run #443 succeeded on `feat/province-prototype`, including the four new province/game-state test steps and the province data assertion. GDScript advisory lint run #23 succeeded.
+- Android debug APK run #22 succeeded. The artifact was downloaded and inspected: it contains `assets/data/provinces/index.json` (58,897 B), `TUR.geojson` (110,483 B), `NLD.geojson` (15,843 B), `CHE.geojson` (24,083 B) and `assets/data/world_countries.geojson`, and still contains **no** `data/review` entry. APK size 27,169,210 B.
+- The packaging check was necessary: the export preset previously included only `*.geojson`, so the province index (`.json`) would have been missing from the APK even though every test passed on desktop.
+- APK #22 is ready for the user's phone test (P8). It has not been installed yet, so APK #20 remains the last user-tested build.
