@@ -691,3 +691,9 @@ This is the compact continuity note for the recent development conversation. The
 - `tools/measure_provinces.gd` now sweeps zoom levels; the diagnostics overlay prints the zoom ceiling.
 - Tests: 16/16 SceneTree tests pass, including the new zoom-depth test; CI validation gained a step for it.
 - Not verified: Android behaviour at 8x (FPS, touch, border appearance). That is the phone test.
+
+## 2026-12-22 — Rules change and phased plan (docs only)
+- Owner approved a batching policy: no APK per small change, automated gates per task group, APKs only at milestones and the comprehensive test phase.
+- Wrote `docs/PHASED_IMPLEMENTATION_PLAN.md` from a live repository inspection: what exists, GAME_FEATURES.md coverage, dependency order, task groups, gates, risks, two-agent split, five open decisions.
+- Recorded the policy in `MASTER_PROJECT_RULES.md` and `AI_SESSION_PROTOCOL.md` so future sessions follow it.
+- No code, data, workflow or export change in this step; no APK and no device claims.

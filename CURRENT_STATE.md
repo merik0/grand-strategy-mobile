@@ -410,3 +410,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Tests: 16/16 pass, including the new `tests/test_province_zoom_depth.gd`; the validation workflow gained a step for it.
 - CI: validation run #444 (16 steps), APK run #23 and lint run #24 all succeeded. The APK artifact was inspected (27,198,061 B) and ships the 0.01° geometry with tolerance 0.01 recorded in `index.json`.
 - Not verified: Android frame time, touch feel and border appearance at 8x. That run needs the physical device and is the remaining gate.
+
+## 2026-12-22 — Working rules: task groups, milestone APKs, phased plan (docs only)
+- Owner decision: no APK per small change. Development now runs in dependency-ordered task groups with automated gates; APKs only at milestone gates M1–M4.
+- `MASTER_PROJECT_RULES.md` has the new "TEST BATCHING AND MILESTONE APK POLICY" section; `AI_SESSION_PROTOCOL.md` section 7 points at it.
+- `docs/PHASED_IMPLEMENTATION_PLAN.md` holds the verified inventory, the GAME_FEATURES.md coverage table, the phase/task-group breakdown with gates and file ownership, the two-agent review split, risks, and five open owner decisions (phase order, APK gates, Antigravity scope, localization timing, microstate markers).
+- Implemented today and unchanged: map, camera bounds, country and province selection, province ownership with saves, 8x province zoom. Still missing: time, AI, economy, research, production, military, war, logistics, events, scenarios, country selection, victory, localization.
+- Nothing implemented in this step; it is a planning and rules change only. `main` untouched at `dcd247d`.
+- Next: owner approval of the five decisions, then task group A1 (simulation clock).

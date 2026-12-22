@@ -52,6 +52,17 @@ A feature is complete only when its implementation exists, relevant checks pass,
 - The user explicitly wants open-source research to materially help development and does not want the assistant to limit itself to writing everything alone. This is a standing project rule, not permission for unapproved gameplay features, architecture changes, paid services, or license violations.
 - Batch related work and use CI/headless tests where possible. Do not ask the user for screenshots or manual checks after every tiny change; request a concise phone check only at meaningful visual/runtime milestones or when only the user's device can verify the issue.
 
+## TEST BATCHING AND MILESTONE APK POLICY (user-approved 2026-12-22)
+- Do not build an APK for every small change. The owner does not want to install a build after each task.
+- Development proceeds in small, dependency-ordered task groups defined in `docs/PHASED_IMPLEMENTATION_PLAN.md`. A failing gate is fixed before the next group starts.
+- Every task group must run, in this order: headless parse/import check, the full SceneTree test suite, the data validators, a 120-frame headless scene run, then CI validation and lint. Record exactly what ran.
+- APKs are produced only at the milestone gates M1–M4 in the phased plan, or when a change touches export settings, data packaging, or input handling. `android-apk.yml` stays manual-dispatch.
+- Performance, frame time, touch feel, battery and visual quality are never reported as verified unless the owner measured them on the physical phone with the build number attached. Headless numbers are always labelled as such.
+- Two agents must not edit the same files at the same time. One branch per task group; the reviewing agent (Antigravity) reviews PRs and does not commit to the branch under review unless the owner says otherwise.
+- `PROGRESS.md` and `CURRENT_STATE.md` are updated at the end of every task group, not only at the end of a session.
+- Decisions that need the owner's approval are asked, not assumed: phase order, milestone gates, new systems, new dependencies, and anything that changes approved scope.
+- No paid resources, services, or assets. Open-source and free tooling only.
+
 ## Mandatory AI session protocol
 `AI_SESSION_PROTOCOL.md` is mandatory for every AI session. Read and follow it before any project work. It defines startup inspection, exact continuation, approved scope, source/license discipline, testing honesty, GitHub updates, and end-of-session handoff. If it conflicts with a casual assumption or an old chat summary, follow the live repository documents and ask the user when a real requirement conflict remains.
 
