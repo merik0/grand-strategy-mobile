@@ -65,6 +65,9 @@ jobs:
       - name: Test province selection and save/load wiring
         timeout-minutes: 2
         run: bash tools/run_godot_test.sh res://tests/test_province_selection.gd
+      - name: Test province zoom depth and camera bounds
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_province_zoom_depth.gd
       - name: Test game state ownership and saves
         timeout-minutes: 2
         run: bash tools/run_godot_test.sh res://tests/test_game_state.gd

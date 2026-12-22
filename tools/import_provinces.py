@@ -53,7 +53,9 @@ ADMIN0_URL = (
 ADMIN1_SHA256 = "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
 ADMIN0_SHA256 = "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
 ADMIN1_VERSION = "5.1.1"
-DEFAULT_TOLERANCE = 0.02
+# 0.01 deg keeps the worst province border within ~0.6 px of the unsimplified
+# source at the deepest province zoom (8x); 0.02 deg allowed ~1.8 px.
+DEFAULT_TOLERANCE = 0.01
 COORDINATE_PRECISION = 5
 MAX_REPAIR_AREA_DRIFT = 0.001
 
@@ -416,7 +418,10 @@ def main() -> int:
     for name, text in first["payloads"].items():
         (out_dir / name).write_text(text, encoding="utf-8")
 
-    first["report"]["output_dir"] = str(out_dir.relative_to(PROJECT_ROOT))
+    try:
+        first["report"]["output_dir"] = str(out_dir.relative_to(PROJECT_ROOT))
+    except ValueError:
+        first["report"]["output_dir"] = str(out_dir)
     text = json.dumps(first["report"], ensure_ascii=False, indent=2, sort_keys=True)
     if arguments.report:
         arguments.report.write_text(text + "\n", encoding="utf-8")

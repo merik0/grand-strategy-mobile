@@ -682,3 +682,12 @@ This is the compact continuity note for the recent development conversation. The
 - Added `scripts/province_data.gd`, `scripts/province_layer.gd` (baked meshes, no per-frame triangulation, border classification, culling, zoom gate 2.0), `scripts/game_state.gd` (ownership separate from geometry, validated ids, atomic schema-versioned saves) and province mode in the info panel; wired province selection, province-union country fill and the save/load/back/owner buttons in `main.gd`.
 - Tests: 15/15 SceneTree tests pass, including four new ones; main scene runs 90 headless frames with no errors; `export_presets.cfg` now packages `*.json` so the province index cannot be dropped from an APK.
 - Not verified: Android behaviour, FPS and memory; those are the user's phone test (P8). Scaling to 177 countries (P9) stays blocked until that test passes.
+
+
+## 2026-12-22 — Province zoom depth and camera bounds
+- Province view zooms to 8.0x, country map unchanged at 4.0x, minimum unchanged at 0.65. `_zoom_ceiling()` gates the deeper ceiling behind the province threshold and the presence of province data.
+- Added camera bounds: `_camera_limit` / `_clamp_camera_offset` / `_clamp_camera_to_world` / `_pan_by`. Free panning at the default zoom is preserved; the clamp only applies where the world is larger than the viewport, and it re-runs after zoom-out and at the start of `_draw`.
+- Re-imported province geometry at 0.01 deg (worst border deviation 0.58 px at 8x instead of 1.77 px; 10,213 positions; Turkey load+bake 31.9 ms; memory +2.0 MB). `tools/validate_provinces.py` still passes 3,589 checks and the import is still deterministic.
+- `tools/measure_provinces.gd` now sweeps zoom levels; the diagnostics overlay prints the zoom ceiling.
+- Tests: 16/16 SceneTree tests pass, including the new zoom-depth test; CI validation gained a step for it.
+- Not verified: Android behaviour at 8x (FPS, touch, border appearance). That is the phone test.

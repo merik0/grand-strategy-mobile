@@ -1002,3 +1002,12 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Tests: 15/15 pass headless on Godot 4.4.1, including four new province/game-state tests. CI gained four test steps and a province data assertion in the existing validation workflow. Validation run #443, APK run #22 and lint run #23 all succeeded on the branch; the APK artifact was inspected and contains the province index plus the three country files and no review data.
 - Exact next task: the user installs the APK from the province branch, zooms into Turkey, taps provinces, saves, reloads, changes an owner, and reports FPS at country zoom, while panning and at province zoom, plus any visual problem (gaps, wrong colours, wrong names). P9 (scaling to 177 countries) must not start before that report.
 - Microstate markers are still a separate, unapproved task (`docs/MICROSTATE_MARKER_SOLUTION.md`).
+
+
+## Latest handoff — 2026-12-22 Province zoom depth ready for the phone test
+- Branch `feat/province-zoom-depth`, stacked on `feat/province-prototype` (PR #2). `main` untouched; nothing merged.
+- What changed: province view zooms to 8.0x while the country map keeps 4.0x and the 0.65 minimum; panning is clamped to the world once the world is bigger than the screen, and free panning at the default zoom is untouched; province geometry re-imported at 0.01 deg so the worst border sits 0.58 px from the source at 8x.
+- Diagnostics overlay now prints `Zoom: current / ceiling`, which is the number to read on the phone.
+- Measured headless: Turkey load+bake 31.9 ms, memory +2.0 MB, draw 1.02 ms/frame at 8x with 81 provinces visible.
+- Tests: 16/16 pass; CI validation has a step for the new zoom test.
+- Exact next task: install the APK from this branch, zoom into Turkey to the very end, and report (a) the FPS shown at country zoom, while panning, at 4x and at 8x, (b) whether panning stops at the map edge instead of drifting into empty space, (c) whether province borders look smooth at 8x or visibly faceted, (d) whether tapping a province still selects the right one at 8x. Only then does P9 (scaling to 177 countries) start.

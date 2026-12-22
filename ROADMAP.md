@@ -26,7 +26,8 @@ The user authorized continuation of the existing approved roadmap on 2026-12-11.
 - [x] Add province/state-level geometry for a three-country prototype (TUR 81, NLD 15, CHE 26) with Turkish names, validated by `tools/validate_provinces.py` and four Godot tests. Phone test pending.
 - [ ] Scale province geometry to the remaining 174 roster countries. Blocked until the prototype passes the phone test.
 - [x] Province selection, province information panel and ownership state with versioned save/load (prototype scope).
-- [ ] Measure Android frame time and memory at province zoom on the Galaxy S9+.
+- [x] Allow a deeper province zoom (8.0x) with the country map limit unchanged at 4.0x, bounded camera panning and 0.01 deg province geometry so borders stay smooth.
+- [ ] Measure Android frame time, touch feel and border quality at 8x on the Galaxy S9+.
 - [ ] Add markers for the 16 roster countries that have no 1:110m polygon. (Design ready: `docs/MICROSTATE_MARKER_SOLUTION.md`; awaits user approval.)
 - [ ] Profile memory and frame time on target Android hardware.
 

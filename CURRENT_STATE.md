@@ -1,6 +1,6 @@
 # CURRENT STATE — Grand Strategy Mobile
 
-Last updated: 2026-12-22 (province prototype). Read this file first at the start of each session.
+Last updated: 2026-12-22 (province zoom depth). Read this file first at the start of each session.
 
 ## Project identity and working rules
 - Active project: `merik0/grand-strategy-mobile` (Godot 4.x, Android; user's device Samsung Galaxy S9+, Android 10).
@@ -400,3 +400,12 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Tests: 15/15 SceneTree tests pass. `godot-validation.yml` gained four test steps and a province data assertion; triggers unchanged; no new dependency.
 - CI on the branch: validation run #443, APK run #22 and lint run #23 all succeeded. The APK artifact was inspected and contains the province index plus the three country files, and no review data (27,169,210 B).
 - Not done: P8 (Android FPS/memory/touch measurements) and P9 (all 177 countries) are blocked until the user tests the APK.
+
+
+## 2026-12-22 — Province zoom depth (branch `feat/province-zoom-depth`, stacked on the province prototype)
+- Province view now reaches 8.0x; the country map keeps 4.0x and the 0.65 minimum. The ceiling is computed per request, so a build without province data still stops at 4.0.
+- Camera bounds added: the world cannot be panned off screen on an axis where it is larger than the viewport; free panning is unchanged at the default zoom where the world fits.
+- Province geometry re-imported at 0.01 deg because the deepest zoom doubled: worst border deviation from the unsimplified source is 0.58 px at 8x (was 1.77 px), 10,213 positions, 215 KB, Turkey load+bake 31.9 ms, memory +2.0 MB.
+- `tools/measure_provinces.gd` sweeps 1x/2x/4x/8x: draw cost 1.60 / 1.40 / 1.39 / 1.02 ms per frame headless, provinces drawn 122 / 119 / 119 / 81.
+- Tests: 16/16 pass, including the new `tests/test_province_zoom_depth.gd`; the validation workflow gained a step for it.
+- Not verified: Android frame time, touch feel and border appearance at 8x. The user's phone test is the remaining gate.

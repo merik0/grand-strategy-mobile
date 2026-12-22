@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22 — deeper province zoom, bounded camera, finer province borders
+- Province view now zooms to **8.0x**; the country map keeps its phone-tested **4.0x** limit and the 0.65 minimum is unchanged. The ceiling is decided by `_zoom_ceiling(requested)`, which only returns 8.0 at or above `PROVINCE_ZOOM_THRESHOLD` and only when province data is loaded, so a build without province data cannot zoom past 4.0.
+- Camera bounds: panning is clamped so the world cannot be dragged out of view once it is larger than the viewport (`_camera_limit`, `_clamp_camera_offset`, `_pan_by`). At the default zoom the world still fits, so panning stays free exactly as before; the clamp only activates on an axis where the world is wider or taller than the screen. The clamp also re-runs after zooming out and at the start of `_draw`, so a rotation or a zoom-out can never leave the camera outside the map.
+- Province geometry re-imported at **0.01 deg** tolerance instead of 0.02 deg, because the maximum zoom doubled. Worst province border now deviates **0.58 px** from the unsimplified Natural Earth geometry at 8x (0.022 deg, was 1.77 px at 0.02 deg), median 0.14 px. Cost: 10,213 positions instead of 6,879, 215 KB instead of 150 KB, Turkey load+bake 31.9 ms instead of 21.6 ms, memory +2.0 MB instead of +1.6 MB. Topology-preserving simplification is unchanged, so no gaps or overlaps are introduced.
+- The diagnostics overlay now shows the current zoom ceiling (`Zoom: 4.00 / 8.0`) so the phone test can read it.
+- `tools/measure_provinces.gd` gained a zoom sweep (1x, 2x, 4x, 8x). Measured headless draw cost: 1.60 / 1.40 / 1.39 / 1.02 ms per frame — deeper zoom does not cost more, because fewer provinces survive culling (122 at 1x, 81 at 8x).
+- New test `tests/test_province_zoom_depth.gd` (16th SceneTree test) covers the ceiling per view, the unchanged 4.0 country limit, the 4.0 fallback without province data, 40 pinch steps settling exactly at 8.0, camera clamping, free panning at the default zoom, centring and selection at 8x, selection after panning at 8x, and the ceiling returning to 4.0 after leaving province view.
+- Not verified: Android frame time and touch feel at 8x; those need the phone (P8).
+
 ## 2026-12-22 — province system prototype (TUR, NLD, CHE) with Turkish names, ownership and save/load
 - Added the province data pipeline: `tools/import_provinces.py` (pinned Natural Earth 1:10m Admin-1, roster filter, `coverage_simplify` at 0.02°, deterministic `prv:cty:<ISO3>:<NNNN>` ids, Turkish names from `name_tr` with source aliases kept, audited repair path for invalid source geometry) and `tools/validate_provinces.py` (3,589 checks: identifiers, ring closure, OGC validity, coverage without overlaps or gaps, adjacency symmetry and shared-edge backing, provenance).
 - Imported 122 provinces: Turkey 81, Netherlands 15, Switzerland 26 — 6,879 coordinate positions, 277 adjacent pairs, 209 KB of data, all inside `data/provinces/`.
