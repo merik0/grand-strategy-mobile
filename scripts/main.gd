@@ -38,6 +38,10 @@ var control_style: StyleBoxFlat
 var country_info_panel: PanelContainer
 var mobile_hud_controls: Control
 var performance_overlay: Label
+# Diagnostics are debug-only, but frame processing is not: _process must keep
+# running in every build so future time progression and AI ticks are not
+# silently disabled in release exports.
+var diagnostics_enabled := OS.is_debug_build()
 var performance_update_elapsed := 0.0
 const PERFORMANCE_UPDATE_INTERVAL := 0.5
 var draw_geometry_cache: Array[Dictionary] = []
@@ -74,9 +78,8 @@ func _create_mobile_hud_controls() -> void:
 
 
 func _create_performance_overlay() -> void:
-    # Keep diagnostics out of release builds and normal gameplay.
-    if not OS.is_debug_build():
-        set_process(false)
+    # Release builds skip the overlay but keep _process enabled for gameplay.
+    if not diagnostics_enabled:
         return
 
     var overlay := CanvasLayer.new()
