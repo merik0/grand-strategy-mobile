@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22 — three approved technical fixes, GIS validation, province and marker plans
+- Fixed the three countries that rendered without a fill. Root cause was data, not renderer code: the reduced rings for SAH (Western Sahara) and TKM (Turkmenistan) self-intersect, and Antarctica's main ring lost its South-Pole seam during reduction, so all three failed `Geometry2D.triangulate_polygon`. `tools/restore_country_geometry.py` restores exactly those polygons from the pinned Natural Earth 1:110m source and refuses to touch anything else. Data: 4,729 -> 5,152 coordinate positions; 177 features and all IDs unchanged.
+- Fixed APK packaging: `export_presets.cfg` `include_filter="*.geojson"` also packaged three review-only candidate files (641,387 bytes raw). Added `exclude_filter="data/review/*"`. Verified in a real export: only `assets/data/world_countries.geojson` is packaged now; APK 27,165,311 -> 27,065,177 bytes.
+- Fixed a release-build trap: `_create_performance_overlay()` called `set_process(false)` outside debug builds, which would have silently stopped future time progression and AI ticks in exported APKs. Diagnostics are now controlled by an explicit `diagnostics_enabled` flag and never change frame processing.
+- Tests: new `tests/test_world_geometry_validity.gd` (all 289 rings triangulate, no non-polar antimeridian jump, SAH/TKM/ATA named as regressions); `tests/test_performance_overlay.gd` rewritten to prove diagnostics can be disabled without disabling `_process`. 11/11 SceneTree tests pass headless on Godot 4.4.1.
+- `tools/validate_world_data.py` now rejects self-intersecting rings and non-polar antimeridian crossings; it fails on the previous data file, so the defect cannot come back silently.
+- `godot-validation.yml` gained a step for the new test and a packaging-filter assertion. Validation run #441 and Android debug APK run #21 both succeeded on the feature branch; the APK contains no review data.
+- Closed the open 2026-12-19 GIS blocker: shapely 2.2.0 / GEOS 3.13 was run against the pinned sources. Pinned 1:50m Admin-0 205-country subset: 205/205 selected, 0 invalid geometries, `coverage_is_valid` True. Pinned 1:10m Admin-1 roster subset: 4,138 provinces, 1 invalid geometry (Brazil/Goiás, already recorded), `coverage_is_valid` True.
+- Added planning documents only, no gameplay code: `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md` and `docs/MICROSTATE_MARKER_SOLUTION.md`, both with measured data (simplification point counts, province/country coastline mismatch, microstate polygon areas and marker anchors).
+
 ## 2026-12-11 — expanded engineering/UI/assets research and map optimization
 - Expanded RESEARCH_SOURCES.md to cover Godot UI frameworks, touch HUDs, visual themes, menu patterns, map/editor tooling, save/load systems, settings patterns, and free asset discovery indexes.
 - Evaluated GoHUD, Themey, GTML, Crusade, Pixel UI Free, SaveMadeEasy, Godot Save System, Settings Menu Lite, and a curated asset catalogue; recorded licenses, version constraints, risks, and reference-only/integration status.

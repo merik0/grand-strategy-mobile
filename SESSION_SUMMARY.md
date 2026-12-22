@@ -662,3 +662,14 @@ This is the compact continuity note for the recent development conversation. The
 - License notes: Shapely BSD-3-Clause; GEOS LGPL-2.1. Mapshaper remains MPL-2.0 and is only an offline simplification candidate; automatic cleaning can alter boundaries.
 - The pinned 205-country Natural Earth source was fetched through the GitHub connector but could not be transferred into the local analysis container because outbound network access is unavailable. No target dataset GIS validity/coverage test was performed.
 - No code, runtime data, dependency, workflow, or gameplay changes. APK #20 remains preserved. Next: obtain approval for an isolated manual-only QA execution path if the source cannot otherwise be made available to the analysis runtime.
+
+
+## 2026-12-22 — Three fixes implemented, GIS blocker closed, two plans delivered
+- Implemented and verified the three approved technical problems on branch `fix/phase1-map-render-packaging` (no merge, `main` untouched).
+- Three countries without fill: root cause was reduced geometry, not renderer code. SAH and TKM rings self-intersect; ATA's main ring lost the South-Pole seam. Restored exactly those polygons from the pinned Natural Earth 1:110m source with a guarded tool (`tools/restore_country_geometry.py`). 4,729 -> 5,152 coordinate positions.
+- Review data in the APK: added `exclude_filter="data/review/*"`; the APK #21 artifact now contains only `assets/data/world_countries.geojson` (previously three review files, 641,387 bytes raw). APK 27,165,311 -> 27,065,177 bytes.
+- Release-build processing trap: diagnostics no longer disable `_process`, so future time progression and AI will run in exported builds.
+- Tests and CI: new `tests/test_world_geometry_validity.gd`, rewritten `tests/test_performance_overlay.gd`, stricter `tools/validate_world_data.py`, one new test step plus a packaging assertion in the existing validation workflow. 11/11 tests pass locally; CI run #441 and APK run #21 succeeded.
+- GIS validation completed with shapely 2.2.0 / GEOS 3.13 (offline only): 205-country 1:50m Admin-0 subset 0 invalid and `coverage_is_valid` True; 1:10m Admin-1 roster subset 4,138 provinces, 1 invalid (Brazil/Goiás), `coverage_is_valid` True. Simplification measured: `coverage_simplify` gives zero neighbour overlap where per-polygon simplification creates 0.194 deg² at 0.02°.
+- Delivered `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md` and `docs/MICROSTATE_MARKER_SOLUTION.md` with measured evidence, milestones, effort estimates, risks, and open questions for the user.
+- Not tested: APK #21 on the phone; province and marker features do not exist yet.

@@ -1,6 +1,6 @@
 # CURRENT STATE — Grand Strategy Mobile
 
-Last updated: 2026-12-19. Read this file first at the start of each session.
+Last updated: 2026-12-22. Read this file first at the start of each session.
 
 ## Project identity and working rules
 - Active project: `merik0/grand-strategy-mobile` (Godot 4.x, Android; user's device Samsung Galaxy S9+, Android 10).
@@ -13,23 +13,28 @@ Last updated: 2026-12-19. Read this file first at the start of each session.
 - Update this file at session end. Keep history in PROGRESS.md and SESSION_SUMMARY.md; do not repeat completed research.
 
 ## Verified current state
-- Latest user-tested Android debug APK: #20, workflow run ID `50469207026`, successful export; artifact `GrandStrategyMobile-debug-apk` (ID `17302167840`).
+- Latest user-tested Android debug APK: #20, workflow run ID `50469207026`, successful export; artifact `GrandStrategyMobile-debug-apk` (ID `17302167840`). APK #20 remains the known-good baseline and is still the newest build installed on the phone.
+- Newer builds exist on branch `fix/phase1-map-render-packaging` only: Godot validation run #441 and Android debug APK run #21 both succeeded on 2026-12-22. APK #21 contains the three fixes but has **not** been installed on the phone yet; it is not a replacement baseline until the user confirms it.
 - APK #20 is installed and tested on the user's Android phone. User reports the game no longer freezes during map interaction.
 - Device screenshot: landscape layout, 177 countries visible, zoom 0.86, 53 FPS while static, Godot static memory 34.0 MB, 1,353 objects. Static FPS is not a pan benchmark.
 - Two device recordings show the map remains visible, country selection/highlighting works, and pan/zoom interaction continues. Sampled movement FPS still fluctuates and can reach around 20; no controlled average or stable 2x improvement is established.
-- Existing runtime map remains `data/world_countries.geojson` with 177 country features. The country information panel currently shows name, ISO3, and continent only; no strategic country stats are implemented.
-- The renderer optimization and tests are in place; Godot validation run #440 passed all 16 checks. APK #20 export succeeded. Android interaction is user-tested, but exact isolated zoom-button/pinch-release and sustained-session tests remain incomplete.
+- Existing runtime map remains `data/world_countries.geojson` with 177 country features. On 2026-12-22 three rings (SAH, TKM, ATA polygon 7) were restored from the pinned Natural Earth 1:110m source because the reduced versions self-intersected and failed triangulation; the file now has 5,152 coordinate positions (was 4,729), same 177 features and IDs. The country information panel currently shows name, ISO3, and continent only; no strategic country stats are implemented.
+- The renderer optimization and tests are in place; Godot validation run #440 passed all 16 checks. Run #441 (2026-12-22, branch) passed all checks including the new world-geometry test and the packaging-filter assertion; 11/11 SceneTree tests pass locally on Godot 4.4.1.
+- APK packaging is fixed: `export_presets.cfg` now excludes `data/review/*`, and the APK #21 artifact contains only `assets/data/world_countries.geojson` (previously three review-only files, 641,387 bytes raw, were shipped).
+- Release builds no longer disable `_process`; diagnostics follow an explicit `diagnostics_enabled` flag.
+- GIS validation (offline, shapely 2.2.0 / GEOS 3.13, not a game dependency) closed the 2026-12-19 blocker: pinned 1:50m Admin-0 205-country subset is 205/205 selected, 0 invalid geometries, `coverage_is_valid` True; pinned 1:10m Admin-1 roster subset is 4,138 provinces with exactly 1 invalid geometry (Brazil/Goiás, already recorded) and `coverage_is_valid` True.
+- Two proposals await user approval: `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md` (province system, 3-country prototype: TUR/NLD/CHE) and `docs/MICROSTATE_MARKER_SOLUTION.md` (16 markers for countries without polygons). No province or marker code exists yet. APK #20 export succeeded. Android interaction is user-tested, but exact isolated zoom-button/pinch-release and sustained-session tests remain incomplete.
 - No province geometry has been imported. The 74 unmatched Admin-1 parent-code rows and all candidate associations remain review-only; no parent mappings are approved. The future 28-country roster goal is approved, but runtime geometry integration still requires its separate validation/approval gate.
 - CI uses Godot 4.4.1; user has previously reported Godot 4.8.stable in their editor. Keep these contexts distinct.
 
 ## Exact point where work stopped
 - APK #20 is the current device-tested build; preserve it as the known-good baseline and do not make another renderer optimization without profiling evidence.
 - The map foundation is visibly working in landscape: world map, country selection, country identity panel, pan and zoom interaction.
-- Next task: reconcile the new Android evidence in ROADMAP.md and continue the existing Admin-1 data review/validation gate. Keep all candidate geometry outside runtime paths until source/topology/parent decisions and a separate integration approval are complete.
+- Next task: get user approval for the province prototype and the microstate markers (the four questions at the end of each proposal document), then start with the marker layer (cheapest, touches only `main.gd`) or the province import tool, depending on the answer. Keep all candidate geometry outside runtime paths until source/topology/parent decisions and a separate integration approval are complete.
 - Do not repeat the 74-code source join, candidate CSV validation, map-local geometry cache work, or APK #20 build/test.
 
 ## Remaining work
-1. Complete explicit Admin-1 parent/territory policy review; no ambiguous mapping may be guessed.
+1. Complete explicit Admin-1 parent/territory policy review; no ambiguous mapping may be guessed. (The 74 unmatched parent codes remain unapproved.)
 2. Complete province geometry topology and mobile-size/performance validation before any runtime import.
 3. After a validated province/ownership foundation exists, begin the smallest playable strategic slice: country overview, simulation time, province ownership/AI tick, and save/load, staying within GAME_FEATURES.md.
 4. Continue Android profiling only with repeatable, comparable measurements; preserve APK #20.
@@ -371,3 +376,15 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - The exact pinned Natural Earth source was fetched through GitHub, but the local analysis container cannot receive connector-fetched bytes and has no outbound network. Consequently, no new full-world self-intersection, hole, overlap, gap, or coverage-validity result exists.
 - No code, runtime geometry, candidate geometry, dependency, workflow, or gameplay changed. Existing Actions workflows were not triggered or modified.
 - Exact next task: obtain approval for an isolated manual-only QA execution path (CI-only Python/Shapely dependency and Actions minutes) or another way to provide the pinned source to the analysis runtime; then run full 205-country validity/coverage checks before any simplification experiment.
+
+
+## 2026-12-22 — Phase 1 fixes, GIS validation, province and marker plans
+- Implemented the three approved technical fixes on branch `fix/phase1-map-render-packaging`; `main` is untouched and no PR is merged.
+- Fix 1 (three countries without fill): root cause was data. Reduced rings for SAH and TKM self-intersect and ATA's main ring lost its South-Pole seam. `tools/restore_country_geometry.py` restores exactly those polygons from the pinned 1:110m source with guard checks. 4,729 -> 5,152 coordinate positions; 177 features and all IDs unchanged.
+- Fix 2 (review data inside APK): `export_presets.cfg` gained `exclude_filter="data/review/*"`. Verified in the APK #21 artifact: only `assets/data/world_countries.geojson` is packaged; APK 27,165,311 -> 27,065,177 bytes.
+- Fix 3 (release builds disabled `_process`): diagnostics now use `diagnostics_enabled` and never touch frame processing.
+- New regression tests: `tests/test_world_geometry_validity.gd` (all 289 rings triangulate, no non-polar antimeridian jump, SAH/TKM/ATA named) and a rewritten `tests/test_performance_overlay.gd`. `tools/validate_world_data.py` now rejects self-intersecting rings and non-polar antimeridian crossings and fails on the old data file.
+- Workflow changes limited to the existing `godot-validation.yml`: one new test step and one packaging-filter assertion. Triggers remain manual-only; no new workflow, no paid infrastructure.
+- Closed the 2026-12-19 GIS blocker with real numbers (see PROGRESS.md 2026-12-22 entries).
+- Delivered two proposals with measured evidence and open questions: `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md`, `docs/MICROSTATE_MARKER_SOLUTION.md`.
+- Not tested: the new APK has not been installed on the phone; province and marker features are not implemented; Android frame-time at province zoom is unknown because no province layer exists.

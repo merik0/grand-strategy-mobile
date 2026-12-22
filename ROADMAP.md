@@ -20,8 +20,11 @@ The user authorized continuation of the existing approved roadmap on 2026-12-11.
 - [x] Add code for one-finger pan, tap selection, and two-finger pinch zoom.
 - [ ] Complete Android device verification of all map controls. (Partially verified on APK #20: landscape layout, map display, country selection, pan and zoom observed; isolated zoom-button/pinch-release checks and controlled performance averages remain.)
 - [ ] Improve map projection, edge cases, and small-screen layout based on tests.
+- [x] Fix the country polygons that failed triangulation and rendered without a fill (SAH, TKM, ATA) — verified locally, in CI run #441, and in APK #21.
+- [x] Stop packaging review-only candidate data into the APK — verified in the APK #21 artifact.
 - [x] Define stable country/province data schema.
-- [ ] Add province/state-level geometry suitable for gameplay.
+- [ ] Add province/state-level geometry suitable for gameplay. (Plan ready: `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md`; awaits user approval of the 3-country prototype.)
+- [ ] Add markers for the 16 roster countries that have no 1:110m polygon. (Design ready: `docs/MICROSTATE_MARKER_SOLUTION.md`; awaits user approval.)
 - [ ] Profile memory and frame time on target Android hardware.
 
 ## Milestone 2 — Playable strategic slice
