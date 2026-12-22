@@ -1143,3 +1143,8 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Measurement tool: `tools/measure_provinces.gd` now sweeps 1x/2x/4x/8x. Headless draw cost 1.60 / 1.40 / 1.39 / 1.02 ms per frame; provinces drawn 122 / 119 / 119 / 81. Deeper zoom is not more expensive because culling removes the countries that left the screen.
 - Tests: 16/16 SceneTree tests pass, including the new `tests/test_province_zoom_depth.gd`. CI validation gained a step for it.
 - Still unverified: Android frame time, touch feel and visual quality at 8x. That is the user's phone test.
+
+## 2026-12-22 — Zoom depth CI and APK verified
+- Validation run #444 (16 test steps), Android debug APK run #23 and lint run #24 all succeeded on `feat/province-zoom-depth`.
+- The APK artifact was downloaded and inspected (27,198,061 B): `assets/data/provinces/index.json` records tolerance 0.01 and 122 provinces, `TUR.geojson` is 153,620 B, `NLD.geojson` 24,717 B, `CHE.geojson` 36,926 B, `world_countries.geojson` is present, and there is no `data/review` entry. The finer geometry is what ships, not the previous 0.02° files.
+- Device measurement is still open: the Galaxy S9+ / Android 10 run cannot be executed from this environment. The diagnostics overlay now prints `Zoom: current / ceiling`, so the owner can read FPS at country zoom, while panning, at 4x and at 8x in one pass.

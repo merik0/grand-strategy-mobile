@@ -408,4 +408,5 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Province geometry re-imported at 0.01 deg because the deepest zoom doubled: worst border deviation from the unsimplified source is 0.58 px at 8x (was 1.77 px), 10,213 positions, 215 KB, Turkey load+bake 31.9 ms, memory +2.0 MB.
 - `tools/measure_provinces.gd` sweeps 1x/2x/4x/8x: draw cost 1.60 / 1.40 / 1.39 / 1.02 ms per frame headless, provinces drawn 122 / 119 / 119 / 81.
 - Tests: 16/16 pass, including the new `tests/test_province_zoom_depth.gd`; the validation workflow gained a step for it.
-- Not verified: Android frame time, touch feel and border appearance at 8x. The user's phone test is the remaining gate.
+- CI: validation run #444 (16 steps), APK run #23 and lint run #24 all succeeded. The APK artifact was inspected (27,198,061 B) and ships the 0.01° geometry with tolerance 0.01 recorded in `index.json`.
+- Not verified: Android frame time, touch feel and border appearance at 8x. That run needs the physical device and is the remaining gate.
