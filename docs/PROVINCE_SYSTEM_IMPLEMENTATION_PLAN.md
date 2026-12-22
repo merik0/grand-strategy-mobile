@@ -17,7 +17,14 @@ Date: 2026-12-22.
 | P8 Android validation | pending | APK build dispatched; FPS/memory must be measured on the phone |
 | P9 scale to 177 countries | blocked | waiting for the user's phone test of the prototype |
 
-Measured on the development machine (Godot 4.4.1 headless): index load 1.1 ms, Turkey load+bake 21.6 ms, Netherlands 3.4 ms, Switzerland 5.2 ms, static memory +1.6 MB for 122 provinces, province draw call 0.74 ms/frame for 81 provinces. Targets were 150 ms load, 100 ms first draw, 8 MB per country.
+Measured on the development machine (Godot 4.4.1 headless), after the 0.01 deg re-import: index load 1.1 ms, Turkey load+bake 31.9 ms, Netherlands 5.3 ms, Switzerland 7.8 ms, static memory +2.0 MB for 122 provinces, province draw 1.60 / 1.40 / 1.39 / 1.02 ms per frame at 1x / 2x / 4x / 8x. Targets are 150 ms load, 100 ms first draw, 8 MB per country.
+
+### Zoom depth (approved 2026-12-22)
+
+- Province view may zoom to **8.0x**. The country map keeps the existing **4.0x** ceiling and the 0.65 minimum, so nothing about the world map changes.
+- `_zoom_ceiling(requested)` in `main.gd` returns 8.0 only at or above `PROVINCE_ZOOM_THRESHOLD` and only when province data is loaded; otherwise 4.0.
+- Panning is clamped to the world once the world is larger than the viewport, so the camera cannot be lost at deep zoom. Where the world still fits, panning stays free, exactly as in the phone-tested builds.
+- Because the deepest zoom doubled, the province tolerance was halved to 0.01 deg: the worst border now deviates 0.58 px from the unsimplified source at 8x (was 1.77 px). Shared borders remain edge-matched through `coverage_simplify`.
 Scope guard: this plan implements only what `GAME_FEATURES.md` already lists (countries, provinces and ownership; province selection; province-level ownership change). It adds no new gameplay feature, no paid asset, and no third-party runtime dependency.
 
 ## 1. Goal of this phase

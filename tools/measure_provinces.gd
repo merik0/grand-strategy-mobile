@@ -12,6 +12,10 @@ const ProvinceData = preload("res://scripts/province_data.gd")
 const ProvinceLayer = preload("res://scripts/province_layer.gd")
 const COUNTRIES := ["TUR", "NLD", "CHE"]
 const MEASURED_FRAMES := 60
+const ZOOM_LEVELS := [1.0, 2.0, 4.0, 8.0]
+const VIEWPORT := Vector2(1280.0, 720.0)
+## Longitude/latitude the sweep keeps centred (Turkey).
+const FOCUS := Vector2(35.0, 39.0)
 
 
 func _initialize() -> void:
@@ -44,18 +48,6 @@ func _measure() -> void:
 
     var memory_after := float(Performance.get_monitor(Performance.MEMORY_STATIC)) / 1048576.0
 
-    var canvas := ProbeCanvas.new()
-    canvas.layer = layer
-    root.add_child(canvas)
-
-    var draw_started := 0
-    for frame in range(MEASURED_FRAMES + 5):
-        if frame == 5:
-            draw_started = Time.get_ticks_usec()
-        canvas.queue_redraw()
-        await process_frame
-    var draw_ms := float(Time.get_ticks_usec() - draw_started) / 1000.0 / float(MEASURED_FRAMES)
-
     print("province index load: %.2f ms" % index_ms)
     for iso3 in COUNTRIES:
         print("load+bake %s: %.2f ms (%d provinces, %d triangles)" % [
@@ -64,10 +56,27 @@ func _measure() -> void:
     print("static memory: %.1f MB -> %.1f MB (+%.1f MB for %d provinces)" % [
         memory_before, memory_after, memory_after - memory_before, data.province_records.size()
     ])
-    print("frame loop: %.3f ms/frame (headless, %.0f provinces drawn/frame)" % [draw_ms, canvas.drawn])
-    print("province draw call only: %.3f ms/frame (%.0f provinces)" % [
-        canvas.draw_ms / float(maxi(canvas.frames, 1)), canvas.drawn
-    ])
+
+    # Zoom sweep: the same measurement at every zoom the game allows, so a
+    # deeper zoom cannot hide a per-frame cost increase.
+    var canvas := ProbeCanvas.new()
+    canvas.layer = layer
+    root.add_child(canvas)
+    for zoom in ZOOM_LEVELS:
+        canvas.zoom = zoom
+        canvas.draw_ms = 0.0
+        canvas.frames = 0
+        canvas.drawn = 0.0
+        canvas.queue_redraw()
+        await process_frame
+        for frame in range(MEASURED_FRAMES):
+            canvas.queue_redraw()
+            await process_frame
+        var average := canvas.draw_ms / float(maxi(canvas.frames, 1))
+        var span := VIEWPORT.x / canvas.last_scale if canvas.last_scale > 0.0 else 0.0
+        print("zoom %.1f: %.3f ms/frame draw, %.0f provinces drawn, %.0f deg across the screen" % [
+            zoom, average, canvas.drawn, span
+        ])
     canvas.queue_free()
     quit()
 
@@ -76,16 +85,20 @@ class ProbeCanvas:
     extends Node2D
 
     var layer
+    var zoom := 1.0
     var drawn := 0.0
     var draw_ms := 0.0
     var frames := 0
+    var last_scale := 0.0
 
     func _draw() -> void:
-        # Centre the map on the prototype countries so the draw cost is measured
-        # with provinces actually visible.
+        # Same scale and centring formula as scripts/main.gd.
+        var map_scale := minf(VIEWPORT.x / 360.0, VIEWPORT.y / 180.0) * 0.92 * zoom
+        var map_center := VIEWPORT * 0.5 + Vector2(-FOCUS.x * map_scale, FOCUS.y * map_scale)
+        last_scale = map_scale
         var started := Time.get_ticks_usec()
         drawn = float(layer.draw_visible(
-            self, 20.0, Vector2(-520.0, 1140.0), Rect2(Vector2.ZERO, Vector2(1280.0, 720.0)), "", Callable(_fill), 1.2
+            self, map_scale, map_center, Rect2(Vector2.ZERO, VIEWPORT), "", Callable(_fill), 1.2
         ))
         draw_ms += float(Time.get_ticks_usec() - started) / 1000.0
         frames += 1

@@ -1134,3 +1134,17 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Android debug APK run #22 succeeded. The artifact was downloaded and inspected: it contains `assets/data/provinces/index.json` (58,897 B), `TUR.geojson` (110,483 B), `NLD.geojson` (15,843 B), `CHE.geojson` (24,083 B) and `assets/data/world_countries.geojson`, and still contains **no** `data/review` entry. APK size 27,169,210 B.
 - The packaging check was necessary: the export preset previously included only `*.geojson`, so the province index (`.json`) would have been missing from the APK even though every test passed on desktop.
 - APK #22 is ready for the user's phone test (P8). It has not been installed yet, so APK #20 remains the last user-tested build.
+
+## 2026-12-22 — Province zoom depth 8.0x, camera bounds, finer borders
+- User decision: raise the maximum zoom only in province view; keep the world map's current limit.
+- `scripts/main.gd`: named zoom limits (`MIN_ZOOM` 0.65, `MAX_ZOOM` 4.0, `PROVINCE_MAX_ZOOM` 8.0) and `_zoom_ceiling(requested)`. Below the province threshold the ceiling is 4.0 (unchanged); at or above it, and only with province data loaded, it is 8.0. A build where province data fails to load still stops at 4.0.
+- Camera bounds: `_camera_limit` / `_clamp_camera_offset` / `_clamp_camera_to_world` / `_pan_by`. The world may not be panned off screen on an axis where it is larger than the viewport; where it fits, panning stays free exactly as in APK #20. The clamp re-runs after zoom-out and at the start of `_draw`, so a rotation cannot strand the camera.
+- Geometry: re-imported the three prototype countries at 0.01 deg (was 0.02 deg) because the deepest zoom doubled. Worst deviation from the unsimplified source drops from 1.77 px to 0.58 px at 8x; median 0.33 px to 0.14 px. Data grows from 6,879 to 10,213 positions (215 KB), Turkey load+bake 21.6 to 31.9 ms, memory +1.6 to +2.0 MB. `coverage_simplify` still keeps shared borders edge-matched, and `tools/validate_provinces.py` still passes 3,589 checks.
+- Measurement tool: `tools/measure_provinces.gd` now sweeps 1x/2x/4x/8x. Headless draw cost 1.60 / 1.40 / 1.39 / 1.02 ms per frame; provinces drawn 122 / 119 / 119 / 81. Deeper zoom is not more expensive because culling removes the countries that left the screen.
+- Tests: 16/16 SceneTree tests pass, including the new `tests/test_province_zoom_depth.gd`. CI validation gained a step for it.
+- Still unverified: Android frame time, touch feel and visual quality at 8x. That is the user's phone test.
+
+## 2026-12-22 — Zoom depth CI and APK verified
+- Validation run #444 (16 test steps), Android debug APK run #23 and lint run #24 all succeeded on `feat/province-zoom-depth`.
+- The APK artifact was downloaded and inspected (27,198,061 B): `assets/data/provinces/index.json` records tolerance 0.01 and 122 provinces, `TUR.geojson` is 153,620 B, `NLD.geojson` 24,717 B, `CHE.geojson` 36,926 B, `world_countries.geojson` is present, and there is no `data/review` entry. The finer geometry is what ships, not the previous 0.02° files.
+- Device measurement is still open: the Galaxy S9+ / Android 10 run cannot be executed from this environment. The diagnostics overlay now prints `Zoom: current / ceiling`, so the owner can read FPS at country zoom, while panning, at 4x and at 8x in one pass.

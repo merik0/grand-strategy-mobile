@@ -9,6 +9,11 @@ const PROVINCE_DATA = preload("res://scripts/province_data.gd")
 const PROVINCE_LAYER = preload("res://scripts/province_layer.gd")
 const GAME_STATE = preload("res://scripts/game_state.gd")
 const PROVINCE_ZOOM_THRESHOLD := 2.0
+const MIN_ZOOM := 0.65
+## Country map limit: unchanged from the phone-tested builds.
+const MAX_ZOOM := 4.0
+## The province layer is allowed to go deeper so province borders can be read.
+const PROVINCE_MAX_ZOOM := 8.0
 const STATUS_MESSAGE_MS := 3000
 const MAP_FILL: Color = UI_THEME.MAP_FILL
 const MAP_SELECTED: Color = UI_THEME.MAP_SELECTED
@@ -149,13 +154,14 @@ func _update_performance_overlay() -> void:
     var object_count := int(Performance.get_monitor(Performance.OBJECT_COUNT))
     var prepared: int = 0 if province_layer == null else province_layer.prepared_countries().size()
     performance_overlay.text = (
-        "FPS: %d\nGodot bellek: %.1f MB\nNesneler: %d\nÜlkeler: %d | Zoom: %.2f\nİl ülkesi: %d | İl: %d"
+        "FPS: %d\nGodot bellek: %.1f MB\nNesneler: %d\nÜlkeler: %d | Zoom: %.2f / %.1f\nİl ülkesi: %d | İl: %d"
         % [
             Engine.get_frames_per_second(),
             godot_memory_mb,
             object_count,
             countries.size(),
             zoom_level,
+            _zoom_ceiling(zoom_level),
             prepared,
             0 if province_data == null else province_data.province_records.size(),
         ]
@@ -432,6 +438,8 @@ func _ensure_border_variants(map_scale: float) -> void:
 
 func _draw() -> void:
     var viewport := get_viewport_rect().size
+    # A rotation or a zoom-out can leave the stored offset outside the world.
+    _clamp_camera_to_world()
     draw_rect(Rect2(Vector2.ZERO, viewport), MAP_BACKGROUND, true)
 
     var map_scale := _map_scale()
@@ -603,11 +611,10 @@ func _input(event: InputEvent) -> void:
             elif not multi_touch_gesture:
                 # Once a gesture has involved multiple fingers, do not turn
                 # the remaining finger into a one-finger pan after pinch release.
-                camera_offset += event.relative
+                _pan_by(event.relative)
                 var start: Vector2 = touch_start_positions.get(drag_index, event.position)
                 if event.position.distance_to(start) > TAP_MOVE_THRESHOLD * _ui_scale():
                     touch_moved = true
-                queue_redraw()
 
     elif event is InputEventMouseButton:
         if event.button_index == MOUSE_BUTTON_LEFT:
@@ -631,8 +638,7 @@ func _input(event: InputEvent) -> void:
             _set_zoom(zoom_level / 1.12)
 
     elif event is InputEventMouseMotion and mouse_dragging:
-        camera_offset += event.relative
-        queue_redraw()
+        _pan_by(event.relative)
 
 func _current_pinch_distance() -> float:
     if active_touches.size() < 2:
@@ -794,8 +800,44 @@ func _select_country_at(screen_position: Vector2) -> void:
     status_message = ""
     queue_redraw()
 
+func _zoom_ceiling(requested: float) -> float:
+    """Deepest allowed zoom for a requested level.
+
+    Below the province threshold the country map keeps its existing 4.0 limit.
+    Only a view that is already at province depth may go to PROVINCE_MAX_ZOOM,
+    and only when province data is actually available to draw.
+    """
+    if province_layer != null and requested >= PROVINCE_ZOOM_THRESHOLD:
+        return PROVINCE_MAX_ZOOM
+    return MAX_ZOOM
+
+
+func _camera_limit(half_extent: float, viewport_extent: float) -> float:
+    var extent_limit := half_extent - viewport_extent * 0.5
+    # When the world is smaller than the viewport on this axis it cannot be
+    # panned out of view, so keep the existing free panning behaviour.
+    return INF if extent_limit <= 0.0 else extent_limit
+
+
+func _clamp_camera_offset(offset: Vector2, map_scale: float, viewport: Vector2) -> Vector2:
+    var limit_x := _camera_limit(180.0 * map_scale, viewport.x)
+    var limit_y := _camera_limit(90.0 * map_scale, viewport.y)
+    return Vector2(clampf(offset.x, -limit_x, limit_x), clampf(offset.y, -limit_y, limit_y))
+
+
+func _clamp_camera_to_world() -> void:
+    camera_offset = _clamp_camera_offset(camera_offset, _map_scale(), get_viewport_rect().size)
+
+
+func _pan_by(delta: Vector2) -> void:
+    camera_offset = _clamp_camera_offset(camera_offset + delta, _map_scale(), get_viewport_rect().size)
+    queue_redraw()
+
+
 func _set_zoom(value: float) -> void:
-    zoom_level = clampf(value, 0.65, 4.0)
+    zoom_level = clampf(value, MIN_ZOOM, _zoom_ceiling(value))
+    # Zooming out shrinks the world, so an old pan offset may now point past it.
+    _clamp_camera_to_world()
     if _province_zoom_active():
         # Bake before the next frame so the first province frame has no gap.
         _prepare_visible_provinces(get_viewport_rect().size, _map_scale())
