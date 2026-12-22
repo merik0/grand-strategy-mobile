@@ -53,6 +53,9 @@ jobs:
       - name: Test cached projected map geometry
         timeout-minutes: 2
         run: bash tools/run_godot_test.sh res://tests/test_map_geometry_cache.gd
+      - name: Test world map geometry validity
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_world_geometry_validity.gd
       - name: Validate landscape display and touch input settings
         run: |
           python3 - <<'PY'
@@ -73,6 +76,15 @@ jobs:
           PY
       - name: Validate country map data schema
         run: python3 tools/validate_world_data.py
+      - name: Validate Android export packaging filters
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          config = Path("export_presets.cfg").read_text(encoding="utf-8")
+          assert 'include_filter="*.geojson"' in config, "runtime GeoJSON include filter is missing"
+          assert 'exclude_filter="data/review/*"' in config, "review-only data must stay out of exports"
+          print("OK: exports include runtime GeoJSON and exclude review-only data")
+          PY
       - name: Validate JSON data
         run: |
           python3 - <<'PY'
