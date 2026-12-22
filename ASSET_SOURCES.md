@@ -120,3 +120,12 @@ No external art, portrait, font, or sound asset has been integrated yet.
 - Result: `data/world_countries.geojson` 128,258 -> 138,159 characters; 4,729 -> 5,152 coordinate positions; 177 features, all ISO3 identifiers, names, continents and every other ring unchanged.
 - Offline analysis tools used for validation and planning only — **not shipped with the game and not runtime dependencies**: shapely 2.2.0 (BSD-3-Clause) with GEOS 3.13 (LGPL-2.1). mapshaper remains the separate MPL-2.0 simplification candidate.
 - Not yet integrated, recorded for future work: Natural Earth 1:50m Admin-0 tiny countries (`geojson/ne_50m_admin_0_tiny_countries.geojson`, same pinned commit) is the proposed marker source for the 16 roster countries without 1:110m polygons. See `docs/MICROSTATE_MARKER_SOLUTION.md`.
+
+## Integrated province data — 2026-12-22
+- Source: Natural Earth 1:10m Admin-1 States/Provinces, pinned `nvkelso/natural-earth-vector` commit `ca96624a56bd078437bca8184e78163e5039ad19`, file `geojson/ne_10m_admin_1_states_provinces.geojson`. Natural Earth public domain (terms: https://www.naturalearthdata.com/about/terms-of-use/).
+- Source file SHA-256: `22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5` (4,596 features, 40,726,851 bytes). Turkish country names come from the same pinned repository, `geojson/ne_110m_admin_0_countries.geojson`, SHA-256 `6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f`.
+- Tool: `tools/import_provinces.py` (project code). Simplification is `shapely.ops.coverage_simplify` at 0.02°, so shared borders are simplified once and stay edge-matched. shapely 2.2.0 / GEOS 3.13 is used **offline only** and is not a game dependency.
+- Output (3-country prototype): `data/provinces/index.json` (58,897 B) plus `TUR.geojson` (110,483 B, 81 provinces), `NLD.geojson` (15,843 B, 15 provinces), `CHE.geojson` (24,083 B, 26 provinces). 122 provinces, 6,879 coordinate positions, 277 adjacent pairs.
+- Validation: `tools/validate_provinces.py` (3,589 checks: identifiers, rings, validity, coverage with no overlaps or gaps, adjacency symmetry and shared-edge backing, provenance) plus the Godot tests `tests/test_province_data.gd` and `tests/test_province_layer.gd`.
+- Attribution is not required for public-domain data; provenance is recorded in `index.json` and here.
+- Not yet imported: the remaining 174 roster countries, and the 74 Admin-1 parent codes that have no approved mapping (see `data/review/admin1_unmatched_parent_candidates.csv`).

@@ -1,0 +1,2303 @@
+{
+  "countries": {
+    "CHE": {
+      "display_name": "İsviçre",
+      "file": "CHE.geojson",
+      "province_count": 26,
+      "source_name": "Switzerland"
+    },
+    "NLD": {
+      "display_name": "Hollanda",
+      "file": "NLD.geojson",
+      "province_count": 15,
+      "source_name": "Netherlands"
+    },
+    "TUR": {
+      "display_name": "Türkiye",
+      "file": "TUR.geojson",
+      "province_count": 81,
+      "source_name": "Turkey"
+    }
+  },
+  "provinces": {
+    "prv:cty:CHE:0001": {
+      "aliases": {
+        "adm1_code": "CHE-159",
+        "iso_3166_2": "CH-GE",
+        "name_alt": "Cenevre|Genebra|Geneve|Geneva|Genevra|Genf|Ginebra|Ginevra",
+        "name_en": "Geneva",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Cenevre",
+      "neighbours": [
+        "prv:cty:CHE:0020"
+      ],
+      "source_name": "Genève"
+    },
+    "prv:cty:CHE:0002": {
+      "aliases": {
+        "adm1_code": "CHE-160",
+        "iso_3166_2": "CH-JU",
+        "name_alt": "Giura",
+        "name_en": "Jura",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Jura",
+      "neighbours": [
+        "prv:cty:CHE:0003",
+        "prv:cty:CHE:0021",
+        "prv:cty:CHE:0022",
+        "prv:cty:CHE:0024"
+      ],
+      "source_name": "Jura"
+    },
+    "prv:cty:CHE:0003": {
+      "aliases": {
+        "adm1_code": "CHE-161",
+        "iso_3166_2": "CH-NE",
+        "name_alt": "Neuenburg",
+        "name_en": "Neuchâtel",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Neuchâtel",
+      "neighbours": [
+        "prv:cty:CHE:0002",
+        "prv:cty:CHE:0019",
+        "prv:cty:CHE:0020",
+        "prv:cty:CHE:0022"
+      ],
+      "source_name": "Neuchâtel"
+    },
+    "prv:cty:CHE:0004": {
+      "aliases": {
+        "adm1_code": "CHE-162",
+        "iso_3166_2": "CH-AG",
+        "name_alt": "Argovia|Arg¢via|Argovie",
+        "name_en": "Aargau",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Aargau",
+      "neighbours": [
+        "prv:cty:CHE:0005",
+        "prv:cty:CHE:0017",
+        "prv:cty:CHE:0018",
+        "prv:cty:CHE:0021",
+        "prv:cty:CHE:0022",
+        "prv:cty:CHE:0024"
+      ],
+      "source_name": "Aargau"
+    },
+    "prv:cty:CHE:0005": {
+      "aliases": {
+        "adm1_code": "CHE-163",
+        "iso_3166_2": "CH-LU",
+        "name_alt": "Lucerna|Luzern",
+        "name_en": "Lucerne",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Luzern",
+      "neighbours": [
+        "prv:cty:CHE:0004",
+        "prv:cty:CHE:0006",
+        "prv:cty:CHE:0014",
+        "prv:cty:CHE:0018",
+        "prv:cty:CHE:0022",
+        "prv:cty:CHE:0025"
+      ],
+      "source_name": "Lucerne"
+    },
+    "prv:cty:CHE:0006": {
+      "aliases": {
+        "adm1_code": "CHE-164",
+        "iso_3166_2": "CH-NW",
+        "name_alt": "Nidvaldo|Nidwald|Unterwalden-le-Bas|Nidwaldo",
+        "name_en": "Nidwalden",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Nidwalden",
+      "neighbours": [
+        "prv:cty:CHE:0005",
+        "prv:cty:CHE:0014",
+        "prv:cty:CHE:0016",
+        "prv:cty:CHE:0022",
+        "prv:cty:CHE:0025"
+      ],
+      "source_name": "Nidwalden"
+    },
+    "prv:cty:CHE:0007": {
+      "aliases": {
+        "adm1_code": "CHE-165",
+        "iso_3166_2": "CH-VS",
+        "name_alt": "Vallais|Vallese|Wallis",
+        "name_en": "Valais",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Valais",
+      "neighbours": [
+        "prv:cty:CHE:0010",
+        "prv:cty:CHE:0016",
+        "prv:cty:CHE:0020",
+        "prv:cty:CHE:0022"
+      ],
+      "source_name": "Valais"
+    },
+    "prv:cty:CHE:0008": {
+      "aliases": {
+        "adm1_code": "CHE-166",
+        "iso_3166_2": "CH-AR",
+        "name_alt": "Appenzell Ausser-Rhoden|Appenzell Outer Rhodes|Appenzell dadens|Appenzell Rhodes Extérieures|Appenzello Esterno",
+        "name_en": "Appenzell Ausserrhoden",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Appenzell Ausserrhoden",
+      "neighbours": [
+        "prv:cty:CHE:0009",
+        "prv:cty:CHE:0026"
+      ],
+      "source_name": "Appenzell Ausserrhoden"
+    },
+    "prv:cty:CHE:0009": {
+      "aliases": {
+        "adm1_code": "CHE-167",
+        "iso_3166_2": "CH-SG",
+        "name_alt": "Saint-Gall|San Gallo|Son Gagl",
+        "name_en": "St. Gallen",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "St. Gallen",
+      "neighbours": [
+        "prv:cty:CHE:0008",
+        "prv:cty:CHE:0011",
+        "prv:cty:CHE:0012",
+        "prv:cty:CHE:0014",
+        "prv:cty:CHE:0015",
+        "prv:cty:CHE:0017",
+        "prv:cty:CHE:0026"
+      ],
+      "source_name": "Sankt Gallen"
+    },
+    "prv:cty:CHE:0010": {
+      "aliases": {
+        "adm1_code": "CHE-168",
+        "iso_3166_2": "CH-TI",
+        "name_alt": "Tesino|Tessin",
+        "name_en": "Ticino",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Ticino",
+      "neighbours": [
+        "prv:cty:CHE:0007",
+        "prv:cty:CHE:0012",
+        "prv:cty:CHE:0016"
+      ],
+      "source_name": "Ticino"
+    },
+    "prv:cty:CHE:0011": {
+      "aliases": {
+        "adm1_code": "CHE-169",
+        "iso_3166_2": "CH-GL",
+        "name_alt": "Glaris|Glarona|Glaruna",
+        "name_en": "Glarus",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Glarus",
+      "neighbours": [
+        "prv:cty:CHE:0009",
+        "prv:cty:CHE:0012",
+        "prv:cty:CHE:0014",
+        "prv:cty:CHE:0016"
+      ],
+      "source_name": "Glarus"
+    },
+    "prv:cty:CHE:0012": {
+      "aliases": {
+        "adm1_code": "CHE-170",
+        "iso_3166_2": "CH-GR",
+        "name_alt": "Graubünden|Grigioni|Grischun|Grisons",
+        "name_en": "Grisons",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Graubünden",
+      "neighbours": [
+        "prv:cty:CHE:0009",
+        "prv:cty:CHE:0010",
+        "prv:cty:CHE:0011",
+        "prv:cty:CHE:0016"
+      ],
+      "source_name": "Graubünden"
+    },
+    "prv:cty:CHE:0013": {
+      "aliases": {
+        "adm1_code": "CHE-171",
+        "iso_3166_2": "CH-SH",
+        "name_alt": "Schaffhouse|Schaffusa|Sciaffusa",
+        "name_en": "Schaffhausen",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Schaffhausen",
+      "neighbours": [
+        "prv:cty:CHE:0015",
+        "prv:cty:CHE:0017"
+      ],
+      "source_name": "Schaffhausen"
+    },
+    "prv:cty:CHE:0014": {
+      "aliases": {
+        "adm1_code": "CHE-173",
+        "iso_3166_2": "CH-SZ",
+        "name_alt": "",
+        "name_en": "Schwyz",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Schwyz",
+      "neighbours": [
+        "prv:cty:CHE:0005",
+        "prv:cty:CHE:0006",
+        "prv:cty:CHE:0009",
+        "prv:cty:CHE:0011",
+        "prv:cty:CHE:0016",
+        "prv:cty:CHE:0017",
+        "prv:cty:CHE:0018"
+      ],
+      "source_name": "Schwyz"
+    },
+    "prv:cty:CHE:0015": {
+      "aliases": {
+        "adm1_code": "CHE-174",
+        "iso_3166_2": "CH-TG",
+        "name_alt": "Thurgovie|Turgovia|Turg¢via",
+        "name_en": "Thurgau",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Thurgau",
+      "neighbours": [
+        "prv:cty:CHE:0009",
+        "prv:cty:CHE:0013",
+        "prv:cty:CHE:0017"
+      ],
+      "source_name": "Thurgau"
+    },
+    "prv:cty:CHE:0016": {
+      "aliases": {
+        "adm1_code": "CHE-175",
+        "iso_3166_2": "CH-UR",
+        "name_alt": "",
+        "name_en": "Uri",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Uri",
+      "neighbours": [
+        "prv:cty:CHE:0006",
+        "prv:cty:CHE:0007",
+        "prv:cty:CHE:0010",
+        "prv:cty:CHE:0011",
+        "prv:cty:CHE:0012",
+        "prv:cty:CHE:0014",
+        "prv:cty:CHE:0022",
+        "prv:cty:CHE:0025"
+      ],
+      "source_name": "Uri"
+    },
+    "prv:cty:CHE:0017": {
+      "aliases": {
+        "adm1_code": "CHE-176",
+        "iso_3166_2": "CH-ZH",
+        "name_alt": "Turitg|Zurigo|Zürih|Zurique",
+        "name_en": "Zürich",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Zürih",
+      "neighbours": [
+        "prv:cty:CHE:0004",
+        "prv:cty:CHE:0009",
+        "prv:cty:CHE:0013",
+        "prv:cty:CHE:0014",
+        "prv:cty:CHE:0015",
+        "prv:cty:CHE:0018"
+      ],
+      "source_name": "Zürich"
+    },
+    "prv:cty:CHE:0018": {
+      "aliases": {
+        "adm1_code": "CHE-177",
+        "iso_3166_2": "CH-ZG",
+        "name_alt": "Zoug|Zugo",
+        "name_en": "Zug",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Zug",
+      "neighbours": [
+        "prv:cty:CHE:0004",
+        "prv:cty:CHE:0005",
+        "prv:cty:CHE:0014",
+        "prv:cty:CHE:0017"
+      ],
+      "source_name": "Zug"
+    },
+    "prv:cty:CHE:0019": {
+      "aliases": {
+        "adm1_code": "CHE-3421",
+        "iso_3166_2": "CH-FR",
+        "name_alt": "Freiburg|Friburg|Friburgo",
+        "name_en": "Fribourg",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Fribourg Kantonu",
+      "neighbours": [
+        "prv:cty:CHE:0003",
+        "prv:cty:CHE:0020",
+        "prv:cty:CHE:0022"
+      ],
+      "source_name": "Fribourg"
+    },
+    "prv:cty:CHE:0020": {
+      "aliases": {
+        "adm1_code": "CHE-3422",
+        "iso_3166_2": "CH-VD",
+        "name_alt": "Vad|Waadt|Waadtland",
+        "name_en": "Vaud",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Vaud",
+      "neighbours": [
+        "prv:cty:CHE:0001",
+        "prv:cty:CHE:0003",
+        "prv:cty:CHE:0007",
+        "prv:cty:CHE:0019",
+        "prv:cty:CHE:0022"
+      ],
+      "source_name": "Vaud"
+    },
+    "prv:cty:CHE:0021": {
+      "aliases": {
+        "adm1_code": "CHE-3423",
+        "iso_3166_2": "CH-BL",
+        "name_alt": "",
+        "name_en": "Basel-Landschaft",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Basel-Landschaft",
+      "neighbours": [
+        "prv:cty:CHE:0002",
+        "prv:cty:CHE:0004",
+        "prv:cty:CHE:0023",
+        "prv:cty:CHE:0024"
+      ],
+      "source_name": "Basel-Landschaft"
+    },
+    "prv:cty:CHE:0022": {
+      "aliases": {
+        "adm1_code": "CHE-3424",
+        "iso_3166_2": "CH-BE",
+        "name_alt": "Berna|Berne",
+        "name_en": "Bern",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Bern",
+      "neighbours": [
+        "prv:cty:CHE:0002",
+        "prv:cty:CHE:0003",
+        "prv:cty:CHE:0004",
+        "prv:cty:CHE:0005",
+        "prv:cty:CHE:0006",
+        "prv:cty:CHE:0007",
+        "prv:cty:CHE:0016",
+        "prv:cty:CHE:0019",
+        "prv:cty:CHE:0020",
+        "prv:cty:CHE:0024",
+        "prv:cty:CHE:0025"
+      ],
+      "source_name": "Bern"
+    },
+    "prv:cty:CHE:0023": {
+      "aliases": {
+        "adm1_code": "CHE-3425",
+        "iso_3166_2": "CH-BS",
+        "name_alt": "Bâle-Ville|Basel-City|Basel-Town|Basilea-Citad|Basilea Ciudad|Basilea città|Basiléia cidade",
+        "name_en": "Basel-Stadt",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Basel-Stadt",
+      "neighbours": [
+        "prv:cty:CHE:0021"
+      ],
+      "source_name": "Basel-Stadt"
+    },
+    "prv:cty:CHE:0024": {
+      "aliases": {
+        "adm1_code": "CHE-3426",
+        "iso_3166_2": "CH-SO",
+        "name_alt": "Solothurn",
+        "name_en": "Solothurn",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Solothurn",
+      "neighbours": [
+        "prv:cty:CHE:0002",
+        "prv:cty:CHE:0004",
+        "prv:cty:CHE:0021",
+        "prv:cty:CHE:0022"
+      ],
+      "source_name": "Solothurn"
+    },
+    "prv:cty:CHE:0025": {
+      "aliases": {
+        "adm1_code": "CHE-3427",
+        "iso_3166_2": "CH-OW",
+        "name_alt": "Obvaldo|Obwald|Unterwalden-le-Haut|Obwaldo|Sursilvania",
+        "name_en": "Obwalden",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Obwalden",
+      "neighbours": [
+        "prv:cty:CHE:0005",
+        "prv:cty:CHE:0006",
+        "prv:cty:CHE:0016",
+        "prv:cty:CHE:0022"
+      ],
+      "source_name": "Obwalden"
+    },
+    "prv:cty:CHE:0026": {
+      "aliases": {
+        "adm1_code": "CHE-3473",
+        "iso_3166_2": "CH-AI",
+        "name_alt": "Appenzell Inner-Rhoden|Appenzell Inner Rhodes|Appenzell dador|Appenzell Rhodes Intérieures|Appenzello Interno",
+        "name_en": "Appenzell Innerrhoden",
+        "name_local": ""
+      },
+      "country_id": "cty:CHE",
+      "display_name": "Appenzell Innerrhoden",
+      "neighbours": [
+        "prv:cty:CHE:0008",
+        "prv:cty:CHE:0009"
+      ],
+      "source_name": "Appenzell Innerrhoden"
+    },
+    "prv:cty:NLD:0001": {
+      "aliases": {
+        "adm1_code": "NLD-3483",
+        "iso_3166_2": "NL-NB",
+        "name_alt": "Brabante del Norte|Brabante do Norte|Brabante settentrionale|Brabant-septentrional|Nord-Brabant|Nort",
+        "name_en": "North Brabant",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Kuzey Brabant",
+      "neighbours": [
+        "prv:cty:NLD:0003",
+        "prv:cty:NLD:0010",
+        "prv:cty:NLD:0012",
+        "prv:cty:NLD:0015"
+      ],
+      "source_name": "Noord-Brabant"
+    },
+    "prv:cty:NLD:0002": {
+      "aliases": {
+        "adm1_code": "NLD-3484",
+        "iso_3166_2": "NL-UT",
+        "name_alt": "",
+        "name_en": "Utrecht",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Utrecht",
+      "neighbours": [
+        "prv:cty:NLD:0003",
+        "prv:cty:NLD:0004",
+        "prv:cty:NLD:0010",
+        "prv:cty:NLD:0014"
+      ],
+      "source_name": "Utrecht"
+    },
+    "prv:cty:NLD:0003": {
+      "aliases": {
+        "adm1_code": "NLD-3485",
+        "iso_3166_2": "NL-ZH",
+        "name_alt": "Hollande-méridionale|South Holland",
+        "name_en": "South Holland",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Güney Hollanda",
+      "neighbours": [
+        "prv:cty:NLD:0001",
+        "prv:cty:NLD:0002",
+        "prv:cty:NLD:0004",
+        "prv:cty:NLD:0010",
+        "prv:cty:NLD:0015"
+      ],
+      "source_name": "Zuid-Holland"
+    },
+    "prv:cty:NLD:0004": {
+      "aliases": {
+        "adm1_code": "NLD-3486",
+        "iso_3166_2": "NL-NH",
+        "name_alt": "Holanda do Norte|Hollande-septentrionale|North Holland",
+        "name_en": "North Holland",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Kuzey Hollanda",
+      "neighbours": [
+        "prv:cty:NLD:0002",
+        "prv:cty:NLD:0003",
+        "prv:cty:NLD:0009",
+        "prv:cty:NLD:0014"
+      ],
+      "source_name": "Noord-Holland"
+    },
+    "prv:cty:NLD:0005": {
+      "aliases": {
+        "adm1_code": "NLD-5147",
+        "iso_3166_2": "NL-BQ2",
+        "name_alt": "",
+        "name_en": "Saba",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Saba",
+      "neighbours": [],
+      "source_name": "Saba"
+    },
+    "prv:cty:NLD:0006": {
+      "aliases": {
+        "adm1_code": "NLD-5148",
+        "iso_3166_2": "NL-BQ3",
+        "name_alt": "",
+        "name_en": "Sint Eustatius",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Sint Eustatius",
+      "neighbours": [],
+      "source_name": "St. Eustatius"
+    },
+    "prv:cty:NLD:0007": {
+      "aliases": {
+        "adm1_code": "NLD-5149",
+        "iso_3166_2": "NL-BQ1",
+        "name_alt": "",
+        "name_en": "Bonaire",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Bonaire",
+      "neighbours": [],
+      "source_name": "Bonaire"
+    },
+    "prv:cty:NLD:0008": {
+      "aliases": {
+        "adm1_code": "NLD-894",
+        "iso_3166_2": "NL-DR",
+        "name_alt": "",
+        "name_en": "Drenthe",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Drenthe",
+      "neighbours": [
+        "prv:cty:NLD:0009",
+        "prv:cty:NLD:0011",
+        "prv:cty:NLD:0013"
+      ],
+      "source_name": "Drenthe"
+    },
+    "prv:cty:NLD:0009": {
+      "aliases": {
+        "adm1_code": "NLD-895",
+        "iso_3166_2": "NL-FR",
+        "name_alt": "Frise|Frisia|Frísia",
+        "name_en": "Friesland",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Frizya",
+      "neighbours": [
+        "prv:cty:NLD:0004",
+        "prv:cty:NLD:0008",
+        "prv:cty:NLD:0011",
+        "prv:cty:NLD:0013",
+        "prv:cty:NLD:0014"
+      ],
+      "source_name": "Friesland"
+    },
+    "prv:cty:NLD:0010": {
+      "aliases": {
+        "adm1_code": "NLD-896",
+        "iso_3166_2": "NL-GE",
+        "name_alt": "Geldern|Gheldria|Guelders|Gueldre",
+        "name_en": "Gelderland",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Gelderland",
+      "neighbours": [
+        "prv:cty:NLD:0001",
+        "prv:cty:NLD:0002",
+        "prv:cty:NLD:0003",
+        "prv:cty:NLD:0012",
+        "prv:cty:NLD:0013",
+        "prv:cty:NLD:0014"
+      ],
+      "source_name": "Gelderland"
+    },
+    "prv:cty:NLD:0011": {
+      "aliases": {
+        "adm1_code": "NLD-897",
+        "iso_3166_2": "NL-GR",
+        "name_alt": "Groninga|Groningue",
+        "name_en": "Groningen",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Groningen",
+      "neighbours": [
+        "prv:cty:NLD:0008",
+        "prv:cty:NLD:0009"
+      ],
+      "source_name": "Groningen"
+    },
+    "prv:cty:NLD:0012": {
+      "aliases": {
+        "adm1_code": "NLD-898",
+        "iso_3166_2": "NL-LI",
+        "name_alt": "Limbourg|Limburgo",
+        "name_en": "Limburg",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Limburg",
+      "neighbours": [
+        "prv:cty:NLD:0001",
+        "prv:cty:NLD:0010"
+      ],
+      "source_name": "Limburg"
+    },
+    "prv:cty:NLD:0013": {
+      "aliases": {
+        "adm1_code": "NLD-899",
+        "iso_3166_2": "NL-OV",
+        "name_alt": "",
+        "name_en": "Overijssel",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Overijssel",
+      "neighbours": [
+        "prv:cty:NLD:0008",
+        "prv:cty:NLD:0009",
+        "prv:cty:NLD:0010",
+        "prv:cty:NLD:0014"
+      ],
+      "source_name": "Overijssel"
+    },
+    "prv:cty:NLD:0014": {
+      "aliases": {
+        "adm1_code": "NLD-902",
+        "iso_3166_2": "NL-FL",
+        "name_alt": "",
+        "name_en": "Flevoland",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Flevoland",
+      "neighbours": [
+        "prv:cty:NLD:0002",
+        "prv:cty:NLD:0004",
+        "prv:cty:NLD:0009",
+        "prv:cty:NLD:0010",
+        "prv:cty:NLD:0013"
+      ],
+      "source_name": "Flevoland"
+    },
+    "prv:cty:NLD:0015": {
+      "aliases": {
+        "adm1_code": "NLD-903",
+        "iso_3166_2": "NL-ZE",
+        "name_alt": "Zelanda|Zélande|Zelândia",
+        "name_en": "Zeeland",
+        "name_local": ""
+      },
+      "country_id": "cty:NLD",
+      "display_name": "Zelanda",
+      "neighbours": [
+        "prv:cty:NLD:0001",
+        "prv:cty:NLD:0003"
+      ],
+      "source_name": "Zeeland"
+    },
+    "prv:cty:TUR:0001": {
+      "aliases": {
+        "adm1_code": "TUR-2229",
+        "iso_3166_2": "TR-09",
+        "name_alt": "Aydın",
+        "name_en": "Aydın",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Aydın",
+      "neighbours": [
+        "prv:cty:TUR:0002",
+        "prv:cty:TUR:0019",
+        "prv:cty:TUR:0022",
+        "prv:cty:TUR:0023"
+      ],
+      "source_name": "Aydin"
+    },
+    "prv:cty:TUR:0002": {
+      "aliases": {
+        "adm1_code": "TUR-2230",
+        "iso_3166_2": "TR-35",
+        "name_alt": "İzmir|Esmirna|Smirne|Smyrna",
+        "name_en": "İzmir",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "İzmir",
+      "neighbours": [
+        "prv:cty:TUR:0001",
+        "prv:cty:TUR:0003",
+        "prv:cty:TUR:0022"
+      ],
+      "source_name": "Izmir"
+    },
+    "prv:cty:TUR:0003": {
+      "aliases": {
+        "adm1_code": "TUR-2238",
+        "iso_3166_2": "TR-10",
+        "name_alt": "Balıkesir|Balikisri",
+        "name_en": "Balıkesir",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Balıkesir",
+      "neighbours": [
+        "prv:cty:TUR:0002",
+        "prv:cty:TUR:0004",
+        "prv:cty:TUR:0009",
+        "prv:cty:TUR:0021",
+        "prv:cty:TUR:0022"
+      ],
+      "source_name": "Balikesir"
+    },
+    "prv:cty:TUR:0004": {
+      "aliases": {
+        "adm1_code": "TUR-2239",
+        "iso_3166_2": "TR-17",
+        "name_alt": "",
+        "name_en": "Çanakkale",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Çanakkale",
+      "neighbours": [
+        "prv:cty:TUR:0003",
+        "prv:cty:TUR:0005",
+        "prv:cty:TUR:0007"
+      ],
+      "source_name": "Çanakkale"
+    },
+    "prv:cty:TUR:0005": {
+      "aliases": {
+        "adm1_code": "TUR-2240",
+        "iso_3166_2": "TR-22",
+        "name_alt": "Adrianople|Adrianopel",
+        "name_en": "Edirne",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Edirne",
+      "neighbours": [
+        "prv:cty:TUR:0004",
+        "prv:cty:TUR:0006",
+        "prv:cty:TUR:0007"
+      ],
+      "source_name": "Edirne"
+    },
+    "prv:cty:TUR:0006": {
+      "aliases": {
+        "adm1_code": "TUR-2241",
+        "iso_3166_2": "TR-39",
+        "name_alt": "Kırklareli",
+        "name_en": "Kırklareli",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kırklareli",
+      "neighbours": [
+        "prv:cty:TUR:0005",
+        "prv:cty:TUR:0007",
+        "prv:cty:TUR:0010"
+      ],
+      "source_name": "Kirklareli"
+    },
+    "prv:cty:TUR:0007": {
+      "aliases": {
+        "adm1_code": "TUR-2242",
+        "iso_3166_2": "TR-59",
+        "name_alt": "Tekirdağ",
+        "name_en": "Tekirdağ",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Tekirdağ",
+      "neighbours": [
+        "prv:cty:TUR:0004",
+        "prv:cty:TUR:0005",
+        "prv:cty:TUR:0006",
+        "prv:cty:TUR:0010"
+      ],
+      "source_name": "Tekirdag"
+    },
+    "prv:cty:TUR:0008": {
+      "aliases": {
+        "adm1_code": "TUR-2263",
+        "iso_3166_2": "TR-11",
+        "name_alt": "",
+        "name_en": "Bilecik",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Bilecik",
+      "neighbours": [
+        "prv:cty:TUR:0009",
+        "prv:cty:TUR:0012",
+        "prv:cty:TUR:0013",
+        "prv:cty:TUR:0014",
+        "prv:cty:TUR:0021"
+      ],
+      "source_name": "Bilecik"
+    },
+    "prv:cty:TUR:0009": {
+      "aliases": {
+        "adm1_code": "TUR-2264",
+        "iso_3166_2": "TR-16",
+        "name_alt": "Burssa|Brusa|Brussa|Brousse",
+        "name_en": "Bursa",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Bursa",
+      "neighbours": [
+        "prv:cty:TUR:0003",
+        "prv:cty:TUR:0008",
+        "prv:cty:TUR:0011",
+        "prv:cty:TUR:0012",
+        "prv:cty:TUR:0021",
+        "prv:cty:TUR:0078"
+      ],
+      "source_name": "Bursa"
+    },
+    "prv:cty:TUR:0010": {
+      "aliases": {
+        "adm1_code": "TUR-2265",
+        "iso_3166_2": "TR-34",
+        "name_alt": "İstanbul|Constantinople|Estambul|Istambul|Konstantinopel|Stamboul",
+        "name_en": "Istanbul",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "İstanbul",
+      "neighbours": [
+        "prv:cty:TUR:0006",
+        "prv:cty:TUR:0007",
+        "prv:cty:TUR:0011"
+      ],
+      "source_name": "Istanbul"
+    },
+    "prv:cty:TUR:0011": {
+      "aliases": {
+        "adm1_code": "TUR-2266",
+        "iso_3166_2": "TR-41",
+        "name_alt": "İzmit",
+        "name_en": "Kocaeli",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kocaeli",
+      "neighbours": [
+        "prv:cty:TUR:0009",
+        "prv:cty:TUR:0010",
+        "prv:cty:TUR:0012",
+        "prv:cty:TUR:0078"
+      ],
+      "source_name": "Kocaeli"
+    },
+    "prv:cty:TUR:0012": {
+      "aliases": {
+        "adm1_code": "TUR-2267",
+        "iso_3166_2": "TR-54",
+        "name_alt": "",
+        "name_en": "Sakarya",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Sakarya",
+      "neighbours": [
+        "prv:cty:TUR:0008",
+        "prv:cty:TUR:0009",
+        "prv:cty:TUR:0011",
+        "prv:cty:TUR:0013",
+        "prv:cty:TUR:0079"
+      ],
+      "source_name": "Sakarya"
+    },
+    "prv:cty:TUR:0013": {
+      "aliases": {
+        "adm1_code": "TUR-2268",
+        "iso_3166_2": "TR-14",
+        "name_alt": "",
+        "name_en": "Bolu",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Bolu",
+      "neighbours": [
+        "prv:cty:TUR:0008",
+        "prv:cty:TUR:0012",
+        "prv:cty:TUR:0014",
+        "prv:cty:TUR:0051",
+        "prv:cty:TUR:0052",
+        "prv:cty:TUR:0053",
+        "prv:cty:TUR:0079",
+        "prv:cty:TUR:0080"
+      ],
+      "source_name": "Bolu"
+    },
+    "prv:cty:TUR:0014": {
+      "aliases": {
+        "adm1_code": "TUR-2269",
+        "iso_3166_2": "TR-26",
+        "name_alt": "Eskişehir",
+        "name_en": "Eskişehir",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Eskişehir",
+      "neighbours": [
+        "prv:cty:TUR:0008",
+        "prv:cty:TUR:0013",
+        "prv:cty:TUR:0017",
+        "prv:cty:TUR:0021",
+        "prv:cty:TUR:0051",
+        "prv:cty:TUR:0054"
+      ],
+      "source_name": "Eskisehir"
+    },
+    "prv:cty:TUR:0015": {
+      "aliases": {
+        "adm1_code": "TUR-2270",
+        "iso_3166_2": "TR-37",
+        "name_alt": "",
+        "name_en": "Kastamonu",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kastamonu",
+      "neighbours": [
+        "prv:cty:TUR:0034",
+        "prv:cty:TUR:0037",
+        "prv:cty:TUR:0052",
+        "prv:cty:TUR:0080",
+        "prv:cty:TUR:0081"
+      ],
+      "source_name": "Kastamonu"
+    },
+    "prv:cty:TUR:0016": {
+      "aliases": {
+        "adm1_code": "TUR-2271",
+        "iso_3166_2": "TR-07",
+        "name_alt": "Adalia|Anatolia",
+        "name_en": "Antalya",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Antalya",
+      "neighbours": [
+        "prv:cty:TUR:0018",
+        "prv:cty:TUR:0020",
+        "prv:cty:TUR:0023",
+        "prv:cty:TUR:0028",
+        "prv:cty:TUR:0054",
+        "prv:cty:TUR:0055"
+      ],
+      "source_name": "Antalya"
+    },
+    "prv:cty:TUR:0017": {
+      "aliases": {
+        "adm1_code": "TUR-2272",
+        "iso_3166_2": "TR-03",
+        "name_alt": "Afyon",
+        "name_en": "Afyonkarahisar",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Afyonkarahisar",
+      "neighbours": [
+        "prv:cty:TUR:0014",
+        "prv:cty:TUR:0018",
+        "prv:cty:TUR:0019",
+        "prv:cty:TUR:0020",
+        "prv:cty:TUR:0021",
+        "prv:cty:TUR:0054",
+        "prv:cty:TUR:0056"
+      ],
+      "source_name": "Afyonkarahisar"
+    },
+    "prv:cty:TUR:0018": {
+      "aliases": {
+        "adm1_code": "TUR-2273",
+        "iso_3166_2": "TR-15",
+        "name_alt": "",
+        "name_en": "Burdur",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Burdur",
+      "neighbours": [
+        "prv:cty:TUR:0016",
+        "prv:cty:TUR:0017",
+        "prv:cty:TUR:0019",
+        "prv:cty:TUR:0020",
+        "prv:cty:TUR:0023"
+      ],
+      "source_name": "Burdur"
+    },
+    "prv:cty:TUR:0019": {
+      "aliases": {
+        "adm1_code": "TUR-2274",
+        "iso_3166_2": "TR-20",
+        "name_alt": "",
+        "name_en": "Denizli",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Denizli",
+      "neighbours": [
+        "prv:cty:TUR:0001",
+        "prv:cty:TUR:0017",
+        "prv:cty:TUR:0018",
+        "prv:cty:TUR:0022",
+        "prv:cty:TUR:0023",
+        "prv:cty:TUR:0056"
+      ],
+      "source_name": "Denizli"
+    },
+    "prv:cty:TUR:0020": {
+      "aliases": {
+        "adm1_code": "TUR-2275",
+        "iso_3166_2": "TR-32",
+        "name_alt": "",
+        "name_en": "Isparta",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Isparta",
+      "neighbours": [
+        "prv:cty:TUR:0016",
+        "prv:cty:TUR:0017",
+        "prv:cty:TUR:0018",
+        "prv:cty:TUR:0054"
+      ],
+      "source_name": "Isparta"
+    },
+    "prv:cty:TUR:0021": {
+      "aliases": {
+        "adm1_code": "TUR-2276",
+        "iso_3166_2": "TR-43",
+        "name_alt": "Kütanya",
+        "name_en": "Kütahya",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kütahya",
+      "neighbours": [
+        "prv:cty:TUR:0003",
+        "prv:cty:TUR:0008",
+        "prv:cty:TUR:0009",
+        "prv:cty:TUR:0014",
+        "prv:cty:TUR:0017",
+        "prv:cty:TUR:0022",
+        "prv:cty:TUR:0056"
+      ],
+      "source_name": "Kütahya"
+    },
+    "prv:cty:TUR:0022": {
+      "aliases": {
+        "adm1_code": "TUR-2277",
+        "iso_3166_2": "TR-45",
+        "name_alt": "",
+        "name_en": "Manisa",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Manisa",
+      "neighbours": [
+        "prv:cty:TUR:0001",
+        "prv:cty:TUR:0002",
+        "prv:cty:TUR:0003",
+        "prv:cty:TUR:0019",
+        "prv:cty:TUR:0021",
+        "prv:cty:TUR:0056"
+      ],
+      "source_name": "Manisa"
+    },
+    "prv:cty:TUR:0023": {
+      "aliases": {
+        "adm1_code": "TUR-2278",
+        "iso_3166_2": "TR-48",
+        "name_alt": "Muğla",
+        "name_en": "Muğla",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Muğla",
+      "neighbours": [
+        "prv:cty:TUR:0001",
+        "prv:cty:TUR:0016",
+        "prv:cty:TUR:0018",
+        "prv:cty:TUR:0019"
+      ],
+      "source_name": "Mugla"
+    },
+    "prv:cty:TUR:0024": {
+      "aliases": {
+        "adm1_code": "TUR-2281",
+        "iso_3166_2": "TR-02",
+        "name_alt": "Adıyaman",
+        "name_en": "Adıyaman",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Adıyaman",
+      "neighbours": [
+        "prv:cty:TUR:0026",
+        "prv:cty:TUR:0027",
+        "prv:cty:TUR:0048",
+        "prv:cty:TUR:0057",
+        "prv:cty:TUR:0058"
+      ],
+      "source_name": "Adiyaman"
+    },
+    "prv:cty:TUR:0025": {
+      "aliases": {
+        "adm1_code": "TUR-2282",
+        "iso_3166_2": "TR-23",
+        "name_alt": "Elazığ",
+        "name_en": "Elazığ",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Elâzığ",
+      "neighbours": [
+        "prv:cty:TUR:0027",
+        "prv:cty:TUR:0043",
+        "prv:cty:TUR:0047",
+        "prv:cty:TUR:0048",
+        "prv:cty:TUR:0071"
+      ],
+      "source_name": "Elazig"
+    },
+    "prv:cty:TUR:0026": {
+      "aliases": {
+        "adm1_code": "TUR-2283",
+        "iso_3166_2": "TR-46",
+        "name_alt": "Kahramanmaraş",
+        "name_en": "Kahramanmaraş",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kahramanmaraş",
+      "neighbours": [
+        "prv:cty:TUR:0024",
+        "prv:cty:TUR:0027",
+        "prv:cty:TUR:0030",
+        "prv:cty:TUR:0038",
+        "prv:cty:TUR:0057",
+        "prv:cty:TUR:0059",
+        "prv:cty:TUR:0077"
+      ],
+      "source_name": "K. Maras"
+    },
+    "prv:cty:TUR:0027": {
+      "aliases": {
+        "adm1_code": "TUR-2284",
+        "iso_3166_2": "TR-44",
+        "name_alt": "",
+        "name_en": "Malatya",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Malatya",
+      "neighbours": [
+        "prv:cty:TUR:0024",
+        "prv:cty:TUR:0025",
+        "prv:cty:TUR:0026",
+        "prv:cty:TUR:0038",
+        "prv:cty:TUR:0043",
+        "prv:cty:TUR:0048"
+      ],
+      "source_name": "Malatya"
+    },
+    "prv:cty:TUR:0028": {
+      "aliases": {
+        "adm1_code": "TUR-2285",
+        "iso_3166_2": "TR-33",
+        "name_alt": "İçel",
+        "name_en": "Mersin",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Mersin",
+      "neighbours": [
+        "prv:cty:TUR:0016",
+        "prv:cty:TUR:0054",
+        "prv:cty:TUR:0055",
+        "prv:cty:TUR:0059",
+        "prv:cty:TUR:0061"
+      ],
+      "source_name": "Mersin"
+    },
+    "prv:cty:TUR:0029": {
+      "aliases": {
+        "adm1_code": "TUR-2286",
+        "iso_3166_2": "TR-40",
+        "name_alt": "Kırşehir",
+        "name_en": "Kırşehir",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kırşehir",
+      "neighbours": [
+        "prv:cty:TUR:0031",
+        "prv:cty:TUR:0051",
+        "prv:cty:TUR:0060",
+        "prv:cty:TUR:0062",
+        "prv:cty:TUR:0063"
+      ],
+      "source_name": "Kirsehir"
+    },
+    "prv:cty:TUR:0030": {
+      "aliases": {
+        "adm1_code": "TUR-2287",
+        "iso_3166_2": "TR-38",
+        "name_alt": "",
+        "name_en": "Kayseri",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kayseri",
+      "neighbours": [
+        "prv:cty:TUR:0026",
+        "prv:cty:TUR:0031",
+        "prv:cty:TUR:0038",
+        "prv:cty:TUR:0059",
+        "prv:cty:TUR:0061",
+        "prv:cty:TUR:0063"
+      ],
+      "source_name": "Kayseri"
+    },
+    "prv:cty:TUR:0031": {
+      "aliases": {
+        "adm1_code": "TUR-2288",
+        "iso_3166_2": "TR-50",
+        "name_alt": "Nevşehir",
+        "name_en": "Nevşehir",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Nevşehir",
+      "neighbours": [
+        "prv:cty:TUR:0029",
+        "prv:cty:TUR:0030",
+        "prv:cty:TUR:0061",
+        "prv:cty:TUR:0062",
+        "prv:cty:TUR:0063"
+      ],
+      "source_name": "Nevsehir"
+    },
+    "prv:cty:TUR:0032": {
+      "aliases": {
+        "adm1_code": "TUR-2289",
+        "iso_3166_2": "TR-31",
+        "name_alt": "",
+        "name_en": "Hatay",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Hatay",
+      "neighbours": [
+        "prv:cty:TUR:0057",
+        "prv:cty:TUR:0059",
+        "prv:cty:TUR:0077"
+      ],
+      "source_name": "Hatay"
+    },
+    "prv:cty:TUR:0033": {
+      "aliases": {
+        "adm1_code": "TUR-2290",
+        "iso_3166_2": "TR-05",
+        "name_alt": "",
+        "name_en": "Amasya",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Amasya",
+      "neighbours": [
+        "prv:cty:TUR:0034",
+        "prv:cty:TUR:0039",
+        "prv:cty:TUR:0040",
+        "prv:cty:TUR:0063"
+      ],
+      "source_name": "Amasya"
+    },
+    "prv:cty:TUR:0034": {
+      "aliases": {
+        "adm1_code": "TUR-2291",
+        "iso_3166_2": "TR-19",
+        "name_alt": "",
+        "name_en": "Çorum",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Çorum",
+      "neighbours": [
+        "prv:cty:TUR:0015",
+        "prv:cty:TUR:0033",
+        "prv:cty:TUR:0037",
+        "prv:cty:TUR:0039",
+        "prv:cty:TUR:0052",
+        "prv:cty:TUR:0060",
+        "prv:cty:TUR:0063"
+      ],
+      "source_name": "Çorum"
+    },
+    "prv:cty:TUR:0035": {
+      "aliases": {
+        "adm1_code": "TUR-2292",
+        "iso_3166_2": "TR-28",
+        "name_alt": "Kerasund",
+        "name_en": "Giresun",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Giresun",
+      "neighbours": [
+        "prv:cty:TUR:0036",
+        "prv:cty:TUR:0038",
+        "prv:cty:TUR:0043",
+        "prv:cty:TUR:0045",
+        "prv:cty:TUR:0064"
+      ],
+      "source_name": "Giresun"
+    },
+    "prv:cty:TUR:0036": {
+      "aliases": {
+        "adm1_code": "TUR-2293",
+        "iso_3166_2": "TR-52",
+        "name_alt": "",
+        "name_en": "Ordu",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Ordu",
+      "neighbours": [
+        "prv:cty:TUR:0035",
+        "prv:cty:TUR:0038",
+        "prv:cty:TUR:0039",
+        "prv:cty:TUR:0040"
+      ],
+      "source_name": "Ordu"
+    },
+    "prv:cty:TUR:0037": {
+      "aliases": {
+        "adm1_code": "TUR-2294",
+        "iso_3166_2": "TR-57",
+        "name_alt": "",
+        "name_en": "Sinop",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Sinop",
+      "neighbours": [
+        "prv:cty:TUR:0015",
+        "prv:cty:TUR:0034",
+        "prv:cty:TUR:0039"
+      ],
+      "source_name": "Sinop"
+    },
+    "prv:cty:TUR:0038": {
+      "aliases": {
+        "adm1_code": "TUR-2295",
+        "iso_3166_2": "TR-58",
+        "name_alt": "",
+        "name_en": "Sivas",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Sivas",
+      "neighbours": [
+        "prv:cty:TUR:0026",
+        "prv:cty:TUR:0027",
+        "prv:cty:TUR:0030",
+        "prv:cty:TUR:0035",
+        "prv:cty:TUR:0036",
+        "prv:cty:TUR:0040",
+        "prv:cty:TUR:0043",
+        "prv:cty:TUR:0063"
+      ],
+      "source_name": "Sivas"
+    },
+    "prv:cty:TUR:0039": {
+      "aliases": {
+        "adm1_code": "TUR-2296",
+        "iso_3166_2": "TR-55",
+        "name_alt": "",
+        "name_en": "Samsun",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Samsun",
+      "neighbours": [
+        "prv:cty:TUR:0033",
+        "prv:cty:TUR:0034",
+        "prv:cty:TUR:0036",
+        "prv:cty:TUR:0037",
+        "prv:cty:TUR:0040"
+      ],
+      "source_name": "Samsun"
+    },
+    "prv:cty:TUR:0040": {
+      "aliases": {
+        "adm1_code": "TUR-2297",
+        "iso_3166_2": "TR-60",
+        "name_alt": "",
+        "name_en": "Tokat",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Tokat",
+      "neighbours": [
+        "prv:cty:TUR:0033",
+        "prv:cty:TUR:0036",
+        "prv:cty:TUR:0038",
+        "prv:cty:TUR:0039",
+        "prv:cty:TUR:0063"
+      ],
+      "source_name": "Tokat"
+    },
+    "prv:cty:TUR:0041": {
+      "aliases": {
+        "adm1_code": "TUR-2298",
+        "iso_3166_2": "TR-08",
+        "name_alt": "Çoruh",
+        "name_en": "Artvin",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Artvin",
+      "neighbours": [
+        "prv:cty:TUR:0042",
+        "prv:cty:TUR:0044",
+        "prv:cty:TUR:0074"
+      ],
+      "source_name": "Artvin"
+    },
+    "prv:cty:TUR:0042": {
+      "aliases": {
+        "adm1_code": "TUR-2299",
+        "iso_3166_2": "TR-25",
+        "name_alt": "",
+        "name_en": "Erzurum",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Erzurum",
+      "neighbours": [
+        "prv:cty:TUR:0041",
+        "prv:cty:TUR:0043",
+        "prv:cty:TUR:0044",
+        "prv:cty:TUR:0046",
+        "prv:cty:TUR:0047",
+        "prv:cty:TUR:0049",
+        "prv:cty:TUR:0065",
+        "prv:cty:TUR:0066",
+        "prv:cty:TUR:0074"
+      ],
+      "source_name": "Erzurum"
+    },
+    "prv:cty:TUR:0043": {
+      "aliases": {
+        "adm1_code": "TUR-2300",
+        "iso_3166_2": "TR-24",
+        "name_alt": "",
+        "name_en": "Erzincan",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Erzincan",
+      "neighbours": [
+        "prv:cty:TUR:0025",
+        "prv:cty:TUR:0027",
+        "prv:cty:TUR:0035",
+        "prv:cty:TUR:0038",
+        "prv:cty:TUR:0042",
+        "prv:cty:TUR:0047",
+        "prv:cty:TUR:0064",
+        "prv:cty:TUR:0065",
+        "prv:cty:TUR:0071"
+      ],
+      "source_name": "Erzincan"
+    },
+    "prv:cty:TUR:0044": {
+      "aliases": {
+        "adm1_code": "TUR-2301",
+        "iso_3166_2": "TR-53",
+        "name_alt": "",
+        "name_en": "Rize",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Rize",
+      "neighbours": [
+        "prv:cty:TUR:0041",
+        "prv:cty:TUR:0042",
+        "prv:cty:TUR:0045"
+      ],
+      "source_name": "Rize"
+    },
+    "prv:cty:TUR:0045": {
+      "aliases": {
+        "adm1_code": "TUR-2302",
+        "iso_3166_2": "TR-61",
+        "name_alt": "Trapezunt|Trebizond|Trebizonda|Trébizonde",
+        "name_en": "Trabzon",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Trabzon",
+      "neighbours": [
+        "prv:cty:TUR:0035",
+        "prv:cty:TUR:0044",
+        "prv:cty:TUR:0064",
+        "prv:cty:TUR:0065"
+      ],
+      "source_name": "Trabzon"
+    },
+    "prv:cty:TUR:0046": {
+      "aliases": {
+        "adm1_code": "TUR-2307",
+        "iso_3166_2": "TR-04",
+        "name_alt": "Ağri|Karaköse",
+        "name_en": "Ağrı",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Ağrı",
+      "neighbours": [
+        "prv:cty:TUR:0042",
+        "prv:cty:TUR:0049",
+        "prv:cty:TUR:0050",
+        "prv:cty:TUR:0066",
+        "prv:cty:TUR:0073",
+        "prv:cty:TUR:0075"
+      ],
+      "source_name": "Agri"
+    },
+    "prv:cty:TUR:0047": {
+      "aliases": {
+        "adm1_code": "TUR-2308",
+        "iso_3166_2": "TR-12",
+        "name_alt": "Çapakçur",
+        "name_en": "Bingöl",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Bingöl",
+      "neighbours": [
+        "prv:cty:TUR:0025",
+        "prv:cty:TUR:0042",
+        "prv:cty:TUR:0043",
+        "prv:cty:TUR:0048",
+        "prv:cty:TUR:0049",
+        "prv:cty:TUR:0071"
+      ],
+      "source_name": "Bingöl"
+    },
+    "prv:cty:TUR:0048": {
+      "aliases": {
+        "adm1_code": "TUR-2309",
+        "iso_3166_2": "TR-21",
+        "name_alt": "Diyarbakır",
+        "name_en": "Diyarbakır",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Diyarbakır",
+      "neighbours": [
+        "prv:cty:TUR:0024",
+        "prv:cty:TUR:0025",
+        "prv:cty:TUR:0027",
+        "prv:cty:TUR:0047",
+        "prv:cty:TUR:0049",
+        "prv:cty:TUR:0058",
+        "prv:cty:TUR:0067",
+        "prv:cty:TUR:0068"
+      ],
+      "source_name": "Diyarbakir"
+    },
+    "prv:cty:TUR:0049": {
+      "aliases": {
+        "adm1_code": "TUR-2310",
+        "iso_3166_2": "TR-49",
+        "name_alt": "Muş",
+        "name_en": "Muş",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Muş",
+      "neighbours": [
+        "prv:cty:TUR:0042",
+        "prv:cty:TUR:0046",
+        "prv:cty:TUR:0047",
+        "prv:cty:TUR:0048",
+        "prv:cty:TUR:0050",
+        "prv:cty:TUR:0068"
+      ],
+      "source_name": "Mus"
+    },
+    "prv:cty:TUR:0050": {
+      "aliases": {
+        "adm1_code": "TUR-2311",
+        "iso_3166_2": "TR-13",
+        "name_alt": "",
+        "name_en": "Bitlis",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Bitlis",
+      "neighbours": [
+        "prv:cty:TUR:0046",
+        "prv:cty:TUR:0049",
+        "prv:cty:TUR:0068",
+        "prv:cty:TUR:0069",
+        "prv:cty:TUR:0073"
+      ],
+      "source_name": "Bitlis"
+    },
+    "prv:cty:TUR:0051": {
+      "aliases": {
+        "adm1_code": "TUR-3008",
+        "iso_3166_2": "TR-06",
+        "name_alt": "Ancara|Angora",
+        "name_en": "Ankara",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Ankara",
+      "neighbours": [
+        "prv:cty:TUR:0013",
+        "prv:cty:TUR:0014",
+        "prv:cty:TUR:0029",
+        "prv:cty:TUR:0052",
+        "prv:cty:TUR:0054",
+        "prv:cty:TUR:0060",
+        "prv:cty:TUR:0062"
+      ],
+      "source_name": "Ankara"
+    },
+    "prv:cty:TUR:0052": {
+      "aliases": {
+        "adm1_code": "TUR-3009",
+        "iso_3166_2": "TR-18",
+        "name_alt": "Çankırı|Changra",
+        "name_en": "Çankırı",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Çankırı",
+      "neighbours": [
+        "prv:cty:TUR:0013",
+        "prv:cty:TUR:0015",
+        "prv:cty:TUR:0034",
+        "prv:cty:TUR:0051",
+        "prv:cty:TUR:0060",
+        "prv:cty:TUR:0080"
+      ],
+      "source_name": "Çankiri"
+    },
+    "prv:cty:TUR:0053": {
+      "aliases": {
+        "adm1_code": "TUR-3010",
+        "iso_3166_2": "TR-67",
+        "name_alt": "Zonguldak",
+        "name_en": "Zonguldak",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Zonguldak",
+      "neighbours": [
+        "prv:cty:TUR:0013",
+        "prv:cty:TUR:0079",
+        "prv:cty:TUR:0080",
+        "prv:cty:TUR:0081"
+      ],
+      "source_name": "Zinguldak"
+    },
+    "prv:cty:TUR:0054": {
+      "aliases": {
+        "adm1_code": "TUR-3011",
+        "iso_3166_2": "TR-42",
+        "name_alt": "Konieh|Kunja",
+        "name_en": "Konya",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Konya",
+      "neighbours": [
+        "prv:cty:TUR:0014",
+        "prv:cty:TUR:0016",
+        "prv:cty:TUR:0017",
+        "prv:cty:TUR:0020",
+        "prv:cty:TUR:0028",
+        "prv:cty:TUR:0051",
+        "prv:cty:TUR:0055",
+        "prv:cty:TUR:0061",
+        "prv:cty:TUR:0062"
+      ],
+      "source_name": "Konya"
+    },
+    "prv:cty:TUR:0055": {
+      "aliases": {
+        "adm1_code": "TUR-3012",
+        "iso_3166_2": "TR-70",
+        "name_alt": "",
+        "name_en": "Karaman",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Karaman",
+      "neighbours": [
+        "prv:cty:TUR:0016",
+        "prv:cty:TUR:0028",
+        "prv:cty:TUR:0054"
+      ],
+      "source_name": "Karaman"
+    },
+    "prv:cty:TUR:0056": {
+      "aliases": {
+        "adm1_code": "TUR-3014",
+        "iso_3166_2": "TR-64",
+        "name_alt": "Uşak",
+        "name_en": "Uşak",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Uşak",
+      "neighbours": [
+        "prv:cty:TUR:0017",
+        "prv:cty:TUR:0019",
+        "prv:cty:TUR:0021",
+        "prv:cty:TUR:0022"
+      ],
+      "source_name": "Usak"
+    },
+    "prv:cty:TUR:0057": {
+      "aliases": {
+        "adm1_code": "TUR-3016",
+        "iso_3166_2": "TR-27",
+        "name_alt": "",
+        "name_en": "Gaziantep",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Gaziantep",
+      "neighbours": [
+        "prv:cty:TUR:0024",
+        "prv:cty:TUR:0026",
+        "prv:cty:TUR:0032",
+        "prv:cty:TUR:0058",
+        "prv:cty:TUR:0076",
+        "prv:cty:TUR:0077"
+      ],
+      "source_name": "Gaziantep"
+    },
+    "prv:cty:TUR:0058": {
+      "aliases": {
+        "adm1_code": "TUR-3017",
+        "iso_3166_2": "TR-63",
+        "name_alt": "Şanlıurfa|Urfa",
+        "name_en": "Şanlıurfa",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Şanlıurfa",
+      "neighbours": [
+        "prv:cty:TUR:0024",
+        "prv:cty:TUR:0048",
+        "prv:cty:TUR:0057",
+        "prv:cty:TUR:0067"
+      ],
+      "source_name": "Sanliurfa"
+    },
+    "prv:cty:TUR:0059": {
+      "aliases": {
+        "adm1_code": "TUR-3018",
+        "iso_3166_2": "TR-01",
+        "name_alt": "Seyhan",
+        "name_en": "Adana",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Adana",
+      "neighbours": [
+        "prv:cty:TUR:0026",
+        "prv:cty:TUR:0028",
+        "prv:cty:TUR:0030",
+        "prv:cty:TUR:0032",
+        "prv:cty:TUR:0061",
+        "prv:cty:TUR:0077"
+      ],
+      "source_name": "Adana"
+    },
+    "prv:cty:TUR:0060": {
+      "aliases": {
+        "adm1_code": "TUR-3019",
+        "iso_3166_2": "TR-71",
+        "name_alt": "Kırıkkale",
+        "name_en": "Kırıkkale",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kırıkkale",
+      "neighbours": [
+        "prv:cty:TUR:0029",
+        "prv:cty:TUR:0034",
+        "prv:cty:TUR:0051",
+        "prv:cty:TUR:0052",
+        "prv:cty:TUR:0063"
+      ],
+      "source_name": "Kinkkale"
+    },
+    "prv:cty:TUR:0061": {
+      "aliases": {
+        "adm1_code": "TUR-3020",
+        "iso_3166_2": "TR-51",
+        "name_alt": "Niğde",
+        "name_en": "Niğde",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Niğde",
+      "neighbours": [
+        "prv:cty:TUR:0028",
+        "prv:cty:TUR:0030",
+        "prv:cty:TUR:0031",
+        "prv:cty:TUR:0054",
+        "prv:cty:TUR:0059",
+        "prv:cty:TUR:0062"
+      ],
+      "source_name": "Nigde"
+    },
+    "prv:cty:TUR:0062": {
+      "aliases": {
+        "adm1_code": "TUR-3021",
+        "iso_3166_2": "TR-68",
+        "name_alt": "",
+        "name_en": "Aksaray",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Aksaray",
+      "neighbours": [
+        "prv:cty:TUR:0029",
+        "prv:cty:TUR:0031",
+        "prv:cty:TUR:0051",
+        "prv:cty:TUR:0054",
+        "prv:cty:TUR:0061"
+      ],
+      "source_name": "Aksaray"
+    },
+    "prv:cty:TUR:0063": {
+      "aliases": {
+        "adm1_code": "TUR-3026",
+        "iso_3166_2": "TR-66",
+        "name_alt": "",
+        "name_en": "Yozgat",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Yozgat",
+      "neighbours": [
+        "prv:cty:TUR:0029",
+        "prv:cty:TUR:0030",
+        "prv:cty:TUR:0031",
+        "prv:cty:TUR:0033",
+        "prv:cty:TUR:0034",
+        "prv:cty:TUR:0038",
+        "prv:cty:TUR:0040",
+        "prv:cty:TUR:0060"
+      ],
+      "source_name": "Yozgat"
+    },
+    "prv:cty:TUR:0064": {
+      "aliases": {
+        "adm1_code": "TUR-3031",
+        "iso_3166_2": "TR-29",
+        "name_alt": "Gümüşhane",
+        "name_en": "Gümüşhane",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Gümüşhane",
+      "neighbours": [
+        "prv:cty:TUR:0035",
+        "prv:cty:TUR:0043",
+        "prv:cty:TUR:0045",
+        "prv:cty:TUR:0065"
+      ],
+      "source_name": "Gümüshane"
+    },
+    "prv:cty:TUR:0065": {
+      "aliases": {
+        "adm1_code": "TUR-3032",
+        "iso_3166_2": "TR-69",
+        "name_alt": "",
+        "name_en": "Bayburt",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Bayburt",
+      "neighbours": [
+        "prv:cty:TUR:0042",
+        "prv:cty:TUR:0043",
+        "prv:cty:TUR:0045",
+        "prv:cty:TUR:0064"
+      ],
+      "source_name": "Bayburt"
+    },
+    "prv:cty:TUR:0066": {
+      "aliases": {
+        "adm1_code": "TUR-3040",
+        "iso_3166_2": "TR-36",
+        "name_alt": "",
+        "name_en": "Kars",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kars",
+      "neighbours": [
+        "prv:cty:TUR:0042",
+        "prv:cty:TUR:0046",
+        "prv:cty:TUR:0074",
+        "prv:cty:TUR:0075"
+      ],
+      "source_name": "Kars"
+    },
+    "prv:cty:TUR:0067": {
+      "aliases": {
+        "adm1_code": "TUR-3041",
+        "iso_3166_2": "TR-47",
+        "name_alt": "",
+        "name_en": "Mardin",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Mardin",
+      "neighbours": [
+        "prv:cty:TUR:0048",
+        "prv:cty:TUR:0058",
+        "prv:cty:TUR:0068",
+        "prv:cty:TUR:0070"
+      ],
+      "source_name": "Mardin"
+    },
+    "prv:cty:TUR:0068": {
+      "aliases": {
+        "adm1_code": "TUR-3042",
+        "iso_3166_2": "TR-72",
+        "name_alt": "",
+        "name_en": "Batman",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Batman",
+      "neighbours": [
+        "prv:cty:TUR:0048",
+        "prv:cty:TUR:0049",
+        "prv:cty:TUR:0050",
+        "prv:cty:TUR:0067",
+        "prv:cty:TUR:0069"
+      ],
+      "source_name": "Batman"
+    },
+    "prv:cty:TUR:0069": {
+      "aliases": {
+        "adm1_code": "TUR-3043",
+        "iso_3166_2": "TR-56",
+        "name_alt": "",
+        "name_en": "Siirt",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Siirt",
+      "neighbours": [
+        "prv:cty:TUR:0050",
+        "prv:cty:TUR:0068",
+        "prv:cty:TUR:0070",
+        "prv:cty:TUR:0073"
+      ],
+      "source_name": "Siirt"
+    },
+    "prv:cty:TUR:0070": {
+      "aliases": {
+        "adm1_code": "TUR-3044",
+        "iso_3166_2": "TR-73",
+        "name_alt": "Şırnak",
+        "name_en": "Şırnak",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Şırnak",
+      "neighbours": [
+        "prv:cty:TUR:0067",
+        "prv:cty:TUR:0069",
+        "prv:cty:TUR:0072",
+        "prv:cty:TUR:0073"
+      ],
+      "source_name": "Sirnak"
+    },
+    "prv:cty:TUR:0071": {
+      "aliases": {
+        "adm1_code": "TUR-3045",
+        "iso_3166_2": "TR-62",
+        "name_alt": "",
+        "name_en": "Tunceli",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Tunceli",
+      "neighbours": [
+        "prv:cty:TUR:0025",
+        "prv:cty:TUR:0043",
+        "prv:cty:TUR:0047"
+      ],
+      "source_name": "Tunceli"
+    },
+    "prv:cty:TUR:0072": {
+      "aliases": {
+        "adm1_code": "TUR-3047",
+        "iso_3166_2": "TR-30",
+        "name_alt": "",
+        "name_en": "Hakkâri",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Hakkâri",
+      "neighbours": [
+        "prv:cty:TUR:0070",
+        "prv:cty:TUR:0073"
+      ],
+      "source_name": "Hakkari"
+    },
+    "prv:cty:TUR:0073": {
+      "aliases": {
+        "adm1_code": "TUR-3048",
+        "iso_3166_2": "TR-65",
+        "name_alt": "",
+        "name_en": "Van",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Van",
+      "neighbours": [
+        "prv:cty:TUR:0046",
+        "prv:cty:TUR:0050",
+        "prv:cty:TUR:0069",
+        "prv:cty:TUR:0070",
+        "prv:cty:TUR:0072"
+      ],
+      "source_name": "Van"
+    },
+    "prv:cty:TUR:0074": {
+      "aliases": {
+        "adm1_code": "TUR-4839",
+        "iso_3166_2": "TR-75",
+        "name_alt": "",
+        "name_en": "Ardahan",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Ardahan",
+      "neighbours": [
+        "prv:cty:TUR:0041",
+        "prv:cty:TUR:0042",
+        "prv:cty:TUR:0066"
+      ],
+      "source_name": "Ardahan"
+    },
+    "prv:cty:TUR:0075": {
+      "aliases": {
+        "adm1_code": "TUR-4840",
+        "iso_3166_2": "TR-76",
+        "name_alt": "",
+        "name_en": "Iğdır",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Iğdır",
+      "neighbours": [
+        "prv:cty:TUR:0046",
+        "prv:cty:TUR:0066"
+      ],
+      "source_name": "Iğdir"
+    },
+    "prv:cty:TUR:0076": {
+      "aliases": {
+        "adm1_code": "TUR-4841",
+        "iso_3166_2": "TR-79",
+        "name_alt": "",
+        "name_en": "Kilis",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Kilis",
+      "neighbours": [
+        "prv:cty:TUR:0057"
+      ],
+      "source_name": "Kilis"
+    },
+    "prv:cty:TUR:0077": {
+      "aliases": {
+        "adm1_code": "TUR-4842",
+        "iso_3166_2": "TR-80",
+        "name_alt": "",
+        "name_en": "Osmaniye",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Osmaniye",
+      "neighbours": [
+        "prv:cty:TUR:0026",
+        "prv:cty:TUR:0032",
+        "prv:cty:TUR:0057",
+        "prv:cty:TUR:0059"
+      ],
+      "source_name": "Osmaniye"
+    },
+    "prv:cty:TUR:0078": {
+      "aliases": {
+        "adm1_code": "TUR-5518",
+        "iso_3166_2": "TR-77",
+        "name_alt": "",
+        "name_en": "Yalova",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Yalova",
+      "neighbours": [
+        "prv:cty:TUR:0009",
+        "prv:cty:TUR:0011"
+      ],
+      "source_name": "Yalova"
+    },
+    "prv:cty:TUR:0079": {
+      "aliases": {
+        "adm1_code": "TUR-5519",
+        "iso_3166_2": "TR-81",
+        "name_alt": "",
+        "name_en": "Düzce",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Düzce",
+      "neighbours": [
+        "prv:cty:TUR:0012",
+        "prv:cty:TUR:0013",
+        "prv:cty:TUR:0053"
+      ],
+      "source_name": "Düzce"
+    },
+    "prv:cty:TUR:0080": {
+      "aliases": {
+        "adm1_code": "TUR-5520",
+        "iso_3166_2": "TR-78",
+        "name_alt": "",
+        "name_en": "Karabük",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Karabük",
+      "neighbours": [
+        "prv:cty:TUR:0013",
+        "prv:cty:TUR:0015",
+        "prv:cty:TUR:0052",
+        "prv:cty:TUR:0053",
+        "prv:cty:TUR:0081"
+      ],
+      "source_name": "Karabük"
+    },
+    "prv:cty:TUR:0081": {
+      "aliases": {
+        "adm1_code": "TUR-5521",
+        "iso_3166_2": "TR-74",
+        "name_alt": "",
+        "name_en": "Bartın",
+        "name_local": ""
+      },
+      "country_id": "cty:TUR",
+      "display_name": "Bartın",
+      "neighbours": [
+        "prv:cty:TUR:0015",
+        "prv:cty:TUR:0053",
+        "prv:cty:TUR:0080"
+      ],
+      "source_name": "Bartın"
+    }
+  },
+  "schema_version": 1,
+  "simplification": {
+    "coordinate_precision": 5,
+    "method": "shapely.ops.coverage_simplify",
+    "shapely_version": "2.2.0",
+    "tolerance_degrees": 0.02,
+    "tool": "tools/import_provinces.py"
+  },
+  "source": {
+    "commit": "ca96624a56bd078437bca8184e78163e5039ad19",
+    "country_name_source": {
+      "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_110m_admin_0_countries.geojson"
+    },
+    "dataset": "Natural Earth 1:10m Admin-1 States/Provinces",
+    "license": "Natural Earth public domain",
+    "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_1_states_provinces.geojson",
+    "version": "5.1.1"
+  }
+}

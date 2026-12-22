@@ -673,3 +673,12 @@ This is the compact continuity note for the recent development conversation. The
 - GIS validation completed with shapely 2.2.0 / GEOS 3.13 (offline only): 205-country 1:50m Admin-0 subset 0 invalid and `coverage_is_valid` True; 1:10m Admin-1 roster subset 4,138 provinces, 1 invalid (Brazil/Goiás), `coverage_is_valid` True. Simplification measured: `coverage_simplify` gives zero neighbour overlap where per-polygon simplification creates 0.194 deg² at 0.02°.
 - Delivered `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md` and `docs/MICROSTATE_MARKER_SOLUTION.md` with measured evidence, milestones, effort estimates, risks, and open questions for the user.
 - Not tested: APK #21 on the phone; province and marker features do not exist yet.
+
+
+## 2026-12-22 — Province prototype P1–P7 implemented
+- Built the province pipeline and runtime for the approved three-country prototype on branch `feat/province-prototype`; nothing was merged.
+- Imported 122 provinces (TUR 81, NLD 15, CHE 26) from the pinned Natural Earth 1:10m Admin-1 file using `coverage_simplify` at 0.02°, deterministic `prv:cty:<ISO3>:<NNNN>` ids, Turkish `name_tr` display names and preserved source aliases. 6,879 positions, 277 adjacency pairs, 209 KB.
+- Added `tools/import_provinces.py`, `tools/validate_provinces.py` (3,589 checks, negative test verified), `tools/measure_provinces.gd`.
+- Added `scripts/province_data.gd`, `scripts/province_layer.gd` (baked meshes, no per-frame triangulation, border classification, culling, zoom gate 2.0), `scripts/game_state.gd` (ownership separate from geometry, validated ids, atomic schema-versioned saves) and province mode in the info panel; wired province selection, province-union country fill and the save/load/back/owner buttons in `main.gd`.
+- Tests: 15/15 SceneTree tests pass, including four new ones; main scene runs 90 headless frames with no errors; `export_presets.cfg` now packages `*.json` so the province index cannot be dropped from an APK.
+- Not verified: Android behaviour, FPS and memory; those are the user's phone test (P8). Scaling to 177 countries (P9) stays blocked until that test passes.

@@ -23,7 +23,10 @@ The user authorized continuation of the existing approved roadmap on 2026-12-11.
 - [x] Fix the country polygons that failed triangulation and rendered without a fill (SAH, TKM, ATA) — verified locally, in CI run #441, and in APK #21.
 - [x] Stop packaging review-only candidate data into the APK — verified in the APK #21 artifact.
 - [x] Define stable country/province data schema.
-- [ ] Add province/state-level geometry suitable for gameplay. (Plan ready: `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md`; awaits user approval of the 3-country prototype.)
+- [x] Add province/state-level geometry for a three-country prototype (TUR 81, NLD 15, CHE 26) with Turkish names, validated by `tools/validate_provinces.py` and four Godot tests. Phone test pending.
+- [ ] Scale province geometry to the remaining 174 roster countries. Blocked until the prototype passes the phone test.
+- [x] Province selection, province information panel and ownership state with versioned save/load (prototype scope).
+- [ ] Measure Android frame time and memory at province zoom on the Galaxy S9+.
 - [ ] Add markers for the 16 roster countries that have no 1:110m polygon. (Design ready: `docs/MICROSTATE_MARKER_SOLUTION.md`; awaits user approval.)
 - [ ] Profile memory and frame time on target Android hardware.
 

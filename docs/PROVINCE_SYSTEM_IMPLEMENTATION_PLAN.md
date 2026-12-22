@@ -1,7 +1,23 @@
 # Province System — Implementation Plan (Phase 2)
 
-Status: **proposal for approval; no runtime code written for provinces yet.**
+Status: **approved and implemented for a three-country prototype on 2026-12-22 (P1–P7 done, P8 awaiting the phone test, P9 blocked until that test passes).**
 Date: 2026-12-22.
+
+## Implementation status
+
+| Step | State | Evidence |
+| --- | --- | --- |
+| P1 import tool | done | `tools/import_provinces.py`, deterministic output verified by `--check-determinism` |
+| P2 validation | done | `tools/validate_provinces.py` 3,589 checks pass; `tests/test_province_data.gd`, `tests/test_province_layer.gd` |
+| P3 data loading | done | `scripts/province_data.gd`, on-demand per-country loading (1.1 ms index, 21.6 ms Turkey load+bake) |
+| P4 rendering | done | `scripts/province_layer.gd`, baked meshes, zoom gate 2.0, culling, batched borders |
+| P5 selection + panel | done | `_select_at` marker/province/country order, `İL BİLGİSİ` panel mode, `ÜLKE` back button |
+| P6 ownership state | done | `scripts/game_state.gd`, validated owner/province IDs, debug owner cycle |
+| P7 save/load | done | `user://saves/slot1.json`, atomic rename, schema version, unknown-ID reporting |
+| P8 Android validation | pending | APK build dispatched; FPS/memory must be measured on the phone |
+| P9 scale to 177 countries | blocked | waiting for the user's phone test of the prototype |
+
+Measured on the development machine (Godot 4.4.1 headless): index load 1.1 ms, Turkey load+bake 21.6 ms, Netherlands 3.4 ms, Switzerland 5.2 ms, static memory +1.6 MB for 122 provinces, province draw call 0.74 ms/frame for 81 provinces. Targets were 150 ms load, 100 ms first draw, 8 MB per country.
 Scope guard: this plan implements only what `GAME_FEATURES.md` already lists (countries, provinces and ownership; province selection; province-level ownership change). It adds no new gameplay feature, no paid asset, and no third-party runtime dependency.
 
 ## 1. Goal of this phase

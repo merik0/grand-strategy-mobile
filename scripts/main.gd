@@ -5,6 +5,11 @@ const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UI_LAYOUT = preload("res://scripts/ui_layout.gd")
 const COUNTRY_INFO_PANEL = preload("res://scripts/country_info_panel.gd")
 const MOBILE_HUD_CONTROLS = preload("res://scripts/mobile_hud_controls.gd")
+const PROVINCE_DATA = preload("res://scripts/province_data.gd")
+const PROVINCE_LAYER = preload("res://scripts/province_layer.gd")
+const GAME_STATE = preload("res://scripts/game_state.gd")
+const PROVINCE_ZOOM_THRESHOLD := 2.0
+const STATUS_MESSAGE_MS := 3000
 const MAP_FILL: Color = UI_THEME.MAP_FILL
 const MAP_SELECTED: Color = UI_THEME.MAP_SELECTED
 const MAP_BORDER: Color = UI_THEME.MAP_BORDER
@@ -44,6 +49,17 @@ var performance_overlay: Label
 var diagnostics_enabled := OS.is_debug_build()
 var performance_update_elapsed := 0.0
 const PERFORMANCE_UPDATE_INTERVAL := 0.5
+var province_data
+var province_layer
+var game_state
+var selected_province_id := ""
+var province_ids_valid: Dictionary = {}
+var country_ids_valid: Dictionary = {}
+var status_message := ""
+var status_expires_ms := 0
+var far_zoom_border_segments := PackedVector2Array()
+var border_variant_scale := -1.0
+var border_variant_prepared := -1
 var draw_geometry_cache: Array[Dictionary] = []
 var draw_border_segments := PackedVector2Array()
 var cached_draw_scale := -1.0
@@ -55,6 +71,7 @@ func _ready() -> void:
     _create_mobile_hud_controls()
     _create_performance_overlay()
     _load_world_data()
+    _load_province_data()
     get_viewport().size_changed.connect(queue_redraw)
     queue_redraw()
 
@@ -130,16 +147,92 @@ func _update_performance_overlay() -> void:
 
     var godot_memory_mb := float(Performance.get_monitor(Performance.MEMORY_STATIC)) / 1048576.0
     var object_count := int(Performance.get_monitor(Performance.OBJECT_COUNT))
+    var prepared: int = 0 if province_layer == null else province_layer.prepared_countries().size()
     performance_overlay.text = (
-        "FPS: %d\nGodot bellek: %.1f MB\nNesneler: %d\nÜlkeler: %d | Zoom: %.2f"
+        "FPS: %d\nGodot bellek: %.1f MB\nNesneler: %d\nÜlkeler: %d | Zoom: %.2f\nİl ülkesi: %d | İl: %d"
         % [
             Engine.get_frames_per_second(),
             godot_memory_mb,
             object_count,
             countries.size(),
             zoom_level,
+            prepared,
+            0 if province_data == null else province_data.province_records.size(),
         ]
     )
+
+
+func _load_province_data() -> void:
+    province_data = PROVINCE_DATA.new()
+    if not province_data.load_index():
+        province_data = null
+        return
+    province_layer = PROVINCE_LAYER.new(province_data)
+    game_state = GAME_STATE.new()
+    for province_id in province_data.province_records:
+        var record: Dictionary = province_data.province_records[province_id]
+        province_ids_valid[str(province_id)] = str(record.get("country_id", ""))
+    for iso3 in province_data.countries:
+        country_ids_valid[province_data.get_country_id(iso3)] = str(iso3)
+    game_state.reset(province_data.province_records)
+
+
+func _province_zoom_active() -> bool:
+    return province_layer != null and zoom_level >= PROVINCE_ZOOM_THRESHOLD
+
+
+func _prepare_visible_provinces(viewport: Vector2, map_scale: float) -> void:
+    """Load and bake province data for countries that are on screen."""
+    if not _province_zoom_active():
+        return
+    var map_center := viewport * 0.5 + camera_offset
+    var visible_rect := Rect2(Vector2.ZERO, viewport).grow(120.0)
+    for shape in draw_geometry_cache:
+        var iso3 := str(shape["iso3"])
+        if not province_data.has_country_data(iso3):
+            continue
+        var local_bounds: Rect2 = shape["bounds"]
+        var screen_bounds := Rect2(local_bounds.position + map_center, local_bounds.size)
+        if screen_bounds.intersects(visible_rect):
+            province_layer.ensure_country(iso3)
+
+
+func _province_color(province_id: String) -> Color:
+    if game_state == null:
+        return UI_THEME.PROVINCE_UNOWNED
+    return UI_THEME.province_fill(game_state.get_province_owner(province_id))
+
+
+func _province_panel_data(province_id: String) -> Dictionary:
+    var record: Dictionary = province_data.get_province_record(province_id)
+    if record.is_empty():
+        return {}
+    var country_id := str(record.get("country_id", ""))
+    var owner_id: String = game_state.get_province_owner(province_id)
+    var aliases: Dictionary = record.get("aliases", {})
+    var code := str(aliases.get("iso_3166_2", ""))
+    if code.is_empty():
+        code = province_id
+    return {
+        "display_name": str(record.get("display_name", province_id)),
+        "country_name": province_data.get_country_display_name(province_data.iso3_for_country_id(country_id)),
+        "owner_name": province_data.get_country_display_name(province_data.iso3_for_country_id(owner_id)),
+        "code": code,
+    }
+
+
+func _set_status(message: String) -> void:
+    status_message = message
+    status_expires_ms = Time.get_ticks_msec() + STATUS_MESSAGE_MS
+
+
+func _current_status() -> String:
+    if status_message.is_empty():
+        return ""
+    if Time.get_ticks_msec() > status_expires_ms:
+        status_message = ""
+        return ""
+    return status_message
 
 
 func _load_world_data() -> void:
@@ -321,6 +414,22 @@ func _rebuild_draw_geometry_cache(map_scale: float, viewport: Vector2) -> void:
         })
 
 
+func _ensure_border_variants(map_scale: float) -> void:
+    var prepared: int = 0 if province_layer == null else province_layer.prepared_countries().size()
+    if is_equal_approx(border_variant_scale, map_scale) and border_variant_prepared == prepared:
+        return
+    border_variant_scale = map_scale
+    border_variant_prepared = prepared
+    far_zoom_border_segments = PackedVector2Array()
+    for cached_shape in draw_geometry_cache:
+        var iso3 := str(cached_shape["iso3"])
+        # Countries drawn by the province layer must not also draw the coarse
+        # 1:110m outline, or the two coastlines would disagree on screen.
+        if province_layer != null and province_layer.is_prepared(iso3):
+            continue
+        far_zoom_border_segments.append_array(cached_shape["border_segments"])
+
+
 func _draw() -> void:
     var viewport := get_viewport_rect().size
     draw_rect(Rect2(Vector2.ZERO, viewport), MAP_BACKGROUND, true)
@@ -331,6 +440,10 @@ func _draw() -> void:
 
     var map_center := viewport * 0.5 + camera_offset
     var viewport_bounds := Rect2(Vector2.ZERO, viewport)
+    var province_active := _province_zoom_active()
+    if province_active:
+        _prepare_visible_provinces(viewport, map_scale)
+    _ensure_border_variants(map_scale)
 
     # Cached geometry is map-local. Only the CanvasItem translation changes while panning.
     draw_set_transform(map_center, 0.0, Vector2.ONE)
@@ -338,6 +451,9 @@ func _draw() -> void:
         var local_bounds: Rect2 = cached_shape["bounds"]
         var screen_bounds := Rect2(local_bounds.position + map_center, local_bounds.size)
         if not screen_bounds.intersects(viewport_bounds):
+            continue
+        if province_active and province_layer.is_prepared(str(cached_shape["iso3"])):
+            # The approved province union replaces the coarse country fill here.
             continue
 
         var country_name := str(cached_shape["name"])
@@ -361,8 +477,20 @@ func _draw() -> void:
 
     # The complete border buffer is built with the geometry cache, not copied on every pan frame.
     # CanvasItem clipping handles segments outside the viewport.
-    if not draw_border_segments.is_empty():
-        draw_multiline(draw_border_segments, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
+    var border_segments := far_zoom_border_segments if border_variant_prepared > 0 else draw_border_segments
+    if not border_segments.is_empty():
+        draw_multiline(border_segments, MAP_BORDER, maxf(1.0, 1.2 * _ui_scale()), true)
+
+    if province_active and border_variant_prepared > 0:
+        province_layer.draw_visible(
+            self,
+            map_scale,
+            map_center,
+            viewport_bounds,
+            selected_province_id,
+            Callable(self, "_province_color"),
+            maxf(1.0, 1.2 * _ui_scale())
+        )
 
     draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
     _draw_mobile_hud(viewport)
@@ -415,10 +543,22 @@ func _draw_mobile_hud(viewport: Vector2) -> void:
     var bottom_y: float = layout["bottom_y"]
     var usable_width := viewport.x - left_margin - right_margin
 
+    var province_info := {}
+    if not selected_province_id.is_empty() and province_data != null:
+        province_info = _province_panel_data(selected_province_id)
     if is_instance_valid(country_info_panel):
-        country_info_panel.update_panel(selected_country, selected_country_iso3, selected_country_continent, viewport, layout)
+        country_info_panel.update_panel(
+            selected_country,
+            selected_country_iso3,
+            selected_country_continent,
+            viewport,
+            layout,
+            province_info,
+            _current_status()
+        )
     if is_instance_valid(mobile_hud_controls):
         mobile_hud_controls.update_layout(viewport, layout)
+        mobile_hud_controls.set_province_mode(not selected_province_id.is_empty(), diagnostics_enabled)
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
@@ -438,8 +578,10 @@ func _input(event: InputEvent) -> void:
                     _set_zoom(zoom_level * 1.2)
                 elif _is_zoom_out_button(event.position):
                     _set_zoom(zoom_level / 1.2)
+                elif _handle_action_button(event.position):
+                    pass
                 else:
-                    _select_country_at(event.position)
+                    _select_at(event.position)
             active_touches.erase(touch_index)
             touch_start_positions.erase(touch_index)
             previous_pinch_distance = _current_pinch_distance() if active_touches.size() >= 2 else 0.0
@@ -478,8 +620,10 @@ func _input(event: InputEvent) -> void:
                         _set_zoom(zoom_level * 1.2)
                     elif _is_zoom_out_button(event.position):
                         _set_zoom(zoom_level / 1.2)
+                    elif _handle_action_button(event.position):
+                        pass
                     elif _is_map_area(event.position):
-                        _select_country_at(event.position)
+                        _select_at(event.position)
                 mouse_dragging = false
         elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
             _set_zoom(zoom_level * 1.12)
@@ -511,6 +655,93 @@ func _is_zoom_out_button(point: Vector2) -> bool:
     var layout := _hud_layout(get_viewport_rect().size)
     var button_rect: Rect2 = layout["zoom_out_rect"]
     return button_rect.has_point(point)
+
+func _handle_action_button(point: Vector2) -> bool:
+    var layout := _hud_layout(get_viewport_rect().size)
+    if (layout["save_rect"] as Rect2).has_point(point):
+        _save_game()
+        return true
+    if (layout["load_rect"] as Rect2).has_point(point):
+        _load_game()
+        return true
+    if selected_province_id.is_empty():
+        return false
+    if (layout["country_back_rect"] as Rect2).has_point(point):
+        selected_province_id = ""
+        _set_status("Ülke görünümüne dönüldü")
+        queue_redraw()
+        return true
+    if diagnostics_enabled and (layout["owner_rect"] as Rect2).has_point(point):
+        _cycle_province_owner()
+        return true
+    return false
+
+
+func _save_game() -> void:
+    if game_state == null:
+        return
+    if game_state.save_to():
+        _set_status("Oyun kaydedildi (%d il)" % game_state.province_owners.size())
+    else:
+        _set_status("Kayıt başarısız")
+    queue_redraw()
+
+
+func _load_game() -> void:
+    if game_state == null:
+        return
+    var report := {}
+    if game_state.load_from(GAME_STATE.SAVE_PATH, province_ids_valid, country_ids_valid):
+        report = game_state.last_report
+        var ignored: int = report.get("ignored_provinces", []).size() + report.get("ignored_owners", []).size()
+        if ignored > 0:
+            _set_status("Oyun yüklendi, %d geçersiz kayıt atlandı" % ignored)
+        else:
+            _set_status("Oyun yüklendi")
+    else:
+        var error := str(game_state.last_report.get("error", ""))
+        _set_status("Yükleme başarısız" if error.is_empty() else "Yükleme başarısız: " + error)
+    queue_redraw()
+
+
+func _cycle_province_owner() -> void:
+    if selected_province_id.is_empty() or game_state == null:
+        return
+    # Debug-only ownership action: proves ownership is state, not geometry.
+    var owners: Array = country_ids_valid.keys()
+    owners.sort()
+    if owners.is_empty():
+        return
+    var current: String = game_state.get_province_owner(selected_province_id)
+    var next_index := (owners.find(current) + 1) % owners.size()
+    if game_state.set_province_owner(selected_province_id, str(owners[next_index]), province_ids_valid, country_ids_valid):
+        var owner_name: String = province_data.get_country_display_name(
+            province_data.iso3_for_country_id(str(owners[next_index]))
+        )
+        _set_status("Yeni sahip: " + owner_name)
+        queue_redraw()
+
+
+func _select_at(screen_position: Vector2) -> void:
+    if _province_zoom_active():
+        var world := _screen_to_world(screen_position)
+        var province_id: String = province_layer.pick(world)
+        if not province_id.is_empty():
+            _select_province(province_id)
+            return
+    _select_country_at(screen_position)
+
+
+func _select_province(province_id: String) -> void:
+    selected_province_id = province_id
+    var record: Dictionary = province_data.get_province_record(province_id)
+    var iso3: String = province_data.iso3_for_country_id(str(record.get("country_id", "")))
+    if not iso3.is_empty():
+        selected_country = province_data.get_country_display_name(iso3)
+        selected_country_iso3 = iso3
+    status_message = ""
+    queue_redraw()
+
 
 func _bounds_contains_inclusive(bounds: Rect2, point: Vector2) -> bool:
     # Rect2.has_point() excludes its right and bottom edges. GeoJSON bounds
@@ -552,13 +783,20 @@ func _select_country_at(screen_position: Vector2) -> void:
         selected_country = str(shape["name"])
         selected_country_iso3 = str(shape["iso3"])
         selected_country_continent = str(shape["continent"])
+        selected_province_id = ""
+        status_message = ""
         queue_redraw()
         return
     selected_country = ""
     selected_country_iso3 = ""
     selected_country_continent = ""
+    selected_province_id = ""
+    status_message = ""
     queue_redraw()
 
 func _set_zoom(value: float) -> void:
     zoom_level = clampf(value, 0.65, 4.0)
+    if _province_zoom_active():
+        # Bake before the next frame so the first province frame has no gap.
+        _prepare_visible_provinces(get_viewport_rect().size, _map_scale())
     queue_redraw()

@@ -1,6 +1,6 @@
 # CURRENT STATE — Grand Strategy Mobile
 
-Last updated: 2026-12-22. Read this file first at the start of each session.
+Last updated: 2026-12-22 (province prototype). Read this file first at the start of each session.
 
 ## Project identity and working rules
 - Active project: `merik0/grand-strategy-mobile` (Godot 4.x, Android; user's device Samsung Galaxy S9+, Android 10).
@@ -24,13 +24,14 @@ Last updated: 2026-12-22. Read this file first at the start of each session.
 - Release builds no longer disable `_process`; diagnostics follow an explicit `diagnostics_enabled` flag.
 - GIS validation (offline, shapely 2.2.0 / GEOS 3.13, not a game dependency) closed the 2026-12-19 blocker: pinned 1:50m Admin-0 205-country subset is 205/205 selected, 0 invalid geometries, `coverage_is_valid` True; pinned 1:10m Admin-1 roster subset is 4,138 provinces with exactly 1 invalid geometry (Brazil/Goiás, already recorded) and `coverage_is_valid` True.
 - Two proposals await user approval: `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md` (province system, 3-country prototype: TUR/NLD/CHE) and `docs/MICROSTATE_MARKER_SOLUTION.md` (16 markers for countries without polygons). No province or marker code exists yet. APK #20 export succeeded. Android interaction is user-tested, but exact isolated zoom-button/pinch-release and sustained-session tests remain incomplete.
-- No province geometry has been imported. The 74 unmatched Admin-1 parent-code rows and all candidate associations remain review-only; no parent mappings are approved. The future 28-country roster goal is approved, but runtime geometry integration still requires its separate validation/approval gate.
+- A three-country province prototype now exists on branch `feat/province-prototype`: 122 provinces (Turkey 81, Netherlands 15, Switzerland 26) with Turkish names, province selection, ownership display and save/load. It has passed headless tests only; it has **not** run on the phone.
+- The 74 unmatched Admin-1 parent-code rows remain review-only and unapproved. The remaining 174 roster countries are not imported; scaling is blocked until the phone test passes.
 - CI uses Godot 4.4.1; user has previously reported Godot 4.8.stable in their editor. Keep these contexts distinct.
 
 ## Exact point where work stopped
 - APK #20 is the current device-tested build; preserve it as the known-good baseline and do not make another renderer optimization without profiling evidence.
 - The map foundation is visibly working in landscape: world map, country selection, country identity panel, pan and zoom interaction.
-- Next task: get user approval for the province prototype and the microstate markers (the four questions at the end of each proposal document), then start with the marker layer (cheapest, touches only `main.gd`) or the province import tool, depending on the answer. Keep all candidate geometry outside runtime paths until source/topology/parent decisions and a separate integration approval are complete.
+- Next task: the user installs the province prototype APK, zooms into Turkey/Netherlands/Switzerland, taps provinces, saves, reloads and changes an owner, and reports FPS and behaviour. Only then does P9 (scaling to all 177 countries) start. Microstate markers remain a separate, unapproved task.
 - Do not repeat the 74-code source join, candidate CSV validation, map-local geometry cache work, or APK #20 build/test.
 
 ## Remaining work
@@ -388,3 +389,13 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Closed the 2026-12-19 GIS blocker with real numbers (see PROGRESS.md 2026-12-22 entries).
 - Delivered two proposals with measured evidence and open questions: `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md`, `docs/MICROSTATE_MARKER_SOLUTION.md`.
 - Not tested: the new APK has not been installed on the phone; province and marker features are not implemented; Android frame-time at province zoom is unknown because no province layer exists.
+
+
+## 2026-12-22 — Province prototype implemented (P1–P7), phone test pending (P8)
+- Branch `feat/province-prototype` from the Phase 1 branch. `main` untouched, PR #1 open and unmerged.
+- Data: `data/provinces/index.json` + `TUR.geojson` + `NLD.geojson` + `CHE.geojson` — 122 provinces, 6,879 coordinate positions, 277 adjacent pairs, 209 KB, imported from the pinned Natural Earth 1:10m Admin-1 file with `coverage_simplify` at 0.02° and deterministic ids.
+- Code: `scripts/province_data.gd` (on-demand loading), `scripts/province_layer.gd` (baked meshes, border classification, culling, zoom gate 2.0), `scripts/game_state.gd` (validated ownership), province mode in `country_info_panel.gd`, and `main.gd` wiring for province selection, the province-union country fill and the `KAYDET` / `YÜKLE` / `ÜLKE` / debug `SAHİP` buttons.
+- Tools: `tools/import_provinces.py` (deterministic, checksum-verified), `tools/validate_provinces.py` (3,589 checks), `tools/measure_provinces.gd` (performance probe).
+- Measured locally (Godot 4.4.1 headless): index 1.1 ms, Turkey load+bake 21.6 ms, Netherlands 3.4 ms, Switzerland 5.2 ms, memory +1.6 MB, province draw 0.74 ms/frame for 81 provinces. Android numbers are still unknown.
+- Tests: 15/15 SceneTree tests pass. `godot-validation.yml` gained four test steps and a province data assertion; triggers unchanged; no new dependency.
+- Not done: P8 (Android FPS/memory/touch measurements) and P9 (all 177 countries) are blocked until the user tests the APK.

@@ -992,3 +992,13 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Two proposals are ready and need user decisions before any code: `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md` (3-country prototype TUR/NLD/CHE, 122 provinces) and `docs/MICROSTATE_MARKER_SOLUTION.md` (16 markers, geometry-point anchors, marker-first hit-testing).
 - Not tested: APK #21 has not been installed on the phone; no province or marker code exists; Android frame time at province zoom is unknown.
 - Exact next task: read the four open questions at the end of each proposal, get the user's answers, then either build the marker layer (about 4-5 sessions, touches only `main.gd`) or start the province import tool (about 1-2 sessions) depending on the answer.
+
+
+## Latest handoff — 2026-12-22 Province prototype ready for the phone test
+- Branch `feat/province-prototype` (from the verified Phase 1 branch) implements P1–P7 of `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md`. `main` is untouched and PR #1 is still open and unmerged.
+- What the prototype does: above zoom 2.0, Turkey, the Netherlands and Switzerland are drawn from 122 simplified provinces instead of the coarse 1:110m fill; tapping a province opens an `İL BİLGİSİ` panel with the Turkish name, parent country, owner and `iso_3166_2` code; `ÜLKE` returns to country mode; `KAYDET`/`YÜKLE` write and read `user://saves/slot1.json`; a debug-only `SAHİP` button cycles the owner of the selected province.
+- Data: 122 provinces, 6,879 positions, 277 adjacency pairs, 209 KB. Imported with `coverage_simplify` 0.02° from the pinned Admin-1 source; `tools/validate_provinces.py` passes 3,589 checks; the import is deterministic.
+- Measured locally: index load 1.1 ms; Turkey load+bake 21.6 ms; Netherlands 3.4 ms; Switzerland 5.2 ms; memory +1.6 MB; province draw 0.74 ms/frame for 81 provinces.
+- Tests: 15/15 pass headless on Godot 4.4.1, including four new province/game-state tests. CI gained four test steps and a province data assertion in the existing validation workflow.
+- Exact next task: the user installs the APK from the province branch, zooms into Turkey, taps provinces, saves, reloads, changes an owner, and reports FPS at country zoom, while panning and at province zoom, plus any visual problem (gaps, wrong colours, wrong names). P9 (scaling to 177 countries) must not start before that report.
+- Microstate markers are still a separate, unapproved task (`docs/MICROSTATE_MARKER_SOLUTION.md`).

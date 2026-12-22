@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22 — province system prototype (TUR, NLD, CHE) with Turkish names, ownership and save/load
+- Added the province data pipeline: `tools/import_provinces.py` (pinned Natural Earth 1:10m Admin-1, roster filter, `coverage_simplify` at 0.02°, deterministic `prv:cty:<ISO3>:<NNNN>` ids, Turkish names from `name_tr` with source aliases kept, audited repair path for invalid source geometry) and `tools/validate_provinces.py` (3,589 checks: identifiers, ring closure, OGC validity, coverage without overlaps or gaps, adjacency symmetry and shared-edge backing, provenance).
+- Imported 122 provinces: Turkey 81, Netherlands 15, Switzerland 26 — 6,879 coordinate positions, 277 adjacent pairs, 209 KB of data, all inside `data/provinces/`.
+- Added `scripts/province_data.gd` (index loads once, geometry loads per country on demand), `scripts/province_layer.gd` (fills triangulated once into meshes, borders split into internal/outer buffers, viewport culling, zoom gate at 2.0), `scripts/game_state.gd` (validated ownership separate from geometry) and province mode in `country_info_panel.gd`.
+- `scripts/main.gd` now loads province data, replaces the coarse country fill with the province union above the zoom threshold (approved decision), selects provinces before countries, and wires `KAYDET`, `YÜKLE`, `ÜLKE` and a debug-only `SAHİP` button.
+- Save/load: `user://saves/slot1.json`, schema version 1, atomic rename, unknown province/owner ids reported instead of silently dropped, provinces missing from a save restored to their parent country.
+- `export_presets.cfg` now includes `*.json` so the province index is packaged; `godot-validation.yml` gained four test steps and a province data assertion (existing workflow, triggers unchanged, no new dependencies).
+- Measured on the development machine (Godot 4.4.1 headless): index load 1.1 ms, Turkey load+bake 21.6 ms, Netherlands 3.4 ms, Switzerland 5.2 ms, static memory +1.6 MB for 122 provinces, province draw 0.74 ms/frame for 81 provinces. `tools/measure_provinces.gd` reproduces these numbers.
+- Tests: 15 SceneTree tests pass (4 new: province data, province layer, province selection/panel/ownership wiring, game state and saves).
+- Not tested: the prototype has not run on the phone; Android FPS, memory and touch behaviour at province zoom are unmeasured.
+
 ## 2026-12-22 — three approved technical fixes, GIS validation, province and marker plans
 - Fixed the three countries that rendered without a fill. Root cause was data, not renderer code: the reduced rings for SAH (Western Sahara) and TKM (Turkmenistan) self-intersect, and Antarctica's main ring lost its South-Pole seam during reduction, so all three failed `Geometry2D.triangulate_polygon`. `tools/restore_country_geometry.py` restores exactly those polygons from the pinned Natural Earth 1:110m source and refuses to touch anything else. Data: 4,729 -> 5,152 coordinate positions; 177 features and all IDs unchanged.
 - Fixed APK packaging: `export_presets.cfg` `include_filter="*.geojson"` also packaged three review-only candidate files (641,387 bytes raw). Added `exclude_filter="data/review/*"`. Verified in a real export: only `assets/data/world_countries.geojson` is packaged now; APK 27,165,311 -> 27,065,177 bytes.
