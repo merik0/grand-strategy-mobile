@@ -1027,3 +1027,11 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Deliberate decision to keep: day granularity, no hours. Progress stored as a day fraction so speed changes cannot convert time already spent.
 - Not done on purpose: no scene or HUD wiring, so the game does not show a date yet. That is B1.
 - Exact next task: A2 — `scripts/country_state.gd` + `data/countries_state.json` + `tools/validate_country_state.py` + `tests/test_country_state.gd`. Every roster country present, numeric ranges enforced, unknown fields rejected, no APK.
+
+## Latest handoff — 2026-12-22 A2 country state done, A3 next
+- Branch `feat/country-state`, stacked on `feat/simulation-clock`. `main` untouched. No APK (milestone policy).
+- Implemented: `data/countries_state.json` (177 countries, schema 1), `scripts/country_state.gd` (read-only loader + accessors + snapshot), `tools/build_country_state.py` (deterministic generator, `--check`), `tools/validate_country_state.py` (10,838 checks), `tests/test_country_state.gd`, `docs/COUNTRY_STATE_DATA_POLICY.md`.
+- Data policy in one line: derived fields are 2019 Natural Earth proxies, placeholders are identical for all countries, unknown fields are null, and every field carries a provenance tag so nothing can be mistaken for a 1936 figure.
+- Evidence: 18/18 headless tests, three validators, builder `--check`, 120-frame scene run. Three CI steps added.
+- Deliberately not done: no mutation API, no scene/HUD wiring, no save-format change. Those belong to A3 and B.
+- Exact next task: A3 — save schema v2 with a migration from v1, autosave hook, and the TR/EN string table (`scripts/localization.gd`, `data/strings_tr.json`, `data/strings_en.json` stub). No APK.

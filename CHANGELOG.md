@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22 — A2 country state for all 177 roster countries
+- New `data/countries_state.json` (273 KB, schema version 1): one record per roster country with tag, name, continent, capital province, government, stability, war support, political power, factories, resources, manpower, research and army.
+- New `scripts/country_state.gd`: loads, validates and exposes the data read-only. `record()` returns a copy, unknown tags return neutral values instead of failing, and a damaged file is rejected without half-loading. `to_dict()` produces the snapshot the save system will use in A3.
+- New `tools/build_country_state.py`: deterministic generator with `--check`. `manpower` and factory counts are derived from the pinned Natural Earth 1:110m `POP_EST` and `GDP_MD`; everything the project has no source for is either an identical placeholder or `null`.
+- New `tools/validate_country_state.py`: 10,838 offline assertions — document shape, schema version, roster completeness, per-field types and ranges, capital/province consistency, provenance coverage and vocabulary, and duplicate keys in the raw text. Eight hand-made corruptions (missing country, out-of-range value, unknown field, foreign capital, missing provenance, `historical_claims: true`, duplicate key, wrong schema) were each rejected during development.
+- New `docs/COUNTRY_STATE_DATA_POLICY.md`: what each class of value means, the exact formulas, the sources and their licenses, how to replace a placeholder, and the five open limitations.
+- New `tests/test_country_state.gd`: loads the committed file (177 countries, tags identical to the map roster), checks every field of every country against its range, verifies the three capitals against the province index, proves `record()` returns a copy, checks the snapshot, and rejects ten damaged payloads.
+- `godot-validation.yml`: one test step, the country state validator, and the policy `--check`. Triggers and infrastructure unchanged.
+- No scene, HUD, save-format or gameplay change, so no APK was built and nothing is claimed as device-verified.
+
 ## 2026-12-22 — A1 simulation clock
 - New `scripts/simulation_clock.gd`: the game date, pause state and speed, with one tick per game day. Gregorian calendar with leap years, month and year rollovers, and signals `day_advanced`, `month_advanced`, `year_advanced`.
 - Speeds 1x-5x map to 1.0 / 0.75 / 0.5 / 0.3 / 0.15 real seconds per day (1x is about six minutes per game year). Speed changes do not retroactively convert time already spent, because progress is stored as a fraction of a day.
