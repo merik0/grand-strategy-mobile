@@ -418,3 +418,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Implemented today and unchanged: map, camera bounds, country and province selection, province ownership with saves, 8x province zoom. Still missing: time, AI, economy, research, production, military, war, logistics, events, scenarios, country selection, victory, localization.
 - Nothing implemented in this step; it is a planning and rules change only. `main` untouched at `dcd247d`.
 - Next: owner approval of the five decisions, then task group A1 (simulation clock).
+
+## 2026-12-22 — A1 simulation clock (branch `feat/simulation-clock`, stacked on the plan branch)
+- `scripts/simulation_clock.gd` is the new simulation time source: Gregorian date with leap years, one tick per day, pause, 1x-5x speeds (1.0 / 0.75 / 0.5 / 0.3 / 0.15 s per day), month/year signals, scenario start date, stall clamp of 0.25 s per frame, and a damage-resistant save payload that reuses the existing `game_state.game_date` shape.
+- `tests/test_simulation_clock.gd` adds 70 assertion sites (75 executed checks). Suite is now 17 tests, all passing headless, plus both data validators and a clean 120-frame scene run.
+- Not wired yet: the clock does not run in the scene and no date is drawn on screen. That is task group B1 (pause/speed bar and country selection), per the approved plan.
+- No APK for this step (policy: milestone gates only). Nothing device-verified, and nothing claimed as device-verified.
+- Owner confirmed on 2026-12-22 that APK #23 (8x province zoom) works on the phone. Numeric FPS and memory at 8x were not reported, so no performance numbers are recorded.
+- Next: task group A2, `scripts/country_state.gd` plus `data/countries_state.json` schema, validator and test.

@@ -1019,3 +1019,11 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - The five open decisions: (1) phase order A→B→C→D with E1 starting after the province phone test, (2) APK gates M1–M4, (3) Antigravity review-only, (4) Turkish/English string table starting in A3, (5) microstate markers timing.
 - Do not start implementation before those decisions are answered. The first task group after approval is A1, `scripts/simulation_clock.gd` plus `tests/test_simulation_clock.gd`, new files only, no APK.
 - Standing honesty rule: headless numbers are labelled headless; device FPS and touch are only reported as verified when the owner reports them with a build number.
+
+## Latest handoff — 2026-12-22 A1 simulation clock done, A2 next
+- Branch `feat/simulation-clock`, stacked on `docs/phased-plan`. `main` untouched at `dcd247d`. No APK built (milestone policy).
+- Implemented: `scripts/simulation_clock.gd` (date, pause, 1x-5x, month/year transitions, stall clamp, save-payload compatibility) and `tests/test_simulation_clock.gd`.
+- Evidence: 17/17 headless tests, both validators, 120-frame scene run, all clean. One CI step added.
+- Deliberate decision to keep: day granularity, no hours. Progress stored as a day fraction so speed changes cannot convert time already spent.
+- Not done on purpose: no scene or HUD wiring, so the game does not show a date yet. That is B1.
+- Exact next task: A2 — `scripts/country_state.gd` + `data/countries_state.json` + `tools/validate_country_state.py` + `tests/test_country_state.gd`. Every roster country present, numeric ranges enforced, unknown fields rejected, no APK.

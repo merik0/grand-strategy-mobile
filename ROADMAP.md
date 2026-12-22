@@ -23,17 +23,19 @@ The user authorized continuation of the existing approved roadmap on 2026-12-11.
 - [x] Fix the country polygons that failed triangulation and rendered without a fill (SAH, TKM, ATA) — verified locally, in CI run #441, and in APK #21.
 - [x] Stop packaging review-only candidate data into the APK — verified in the APK #21 artifact.
 - [x] Define stable country/province data schema.
-- [x] Add province/state-level geometry for a three-country prototype (TUR 81, NLD 15, CHE 26) with Turkish names, validated by `tools/validate_provinces.py` and four Godot tests. Phone test pending.
-- [ ] Scale province geometry to the remaining 174 roster countries. Blocked until the prototype passes the phone test.
+- [x] Add province/state-level geometry for a three-country prototype (TUR 81, NLD 15, CHE 26) with Turkish names, validated by `tools/validate_provinces.py` and four Godot tests.
+- [ ] Scale province geometry to the remaining 174 roster countries. Deferred by owner decision (2026-12-22) until the playable core systems are finished; the prototype phone test has passed.
 - [x] Province selection, province information panel and ownership state with versioned save/load (prototype scope).
 - [x] Allow a deeper province zoom (8.0x) with the country map limit unchanged at 4.0x, bounded camera panning and 0.01 deg province geometry so borders stay smooth.
-- [ ] Measure Android frame time, touch feel and border quality at 8x on the Galaxy S9+.
+- [x] Phone test of the 8x province zoom build (APK #23): panning, province selection and the province layer were confirmed working by the owner on 2026-12-22.
+- [ ] Record numeric Android frame time and memory at 8x on the Galaxy S9+. The owner confirmed the build works but has not reported FPS or memory numbers, so no performance claim is made.
 - [ ] Add markers for the 16 roster countries that have no 1:110m polygon. (Design ready: `docs/MICROSTATE_MARKER_SOLUTION.md`; awaits user approval.)
 - [ ] Profile memory and frame time on target Android hardware.
 
 ## Milestone 2 — Playable strategic slice
 - [x] Basic country selection and identity panel (name, ISO3, continent) implemented and observed on Android; strategic gameplay stats are not yet present.
-- [ ] Pause and time progression.
+- [x] Simulation clock module (A1): Gregorian date, pause, 1x-5x speed, month and year transitions, damage-resistant save payload that matches the existing `game_date` field. Tested headless; not yet wired to the HUD.
+- [ ] Pause and time progression wired into the scene and the HUD (task group B1).
 - [ ] Basic province ownership and AI turn/tick.
 - [ ] Minimal save/load.
 - [ ] First end-to-end playable scenario slice.

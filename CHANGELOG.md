@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 — A1 simulation clock
+- New `scripts/simulation_clock.gd`: the game date, pause state and speed, with one tick per game day. Gregorian calendar with leap years, month and year rollovers, and signals `day_advanced`, `month_advanced`, `year_advanced`.
+- Speeds 1x-5x map to 1.0 / 0.75 / 0.5 / 0.3 / 0.15 real seconds per day (1x is about six minutes per game year). Speed changes do not retroactively convert time already spent, because progress is stored as a fraction of a day.
+- No catch-up burst: a frame delta above 0.25 s is discarded, and pausing or resuming clears the partial day, so returning from the background cannot fast-forward the game.
+- Save compatibility without a format change: `date_dict()` returns exactly the `{year, month, day}` shape that `game_state.game_date` already stores and saves, and `apply_dict()` rebuilds the clock from it. Damaged payloads (month 13, day 32, year 0, speed 9, a date before the scenario start) are rejected and leave the clock untouched.
+- New `tests/test_simulation_clock.gd`: 70 assertion sites, 75 executed checks (the damaged-payload loop runs six times), covering defaults, leap years, month/year transitions, pause, all five speeds, the stall clamp, frame-chunking invariance, two-run determinism, a 366-day run, JSON save round trip, damaged payloads, and the `game_state` compatibility hook. Wired into `godot-validation.yml` as one added step.
+- No scene, HUD or save-format change in this step, so no APK was built. The visible date and speed bar belong to task group B1.
+
 ## 2026-12-22 — deeper province zoom, bounded camera, finer province borders
 - Province view now zooms to **8.0x**; the country map keeps its phone-tested **4.0x** limit and the 0.65 minimum is unchanged. The ceiling is decided by `_zoom_ceiling(requested)`, which only returns 8.0 at or above `PROVINCE_ZOOM_THRESHOLD` and only when province data is loaded, so a build without province data cannot zoom past 4.0.
 - Camera bounds: panning is clamped so the world cannot be dragged out of view once it is larger than the viewport (`_camera_limit`, `_clamp_camera_offset`, `_pan_by`). At the default zoom the world still fits, so panning stays free exactly as before; the clamp only activates on an axis where the world is wider or taller than the screen. The clamp also re-runs after zooming out and at the start of `_draw`, so a rotation or a zoom-out can never leave the camera outside the map.
