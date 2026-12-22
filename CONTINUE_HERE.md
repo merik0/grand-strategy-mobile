@@ -1011,3 +1011,11 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Measured headless: Turkey load+bake 31.9 ms, memory +2.0 MB, draw 1.02 ms/frame at 8x with 81 provinces visible.
 - Tests: 16/16 pass; CI validation has a step for the new zoom test. Validation run #444, APK run #23 and lint run #24 succeeded; the APK artifact was inspected and contains the 0.01° province files.
 - Exact next task: install the APK from this branch, zoom into Turkey to the very end, and report (a) the FPS shown at country zoom, while panning, at 4x and at 8x, (b) whether panning stops at the map edge instead of drifting into empty space, (c) whether province borders look smooth at 8x or visibly faceted, (d) whether tapping a province still selects the right one at 8x. Only then does P9 (scaling to 177 countries) start.
+
+## Latest handoff — 2026-12-22 Working rules changed, phased plan awaiting approval
+- Branch `docs/phased-plan`, stacked on `feat/province-zoom-depth`. `main` untouched. No APK was built for this step and none is expected.
+- New rule (approved by the owner): no APK after every small change. Work in small dependency-ordered task groups, run the automated gates for each, and build APKs only at milestone gates M1–M4.
+- Read `docs/PHASED_IMPLEMENTATION_PLAN.md` first. It contains the verified inventory, the coverage table against GAME_FEATURES.md, the phase order, the task groups with their gates and file ownership, the two-agent review split, and five decisions that need the owner.
+- The five open decisions: (1) phase order A→B→C→D with E1 starting after the province phone test, (2) APK gates M1–M4, (3) Antigravity review-only, (4) Turkish/English string table starting in A3, (5) microstate markers timing.
+- Do not start implementation before those decisions are answered. The first task group after approval is A1, `scripts/simulation_clock.gd` plus `tests/test_simulation_clock.gd`, new files only, no APK.
+- Standing honesty rule: headless numbers are labelled headless; device FPS and touch are only reported as verified when the owner reports them with a build number.

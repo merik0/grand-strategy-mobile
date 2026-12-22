@@ -67,6 +67,8 @@ Do not repeat completed work. Do not claim the game is complete or playable when
 - Do not copy HOI4 code, assets, UI artwork, text, or other protected content. Use it only as a high-level design reference.
 
 ## 7. Tests and honesty
+
+Batching policy (2026-12-22): task groups are tested with the headless suite and validators listed in `MASTER_PROJECT_RULES.md` and `docs/PHASED_IMPLEMENTATION_PLAN.md`; APKs are built only at the approved milestone gates, not after every change.
 For every task, state which checks are possible and run them where available:
 - Static inspection is not a runtime test.
 - JSON parsing is not a Godot project test.
