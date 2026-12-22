@@ -36,6 +36,7 @@ The user authorized continuation of the existing approved roadmap on 2026-12-11.
 - [x] Basic country selection and identity panel (name, ISO3, continent) implemented and observed on Android; strategic gameplay stats are not yet present.
 - [x] Simulation clock module (A1): Gregorian date, pause, 1x-5x speed, month and year transitions, damage-resistant save payload that matches the existing `game_date` field. Tested headless; not yet wired to the HUD.
 - [ ] Pause and time progression wired into the scene and the HUD (task group B1).
+- [x] Country state schema and data for all 177 roster countries (A2): derived, placeholder and unknown values are labelled per field, validated by 10,838 checks and a runtime loader test. Gameplay mutation and saving come later.
 - [ ] Basic province ownership and AI turn/tick.
 - [ ] Minimal save/load.
 - [ ] First end-to-end playable scenario slice.

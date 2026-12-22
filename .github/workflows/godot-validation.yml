@@ -68,6 +68,9 @@ jobs:
       - name: Test simulation clock
         timeout-minutes: 2
         run: bash tools/run_godot_test.sh res://tests/test_simulation_clock.gd
+      - name: Test country state data and loader
+        timeout-minutes: 3
+        run: bash tools/run_godot_test.sh res://tests/test_country_state.gd
       - name: Test province zoom depth and camera bounds
         timeout-minutes: 2
         run: bash tools/run_godot_test.sh res://tests/test_province_zoom_depth.gd
@@ -120,6 +123,10 @@ jobs:
           PY
       - name: Validate country map data schema
         run: python3 tools/validate_world_data.py
+      - name: Validate country state schema and policy
+        run: python3 tools/validate_country_state.py
+      - name: Verify country state matches the documented policy
+        run: python3 tools/build_country_state.py --check
       - name: Validate Android export packaging filters
         run: |
           python3 - <<'PY'

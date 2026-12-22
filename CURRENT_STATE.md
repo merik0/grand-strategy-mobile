@@ -426,3 +426,12 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - No APK for this step (policy: milestone gates only). Nothing device-verified, and nothing claimed as device-verified.
 - Owner confirmed on 2026-12-22 that APK #23 (8x province zoom) works on the phone. Numeric FPS and memory at 8x were not reported, so no performance numbers are recorded.
 - Next: task group A2, `scripts/country_state.gd` plus `data/countries_state.json` schema, validator and test.
+
+## 2026-12-22 — A2 country state (branch `feat/country-state`, stacked on `feat/simulation-clock`)
+- `data/countries_state.json` holds one validated record for each of the 177 roster countries: tag, name, continent, capital province, government, stability, war support, political power, factories, resources, manpower, research, army, plus a per-field provenance tag.
+- Data policy `baseline_policy_v1` is recorded inside the file and explained in `docs/COUNTRY_STATE_DATA_POLICY.md`. Derived values come from the pinned Natural Earth `POP_EST`/`GDP_MD` (2019) as a scaling proxy; everything without a source is a labelled placeholder or null. `government` is null for every country and only three capitals exist, because the project has no source for the rest.
+- `scripts/country_state.gd` loads and validates read-only and rejects damaged payloads; `to_dict()` is ready for A3. No mutation API and no save-format change yet.
+- `tools/build_country_state.py` generates the file deterministically and `--check` proves the committed bytes match the policy; `tools/validate_country_state.py` passes 10,838 checks.
+- Tests: 18/18 headless pass; both earlier validators still pass; 120-frame scene run clean.
+- No APK (policy: milestone gates only). Nothing device-verified, nothing claimed.
+- Next: task group A3 — save schema v2 with migration, autosave hook, and the Turkish/English string table.

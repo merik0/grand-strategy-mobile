@@ -1167,3 +1167,17 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - `godot-validation.yml` gained one test step. Triggers and infrastructure unchanged.
 - No APK: this step changes no scene, HUD, export or packaging file. The visible date and speed bar is task group B1.
 - Not verified on device, and not claimed: nothing in this step is visible in the game yet.
+
+## 2026-12-22 — A2 country state implemented (no APK, by policy)
+- `data/countries_state.json`: 177 records, schema version 1, 273 KB, generated (never hand-edited) by `tools/build_country_state.py`.
+- Data policy `baseline_policy_v1`, documented in the file itself and in `docs/COUNTRY_STATE_DATA_POLICY.md`. No value is presented as a 1936 historical figure:
+  - derived (`derived:`): `manpower` from Natural Earth `POP_EST` (2019) at 2% clamped to 10k..10M; `factories.civilian` from `GDP_MD` via `round(sqrt(GDP_MD/1000)*0.5)` clamped 1..40; `factories.military` = 35% of civilian, max 20.
+  - placeholder (`placeholder:`): dockyards 0, all six resources 0, stability 0.5, war support 0.3, political power 0.0, research slots 2, divisions 0, equipment 0 — identical for every country, claiming nothing.
+  - unknown (`unknown:`): `government` is null for all 177 (no approved ideology dataset); `capital_province` is null for 174 countries (no province data).
+  - geo (`geo:`): capitals mapped by province name for TUR (Ankara `prv:cty:TUR:0051`), NLD (Noord-Holland `prv:cty:NLD:0004`), CHE (Bern `prv:cty:CHE:0022`).
+- Source matching: 172 countries by ISO3, 5 by documented name alias (CYN, KOS, SAH, SDS, SOL), 0 unmatched. Checksum-pinned Natural Earth file, same commit as the province importer.
+- Runtime: `scripts/country_state.gd` loads and validates read-only, rejects damaged payloads without half-loading, and exposes typed accessors plus a `to_dict()` snapshot for A3. Deliberately no mutation API yet: gameplay systems (B) add that with their own tests.
+- Validator: `tools/validate_country_state.py` — 10,838 checks pass. Eight deliberately corrupted files were each rejected during development (missing country, out-of-range stability, unknown field, capital from another country, missing provenance entry, `historical_claims: true`, duplicate tag key in the raw text, wrong schema version).
+- Builder determinism: `tools/build_country_state.py --check` reports the committed bytes match the policy for all 177 countries.
+- Gate evidence (headless, Godot 4.4.1): 18/18 SceneTree tests pass (17 previous + `test_country_state.gd`), `validate_world_data.py` OK, `validate_provinces.py` OK (3,589 checks), `validate_country_state.py` OK (10,838 checks), 120-frame scene run clean.
+- Not wired: the clock is still not connected to the scene, and country state is not shown anywhere. No save-format change (A3 owns that). No APK.
