@@ -12,6 +12,7 @@ Use free, legally reusable resources only unless the user explicitly approves ot
 - Source GeoJSON used: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson
 - Natural Earth datasets are public domain. The project stores a reduced copy at `data/world_countries.geojson`.
 - The current file contains 177 country-level features with reduced coordinate density. It is a low-detail world overview, not province/state-level game data.
+- Three rings were restored from the pinned 1:110m source on 2026-12-22 because the reduced versions were not simple polygons (see "Runtime geometry repair" below).
 - Attribution is not required for public-domain data, but source provenance is recorded here.
 
 ## Other candidate sources (not integrated)
@@ -111,3 +112,20 @@ No external art, portrait, font, or sound asset has been integrated yet.
 - Source README says the theme is beta, coverage excludes some small/disputed units and principalities, statistical codes are incomplete, and some Brazil/North Africa/Central Asia boundaries may be undersampled for reprojection. It identifies Natural Earth as public-domain data; retain attribution/source/version and the beta caveats in the project data provenance.
 - No geometry was repaired, no crosswalk was fabricated, no source archive/province dataset was committed, and no game code/data/dependencies/architecture/gameplay scope changed.
 - **Exact next task for a new session:** create a review-only CSV/table proposal for the 74 unmatched parent codes and counts using the verified source attributes plus the current 177 country codes; classify obvious parent relationships only where source evidence is explicit, label all ambiguous cases `REVIEW_REQUIRED`, and do not integrate the data. Then ask the user only for any necessary scope decision.
+
+## Runtime geometry repair — 2026-12-22
+- Source: pinned `nvkelso/natural-earth-vector` commit `ca96624a56bd078437bca8184e78163e5039ad19`, file `geojson/ne_110m_admin_0_countries.geojson` (Natural Earth public domain, same terms as above).
+- Reason: three reduced rings in `data/world_countries.geojson` were not simple polygons in the equirectangular plane, so Godot's `Geometry2D.triangulate_polygon` failed and the countries were drawn without a fill: Western Sahara (SAH), Turkmenistan (TKM) and Antarctica's main ring (ATA polygon index 7, whose South-Pole seam had been moved north during reduction).
+- Tool: project code `tools/restore_country_geometry.py`. It copies only the affected polygons from the pinned source and refuses to run unless the source ring is simple, the source bounding box contains the current one, the current ring is actually broken, and no other feature changes.
+- Result: `data/world_countries.geojson` 128,258 -> 138,159 characters; 4,729 -> 5,152 coordinate positions; 177 features, all ISO3 identifiers, names, continents and every other ring unchanged.
+- Offline analysis tools used for validation and planning only — **not shipped with the game and not runtime dependencies**: shapely 2.2.0 (BSD-3-Clause) with GEOS 3.13 (LGPL-2.1). mapshaper remains the separate MPL-2.0 simplification candidate.
+- Not yet integrated, recorded for future work: Natural Earth 1:50m Admin-0 tiny countries (`geojson/ne_50m_admin_0_tiny_countries.geojson`, same pinned commit) is the proposed marker source for the 16 roster countries without 1:110m polygons. See `docs/MICROSTATE_MARKER_SOLUTION.md`.
+
+## Integrated province data — 2026-12-22
+- Source: Natural Earth 1:10m Admin-1 States/Provinces, pinned `nvkelso/natural-earth-vector` commit `ca96624a56bd078437bca8184e78163e5039ad19`, file `geojson/ne_10m_admin_1_states_provinces.geojson`. Natural Earth public domain (terms: https://www.naturalearthdata.com/about/terms-of-use/).
+- Source file SHA-256: `22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5` (4,596 features, 40,726,851 bytes). Turkish country names come from the same pinned repository, `geojson/ne_110m_admin_0_countries.geojson`, SHA-256 `6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f`.
+- Tool: `tools/import_provinces.py` (project code). Simplification is `shapely.ops.coverage_simplify` at 0.02°, so shared borders are simplified once and stay edge-matched. shapely 2.2.0 / GEOS 3.13 is used **offline only** and is not a game dependency.
+- Output (3-country prototype): `data/provinces/index.json` (58,897 B) plus `TUR.geojson` (110,483 B, 81 provinces), `NLD.geojson` (15,843 B, 15 provinces), `CHE.geojson` (24,083 B, 26 provinces). 122 provinces, 6,879 coordinate positions, 277 adjacent pairs.
+- Validation: `tools/validate_provinces.py` (3,589 checks: identifiers, rings, validity, coverage with no overlaps or gaps, adjacency symmetry and shared-edge backing, provenance) plus the Godot tests `tests/test_province_data.gd` and `tests/test_province_layer.gd`.
+- Attribution is not required for public-domain data; provenance is recorded in `index.json` and here.
+- Not yet imported: the remaining 174 roster countries, and the 74 Admin-1 parent codes that have no approved mapping (see `data/review/admin1_unmatched_parent_candidates.csv`).

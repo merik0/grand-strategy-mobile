@@ -980,3 +980,25 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - The pinned source file was readable through GitHub, but the local analysis container has no outbound network and cannot receive the connector-fetched file. Therefore the 205-country Shapely validity/coverage test has **not** run.
 - Mapshaper remains an MPL-2.0 offline simplification candidate; do not use `-clean` to automatically repair political borders, and do not simplify before full topology validation.
 - Exact next task: establish an approved way to run Shapely on the pinned source. A dedicated manual-only QA job would add a CI-only dependency and use Actions minutes; obtain user approval before changing workflows. No runtime/data integration or simplification is authorized by this handoff.
+
+
+## Latest handoff — 2026-12-22 Phase 1 fixes done; province and marker plans await approval
+- Branch `fix/phase1-map-render-packaging` (pushed, not merged) contains the three approved technical fixes. `main` is still at `dcd247d`; no PR has been merged.
+- Fix 1: three countries rendered without a fill because their reduced rings self-intersect (SAH, TKM) or lost the South-Pole seam (ATA polygon 7). `tools/restore_country_geometry.py` restores exactly those polygons from the pinned 1:110m source. Data 4,729 -> 5,152 coordinate positions; 177 features and IDs unchanged.
+- Fix 2: `export_presets.cfg` now has `exclude_filter="data/review/*"`, so the three review-only candidate files are no longer packaged into the APK. Verified in the real APK #21 artifact.
+- Fix 3: release builds no longer call `set_process(false)`; diagnostics follow `diagnostics_enabled`, so future time progression and AI ticks will run in exported builds.
+- Evidence: 11/11 SceneTree tests pass headless on Godot 4.4.1; main scene 90-frame run prints no errors; `tools/validate_world_data.py` passes and fails on the old data file; Godot validation run #441 and Android APK run #21 both succeeded on the branch.
+- The 2026-12-19 GIS blocker is closed: pinned 1:50m Admin-0 205-country subset is 205/205 selected, 0 invalid, `coverage_is_valid` True; pinned 1:10m Admin-1 roster subset is 4,138 provinces, 1 invalid (Brazil/Goiás, known), `coverage_is_valid` True.
+- Two proposals are ready and need user decisions before any code: `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md` (3-country prototype TUR/NLD/CHE, 122 provinces) and `docs/MICROSTATE_MARKER_SOLUTION.md` (16 markers, geometry-point anchors, marker-first hit-testing).
+- Not tested: APK #21 has not been installed on the phone; no province or marker code exists; Android frame time at province zoom is unknown.
+- Exact next task: read the four open questions at the end of each proposal, get the user's answers, then either build the marker layer (about 4-5 sessions, touches only `main.gd`) or start the province import tool (about 1-2 sessions) depending on the answer.
+
+
+## Latest handoff — 2026-12-22 Province prototype ready for the phone test
+- Branch `feat/province-prototype` (from the verified Phase 1 branch) implements P1–P7 of `docs/PROVINCE_SYSTEM_IMPLEMENTATION_PLAN.md`. `main` is untouched and PR #1 is still open and unmerged.
+- What the prototype does: above zoom 2.0, Turkey, the Netherlands and Switzerland are drawn from 122 simplified provinces instead of the coarse 1:110m fill; tapping a province opens an `İL BİLGİSİ` panel with the Turkish name, parent country, owner and `iso_3166_2` code; `ÜLKE` returns to country mode; `KAYDET`/`YÜKLE` write and read `user://saves/slot1.json`; a debug-only `SAHİP` button cycles the owner of the selected province.
+- Data: 122 provinces, 6,879 positions, 277 adjacency pairs, 209 KB. Imported with `coverage_simplify` 0.02° from the pinned Admin-1 source; `tools/validate_provinces.py` passes 3,589 checks; the import is deterministic.
+- Measured locally: index load 1.1 ms; Turkey load+bake 21.6 ms; Netherlands 3.4 ms; Switzerland 5.2 ms; memory +1.6 MB; province draw 0.74 ms/frame for 81 provinces.
+- Tests: 15/15 pass headless on Godot 4.4.1, including four new province/game-state tests. CI gained four test steps and a province data assertion in the existing validation workflow. Validation run #443, APK run #22 and lint run #23 all succeeded on the branch; the APK artifact was inspected and contains the province index plus the three country files and no review data.
+- Exact next task: the user installs the APK from the province branch, zooms into Turkey, taps provinces, saves, reloads, changes an owner, and reports FPS at country zoom, while panning and at province zoom, plus any visual problem (gaps, wrong colours, wrong names). P9 (scaling to 177 countries) must not start before that report.
+- Microstate markers are still a separate, unapproved task (`docs/MICROSTATE_MARKER_SOLUTION.md`).

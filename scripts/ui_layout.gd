@@ -11,6 +11,10 @@ static func calculate(viewport: Vector2, safe: Dictionary, scale: float, button_
     var bottom_y := viewport.y - bottom_height - bottom_margin
     var button_x := viewport.x - right_margin - button_size
     var button_y := bottom_y - button_size - 10.0 * scale
+    var action_width := 96.0 * scale
+    var action_height := 40.0 * scale
+    var action_gap := 6.0 * scale
+    var action_bottom := bottom_y - 10.0 * scale
     return {
         "scale": scale,
         "left_margin": left_margin,
@@ -21,7 +25,28 @@ static func calculate(viewport: Vector2, safe: Dictionary, scale: float, button_
         "bottom_height": bottom_height,
         "bottom_y": bottom_y,
         "zoom_in_rect": Rect2(button_x, button_y, button_size, button_size),
-        "zoom_out_rect": Rect2(button_x, button_y - button_size - 8.0 * scale, button_size, button_size)
+        "zoom_out_rect": Rect2(button_x, button_y - button_size - 8.0 * scale, button_size, button_size),
+        "action_width": action_width,
+        "action_height": action_height,
+        "save_rect": Rect2(left_margin, action_bottom - action_height, action_width, action_height),
+        "load_rect": Rect2(
+            left_margin,
+            action_bottom - 2.0 * action_height - action_gap,
+            action_width,
+            action_height
+        ),
+        "country_back_rect": Rect2(
+            left_margin,
+            action_bottom - 3.0 * action_height - 2.0 * action_gap,
+            action_width,
+            action_height
+        ),
+        "owner_rect": Rect2(
+            left_margin,
+            action_bottom - 4.0 * action_height - 3.0 * action_gap,
+            action_width,
+            action_height
+        )
     }
 
 static func country_info_layout(content_width: float, scale: float) -> Dictionary:

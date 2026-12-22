@@ -81,7 +81,15 @@ func _make_label(value: String, color: Color, font_size: int) -> Label:
     return label
 
 
-func update_panel(country: String, iso3: String, continent: String, viewport: Vector2, layout: Dictionary) -> void:
+func update_panel(
+        country: String,
+        iso3: String,
+        continent: String,
+        viewport: Vector2,
+        layout: Dictionary,
+        province: Dictionary = {},
+        status: String = ""
+) -> void:
     if not is_node_ready():
         return
 
@@ -93,20 +101,38 @@ func update_panel(country: String, iso3: String, continent: String, viewport: Ve
     position = Vector2(left_margin, bottom_y)
     size = Vector2(maxf(100.0, viewport.x - left_margin - right_margin), panel_height)
 
+    var has_province := not province.is_empty()
     var has_country := not country.is_empty()
-    country_label.text = country if has_country else "Ülke seçilmedi"
-    iso_label.text = "ISO3: " + iso3 if has_country and not iso3.is_empty() else ""
-    continent_label.text = "Kıta: " + continent if has_country and not continent.is_empty() else ""
-    hint_label.visible = not has_country
-    compact_detail_label.text = ""
-    if has_country:
-        compact_detail_label.text = iso_label.text
-        if not continent_label.text.is_empty():
-            if not compact_detail_label.text.is_empty():
-                compact_detail_label.text += "   •   "
-            compact_detail_label.text += continent_label.text
+    heading_label.text = "İL BİLGİSİ" if has_province else "ÜLKE BİLGİSİ"
+
+    if has_province:
+        var province_name := str(province.get("display_name", ""))
+        var owner_name := str(province.get("owner_name", ""))
+        var parent_name := str(province.get("country_name", ""))
+        var code := str(province.get("code", ""))
+        country_label.text = province_name
+        iso_label.text = "Kod: " + code if not code.is_empty() else ""
+        continent_label.text = "Sahip: " + owner_name if not owner_name.is_empty() else ""
+        compact_detail_label.text = "Ülke: " + parent_name
+        if not owner_name.is_empty():
+            compact_detail_label.text += "   •   Sahip: " + owner_name
+        hint_label.text = status if not status.is_empty() else "Ülkeye dönmek için ÜLKE"
+        hint_label.visible = true
     else:
-        compact_detail_label.text = "Seçmek için haritaya dokun"
+        country_label.text = country if has_country else "Ülke seçilmedi"
+        iso_label.text = "ISO3: " + iso3 if has_country and not iso3.is_empty() else ""
+        continent_label.text = "Kıta: " + continent if has_country and not continent.is_empty() else ""
+        hint_label.text = status if not status.is_empty() else "Seçmek için haritaya dokun"
+        hint_label.visible = not has_country or not status.is_empty()
+        compact_detail_label.text = ""
+        if has_country:
+            compact_detail_label.text = iso_label.text
+            if not continent_label.text.is_empty():
+                if not compact_detail_label.text.is_empty():
+                    compact_detail_label.text += "   •   "
+                compact_detail_label.text += continent_label.text
+        else:
+            compact_detail_label.text = "Seçmek için haritaya dokun"
 
     var content_width := maxf(100.0 * scale, size.x - 28.0 * scale)
     var responsive: Dictionary = UI_LAYOUT.country_info_layout(content_width, scale)

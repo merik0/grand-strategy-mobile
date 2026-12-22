@@ -29,7 +29,57 @@ def validate_ring(ring, feature_name: str, polygon_index: int, ring_index: int) 
             fail(f"{label}, point {point_index} has non-finite/non-numeric coordinates")
         if not -180 <= lon <= 180 or not -90 <= lat <= 90:
             fail(f"{label}, point {point_index} is outside longitude/latitude bounds")
+    validate_ring_topology(ring, label)
     return len(ring)
+
+
+def dedupe_ring(ring):
+    """Drop repeated consecutive points, which are harmless for triangulation."""
+    cleaned = []
+    for point in ring:
+        if not cleaned or point != cleaned[-1]:
+            cleaned.append(point)
+    if cleaned and cleaned[0] != cleaned[-1]:
+        cleaned.append(cleaned[0])
+    return cleaned
+
+
+def _orientation(a, b, c) -> int:
+    value = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    if abs(value) < 1e-12:
+        return 0
+    return 1 if value > 0 else -1
+
+
+def _segments_cross(p1, p2, p3, p4) -> bool:
+    return (
+        _orientation(p1, p2, p3) != _orientation(p1, p2, p4)
+        and _orientation(p3, p4, p1) != _orientation(p3, p4, p2)
+    )
+
+
+def validate_ring_topology(ring, label: str) -> None:
+    """Reject rings that Godot cannot fill and rings that cross the antimeridian.
+
+    Godot triangulates each country ring at draw time; a self-intersecting ring
+    produces "Invalid polygon data, triangulation failed" and the country is
+    drawn without a fill. A longitude jump above 180 degrees is only valid on
+    the South-Pole seam, where every longitude is the same point.
+    """
+    points = dedupe_ring(ring)
+    segments = len(points) - 1
+    for i in range(segments):
+        for j in range(i + 1, segments):
+            if abs(i - j) <= 1 or (i == 0 and j == segments - 1):
+                continue
+            if _segments_cross(points[i], points[i + 1], points[j], points[j + 1]):
+                fail(f"{label} self-intersects between segments {i} and {j}")
+
+    for index in range(len(ring) - 1):
+        if abs(ring[index][0] - ring[index + 1][0]) > 180:
+            polar = abs(ring[index][1]) == 90 and abs(ring[index + 1][1]) == 90
+            if not polar:
+                fail(f"{label} crosses the antimeridian outside the polar seam at point {index}")
 
 
 def main() -> None:
@@ -123,7 +173,7 @@ def main() -> None:
         "OK: GeoJSON countries="
         f"{len(features)}, polygons={polygon_count}, rings={ring_count}, "
         f"coordinates={point_count}, unique ISO3 identifiers={len(seen_ids)}, "
-        "spatial picking-grid vertex coverage=OK"
+        "spatial picking-grid vertex coverage=OK, ring topology=OK"
     )
 
 

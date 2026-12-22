@@ -53,6 +53,47 @@ jobs:
       - name: Test cached projected map geometry
         timeout-minutes: 2
         run: bash tools/run_godot_test.sh res://tests/test_map_geometry_cache.gd
+      - name: Test world map geometry validity
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_world_geometry_validity.gd
+      - name: Test province data
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_province_data.gd
+      - name: Test province rendering layer
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_province_layer.gd
+      - name: Test province selection and save/load wiring
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_province_selection.gd
+      - name: Test game state ownership and saves
+        timeout-minutes: 2
+        run: bash tools/run_godot_test.sh res://tests/test_game_state.gd
+      - name: Validate province data files
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          index = json.loads(Path("data/provinces/index.json").read_text(encoding="utf-8"))
+          assert index["schema_version"] == 1, "province index schema version must be 1"
+          assert index["simplification"]["method"] == "shapely.ops.coverage_simplify", (
+              "province simplification must stay topology-preserving"
+          )
+          assert index["source"]["commit"], "province index must record the pinned source commit"
+          countries = index["countries"]
+          assert countries, "province index must list countries"
+          total = 0
+          for iso3, country in countries.items():
+              path = Path("data/provinces") / country["file"]
+              assert path.exists(), f"missing province file for {iso3}"
+              collection = json.loads(path.read_text(encoding="utf-8"))
+              assert collection["type"] == "FeatureCollection", f"{iso3} file is not GeoJSON"
+              assert len(collection["features"]) == country["province_count"], (
+                  f"{iso3} feature count does not match the index"
+              )
+              total += len(collection["features"])
+          assert total == len(index["provinces"]), "province records must match province features"
+          print(f"OK: {total} provinces across {len(countries)} countries, provenance recorded")
+          PY
       - name: Validate landscape display and touch input settings
         run: |
           python3 - <<'PY'
@@ -73,6 +114,15 @@ jobs:
           PY
       - name: Validate country map data schema
         run: python3 tools/validate_world_data.py
+      - name: Validate Android export packaging filters
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          config = Path("export_presets.cfg").read_text(encoding="utf-8")
+          assert 'include_filter="*.geojson,*.json"' in config, "runtime GeoJSON and province JSON include filter is missing"
+          assert 'exclude_filter="data/review/*"' in config, "review-only data must stay out of exports"
+          print("OK: exports include runtime GeoJSON and exclude review-only data")
+          PY
       - name: Validate JSON data
         run: |
           python3 - <<'PY'
