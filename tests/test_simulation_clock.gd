@@ -38,6 +38,7 @@ func _run_test() -> void:
         _test_month_rollovers,
         _test_year_rollover_and_signals,
         _test_pause_keeps_progress,
+        _test_pause_resume_cycles,
         _test_speeds,
         _test_speed_change,
         _test_stall_clamp,
@@ -47,6 +48,8 @@ func _run_test() -> void:
         _test_guard_rails,
         _test_reentrancy,
         _test_save_round_trip,
+        _test_partial_day_survives_save,
+        _test_bad_time_values,
         _test_damaged_payloads,
         _test_game_state_compatibility,
         _test_scenario_start,
@@ -397,4 +400,85 @@ func _test_scenario_start() -> bool:
         [not before_start, "a date before the scenario start is rejected"],
         [clock.iso_date() == "1936-01-01" and clock.elapsed_days == 0 and not clock.paused,
             "reset returns the clock to the default start"],
+    ])
+
+
+## Pausing to give orders must not lose time: fifty pause/resume cycles at 1x
+## still add up to fifty days, and a long pause cannot burst on resume.
+func _test_pause_resume_cycles() -> bool:
+    var clock = Clock.new()
+    clock.set_speed(1)
+    clock.set_date(1936, 3, 1)
+    var elapsed_at_start: int = clock.elapsed_days
+    for _cycle in range(50):
+        clock.advance(0.5)
+        clock.pause()
+        clock.resume()
+        clock.advance(0.5)
+    var added: int = clock.elapsed_days - elapsed_at_start
+    var date_ok: bool = clock.iso_date() == "1936-04-20"
+    clock.pause()
+    var paused_days: int = clock.advance(600.0)
+    clock.resume()
+    var resumed_days: int = clock.advance(600.0)
+    return _expect([
+        [added == 50, "fifty pause/resume cycles add fifty days (%d)" % added],
+        [date_ok, "fifty days from 1 March 1936 land on 20 April (%s)" % clock.iso_date()],
+        [paused_days == 0, "a paused clock ignores a ten minute delta (%d)" % paused_days],
+        [resumed_days == 1, "resuming after ten minutes advances one day, not ten (%d)" % resumed_days],
+    ])
+
+
+## Saving and reloading mid-day must not throw the partial day away, otherwise a
+## player who saves every second never sees a new day.
+func _test_partial_day_survives_save() -> bool:
+    var clock = Clock.new()
+    clock.set_speed(1)
+    clock.set_date(1936, 5, 20)
+    clock.advance(0.9)
+    var progress_before: float = clock.day_progress
+    var payload: Dictionary = JSON.parse_string(JSON.stringify(clock.to_dict()))
+    var restored = Clock.new()
+    var accepted: bool = restored.apply_dict(payload)
+    var restored_progress: float = restored.day_progress
+    var finished: int = restored.advance(0.1)
+    return _expect([
+        [is_equal_approx(progress_before, 0.9), "0.9 of a day is pending before the save (%s)" % progress_before],
+        [accepted, "a payload carrying the partial day is accepted"],
+        [is_equal_approx(restored_progress, 0.9), "the partial day survives the save (%s)" % restored_progress],
+        [finished == 1, "0.1 s after the load finishes the day (%d)" % finished],
+        [restored.iso_date() == "1936-05-21", "the loaded clock advances one day (%s)" % restored.iso_date()],
+    ])
+
+
+## Damaged time values must be rejected, never silently truncated.
+func _test_bad_time_values() -> bool:
+    var guarded = Clock.new()
+    guarded.set_date(1942, 4, 10)
+    var before: String = guarded.iso_date()
+    var damaged: Array = [
+        {"year": 1942.5, "month": 4, "day": 10},
+        {"year": "1942", "month": 4, "day": 10},
+        {"year": 1942, "month": 4.5, "day": 10},
+        {"year": 1942, "month": 4, "day": 10.5},
+        {"year": 1942, "month": 4, "day": 10, "start_year": 1941.5},
+        {"year": 1942, "month": 4, "day": 10, "speed": 2.5},
+        {"year": 1942, "month": 4, "day": 10, "speed": "2"},
+        {"year": 1942, "month": 4, "day": 10, "day_progress": 1.0},
+        {"year": 1942, "month": 4, "day": 10, "day_progress": -0.1},
+        {"year": 1942, "month": 4, "day": 10, "day_progress": "half"},
+        {"year": 1942, "month": 4, "day": 10, "day_progress": NAN},
+    ]
+    var all_rejected := true
+    for payload in damaged:
+        if guarded.apply_dict(payload):
+            all_rejected = false
+            break
+    var legacy = Clock.new()
+    var legacy_accepted: bool = legacy.apply_dict({"year": 1936, "month": 3, "day": 1})
+    return _expect([
+        [all_rejected, "fractional, textual and out-of-range time values are rejected"],
+        [guarded.iso_date() == before, "rejected values leave the date untouched (%s)" % guarded.iso_date()],
+        [legacy_accepted and legacy.day_progress == 0.0,
+            "a payload without day_progress still loads with no partial day"],
     ])

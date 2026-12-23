@@ -434,3 +434,10 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Gate: 17/17 tests on this branch, world and province validators OK, 120-frame scene clean, `gdlint` clean for both A1 files (project total 47 → 39).
 - No APK. Nothing device-verified.
 - Next: Antigravity re-review of PR #5, then A3 (save schema v2 plus the TR/EN string table) once #5 is approved.
+
+## 2026-12-22 — A1 self-check pass 2 (save/load partial day, strict time values)
+- `scripts/simulation_clock.gd`: `to_dict()` now carries `day_progress` and `apply_dict()` restores it, so saving and reloading mid-day no longer throws the partial day away. A payload without the key still loads with zero progress, so older saves remain readable.
+- Validation is stricter: every date field and `speed` must be a whole number, so `1942.5` or `"1942"` is rejected instead of truncated, and `day_progress` must be a finite fraction in `[0, 1)`.
+- `tests/test_simulation_clock.gd`: 20 sections, 88 assertion sites. New sections cover fifty pause/resume cycles, a partial day surviving save and load, and eleven rejected damaged time values.
+- Regression proof: with the previous clock the new test fails with `the partial day survives the save (0.0)`; with the fix it passes.
+- Gate: 17/17 suites, world and province validators OK, 120-frame scene clean, `gdlint` clean for both A1 files. No APK, `main` untouched.

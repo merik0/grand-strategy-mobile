@@ -1181,3 +1181,12 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - Lint: both files are clean under `gdtoolkit==4.5.0`; the project total dropped from 47 findings to 39, none of them in A1 files.
 - Gate evidence (headless, Godot 4.4.1): 17/17 tests on this branch, `validate_world_data.py` OK, `validate_provinces.py` OK (3,589 checks), 120-frame scene run clean. The A2 validators live on the A2 branch and are not part of this branch's gate.
 - No APK: no scene, HUD, export or packaging file changed.
+
+## 2026-12-22 — A1 self-check pass 2: save/load and bad time values
+- Antigravity has not posted a second review yet, so I re-read the four areas the owner named — pause/resume, save/load, time accumulation and invalid time values — against the reviewed code and found two real gaps that the first round did not cover.
+- Gap 1 (save/load): `to_dict()` did not carry the partial day, so a player who saved and reloaded every second never advanced a day. This is the round-1 pause bug reached through save/load. `day_progress` is now saved and restored, validated as a finite fraction in `[0, 1)`, and a payload without the key still loads with no partial day, so older saves stay readable.
+- Gap 2 (bad time values): `int(data.get("year", year))` silently truncated `1942.5` to 1942 and accepted the string `"1942"`; only `"abc"` was caught, and only because it became 0. Every date field and `speed` must now be a whole number, otherwise the payload is rejected.
+- New regression evidence: with the previous clock restored, the new test fails with `the partial day survives the save (0.0)`; with the fix it passes.
+- New test sections: `_test_pause_resume_cycles` (fifty pause/resume cycles add fifty days, a ten minute pause adds nothing, resuming adds exactly one day), `_test_partial_day_survives_save` (0.9 day pending, JSON round trip, 0.1 s finishes the day), `_test_bad_time_values` (eleven damaged payloads rejected, legacy payload still accepted).
+- Gate: 17/17 suites, 20 clock sections and 88 assertion sites, world and province validators OK, 120-frame scene clean, `gdlint` clean for both A1 files.
+- No APK, no merge, `main` untouched.

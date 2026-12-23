@@ -1035,3 +1035,10 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Evidence: 17/17 tests, world and province validators, 120-frame scene, `gdlint` clean for both A1 files.
 - Merge-order caution: this commit appends to `PROGRESS.md`, `CURRENT_STATE.md` and `CONTINUE_HERE.md`, which later branches also append to. Expect a trivial end-of-file conflict if #5 is merged after #6/#7; resolve by keeping both appended sections.
 - Next: re-review, then A3 — save schema v2 with a migration from v1, autosave hook, and the TR/EN string table.
+
+## Latest handoff — 2026-12-22 A1 self-check pass 2, ready for Antigravity
+- Branch `feat/simulation-clock`, PR #5, still draft. `main` untouched. No APK.
+- Two gaps closed beyond review round 1: the partial day is now saved (`day_progress`) so save/load cannot freeze the calendar, and fractional or textual date fields are rejected instead of silently truncated.
+- If a review asks about the save format: `to_dict()` gained one key, `apply_dict()` accepts payloads without it, so no migration is needed and the `game_state.game_date` shape is unchanged.
+- Evidence: 17/17 suites, 20 clock sections, 88 assertions, validators OK, 120-frame scene clean, `gdlint` clean for A1 files. Regression shown by running the new test against the previous clock: `the partial day survives the save (0.0)`.
+- Next: Antigravity re-review of #5, then A3 — save schema v2 with a v1 migration, the autosave hook that persists `SimulationClock.to_dict()`, and the TR/EN string table.

@@ -242,6 +242,7 @@ func to_dict() -> Dictionary:
         "speed": speed,
         "paused": paused,
         "elapsed_days": elapsed_days,
+        "day_progress": day_progress,
         "start_year": start_year,
         "start_month": start_month,
         "start_day": start_day,
@@ -253,7 +254,9 @@ func to_dict() -> Dictionary:
 ##
 ## `elapsed_days` is always derived from the dates. A stored value is only
 ## validated (a non-negative whole number), never trusted, so a stale save cannot
-## desynchronise the counter from the calendar.
+## desynchronise the counter from the calendar. The partial day is saved as
+## `day_progress`: without it, a player who saves and reloads every second would
+## never advance a day.
 func apply_dict(data: Dictionary) -> bool:
     if not _payload_problem(data).is_empty():
         return false
@@ -266,9 +269,9 @@ func apply_dict(data: Dictionary) -> bool:
     start_month = int(data.get("start_month", start_month))
     start_day = int(data.get("start_day", start_day))
     paused = bool(data.get("paused", paused))
+    day_progress = float(data.get("day_progress", 0.0))
     elapsed_days = absolute_day() - absolute_start_day()
     days_last_advance = 0
-    day_progress = 0.0
     generation += 1
     return true
 
@@ -282,6 +285,9 @@ func _payload_problem(data: Dictionary) -> String:
 
 
 func _date_problem(data: Dictionary) -> String:
+    for field in ["year", "month", "day", "start_year", "start_month", "start_day"]:
+        if not _is_whole_number(data.get(field, 1)):
+            return "date fields must be whole numbers"
     var candidate_year := int(data.get("year", year))
     var candidate_month := int(data.get("month", month))
     var candidate_day := int(data.get("day", day))
@@ -301,7 +307,10 @@ func _date_problem(data: Dictionary) -> String:
 
 
 func _state_problem(data: Dictionary) -> String:
-    var candidate_speed := int(data.get("speed", speed))
+    var raw_speed = data.get("speed", speed)
+    if not _is_whole_number(raw_speed):
+        return "speed must be a whole number"
+    var candidate_speed := int(raw_speed)
     if candidate_speed < MIN_SPEED or candidate_speed > MAX_SPEED:
         return "speed outside 1..5"
     # GDScript's bool("false") is true, so a non-bool payload must be rejected
@@ -310,6 +319,8 @@ func _state_problem(data: Dictionary) -> String:
         return "paused must be a boolean"
     if not _is_valid_elapsed(data.get("elapsed_days", null)):
         return "elapsed_days must be a non-negative whole number"
+    if not _is_valid_progress(data.get("day_progress", null)):
+        return "day_progress must be a fraction in [0, 1)"
     return ""
 
 
@@ -320,3 +331,22 @@ func _is_valid_elapsed(value) -> bool:
         return false
     var number := float(value)
     return is_finite(number) and number >= 0.0 and number == floor(number)
+
+
+func _is_whole_number(value) -> bool:
+    if value is bool:
+        return false
+    if value is int:
+        return true
+    if value is float:
+        return is_finite(value) and value == floor(value)
+    return false
+
+
+func _is_valid_progress(value) -> bool:
+    if value == null:
+        return true
+    if value is bool or not (value is int or value is float):
+        return false
+    var number := float(value)
+    return is_finite(number) and number >= 0.0 and number < 1.0
