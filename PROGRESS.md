@@ -1167,3 +1167,17 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - `godot-validation.yml` gained one test step. Triggers and infrastructure unchanged.
 - No APK: this step changes no scene, HUD, export or packaging file. The visible date and speed bar is task group B1.
 - Not verified on device, and not claimed: nothing in this step is visible in the game yet.
+
+## 2026-12-22 — A1 review round 1 addressed (no APK, by policy)
+- Antigravity returned CHANGES REQUESTED on PR #5 with three high and four medium findings plus a test-gap list. All of them were addressed in the same branch; nothing was force-pushed and no file outside A1's scope was touched.
+- High 1 — pause wiped the partial day: `set_paused()` no longer touches `day_progress`, and a new `discard_pending_progress()` is the only way to drop it. Test: 0.9 s at 1x, pause, resume, 0.2 s completes the day.
+- High 2 — `apply_dict()` kept a stale `elapsed_days` and coerced bad types: `elapsed_days` is now always derived from the dates, a stored value is only validated, and `paused` must be a real boolean because `bool("false")` is true in GDScript. Test: a stale `elapsed_days = 425` on a 1936-02-01 payload yields 31.
+- High 3 — `advance()` had no non-finite guard, no re-entrancy stop and reported `days_last_advance` too late: it now ignores NaN/INF/negative deltas, breaks when a listener pauses or moves the date (generation counter), and updates the day counter before each signal.
+- Medium 4 — the stall clamp was in seconds, so 5x turned one hitch into 1.67 days: it is now `MAX_DAYS_PER_FRAME = 1.0` in days, leaving no residual progress at any speed.
+- Medium 5 — `set_date()` allowed dates before the scenario start and left `elapsed_days` stale: it now rejects them and recomputes the counter, so `set_date()` and `apply_dict()` agree.
+- Medium 6 — the `game_state` contract difference (day clamped to 1..31, speed/paused/start not persisted) is recorded as an A3 note in the class docstring instead of being patched here, because the save schema belongs to A3.
+- Medium 7 — signal order is documented in the class docstring; the PR-stack merge order is recorded in the PR body.
+- Test gaps closed: 2x and 4x are asserted explicitly, the speed-change test no longer depends on the clamp, the pause test now proves progress survives, and new sections cover `days_last_advance`, NaN/INF/negative deltas, listener re-entrancy, `1937-02-29`, `paused: "false"`, bad `elapsed_days`, `start_year > year`, the 5x stall residue, and 60 Hz versus 10 Hz chunking at 4x.
+- Lint: both files are clean under `gdtoolkit==4.5.0`; the project total dropped from 47 findings to 39, none of them in A1 files.
+- Gate evidence (headless, Godot 4.4.1): 17/17 tests on this branch, `validate_world_data.py` OK, `validate_provinces.py` OK (3,589 checks), 120-frame scene run clean. The A2 validators live on the A2 branch and are not part of this branch's gate.
+- No APK: no scene, HUD, export or packaging file changed.

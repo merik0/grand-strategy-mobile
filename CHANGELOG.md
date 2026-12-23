@@ -1,12 +1,16 @@
 # Changelog
 
-## 2026-12-22 — A1 simulation clock
-- New `scripts/simulation_clock.gd`: the game date, pause state and speed, with one tick per game day. Gregorian calendar with leap years, month and year rollovers, and signals `day_advanced`, `month_advanced`, `year_advanced`.
-- Speeds 1x-5x map to 1.0 / 0.75 / 0.5 / 0.3 / 0.15 real seconds per day (1x is about six minutes per game year). Speed changes do not retroactively convert time already spent, because progress is stored as a fraction of a day.
-- No catch-up burst: a frame delta above 0.25 s is discarded, and pausing or resuming clears the partial day, so returning from the background cannot fast-forward the game.
-- Save compatibility without a format change: `date_dict()` returns exactly the `{year, month, day}` shape that `game_state.game_date` already stores and saves, and `apply_dict()` rebuilds the clock from it. Damaged payloads (month 13, day 32, year 0, speed 9, a date before the scenario start) are rejected and leave the clock untouched.
-- New `tests/test_simulation_clock.gd`: 70 assertion sites, 75 executed checks (the damaged-payload loop runs six times), covering defaults, leap years, month/year transitions, pause, all five speeds, the stall clamp, frame-chunking invariance, two-run determinism, a 366-day run, JSON save round trip, damaged payloads, and the `game_state` compatibility hook. Wired into `godot-validation.yml` as one added step.
-- No scene, HUD or save-format change in this step, so no APK was built. The visible date and speed bar belong to task group B1.
+## 2026-12-22 — A1 simulation clock (after the first review round)
+- New `scripts/simulation_clock.gd`: the game date, pause state and speed, with one tick per game day. Gregorian calendar with leap years, month and year rollovers, and signals `day_advanced`, `month_advanced`, `year_advanced` (year, then month, then day when a day crosses a boundary).
+- Speeds 1x-5x map to 1.0 / 0.75 / 0.5 / 0.3 / 0.15 real seconds per day, so 1x is about six minutes per game year. Speed changes do not retroactively convert time already spent, because progress is stored as a fraction of a day.
+- Pausing keeps the partial day. A player who pauses every second to give orders still sees the calendar move; `discard_pending_progress()` is the explicit way to drop it.
+- A stalled or backgrounded frame advances at most one day at any speed, so returning to the game cannot fast-forward it.
+- Save compatibility without a format change: `date_dict()` returns exactly the `{year, month, day}` shape that `game_state.game_date` already stores and saves, and `apply_dict()` rebuilds the clock from it. `elapsed_days` is always derived from the dates, never trusted from a payload.
+- Damaged payloads are rejected and leave the clock untouched: impossible dates, a date before the scenario start, an out-of-range speed, a non-boolean `paused` (GDScript's `bool("false")` is true), and a negative, fractional or non-numeric `elapsed_days`.
+- `advance()` ignores non-finite deltas, and a signal listener that pauses the clock or moves the date stops the remaining days of that frame.
+- New `tests/test_simulation_clock.gd`: 17 sections covering defaults, leap years, month and year rollovers, pause that keeps progress, all five speeds, speed changes, the one-day stall clamp, 60 Hz versus 10 Hz chunking, exact chunk invariance, two-run determinism, a 366-day run, NaN/INF/negative deltas, re-entrancy, a JSON save round trip, twelve rejected payloads, a stale `elapsed_days`, and the `game_state` compatibility hook.
+- Review round 1 (Antigravity, `CHANGES REQUESTED`) fixed: pause no longer wipes the partial day; `apply_dict()` derives `elapsed_days` and rejects bad types; `advance()` guards non-finite input and listener re-entrancy and reports `days_last_advance` before the signal; the stall clamp moved from seconds to days; `set_date()` rejects dates before the scenario start and keeps `elapsed_days` consistent; 2x and 4x are now tested explicitly; both files pass `gdlint` with no findings.
+- No scene, HUD or save-format change in this step, so no APK was built. The visible date and speed bar belongs to task group B1.
 
 ## 2026-12-22 — deeper province zoom, bounded camera, finer province borders
 - Province view now zooms to **8.0x**; the country map keeps its phone-tested **4.0x** limit and the 0.65 minimum is unchanged. The ceiling is decided by `_zoom_ceiling(requested)`, which only returns 8.0 at or above `PROVINCE_ZOOM_THRESHOLD` and only when province data is loaded, so a build without province data cannot zoom past 4.0.

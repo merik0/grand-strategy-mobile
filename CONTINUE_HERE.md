@@ -1027,3 +1027,11 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Deliberate decision to keep: day granularity, no hours. Progress stored as a day fraction so speed changes cannot convert time already spent.
 - Not done on purpose: no scene or HUD wiring, so the game does not show a date yet. That is B1.
 - Exact next task: A2 — `scripts/country_state.gd` + `data/countries_state.json` + `tools/validate_country_state.py` + `tests/test_country_state.gd`. Every roster country present, numeric ranges enforced, unknown fields rejected, no APK.
+
+## Latest handoff — 2026-12-22 A1 review round 1 fixed, re-review requested
+- Branch `feat/simulation-clock`, PR #5. `main` untouched. No APK (milestone policy).
+- Antigravity's CHANGES REQUESTED findings are all addressed: pause keeps the partial day, `apply_dict` derives `elapsed_days` and rejects bad types, `advance` guards non-finite input and listener re-entrancy, the stall clamp is in days, `set_date` rejects pre-start dates and keeps the counter consistent.
+- `game_state.gd` was deliberately not touched: the day clamp and the missing `speed`/`paused`/`start` fields are an A3 task, noted in the clock's docstring.
+- Evidence: 17/17 tests, world and province validators, 120-frame scene, `gdlint` clean for both A1 files.
+- Merge-order caution: this commit appends to `PROGRESS.md`, `CURRENT_STATE.md` and `CONTINUE_HERE.md`, which later branches also append to. Expect a trivial end-of-file conflict if #5 is merged after #6/#7; resolve by keeping both appended sections.
+- Next: re-review, then A3 — save schema v2 with a migration from v1, autosave hook, and the TR/EN string table.

@@ -426,3 +426,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - No APK for this step (policy: milestone gates only). Nothing device-verified, and nothing claimed as device-verified.
 - Owner confirmed on 2026-12-22 that APK #23 (8x province zoom) works on the phone. Numeric FPS and memory at 8x were not reported, so no performance numbers are recorded.
 - Next: task group A2, `scripts/country_state.gd` plus `data/countries_state.json` schema, validator and test.
+
+## 2026-12-22 — A1 review round 1 addressed (branch `feat/simulation-clock`)
+- PR #5 received CHANGES REQUESTED from Antigravity: three high findings (pause wiping the partial day, `apply_dict` keeping a stale `elapsed_days` and coercing `paused`, `advance` missing non-finite and re-entrancy guards), four medium findings (stall clamp in seconds, `set_date`/`apply_dict` inconsistency, `game_state` contract, signal order) and a test-gap list.
+- All code findings are fixed in `scripts/simulation_clock.gd`; the `game_state` contract difference is documented as an A3 note because the save schema belongs to A3.
+- `tests/test_simulation_clock.gd` was restructured into 17 sections so no function exceeds six returns, and it now covers 2x/4x, pause-keeps-progress, NaN/INF/negative deltas, re-entrancy, twelve damaged payloads, a stale `elapsed_days`, and 60 Hz versus 10 Hz chunking.
+- Gate: 17/17 tests on this branch, world and province validators OK, 120-frame scene clean, `gdlint` clean for both A1 files (project total 47 → 39).
+- No APK. Nothing device-verified.
+- Next: Antigravity re-review of PR #5, then A3 (save schema v2 plus the TR/EN string table) once #5 is approved.

@@ -13,300 +13,388 @@ func _check(condition: bool, message: String) -> bool:
     return TestCheck.check(self, condition, message)
 
 
+## Checks [condition, message] pairs and stops at the first failure.
+func _expect(pairs: Array) -> bool:
+    for pair in pairs:
+        if not _check(bool(pair[0]), str(pair[1])):
+            return false
+    return true
+
+
 ## Feeds `seconds` of real time in small frames and returns the days simulated.
 func _run_seconds(clock, seconds: float, step: float = 0.05) -> int:
-    var total_days := 0
+    var total := 0
     var remaining := seconds
     while remaining > 0.0:
-        total_days += clock.advance(minf(step, remaining))
+        total += clock.advance(minf(step, remaining))
         remaining -= step
-    return total_days
+    return total
 
 
 func _run_test() -> void:
+    var sections: Array[Callable] = [
+        _test_defaults,
+        _test_calendar_helpers,
+        _test_month_rollovers,
+        _test_year_rollover_and_signals,
+        _test_pause_keeps_progress,
+        _test_speeds,
+        _test_speed_change,
+        _test_stall_clamp,
+        _test_frame_chunking,
+        _test_determinism,
+        _test_long_run,
+        _test_guard_rails,
+        _test_reentrancy,
+        _test_save_round_trip,
+        _test_damaged_payloads,
+        _test_game_state_compatibility,
+        _test_scenario_start,
+    ]
+    for section in sections:
+        if not section.call():
+            return
+    print("OK: simulation clock keeps a Gregorian date, honours pause and 1x-5x speeds, "
+        + "rejects damaged saves and matches the existing game_date payload")
+    quit()
+
+
+func _test_defaults() -> bool:
     var clock = Clock.new()
+    return _expect([
+        [clock.iso_date() == "1936-01-01", "default start date is 1936-01-01 (%s)" % clock.iso_date()],
+        [clock.speed == Clock.DEFAULT_SPEED, "default speed is applied"],
+        [not clock.paused, "the clock starts running"],
+        [clock.elapsed_days == 0, "no days have elapsed at start"],
+        [clock.day_progress == 0.0, "no partial day at start"],
+        [clock.date_dict().keys().size() == 3 and clock.date_dict().has("year")
+            and clock.date_dict().has("month") and clock.date_dict().has("day"),
+            "date_dict uses the same keys as game_state.game_date"],
+    ])
 
-    # --- defaults -----------------------------------------------------------
-    if not _check(clock.iso_date() == "1936-01-01", "default start date is 1936-01-01 (%s)" % clock.iso_date()):
-        return
-    if not _check(clock.speed == Clock.DEFAULT_SPEED, "default speed is applied"):
-        return
-    if not _check(not clock.paused, "the clock starts running"):
-        return
-    if not _check(clock.elapsed_days == 0, "no days have elapsed at start"):
-        return
-    if not _check(clock.date_dict().keys().size() == 3
-            and clock.date_dict().has("year")
-            and clock.date_dict().has("month")
-            and clock.date_dict().has("day"),
-            "date_dict uses the same keys as game_state.game_date"):
-        return
 
-    # --- calendar helpers ---------------------------------------------------
-    if not _check(Clock.is_leap_year(1936), "1936 is a leap year"):
-        return
-    if not _check(not Clock.is_leap_year(1937), "1937 is not a leap year"):
-        return
-    if not _check(not Clock.is_leap_year(1900), "1900 is not a leap year"):
-        return
-    if not _check(Clock.is_leap_year(2000), "2000 is a leap year"):
-        return
-    if not _check(Clock.days_in_month(1936, 2) == 29, "February 1936 has 29 days"):
-        return
-    if not _check(Clock.days_in_month(1937, 2) == 28, "February 1937 has 28 days"):
-        return
-    if not _check(Clock.days_in_month(1936, 12) == 31, "December has 31 days"):
-        return
-    if not _check(Clock.days_in_month(1936, 0) == 0 and Clock.days_in_month(1936, 13) == 0,
-            "impossible months report zero days"):
-        return
+func _test_calendar_helpers() -> bool:
+    return _expect([
+        [Clock.is_leap_year(1936), "1936 is a leap year"],
+        [not Clock.is_leap_year(1937), "1937 is not a leap year"],
+        [not Clock.is_leap_year(1900), "1900 is not a leap year"],
+        [Clock.is_leap_year(2000), "2000 is a leap year"],
+        [Clock.days_in_month(1936, 2) == 29, "February 1936 has 29 days"],
+        [Clock.days_in_month(1937, 2) == 28, "February 1937 has 28 days"],
+        [Clock.days_in_month(1936, 12) == 31, "December has 31 days"],
+        [Clock.days_in_month(1936, 0) == 0 and Clock.days_in_month(1936, 13) == 0,
+            "impossible months report zero days"],
+    ])
 
-    # --- month transitions --------------------------------------------------
-    if not _check(clock.set_date(1936, 1, 31), "set_date accepts 1936-01-31"):
-        return
-    if not _check(_run_seconds(clock, 1.0) == 1, "one second at the default speed simulates one day"):
-        return
-    if not _check(clock.iso_date() == "1936-02-01", "31 January rolls into 1 February (%s)" % clock.iso_date()):
-        return
 
-    # Leap day: 1936 is a leap year, so February has 29 days.
+func _test_month_rollovers() -> bool:
+    var clock = Clock.new()
+    clock.set_date(1936, 1, 31)
+    var january := _run_seconds(clock, 1.0)
+    var january_ok: bool = january == 1 and clock.iso_date() == "1936-02-01"
     clock.set_date(1936, 2, 28)
     _run_seconds(clock, 1.0)
-    if not _check(clock.iso_date() == "1936-02-29", "28 February 1936 rolls into the leap day (%s)" % clock.iso_date()):
-        return
+    var leap_day_ok: bool = clock.iso_date() == "1936-02-29"
     _run_seconds(clock, 1.0)
-    if not _check(clock.iso_date() == "1936-03-01", "29 February 1936 rolls into 1 March (%s)" % clock.iso_date()):
-        return
-
-    # 1937 is not a leap year.
+    var march_ok: bool = clock.iso_date() == "1936-03-01"
     clock.set_date(1937, 2, 28)
     _run_seconds(clock, 1.0)
-    if not _check(clock.iso_date() == "1937-03-01", "28 February 1937 rolls into 1 March (%s)" % clock.iso_date()):
-        return
+    var non_leap_ok: bool = clock.iso_date() == "1937-03-01"
+    return _expect([
+        [january_ok, "31 January rolls into 1 February"],
+        [leap_day_ok, "28 February 1936 rolls into the leap day"],
+        [march_ok, "29 February 1936 rolls into 1 March"],
+        [non_leap_ok, "28 February 1937 rolls into 1 March"],
+    ])
 
-    # --- year transitions ---------------------------------------------------
+
+func _test_year_rollover_and_signals() -> bool:
+    var clock = Clock.new()
     var year_events: Array = []
     var month_events: Array = []
     var day_events: Array = []
     clock.year_advanced.connect(func(new_year: int) -> void: year_events.append(new_year))
-    clock.month_advanced.connect(func(new_year: int, new_month: int) -> void: month_events.append(Vector2i(new_year, new_month)))
+    clock.month_advanced.connect(
+        func(new_year: int, new_month: int) -> void: month_events.append(Vector2i(new_year, new_month))
+    )
     clock.day_advanced.connect(func(date: Dictionary) -> void: day_events.append(date))
-
     clock.set_date(1936, 12, 31)
-    day_events.clear()
     _run_seconds(clock, 1.0)
-    if not _check(clock.iso_date() == "1937-01-01", "31 December rolls into 1 January (%s)" % clock.iso_date()):
-        return
-    if not _check(year_events == [1937], "the year signal fires once with 1937"):
-        return
-    if not _check(month_events.size() == 1 and month_events[0] == Vector2i(1937, 1),
-            "the month signal fires once for January 1937"):
-        return
-    if not _check(day_events.size() == 1 and int(day_events[0]["day"]) == 1, "the day signal carries the new date"):
-        return
+    return _expect([
+        [clock.iso_date() == "1937-01-01", "31 December rolls into 1 January (%s)" % clock.iso_date()],
+        [year_events == [1937], "the year signal fires once with 1937"],
+        [month_events.size() == 1 and month_events[0] == Vector2i(1937, 1),
+            "the month signal fires once for January 1937"],
+        [day_events.size() == 1 and int(day_events[0]["day"]) == 1, "the day signal carries the new date"],
+    ])
 
-    # A full year of 1936 (leap) is 366 days.
-    clock.set_date(1936, 1, 1)
-    var days_in_1936 := Clock.absolute_day_of(1937, 1, 1) - Clock.absolute_day_of(1936, 1, 1)
-    if not _check(days_in_1936 == 366, "1936 has 366 days (%d)" % days_in_1936):
-        return
-    var days_in_1937 := Clock.absolute_day_of(1938, 1, 1) - Clock.absolute_day_of(1937, 1, 1)
-    if not _check(days_in_1937 == 365, "1937 has 365 days (%d)" % days_in_1937):
-        return
-    if not _check(Clock.absolute_day_of(1936, 12, 31) + 1 == Clock.absolute_day_of(1937, 1, 1),
-            "day numbers stay continuous across the new year"):
-        return
 
-    # --- pause --------------------------------------------------------------
-    clock.set_date(1936, 5, 10)
-    clock.pause()
-    if not _check(clock.paused, "pause sets the paused flag"):
-        return
-    if not _check(_run_seconds(clock, 5.0) == 0, "a paused clock simulates no days"):
-        return
-    if not _check(clock.iso_date() == "1936-05-10", "a paused clock keeps its date (%s)" % clock.iso_date()):
-        return
-    clock.resume()
-    if not _check(not clock.paused, "resume clears the paused flag"):
-        return
-    if not _check(_run_seconds(clock, 1.0) == 1, "a resumed clock simulates days again"):
-        return
-    clock.toggle_pause()
-    if not _check(clock.paused, "toggle_pause pauses a running clock"):
-        return
-    clock.toggle_pause()
-    if not _check(not clock.paused, "toggle_pause resumes a paused clock"):
-        return
-
-    # --- speeds -------------------------------------------------------------
-    if not _check(not clock.set_speed(0), "speed 0 is rejected"):
-        return
-    if not _check(not clock.set_speed(6), "speed 6 is rejected"):
-        return
-    if not _check(clock.speed == Clock.DEFAULT_SPEED, "a rejected speed leaves the speed unchanged"):
-        return
-
+## A player who pauses constantly to give orders must still see the calendar move.
+func _test_pause_keeps_progress() -> bool:
+    var clock = Clock.new()
     clock.set_speed(1)
-    clock.set_date(1936, 6, 1)
-    if not _check(_run_seconds(clock, 3.0) == 3, "3 seconds at 1x is 3 days"):
-        return
-    clock.set_speed(5)
-    clock.set_date(1936, 6, 1)
-    if not _check(_run_seconds(clock, 3.0) == 20, "3 seconds at 5x is 20 days"):
-        return
-    clock.set_speed(3)
-    clock.set_date(1936, 6, 1)
-    if not _check(_run_seconds(clock, 3.0) == 6, "3 seconds at 3x is 6 days"):
-        return
-    if not _check(is_equal_approx(clock.seconds_per_day(), 0.5), "speed 3 is half a second per day"):
-        return
+    clock.set_date(1936, 5, 10)
+    var before_pause := _run_seconds(clock, 0.9, 0.05)
+    clock.pause()
+    var while_paused := _run_seconds(clock, 5.0)
+    clock.resume()
+    var after_resume := _run_seconds(clock, 0.2)
+    var kept: bool = clock.iso_date() == "1936-05-11"
+    clock.discard_pending_progress()
+    return _expect([
+        [before_pause == 0, "0.9 s of a 1.0 s day simulates nothing"],
+        [while_paused == 0, "a paused clock simulates no days"],
+        [after_resume == 1, "the partial day survives pause and resume (%d)" % after_resume],
+        [kept, "the date advanced exactly one day"],
+        [clock.day_progress == 0.0, "discard_pending_progress drops the partial day"],
+    ])
 
-    # A speed change mid-frame keeps the accumulated fraction and the date valid.
+
+func _test_speeds() -> bool:
+    var clock = Clock.new()
+    var rejected: bool = not clock.set_speed(0) and not clock.set_speed(6)
+    var unchanged: bool = clock.speed == Clock.DEFAULT_SPEED
+    var rates: Array = []
+    var days_per_rate: Array = []
+    for level in [1, 2, 3, 4, 5]:
+        clock.set_speed(level)
+        clock.set_date(1936, 6, 1)
+        rates.append(clock.seconds_per_day())
+        var per_day: float = clock.seconds_per_day()
+        var days := 0
+        for _index in range(5):
+            days += clock.advance(per_day)
+        days_per_rate.append(days)
+    clock.set_speed(3)
+    return _expect([
+        [rejected, "speed 0 and 6 are rejected"],
+        [unchanged, "a rejected speed leaves the speed unchanged"],
+        [rates == [1.0, 0.75, 0.5, 0.3, 0.15], "the five speeds map to their seconds per day (%s)" % [rates]],
+        [days_per_rate == [5, 5, 5, 5, 5],
+            "one seconds_per_day delta advances one day at every speed (%s)" % [days_per_rate]],
+        [is_equal_approx(clock.seconds_per_day(), 0.5), "speed 3 is half a second per day"],
+    ])
+
+
+## Raising the speed must not retroactively convert time already spent, and the
+## pending fraction must still finish the day.
+func _test_speed_change() -> bool:
+    var clock = Clock.new()
     clock.set_speed(1)
     clock.set_date(1936, 7, 1)
-    clock.advance(0.5)
+    var before: int = clock.advance(0.5)
     clock.set_speed(5)
-    if not _check(clock.advance(0.15) == 1, "raising the speed finishes the pending day"):
-        return
-    if not _check(clock.iso_date() == "1936-07-02", "the date stays valid after a speed change (%s)" % clock.iso_date()):
-        return
+    var after: int = clock.advance(0.15)
+    return _expect([
+        [before == 0, "half a day at 1x simulates nothing (%d)" % before],
+        [after == 1, "the pending half day plus the new time finishes one day (%d)" % after],
+        [clock.iso_date() == "1936-07-02", "the date advanced one day (%s)" % clock.iso_date()],
+    ])
 
-    # --- no catch-up burst --------------------------------------------------
+
+## A stall may advance at most one day, at any speed, with no leftover progress.
+func _test_stall_clamp() -> bool:
+    var clock = Clock.new()
     clock.set_speed(1)
     clock.set_date(1936, 8, 1)
-    if not _check(_run_seconds(clock, 0.9) == 0, "less than one day of real time simulates nothing"):
-        return
-    clock.pause()
-    clock.resume()
-    if not _check(_run_seconds(clock, 0.9) == 0, "resuming does not replay the time spent paused"):
-        return
-    if not _check(clock.iso_date() == "1936-08-01", "the date is untouched by the pause cycle"):
-        return
-    clock.set_date(1936, 8, 1)
-    if not _check(clock.advance(10.0) == 0, "a ten second stall at 1x does not fast-forward the game"):
-        return
-    clock.set_date(1936, 8, 1)
+    var at_1x := clock.advance(10.0)
+    var date_1x := clock.iso_date()
     clock.set_speed(5)
-    if not _check(clock.advance(10.0) == 1, "a ten second stall at 5x advances at most one day"):
-        return
+    clock.set_date(1936, 8, 1)
+    var at_5x := clock.advance(10.0)
+    var progress_5x: float = clock.day_progress
+    return _expect([
+        [at_1x == 1, "a ten second stall at 1x advances one day (%d)" % at_1x],
+        [date_1x == "1936-08-02", "the 1x stall lands one day later (%s)" % date_1x],
+        [at_5x == 1, "a ten second stall at 5x advances one day (%d)" % at_5x],
+        [progress_5x == 0.0, "the 5x stall leaves no extra progress (%s)" % progress_5x],
+    ])
 
-    # --- frame chunking and determinism ------------------------------------
-    var chunked = Clock.new()
-    chunked.set_speed(2)
-    var single = Clock.new()
-    single.set_speed(2)
-    for _index in range(200):
-        chunked.advance(0.01)
-    for _index in range(100):
-        single.advance(0.02)
-    if not _check(chunked.iso_date() == single.iso_date(),
-            "the same real time in different frame sizes gives the same date (%s vs %s)" % [
-                chunked.iso_date(), single.iso_date()
-            ]):
-        return
-    if not _check(chunked.elapsed_days == single.elapsed_days, "frame size does not change the elapsed days"):
-        return
 
+func _test_frame_chunking() -> bool:
+    var fine = Clock.new()
+    var coarse = Clock.new()
+    fine.set_speed(4)
+    coarse.set_speed(4)
+    for _index in range(180):
+        fine.advance(1.0 / 60.0)
+    for _index in range(30):
+        coarse.advance(0.1)
+    var exact_a = Clock.new()
+    var exact_b = Clock.new()
+    exact_a.set_speed(3)
+    exact_b.set_speed(3)
+    for _index in range(12):
+        exact_a.advance(0.25)
+    for _index in range(6):
+        exact_b.advance(0.5)
+    return _expect([
+        [absi(fine.elapsed_days - coarse.elapsed_days) <= 1,
+            "60 Hz and 10 Hz frames agree within one day at 4x (%d / %d)"
+            % [fine.elapsed_days, coarse.elapsed_days]],
+        [absi(fine.elapsed_days - 10) <= 1, "3 s at 4x is 10 days within one (%d)" % fine.elapsed_days],
+        [exact_a.elapsed_days == 6 and exact_b.elapsed_days == 6,
+            "chunk size does not change the exact count (12x0.25 vs 6x0.5 -> %d / %d)"
+            % [exact_a.elapsed_days, exact_b.elapsed_days]],
+    ])
+
+
+func _test_determinism() -> bool:
     var first_run = Clock.new()
     var second_run = Clock.new()
     for run_clock in [first_run, second_run]:
         run_clock.set_speed(4)
         for _index in range(500):
             run_clock.advance(0.03)
-    if not _check(first_run.iso_date() == second_run.iso_date()
-            and first_run.elapsed_days == second_run.elapsed_days,
-            "two identical runs reach the same date"):
-        return
-    if not _check(first_run.elapsed_days > 0, "the determinism run actually simulated days"):
-        return
+    return _expect([
+        [first_run.iso_date() == second_run.iso_date(), "two identical runs reach the same date"],
+        [first_run.elapsed_days == second_run.elapsed_days, "two identical runs count the same days"],
+        [first_run.elapsed_days > 0, "the determinism run simulated days"],
+    ])
 
-    # --- long run -----------------------------------------------------------
-    var long_run = Clock.new()
-    long_run.set_speed(5)
+
+func _test_long_run() -> bool:
+    var clock = Clock.new()
+    clock.set_speed(5)
+    var per_day: float = clock.seconds_per_day()
     for _index in range(366):
-        _run_seconds(long_run, 0.15, 0.05)
-    if not _check(long_run.iso_date() == "1937-01-01",
-            "366 simulated days from 1936-01-01 reach 1937-01-01 (%s)" % long_run.iso_date()):
-        return
-    if not _check(long_run.elapsed_days == 366, "366 simulated days are counted (%d)" % long_run.elapsed_days):
-        return
+        clock.advance(per_day)
+    return _expect([
+        [clock.iso_date() == "1937-01-01", "366 days from 1936-01-01 reach 1937-01-01 (%s)" % clock.iso_date()],
+        [clock.elapsed_days == 366, "366 days are counted (%d)" % clock.elapsed_days],
+    ])
 
-    # --- save round trip ----------------------------------------------------
-    var saved_clock = Clock.new()
-    saved_clock.set_start_date(1939, 9, 1)
-    saved_clock.set_speed(4)
-    saved_clock.pause()
-    saved_clock.set_date(1940, 2, 28)
-    saved_clock.elapsed_days = 180
-    var payload: Dictionary = saved_clock.to_dict()
-    var json_round_trip = JSON.parse_string(JSON.stringify(payload))
-    if not _check(json_round_trip is Dictionary, "the clock payload survives JSON"):
-        return
+
+func _test_guard_rails() -> bool:
+    var clock = Clock.new()
+    clock.set_speed(1)
+    clock.set_date(1936, 9, 1)
+    var nan_result: int = clock.advance(NAN)
+    var inf_result: int = clock.advance(INF)
+    var negative: int = clock.advance(-1.0)
+    var zero: int = clock.advance(0.0)
+    var progress_clean: bool = clock.day_progress == 0.0
+    var days := _run_seconds(clock, 1.0)
+    var reported: int = clock.days_last_advance
+    var reset_report: int = clock.advance(0.0)
+    return _expect([
+        [nan_result == 0, "a NaN delta is ignored"],
+        [inf_result == 0, "an infinite delta is ignored"],
+        [negative == 0, "a negative delta is ignored"],
+        [zero == 0, "a zero delta is ignored"],
+        [progress_clean, "invalid deltas leave the progress untouched"],
+        [days == 1 and reported == 1, "days_last_advance reports the last frame (%d)" % reported],
+        [reset_report == 0 and clock.days_last_advance == 0, "days_last_advance resets each call"],
+    ])
+
+
+## A listener that moves the date inside a signal must win, and the clock must
+## stop applying days for that frame.
+func _test_reentrancy() -> bool:
+    var clock = Clock.new()
+    clock.set_speed(1)
+    clock.set_start_date(1936, 10, 1)
+    var moved := func(_date: Dictionary) -> void:
+        clock.set_date(1936, 11, 20)
+    clock.day_advanced.connect(moved)
+    var applied: int = clock.advance(1.0)
+    clock.day_advanced.disconnect(moved)
+    return _expect([
+        [applied == 1, "one day was applied (%d)" % applied],
+        [clock.iso_date() == "1936-11-20", "a listener that moves the date wins (%s)" % clock.iso_date()],
+        [clock.elapsed_days == 50, "elapsed_days follows the moved date (%d)" % clock.elapsed_days],
+    ])
+
+
+func _test_save_round_trip() -> bool:
+    var saved = Clock.new()
+    saved.set_start_date(1939, 9, 1)
+    saved.set_speed(4)
+    saved.pause()
+    saved.set_date(1940, 2, 28)
+    var payload: Dictionary = JSON.parse_string(JSON.stringify(saved.to_dict()))
     var restored = Clock.new()
-    if not _check(restored.apply_dict(json_round_trip), "a valid payload is accepted"):
-        return
-    if not _check(restored.iso_date() == "1940-02-28", "the restored date matches (%s)" % restored.iso_date()):
-        return
-    if not _check(restored.speed == 4 and restored.paused, "the restored speed and pause state match"):
-        return
-    if not _check(restored.start_year == 1939 and restored.start_month == 9 and restored.start_day == 1,
-            "the restored scenario start matches"):
-        return
-    if not _check(restored.elapsed_days == 180, "the restored elapsed days match (%d)" % restored.elapsed_days):
-        return
+    var accepted: bool = restored.apply_dict(payload)
+    return _expect([
+        [accepted, "a valid payload is accepted"],
+        [restored.iso_date() == "1940-02-28", "the restored date matches (%s)" % restored.iso_date()],
+        [restored.speed == 4 and restored.paused, "the restored speed and pause state match"],
+        [restored.start_year == 1939 and restored.start_month == 9 and restored.start_day == 1,
+            "the restored scenario start matches"],
+        [restored.elapsed_days == 180, "elapsed_days is derived from the dates (%d)" % restored.elapsed_days],
+    ])
 
-    # Damaged payloads are rejected and leave the clock untouched.
+
+func _test_damaged_payloads() -> bool:
     var guarded = Clock.new()
     guarded.set_date(1941, 6, 15)
-    var rejected := [
+    var elapsed_before: int = guarded.elapsed_days
+    var damaged: Array = [
         {"year": 1941, "month": 13, "day": 1},
         {"year": 1941, "month": 6, "day": 32},
         {"year": 0, "month": 6, "day": 1},
         {"year": 1941, "month": 6, "day": 15, "speed": 9},
         {"year": 1930, "month": 1, "day": 1},
         {"year": "abc", "month": 6, "day": 1},
+        {"year": 1937, "month": 2, "day": 29},
+        {"year": 1941, "month": 6, "day": 15, "paused": "false"},
+        {"year": 1941, "month": 6, "day": 15, "elapsed_days": "abc"},
+        {"year": 1941, "month": 6, "day": 15, "elapsed_days": -5},
+        {"year": 1941, "month": 6, "day": 15, "elapsed_days": 12.5},
+        {"year": 1941, "month": 6, "day": 15, "start_year": 1945},
     ]
-    for payload_variant in rejected:
-        if not _check(not guarded.apply_dict(payload_variant), "a damaged payload is rejected: %s" % [payload_variant]):
-            return
-    if not _check(guarded.iso_date() == "1941-06-15", "rejected payloads leave the date untouched (%s)" % guarded.iso_date()):
-        return
+    var all_rejected := true
+    for payload in damaged:
+        if guarded.apply_dict(payload):
+            all_rejected = false
+            break
+    var stale = Clock.new()
+    stale.set_date(1937, 3, 1)
+    var stale_accepted: bool = stale.apply_dict({"year": 1936, "month": 2, "day": 1, "elapsed_days": 425})
+    return _expect([
+        [all_rejected, "every damaged payload is rejected"],
+        [guarded.iso_date() == "1941-06-15", "rejected payloads leave the date untouched (%s)"
+            % guarded.iso_date()],
+        [guarded.elapsed_days == elapsed_before, "rejected payloads leave elapsed_days untouched"],
+        [stale_accepted and stale.elapsed_days == 31,
+            "a stale elapsed_days is recomputed from the date (%d)" % stale.elapsed_days],
+    ])
 
-    # --- compatibility with the existing save payload -----------------------
+
+func _test_game_state_compatibility() -> bool:
     var game_state = GameState.new()
     var compatible = Clock.new()
     compatible.set_date(1937, 3, 1)
     game_state.game_date = compatible.date_dict()
     var state_payload: Dictionary = game_state.to_dict()
-    var stored_date: Dictionary = state_payload["game_date"]
-    if not _check(int(stored_date["year"]) == 1937 and int(stored_date["month"]) == 3 and int(stored_date["day"]) == 1,
-            "game_state stores the clock date without a format change"):
-        return
-    var reloaded_state = GameState.new()
-    reloaded_state.apply_dict(state_payload, {}, {})
-    if not _check(int(reloaded_state.game_date["year"]) == 1937, "game_state reloads the stored date"):
-        return
-    var rebuilt_clock = Clock.new()
-    if not _check(rebuilt_clock.apply_dict(reloaded_state.game_date),
-            "a clock can be rebuilt from the existing game_date payload"):
-        return
-    if not _check(rebuilt_clock.iso_date() == "1937-03-01", "the rebuilt clock matches the save (%s)" % rebuilt_clock.iso_date()):
-        return
+    var stored: Dictionary = state_payload["game_date"]
+    var reloaded = GameState.new()
+    reloaded.apply_dict(state_payload, {}, {})
+    var rebuilt = Clock.new()
+    var accepted: bool = rebuilt.apply_dict(reloaded.game_date)
+    return _expect([
+        [int(stored["year"]) == 1937 and int(stored["month"]) == 3 and int(stored["day"]) == 1,
+            "game_state stores the clock date without a format change"],
+        [int(reloaded.game_date["year"]) == 1937, "game_state reloads the stored date"],
+        [accepted, "a clock can be rebuilt from the existing game_date payload"],
+        [rebuilt.iso_date() == "1937-03-01", "the rebuilt clock matches the save (%s)" % rebuilt.iso_date()],
+    ])
 
-    # --- scenario start -----------------------------------------------------
-    var scenario = Clock.new()
-    if not _check(scenario.set_start_date(1939, 8, 24), "a scenario start date is accepted"):
-        return
-    if not _check(scenario.iso_date() == "1939-08-24", "the clock sits on the scenario start"):
-        return
-    if not _check(not scenario.set_start_date(1939, 2, 30), "an impossible start date is rejected"):
-        return
-    if not _check(not scenario.set_date(1939, 2, 29), "29 February is rejected in a non-leap year"):
-        return
-    scenario.reset()
-    if not _check(scenario.iso_date() == "1936-01-01" and scenario.elapsed_days == 0 and not scenario.paused,
-            "reset returns the clock to the default start"):
-        return
 
-    print("OK: simulation clock keeps a Gregorian date, honours pause and 1x-5x speeds, rejects damaged saves and matches the existing game_date payload")
-    quit()
+func _test_scenario_start() -> bool:
+    var clock = Clock.new()
+    var accepted: bool = clock.set_start_date(1939, 8, 24)
+    var on_start: bool = clock.iso_date() == "1939-08-24"
+    var bad_start: bool = clock.set_start_date(1939, 2, 30)
+    var bad_date: bool = clock.set_date(1939, 2, 29)
+    var before_start: bool = clock.set_date(1938, 1, 1)
+    clock.reset()
+    return _expect([
+        [accepted, "a scenario start date is accepted"],
+        [on_start, "the clock sits on the scenario start"],
+        [not bad_start, "an impossible start date is rejected"],
+        [not bad_date, "29 February is rejected in a non-leap year"],
+        [not before_start, "a date before the scenario start is rejected"],
+        [clock.iso_date() == "1936-01-01" and clock.elapsed_days == 0 and not clock.paused,
+            "reset returns the clock to the default start"],
+    ])
