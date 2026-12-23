@@ -1035,3 +1035,9 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - Evidence: 18/18 headless tests, three validators, builder `--check`, 120-frame scene run. Three CI steps added.
 - Deliberately not done: no mutation API, no scene/HUD wiring, no save-format change. Those belong to A3 and B.
 - Exact next task: A3 — save schema v2 with a migration from v1, autosave hook, and the TR/EN string table (`scripts/localization.gd`, `data/strings_tr.json`, `data/strings_en.json` stub). No APK.
+
+## Latest handoff — 2026-12-22 AI team automation research, awaiting approval
+- Read `docs/AI_TEAM_AUTOMATION_PLAN.md` first. It holds the verified facts, the free/not-free split, the two proposed automations with their full prompt drafts, the loop and duplicate controls, the one-time owner actions, the install steps and the cost warning.
+- Nothing is installed. Do not create automations, webhooks or secrets until the owner answers the four questions in section 9 of that document.
+- Hard facts to keep: the `openhands-ai` App is installed and scoped to this repo only; GitHub events need no repo webhook; Antigravity review and ChatGPT coordination cannot be event-triggered for free and stay manual; `/api/billing/credits` shows `0.00`, so model usage for triggered runs is unconfirmed.
+- Standing limits: no paid services, no workflow trigger changes, no merge without the owner, no game-code changes from automation work, PRs stay draft.

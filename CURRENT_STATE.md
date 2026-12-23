@@ -435,3 +435,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - Tests: 18/18 headless pass; both earlier validators still pass; 120-frame scene run clean.
 - No APK (policy: milestone gates only). Nothing device-verified, nothing claimed.
 - Next: task group A3 — save schema v2 with migration, autosave hook, and the Turkish/English string table.
+
+## 2026-12-22 — AI team automation research (docs only, nothing installed)
+- Full research result: `docs/AI_TEAM_AUTOMATION_PLAN.md`. Read that file for the automation proposal.
+- Verified live: OpenHands automations are ready with `cron` and `event` triggers; the `openhands-ai` GitHub App is installed and scoped to exactly `merik0/grand-strategy-mobile`; zero repo webhooks are needed; `RUNTIME_URL` is public; there are zero existing automations; `maxAutomationTimeoutSeconds` is 1800.
+- Verified limit: `/api/billing/credits` reports `0.00`. Triggered runs spend model usage, so the owner must confirm usable quota before any event automation is enabled.
+- Not possible free: Antigravity cannot be started by a GitHub event (its cloud automations are a paid plan feature; free keeps local cron automations that need the desktop app). ChatGPT has no free inbound trigger. Both roles stay manual.
+- Proposed and awaiting owner approval: `gsm-pr-gate` (test evidence on PR open, comments only) and `gsm-review-fix` (`@openhands` review comment fix, max 3 rounds, never merges, never touches `main`, never edits workflows, never builds an APK). Duplicate suppression uses hidden comment markers.
+- Nothing was created, changed or installed: no automation, webhook, secret, workflow, game file or existing PR was touched.
