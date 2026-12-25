@@ -1155,3 +1155,48 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - New `docs/PHASED_IMPLEMENTATION_PLAN.md`: verified inventory of what exists, a GAME_FEATURES.md coverage table, the dependency order (A simulation core → B playable slice → C depth → D content, with E data scale branching off B), task groups with file ownership, automated gates per group, milestone APK gates M1–M4, the two-agent review split, risks, and the five owner decisions still open.
 - Verified inventory (not from chat memory): map, pan/zoom with camera bounds, country selection and info panel, three-country province prototype with selection/ownership/save, 8x province zoom, HUD, diagnostics overlay, 16 SceneTree tests, 2 data validators, CI validation/APK/lint all green on `feat/province-zoom-depth`. Nothing exists yet for time, AI, diplomacy, economy, research, production, military, war, logistics, events, scenarios, country selection, victory or localization.
 - No code changed in this step, so no APK and no device claim. Open PRs remain draft: #1 (Phase 1 fixes), #2 (province prototype), #3 (province zoom depth), plus this docs branch.
+
+## 2026-12-22 — A1 simulation clock implemented (no APK, by policy)
+- New `scripts/simulation_clock.gd` (`RefCounted`, no scene dependency): one tick per game day, Gregorian calendar with leap years, month/year rollovers, signals `day_advanced` / `month_advanced` / `year_advanced`, pause, speeds 1x-5x at 1.0 / 0.75 / 0.5 / 0.3 / 0.15 real seconds per day, scenario start date via `set_start_date()`.
+- Progress is stored as a fraction of a day, not as real seconds, so raising or lowering the speed mid-run cannot retroactively convert time already spent.
+- No catch-up burst: `advance()` discards any part of a frame delta above 0.25 s, and pausing or resuming clears the partial day. A ten second stall at 1x simulates zero days; at 5x it simulates exactly one.
+- Save compatibility: `date_dict()` returns the exact `{year, month, day}` shape `game_state.game_date` already stores, so the existing save payload needs no format change; `apply_dict()` rebuilds the clock from that payload. Damaged payloads (month 13, day 32, year 0, speed 9, date before scenario start, non-numeric year) are rejected and leave the clock untouched.
+- Deliberate scope decision: day granularity, no hours. Hours would multiply every later system's state churn by 24 for no gain at this scope; the accumulator can be extended later without changing the public API.
+- New `tests/test_simulation_clock.gd`: 70 assertion sites, 75 executed checks. Covers defaults, leap years (1936/1900/2000), month and year rollovers including the 1936 leap day, pause/resume/toggle, all five speeds, the stall clamp, frame-chunking invariance (200x0.01 s vs 100x0.02 s), two-run determinism, a 366-day run landing on 1937-01-01, JSON save round trip, rejected payloads, and the `game_state` compatibility hook in both directions.
+- Automated gate evidence (headless, Godot 4.4.1): 17/17 SceneTree tests pass (16 existing + the new one), `validate_world_data.py` OK (177 countries, 289 rings, picking grid), `validate_provinces.py` OK (3,589 checks), 120-frame scene run with no script error.
+- `godot-validation.yml` gained one test step. Triggers and infrastructure unchanged.
+- No APK: this step changes no scene, HUD, export or packaging file. The visible date and speed bar is task group B1.
+- Not verified on device, and not claimed: nothing in this step is visible in the game yet.
+
+## 2026-12-22 — A1 review round 1 addressed (no APK, by policy)
+- Antigravity returned CHANGES REQUESTED on PR #5 with three high and four medium findings plus a test-gap list. All of them were addressed in the same branch; nothing was force-pushed and no file outside A1's scope was touched.
+- High 1 — pause wiped the partial day: `set_paused()` no longer touches `day_progress`, and a new `discard_pending_progress()` is the only way to drop it. Test: 0.9 s at 1x, pause, resume, 0.2 s completes the day.
+- High 2 — `apply_dict()` kept a stale `elapsed_days` and coerced bad types: `elapsed_days` is now always derived from the dates, a stored value is only validated, and `paused` must be a real boolean because `bool("false")` is true in GDScript. Test: a stale `elapsed_days = 425` on a 1936-02-01 payload yields 31.
+- High 3 — `advance()` had no non-finite guard, no re-entrancy stop and reported `days_last_advance` too late: it now ignores NaN/INF/negative deltas, breaks when a listener pauses or moves the date (generation counter), and updates the day counter before each signal.
+- Medium 4 — the stall clamp was in seconds, so 5x turned one hitch into 1.67 days: it is now `MAX_DAYS_PER_FRAME = 1.0` in days, leaving no residual progress at any speed.
+- Medium 5 — `set_date()` allowed dates before the scenario start and left `elapsed_days` stale: it now rejects them and recomputes the counter, so `set_date()` and `apply_dict()` agree.
+- Medium 6 — the `game_state` contract difference (day clamped to 1..31, speed/paused/start not persisted) is recorded as an A3 note in the class docstring instead of being patched here, because the save schema belongs to A3.
+- Medium 7 — signal order is documented in the class docstring; the PR-stack merge order is recorded in the PR body.
+- Test gaps closed: 2x and 4x are asserted explicitly, the speed-change test no longer depends on the clamp, the pause test now proves progress survives, and new sections cover `days_last_advance`, NaN/INF/negative deltas, listener re-entrancy, `1937-02-29`, `paused: "false"`, bad `elapsed_days`, `start_year > year`, the 5x stall residue, and 60 Hz versus 10 Hz chunking at 4x.
+- Lint: both files are clean under `gdtoolkit==4.5.0`; the project total dropped from 47 findings to 39, none of them in A1 files.
+- Gate evidence (headless, Godot 4.4.1): 17/17 tests on this branch, `validate_world_data.py` OK, `validate_provinces.py` OK (3,589 checks), 120-frame scene run clean. The A2 validators live on the A2 branch and are not part of this branch's gate.
+- No APK: no scene, HUD, export or packaging file changed.
+
+## 2026-12-22 — A1 self-check pass 2: save/load and bad time values
+- Antigravity has not posted a second review yet, so I re-read the four areas the owner named — pause/resume, save/load, time accumulation and invalid time values — against the reviewed code and found two real gaps that the first round did not cover.
+- Gap 1 (save/load): `to_dict()` did not carry the partial day, so a player who saved and reloaded every second never advanced a day. This is the round-1 pause bug reached through save/load. `day_progress` is now saved and restored, validated as a finite fraction in `[0, 1)`, and a payload without the key still loads with no partial day, so older saves stay readable.
+- Gap 2 (bad time values): `int(data.get("year", year))` silently truncated `1942.5` to 1942 and accepted the string `"1942"`; only `"abc"` was caught, and only because it became 0. Every date field and `speed` must now be a whole number, otherwise the payload is rejected.
+- New regression evidence: with the previous clock restored, the new test fails with `the partial day survives the save (0.0)`; with the fix it passes.
+- New test sections: `_test_pause_resume_cycles` (fifty pause/resume cycles add fifty days, a ten minute pause adds nothing, resuming adds exactly one day), `_test_partial_day_survives_save` (0.9 day pending, JSON round trip, 0.1 s finishes the day), `_test_bad_time_values` (eleven damaged payloads rejected, legacy payload still accepted).
+- Gate: 17/17 suites, 20 clock sections and 88 assertion sites, world and province validators OK, 120-frame scene clean, `gdlint` clean for both A1 files.
+- No APK, no merge, `main` untouched.
+
+## 2026-12-23 — A1 audit pass 3: no new review, three verification gaps closed
+- Checked GitHub before touching anything: PR #5 has exactly one review (`6482600498`, 2026-12-22, CHANGES REQUESTED) and no second review exists. The twelve items in the latest instruction are that same first review's list, so nothing was redone; each item was audited against the current code instead.
+- Audit result: items 1, 2, 3, 6 and 7 of the list are implemented and already covered by tests. Three items were implemented but only partly proven, so tests were added rather than code changed.
+- Item 4 (pause or set_date inside `day_advanced`): only the `set_date` variant had a test. New `_test_pause_inside_signal` pauses from inside the signal and asserts the clock stays paused, no stray progress remains, the next frame is ignored and the date advanced once.
+- Item 5 (`days_last_advance` seen by listeners): only the post-call value was tested. The same new section reads the counter inside the listener and expects the running count. Proven against the old ordering: with the counter assigned after the loop the test fails with `the listener sees days_last_advance for the day being applied ([0])`; with the current code it passes.
+- Item 7 (`set_date()`/`apply_dict()` consistency): both were tested separately, never against each other. New `_test_date_rule_consistency` feeds the same dates to both paths and requires identical accept/reject decisions and identical `elapsed_days`, including a custom scenario start.
+- No production code changed in this pass: `git diff` on `scripts/simulation_clock.gd` is empty against `747c468`.
+- Gate: Godot 4.4.1.stable.official.49a5bc7b6, 17/17 suites, clock test 22 sections and 99 assertion sites, world validator OK, province validator OK (3,589 checks), 120-frame scene clean, `gdlint` clean for both A1 files.
+- No APK, no merge, `main` untouched.

@@ -1019,3 +1019,33 @@ Next action: use `data/review/ADMIN1_PARENT_REVIEW_GUIDE.md` and `data/review/ad
 - The five open decisions: (1) phase order A→B→C→D with E1 starting after the province phone test, (2) APK gates M1–M4, (3) Antigravity review-only, (4) Turkish/English string table starting in A3, (5) microstate markers timing.
 - Do not start implementation before those decisions are answered. The first task group after approval is A1, `scripts/simulation_clock.gd` plus `tests/test_simulation_clock.gd`, new files only, no APK.
 - Standing honesty rule: headless numbers are labelled headless; device FPS and touch are only reported as verified when the owner reports them with a build number.
+
+## Latest handoff — 2026-12-22 A1 simulation clock done, A2 next
+- Branch `feat/simulation-clock`, stacked on `docs/phased-plan`. `main` untouched at `dcd247d`. No APK built (milestone policy).
+- Implemented: `scripts/simulation_clock.gd` (date, pause, 1x-5x, month/year transitions, stall clamp, save-payload compatibility) and `tests/test_simulation_clock.gd`.
+- Evidence: 17/17 headless tests, both validators, 120-frame scene run, all clean. One CI step added.
+- Deliberate decision to keep: day granularity, no hours. Progress stored as a day fraction so speed changes cannot convert time already spent.
+- Not done on purpose: no scene or HUD wiring, so the game does not show a date yet. That is B1.
+- Exact next task: A2 — `scripts/country_state.gd` + `data/countries_state.json` + `tools/validate_country_state.py` + `tests/test_country_state.gd`. Every roster country present, numeric ranges enforced, unknown fields rejected, no APK.
+
+## Latest handoff — 2026-12-22 A1 review round 1 fixed, re-review requested
+- Branch `feat/simulation-clock`, PR #5. `main` untouched. No APK (milestone policy).
+- Antigravity's CHANGES REQUESTED findings are all addressed: pause keeps the partial day, `apply_dict` derives `elapsed_days` and rejects bad types, `advance` guards non-finite input and listener re-entrancy, the stall clamp is in days, `set_date` rejects pre-start dates and keeps the counter consistent.
+- `game_state.gd` was deliberately not touched: the day clamp and the missing `speed`/`paused`/`start` fields are an A3 task, noted in the clock's docstring.
+- Evidence: 17/17 tests, world and province validators, 120-frame scene, `gdlint` clean for both A1 files.
+- Merge-order caution: this commit appends to `PROGRESS.md`, `CURRENT_STATE.md` and `CONTINUE_HERE.md`, which later branches also append to. Expect a trivial end-of-file conflict if #5 is merged after #6/#7; resolve by keeping both appended sections.
+- Next: re-review, then A3 — save schema v2 with a migration from v1, autosave hook, and the TR/EN string table.
+
+## Latest handoff — 2026-12-22 A1 self-check pass 2, ready for Antigravity
+- Branch `feat/simulation-clock`, PR #5, still draft. `main` untouched. No APK.
+- Two gaps closed beyond review round 1: the partial day is now saved (`day_progress`) so save/load cannot freeze the calendar, and fractional or textual date fields are rejected instead of silently truncated.
+- If a review asks about the save format: `to_dict()` gained one key, `apply_dict()` accepts payloads without it, so no migration is needed and the `game_state.game_date` shape is unchanged.
+- Evidence: 17/17 suites, 20 clock sections, 88 assertions, validators OK, 120-frame scene clean, `gdlint` clean for A1 files. Regression shown by running the new test against the previous clock: `the partial day survives the save (0.0)`.
+- Next: Antigravity re-review of #5, then A3 — save schema v2 with a v1 migration, the autosave hook that persists `SimulationClock.to_dict()`, and the TR/EN string table.
+
+## Latest handoff — 2026-12-23 A1 audit pass 3, waiting on a real second review
+- Read `docs/AI_TEAM_AUTOMATION_PLAN.md` for the automation proposal and this file's A1 sections for the clock history.
+- PR #5 head is the commit that adds the two verification tests; the clock itself is unchanged since `747c468`. `main` is still `dcd247d`.
+- Important: GitHub has **no second Antigravity review**. Do not treat a repeated findings list as a new review; check `/pulls/5/reviews` first, then audit the code and only add what is genuinely missing.
+- If a real second review arrives, map each finding to a file and line, fix only A1-scope items, and reply with a per-finding table plus regression evidence.
+- A3 is next after approval: save schema v2 with a v1 migration, the autosave hook that persists `SimulationClock.to_dict()`, and the TR/EN string table. The `game_state` day clamp and the missing `speed`/`paused`/`start` fields belong to that work, not to A1.
