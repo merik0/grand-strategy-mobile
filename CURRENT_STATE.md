@@ -441,3 +441,11 @@ Current project state updated: the Admin-1 candidate CSV has been validated and 
 - `tests/test_simulation_clock.gd`: 20 sections, 88 assertion sites. New sections cover fifty pause/resume cycles, a partial day surviving save and load, and eleven rejected damaged time values.
 - Regression proof: with the previous clock the new test fails with `the partial day survives the save (0.0)`; with the fix it passes.
 - Gate: 17/17 suites, world and province validators OK, 120-frame scene clean, `gdlint` clean for both A1 files. No APK, `main` untouched.
+
+## 2026-12-23 — A1 audit pass 3 (verification gaps only, no production change)
+- GitHub check first: PR #5 still has a single review (CHANGES REQUESTED, 2026-12-22) and no second review. The listed items are that review's list; none was redone.
+- Three items were implemented but only partly proven, so two test sections were added and no production code changed (`scripts/simulation_clock.gd` is identical to `747c468`).
+- `_test_pause_inside_signal`: a listener pausing inside `day_advanced` leaves the clock paused with no stray progress, the next frame is ignored, the date advanced once, and the listener sees `days_last_advance == 1`.
+- `_test_date_rule_consistency`: `set_date()` and `apply_dict()` accept and reject the same dates and derive the same `elapsed_days`, including a custom scenario start and 29 February in a non-leap year.
+- Clock test is now 22 sections and 99 assertion sites. Regression proven twice: the partial-day test fails against the pre-fix clock, and the listener-counter test fails against the post-loop ordering.
+- Gate: Godot 4.4.1, 17/17 suites, both validators OK, 120-frame scene clean, `gdlint` clean for A1 files (39 pre-existing findings remain in other files). No APK, `main` untouched.

@@ -47,6 +47,8 @@ func _run_test() -> void:
         _test_long_run,
         _test_guard_rails,
         _test_reentrancy,
+        _test_pause_inside_signal,
+        _test_date_rule_consistency,
         _test_save_round_trip,
         _test_partial_day_survives_save,
         _test_bad_time_values,
@@ -481,4 +483,60 @@ func _test_bad_time_values() -> bool:
         [guarded.iso_date() == before, "rejected values leave the date untouched (%s)" % guarded.iso_date()],
         [legacy_accepted and legacy.day_progress == 0.0,
             "a payload without day_progress still loads with no partial day"],
+    ])
+
+
+## A listener that pauses the clock inside day_advanced must leave it paused, must
+## see the day counter for the day being applied, and must leave no stray progress.
+func _test_pause_inside_signal() -> bool:
+    var clock = Clock.new()
+    clock.set_speed(1)
+    clock.set_date(1936, 2, 10)
+    var seen_in_signal: Array = []
+    var pauser := func(_date: Dictionary) -> void:
+        seen_in_signal.append(clock.days_last_advance)
+        clock.pause()
+    clock.day_advanced.connect(pauser)
+    var applied: int = clock.advance(1.0)
+    clock.day_advanced.disconnect(pauser)
+    var paused_after: bool = clock.paused
+    var progress_after: float = clock.day_progress
+    var next_frame: int = clock.advance(1.0)
+    return _expect([
+        [applied == 1, "the day is applied before the listener pauses (%d)" % applied],
+        [paused_after, "a listener can pause the clock from inside the signal"],
+        [progress_after == 0.0, "pausing inside the signal leaves no stray progress (%s)" % progress_after],
+        [seen_in_signal == [1],
+            "the listener sees days_last_advance for the day being applied (%s)" % [seen_in_signal]],
+        [next_frame == 0, "a paused clock ignores the next frame (%d)" % next_frame],
+        [clock.iso_date() == "1936-02-11", "the date advanced once (%s)" % clock.iso_date()],
+    ])
+
+
+## set_date() and apply_dict() must accept and reject the same dates, and derive
+## the same elapsed_days, so a save cannot reach a state the setter refuses.
+func _test_date_rule_consistency() -> bool:
+    var via_setter = Clock.new()
+    var via_payload = Clock.new()
+    var setter_ok: bool = via_setter.set_date(1937, 6, 15)
+    var payload_ok: bool = via_payload.apply_dict({"year": 1937, "month": 6, "day": 15})
+    var same_elapsed: bool = via_setter.elapsed_days == via_payload.elapsed_days
+    var setter_rejects_start := not via_setter.set_date(1935, 12, 31)
+    var payload_rejects_start := not via_payload.apply_dict({"year": 1935, "month": 12, "day": 31})
+    var setter_rejects_leap := not via_setter.set_date(1937, 2, 29)
+    var payload_rejects_leap := not via_payload.apply_dict({"year": 1937, "month": 2, "day": 29})
+    var scenario = Clock.new()
+    scenario.set_start_date(1939, 8, 24)
+    var scenario_rejects := not scenario.set_date(1939, 8, 23)
+    var scenario_payload_rejects := not scenario.apply_dict({"year": 1939, "month": 8, "day": 23})
+    return _expect([
+        [setter_ok and payload_ok, "both paths accept the same valid date"],
+        [same_elapsed, "both paths derive the same elapsed_days (%d vs %d)"
+            % [via_setter.elapsed_days, via_payload.elapsed_days]],
+        [setter_rejects_start and payload_rejects_start,
+            "both paths reject a date before the scenario start"],
+        [setter_rejects_leap and payload_rejects_leap,
+            "both paths reject 29 February in a non-leap year"],
+        [scenario_rejects and scenario_payload_rejects,
+            "a custom scenario start blocks both paths equally"],
     ])

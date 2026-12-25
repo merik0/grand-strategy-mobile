@@ -1190,3 +1190,13 @@ Do not invent a completion percentage. Track verified milestones; the current wo
 - New test sections: `_test_pause_resume_cycles` (fifty pause/resume cycles add fifty days, a ten minute pause adds nothing, resuming adds exactly one day), `_test_partial_day_survives_save` (0.9 day pending, JSON round trip, 0.1 s finishes the day), `_test_bad_time_values` (eleven damaged payloads rejected, legacy payload still accepted).
 - Gate: 17/17 suites, 20 clock sections and 88 assertion sites, world and province validators OK, 120-frame scene clean, `gdlint` clean for both A1 files.
 - No APK, no merge, `main` untouched.
+
+## 2026-12-23 — A1 audit pass 3: no new review, three verification gaps closed
+- Checked GitHub before touching anything: PR #5 has exactly one review (`6482600498`, 2026-12-22, CHANGES REQUESTED) and no second review exists. The twelve items in the latest instruction are that same first review's list, so nothing was redone; each item was audited against the current code instead.
+- Audit result: items 1, 2, 3, 6 and 7 of the list are implemented and already covered by tests. Three items were implemented but only partly proven, so tests were added rather than code changed.
+- Item 4 (pause or set_date inside `day_advanced`): only the `set_date` variant had a test. New `_test_pause_inside_signal` pauses from inside the signal and asserts the clock stays paused, no stray progress remains, the next frame is ignored and the date advanced once.
+- Item 5 (`days_last_advance` seen by listeners): only the post-call value was tested. The same new section reads the counter inside the listener and expects the running count. Proven against the old ordering: with the counter assigned after the loop the test fails with `the listener sees days_last_advance for the day being applied ([0])`; with the current code it passes.
+- Item 7 (`set_date()`/`apply_dict()` consistency): both were tested separately, never against each other. New `_test_date_rule_consistency` feeds the same dates to both paths and requires identical accept/reject decisions and identical `elapsed_days`, including a custom scenario start.
+- No production code changed in this pass: `git diff` on `scripts/simulation_clock.gd` is empty against `747c468`.
+- Gate: Godot 4.4.1.stable.official.49a5bc7b6, 17/17 suites, clock test 22 sections and 99 assertion sites, world validator OK, province validator OK (3,589 checks), 120-frame scene clean, `gdlint` clean for both A1 files.
+- No APK, no merge, `main` untouched.
